@@ -1,22 +1,23 @@
 {
-  "generated_at": "2026-11-29T14:48:16.799Z",
+  "generated_at": "2026-11-29T23:33:00.025Z",
   "sources": [
+    "bing",
     "google"
   ],
   "categories": {
     "world": 12,
     "technology": 12,
     "business": 12,
-    "health": 12,
+    "health": 10,
     "science": 12
   },
   "items": [
     {
-      "title": "How North Korea built the world’s best army of hackers",
-      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQd0VGVDV1LTJ2R1g1RW5UdnBPMGdObzhXc2lCd09nLWpaX0hyZWc4MlMwV05BUk1VLURqbjhaY3kyczZOWDB4UUlvaHRxU1JLSVZZMG54UHZMTWRaeV8tRjBQaU5KZWZEc1dGUzRlX3IzTUhoemZMc09pV3cwUnhCTmlCLUtkVWha?oc=5",
-      "published": "Sun, 29 Nov 2026 05:00:15 GMT",
-      "snippet": "How North Korea built the world’s best army of hackers &nbsp;&nbsp; CNN",
-      "source": "CNN",
+      "title": "Spain Election Live Updates: Early Results Show Right-Wing Bloc Ahead",
+      "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1obm5idE84MnZhcEo2ZjhPWkZLMDNWSDMtSVRQVmZwQ2lFbTRueTZCT3VQdm9EaExaaXNKTDV1WWJuLTcwWFJaQWJXZHExT0JHX2JrN1Ryem42bG5ZcmhZMWppVDVQbjIteXRRVlVJS3BaZ1c0NWtF?oc=5",
+      "published": "Sun, 29 Nov 2026 23:20:30 GMT",
+      "snippet": "Spain Election Live Updates: Early Results Show Right-Wing Bloc Ahead &nbsp;&nbsp; The New York Times",
+      "source": "The New York Times",
       "category": "world"
     },
     {
@@ -28,6 +29,22 @@
       "category": "world"
     },
     {
+      "title": "How North Korea built the world’s best army of hackers",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQd0VGVDV1LTJ2R1g1RW5UdnBPMGdObzhXc2lCd09nLWpaX0hyZWc4MlMwV05BUk1VLURqbjhaY3kyczZOWDB4UUlvaHRxU1JLSVZZMG54UHZMTWRaeV8tRjBQaU5KZWZEc1dGUzRlX3IzTUhoemZMc09pV3cwUnhCTmlCLUtkVWha?oc=5",
+      "published": "Sun, 29 Nov 2026 05:00:15 GMT",
+      "snippet": "How North Korea built the world’s best army of hackers &nbsp;&nbsp; CNN",
+      "source": "CNN",
+      "category": "world"
+    },
+    {
+      "title": "Harry Styles fan injured after falling from balcony at concert",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBHTk95eklwUi1KeGpjQmpYNFdXVDBFVFdVUV80Q3lrd182a3lXTnZydmlvUXktSEFsV2t0amRTVi1DbUNJUTBoSnB6RnlYeHhZcjFodjRzYlFuaTA?oc=5",
+      "published": "Sun, 29 Nov 2026 21:00:57 GMT",
+      "snippet": "Harry Styles fan injured after falling from balcony at concert &nbsp;&nbsp; BBC",
+      "source": "BBC",
+      "category": "world"
+    },
+    {
       "title": "Trump-backed World Liberty crypto token falls around 50% overnight",
       "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOZzJSS0dlMkZ1ODhVSENNVFU5bUg2a3hqNno0Zmk0RjVpZnIwcGkzU0tVV3h2dHlfR2xaZTZtMzB6R0Y1VGVVSjctYTg3LWhQMm5XNG8wblhOUlNsUWlmc1dxZFRBMzFXbUU1TFpNNlBkQWVvX1ZQRFVhNndpYWl3dzRERWNfLTFKOTNoUkg2NVFaRkY3MExLNl9Nb0J3YUVSRWtZTzNlTmdaTEFFQ2xLemw3ZHd0VEVfc1E?oc=5",
       "published": "Sat, 28 Nov 2026 16:46:13 GMT",
@@ -36,43 +53,19 @@
       "category": "world"
     },
     {
-      "title": "Argentina's bid to stop Falklands oil drilling rejected",
-      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9pbDVaMF8tMXpUaVJOTjZqLXFxbmkzNnVsM19uc1ZyTFRrdTdXMTIwVXUzRVp3Mlpod3V2NDhtbHlpTm5vTXhGcDBWemFpeTNValVKaXV1Q0FoeVU?oc=5",
-      "published": "Sat, 28 Nov 2026 18:01:05 GMT",
-      "snippet": "Argentina's bid to stop Falklands oil drilling rejected &nbsp;&nbsp; BBC",
-      "source": "BBC",
+      "title": "Christian sentenced to death over workplace conversation in Pakistan as US group fights to save him",
+      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOVjdlRjhJdkROWkVmR2plc3hwSllPcnd0SGJia0ZGSVNOSkNsUDBFUXh1TmVlblFsNHlkTTNNRnZ4alBUVDZPQ0dhTy1pOXlwZGNBVUt4bE5fMmpuay1ISmVwY2RhcXBNRjQ1QTkzYnVKZEotX1Y2X3FwUFV2ZDhEandCbUJENFVicklsMDY1MVZ2eG9LRnFzc2luWWRlWEdRNjE1SE1Qa2JKTklmOXh4cll1bk9OMG810gG-AUFVX3lxTE9IbDl2RlB4aGpCOVJGMXZXajc3Tk5jdGVreDBLa3dxT2lNdE1jaF9KeHRhREhaeUlHMi1jcEp1b2JBdmI0NnYwUURoNWhoc3VmODU0M2NHRkZnX21udS1Sa1Q5dzdTd3BTZjAtbHFwTHVhVmMtczc3N3FPdVBFeFQtcWlUd3lnWXV3SjYtMEY5MGkxVWpETHA5U2F0UGh4R3QwOWg3T0pSb2t3OFUwY2JUUnBkVGpDUFpmc1JSV1E?oc=5",
+      "published": "Sun, 29 Nov 2026 15:01:38 GMT",
+      "snippet": "Christian sentenced to death over workplace conversation in Pakistan as US group fights to save him &nbsp;&nbsp; Fox News",
+      "source": "Fox News",
       "category": "world"
     },
     {
-      "title": "Doctors Without Borders condemns Israeli strike that killed 2 Gaza staff, and other Mideast news",
-      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPd19UM1d3dHFXQ1ZyOGUzMFV1UlNHNDlRQTE2cWppTmFfd19UOTlFbWtxZkp6bXpTYTRDdXRXM1dEREhxZXhScER4bUh3MVF2a0xnY0J6QnM5WkpUSm5JaFl0b0s5QkE5OVBTV2dMMFdXU2U2cU1HSU5PeVhaM0QzMm1UZlV4NnpOa3k1RlFRckdmek02R0NDNTRBS0thY3hGUXZackthM2FKZTN4dDlWTjBhLWNaSHk2clkta253MWlUWjQ?oc=5",
-      "published": "Sat, 28 Nov 2026 21:14:00 GMT",
-      "snippet": "Doctors Without Borders condemns Israeli strike that killed 2 Gaza staff, and other Mideast news &nbsp;&nbsp; AP News",
-      "source": "AP News",
-      "category": "world"
-    },
-    {
-      "title": "Attacks kill at least 4 in Ukraine and Russia as Moscow says it downed over 1,000 drones",
-      "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPRVJ0RHhuVk80T2JvUG1PTUlXMnpGZGUxS3FIdlIyTVBCam41Y2ZPTUNDS2JyTksyb09aclo2R1ZOVFFBTFprdHVSXzN6NzZnVWhPcTAzY0xfdlNVU3ZtRGNZelpZSnAxbVlreDBXWDBHS3hYTy1NR1ZoYmV5NzRjUG1NcGRESjdMWGM4U3BUTUc0QU5pMTBTQVdBX1pRNlFxOHJzSTEtZHY2MUlJSTZmUFB4a1FZdnl2WkZyZUNDbkJsNFJUdTRUajlVV05xbE93QUhsT0dxUGxMNWM?oc=5",
-      "published": "Sun, 29 Nov 2026 09:05:56 GMT",
-      "snippet": "Attacks kill at least 4 in Ukraine and Russia as Moscow says it downed over 1,000 drones &nbsp;&nbsp; Click2Houston",
-      "source": "Click2Houston",
-      "category": "world"
-    },
-    {
-      "title": "Gunmen Kill 11 in Ambush on Vehicles Carrying Coal Miners in Restive Southwestern Pakistan",
-      "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQT3ZKbW5Rd0NWNExkeEMtcEJscTZjRjMyaEhwbTN6bUNYRlY1eWtBb0IxdkF3VWFmRjFMem04NTluOEVxUHczY1FRNzBWaE1TNG5UZlUtbzhQdnprcmVGaEhpYllOSk9makVIMk43VURna25NYVBGekdkY1A2NUhmN3UzRlQ4VmQwQzNoUW9aa0UxeXMzVUREcWVDVWxFdzFJOTIxT1pkMVlGd2JhNmt0aEpKcjBxNE5nRVFGMHAzaU5Gb1pBbFNkYXdUMFdrM254cTBOOU41T0VfS28t?oc=5",
-      "published": "Sun, 29 Nov 2026 13:37:02 GMT",
-      "snippet": "Gunmen Kill 11 in Ambush on Vehicles Carrying Coal Miners in Restive Southwestern Pakistan &nbsp;&nbsp; U.S. News & World Report",
-      "source": "U.S. News & World Report",
-      "category": "world"
-    },
-    {
-      "title": "Earthquake, multiple aftershocks rattle Los Angeles",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPMl9nckpaV0QyU3pOcURqU1d3U2dDRjd3ZDF3aENVZERteEpvQ3JES1B4VFEtSnNKUzRnd3BxQ0NlRHlVQkZ4QjhWY0hQamRfVXZYcjA2VzdEaEtKeDNlaFo1ck0tN1k5SndmOERuRl9sVGFEMFlST3l1eGRVRmZHaVB2WlNERk5sNHU5WFlLbFJVTEVUSHc?oc=5",
-      "published": "Sun, 29 Nov 2026 03:29:11 GMT",
-      "snippet": "Earthquake, multiple aftershocks rattle Los Angeles &nbsp;&nbsp; Hürriyet Daily News",
-      "source": "Hürriyet Daily News",
+      "title": "Israel’s Netanyahu and Eisenkot hold talks on a unity government as postelection deadlock continues",
+      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPeEJsX0RabXhRYVcwVW5odGlORUwxalVSejVWbGl3WVBGazRVMEFVZnRMVDllSUF5OGhhSTV5ZW5MS3EzR25ReW4zelhkT3ZwbmJUUFVrVEVtWGFiWDRXVlZkNW9MbjE3S0dCOHhZd0NwSl9OVk9BLVNNem96WGZldkpscmloY3J6YmlVLWxQM0Nrek1qR05QNUhIeURTUzJCYnlYbXRMZ3FvSDBpYnhFcFduemkwcFE2Q2c?oc=5",
+      "published": "Sun, 29 Nov 2026 11:34:05 GMT",
+      "snippet": "Israel’s Netanyahu and Eisenkot hold talks on a unity government as postelection deadlock continues &nbsp;&nbsp; NBC News",
+      "source": "NBC News",
       "category": "world"
     },
     {
@@ -84,27 +77,35 @@
       "category": "world"
     },
     {
-      "title": "US oligarchs enriched by ‘transactional’ Trump face fierce scrutiny in new Congress",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQdDNBMzI0Ym5IX0ZGWHEzS3l0Y3ljNDJORHpfUWFXaUMxOXhEUG13VEkzaW1oS1FKUnZUSC1sVnFlTGtoRGNCWlhET1lmLS02V2t4YnNETHZRVGZlSkIyMWdVTncxSnlPMWVNcFB1VXcyNjFMenZIM0lKcHZzV095cVdKUHBvMXNEMXczclVJNlFiZw?oc=5",
-      "published": "Sat, 28 Nov 2026 12:02:00 GMT",
-      "snippet": "US oligarchs enriched by ‘transactional’ Trump face fierce scrutiny in new Congress &nbsp;&nbsp; The Guardian",
+      "title": "Ukraine’s Deep Strikes Grow in Scale and Scope Across Russia and Beyond",
+      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQNFZjQ2xkMHo2aUpiZUIwaVp4UlV6U1k3R3gyMGFVS1RRS1VpSUFGNzZzcEVEZXBWRE8tdk9wLU13WWlNaFdRV1IxeTZnbi1UMm1Vb1dMNTIxU2lvWlhyTWU0OWNITEs1anYyRDliUTZqdHFLck42TVNPWXA3eUFYX3V3Nnd3aWVaWUFkRUpiQQ?oc=5",
+      "published": "Sat, 28 Nov 2026 10:02:16 GMT",
+      "snippet": "Ukraine’s Deep Strikes Grow in Scale and Scope Across Russia and Beyond &nbsp;&nbsp; The New York Times",
+      "source": "The New York Times",
+      "category": "world"
+    },
+    {
+      "title": "Magnitude 5 earthquake hits LA area and triggers more than 40 aftershocks",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5EV0JXYWlvTFRyT05wbV9pYWVjZzI5Q0s5VzNVdGo0bEdQbzV0cDFiZFhhU0tOTklMRUhVVWZZWmNPaVFpSjlQdjkyaFMwRFY2VEpqbXJuNmlQbVAtQ1ZVWkl2UkJ2Z0hLNF82aHVZdTRwWXJGdGdYT09n?oc=5",
+      "published": "Sat, 28 Nov 2026 18:29:00 GMT",
+      "snippet": "Magnitude 5 earthquake hits LA area and triggers more than 40 aftershocks &nbsp;&nbsp; The Guardian",
       "source": "The Guardian",
       "category": "world"
     },
     {
       "title": "NBC News - Breaking Headlines and Video Reports on World, U.S. and Local Angles",
       "link": "https://news.google.com/rss/articles/CBMiPEFVX3lxTE4zc0JGX3QybTRFVHlFdTEtbnUzTWxEM0xmd0JEMFBuOW9Ockl0aEhSZGo5cDdrSmdUMFpZRw?oc=5",
-      "published": "Sun, 29 Nov 2026 04:01:02 GMT",
+      "published": "Sun, 29 Nov 2026 14:15:57 GMT",
       "snippet": "NBC News - Breaking Headlines and Video Reports on World, U.S. and Local Angles &nbsp;&nbsp; NBC News",
       "source": "NBC News",
       "category": "world"
     },
     {
-      "title": "Pentecostal leaders pray with Pope Leo and discuss sharing the Gospel",
-      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNRElSd3BzZi1MT2pSRG1Id1BMeE5Bc3lUa3ZJV3otREw2ZVA0MUhXb2xBRVlUeFNIYzhPTnhwZ2VHS1F3ZHdXSkI5MEp6aGpqYUwtRUx0M19DTV9BYk1tVnhnMmpsTG9JRF84QmtpM01oVlpqLTVyMHBFcUp5MlRHemIxRmFhNjA3eWdqYkZOM3VlVTgxQ2YtT3hGU3hnX2tXRkhHR3dCeDdkdndGMno4MWZpNA?oc=5",
-      "published": "Sun, 29 Nov 2026 12:00:01 GMT",
-      "snippet": "Pentecostal leaders pray with Pope Leo and discuss sharing the Gospel &nbsp;&nbsp; Vatican News",
-      "source": "Vatican News",
+      "title": "World News in Brief: UN chief condemns Kuwait drone attacks, hunger hotspots, Kordofan displacement, Albanese denied Costa Rica entry",
+      "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBPUWFidmtINHBacUlYZVduaGhzM3hETU8zbVNBY1ZwU1JaQXB2OV9YU1lxVktSSUlIdHJlcUxBblBLTTZqQUtPdHUya3Q0aUFIejQzQWMyMA?oc=5",
+      "published": "Fri, 27 Nov 2026 20:31:59 GMT",
+      "snippet": "World News in Brief: UN chief condemns Kuwait drone attacks, hunger hotspots, Kordofan displacement, Albanese denied Costa Rica entry &nbsp;&nbsp; UN News",
+      "source": "UN News",
       "category": "world"
     },
     {
@@ -116,11 +117,11 @@
       "category": "technology"
     },
     {
-      "title": "A.I. Is His Wingman",
-      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxObF9tRFlzckZldXB1b2diSXRhNzZxbWVneW02NUZBZVpBTDcxU01rVjdTemJrcnU4NkdTR05fMXduYlYtbEpRZFBaUEsyQmU1NEJKT080dU91UzZIUmlxQTJHT19JdGFrTmhseC1qYVBwcVdpS3UyOTBFV0RJRXNyYw?oc=5",
-      "published": "Sun, 29 Nov 2026 12:16:33 GMT",
-      "snippet": "A.I. Is His Wingman &nbsp;&nbsp; The New York Times",
-      "source": "The New York Times",
+      "title": "Microchip Technology to Spin Off, List Data Center-Focused Unit",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNNzhEeHVBeWQ2RTRjV0oxM1ZHb2l6Vy1kSFptZkRSejdaM1FraG45ZGJuZ0p5RHBPd3FCeU1UOUxIaC1KZW1tOGlhVTBINXFEbHpQbjZibk41MDlBdzZIeXlnUi0tX1ViVUJwUmRaNVVfOTEwMHZndXV1a2w4TGhpckZCbjEyN0FRLVlJd2YyTHpLTnh4a1FRU0xVRHpoOHBZeVhUMUlwUXNDd0JpcjdTU1BKSQ?oc=5",
+      "published": "Sun, 29 Nov 2026 22:01:23 GMT",
+      "snippet": "Microchip Technology to Spin Off, List Data Center-Focused Unit &nbsp;&nbsp; Bloomberg.com",
+      "source": "Bloomberg.com",
       "category": "technology"
     },
     {
@@ -132,19 +133,27 @@
       "category": "technology"
     },
     {
-      "title": "Spectrum outage affects technology at the Norfolk City Jail",
-      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNQWJJam9PRjBQdV8tdXBkUkowZlg0Q3NSb0I4bWdSX0YyMzd4aUo2WTBfYnF4NEFGTVhsWnlfamtZMVExU2lxU01ZVW1lb2pFMHh1UXBiRkk3NUltTXMtYzV6VnVTTWszMUtpSzlOeHlvVF9kM1JxWTFvNHpId1FacE1WakNWZDkzLS1WbUlwRUxuQVBHMVFhZlNsTDRWbUNnNm5RZmZJVU7SAa4BQVVfeXFMUE5lYTN4UWFGbWE3MmhjQlBZclpmWkZoT2FSXzlnMG5kci1VampwX1hDUnVWck1rUzVMdlBLTmJ0anRsdFZtc1Y4VDR6bHNKT3FEMjJBRlVJc1o0MmpZNUxSY1hTOUhQR1dFNnlqNTFta1lzbnYydG1RTDF0SjkxNnFmV08wSmdTMVdRLU80VnpCak1oeHhYb0l3NVFfVzEyR3JkRXV2eGd2ZUJmVlFn?oc=5",
-      "published": "Sun, 29 Nov 2026 04:20:19 GMT",
-      "snippet": "Spectrum outage affects technology at the Norfolk City Jail &nbsp;&nbsp; WAVY.com",
-      "source": "WAVY.com",
+      "title": "The AI trade is faltering. Analysts like these stocks that don't depend on the technology",
+      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPRlY0QmtsdG9RMGVlV0VFS041c1Y3NUtOSTJrZ1hvNTA5VmVtWmtaZ2JSenVfNUhBQ3A2R093T3lyR3ROZkRRcEZmMGlMZ0tEdWw0dTBhVHFzVVBueTJnNmRTeEo5WWttd05LV0lBc2diN3FvMjMybGJuaTJJdXJkU2tn?oc=5",
+      "published": "Sun, 29 Nov 2026 12:22:40 GMT",
+      "snippet": "The AI trade is faltering. Analysts like these stocks that don't depend on the technology &nbsp;&nbsp; CNBC",
+      "source": "CNBC",
+      "category": "technology"
+    },
+    {
+      "title": "2026 in photos: AI, robots and new technology",
+      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNQjE5WDFpRW9HTXZvS0dTbF9MTjBwQXh0VUVGcUEzeTc3QllSWm9tMUVvWHl4Tl9veFhhamxPUXVWbzhnRTdpTFRhOTRyNFh6Y3pXcXloN3lHNlZaemNhQ2kyVnZkR3U0LUVuSklGNDN3b0tVMEloSEY1N2dwWFhlMnFpRkpudTJNMjJz?oc=5",
+      "published": "Fri, 27 Nov 2026 10:30:12 GMT",
+      "snippet": "2026 in photos: AI, robots and new technology &nbsp;&nbsp; Reuters",
+      "source": "Reuters",
       "category": "technology"
     },
     {
       "title": "Advanced DNA technology identifies human remains found, ‘ending a 24-year mystery’",
-      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPSG12TFBmUUFaUDF4clJyN2FjbmlObF9vM0pjcGV4eHNERnJhM2ZwNURnUE1CVFJRRTF4TGx6akU4bVZiMzkyaTZNcW8zdDFpWEFhelZyZDBWTUpsV2lVcWRVYmhQTGhMQmNaNEgxODQzYUlJNXhuU093WkdxNXdPTms3TC1jaGx2dEhrRlFHd0V5WUM5RW80bHZIRldHUkhsSndtSDRSNkV3TWkyYTM3ZGtRQ0ZCU3pE0gHMAUFVX3lxTE5MNlBybDlGVTI2X0NWZnV5WTJQNDRfazRFVVBOUWNsNnQ3RkZzQkdReFQ3SU0wWjhVNnJPbXhyQUF6c1o1TERPQ242R1VNU2MzMldtTVJMX3gzcmN0c2Ywb2xwTlBQWGQ4eldjTDBaWF9IUmM0a2tETV9aR2hyWmFma2Q0c2lXYW5lZ0x3OXpveEpzaVJQenNfeTB3dkNhSHFfMnlwbWcxajZ6d3haUnJyZmY4ZEpYckVqOXcxMXNUMzJROWhPcHZPaVE0Sw?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxORHowcDFEQktoQ0dsOVk3Rk9lMThSU3NXU2pyNGlheEJOdFNWbFpjUTh5cUlBMTB4MjRTZlZzN1cyYXNpMEgyVTk2Sm9fV0VhT0xLTXlJZ09OQW1HWnN0U1gxZE04MG90Um9VU1JyTUZkejZqOHNhbktUZTQ2X3AxczNoYWd1UUFSMzFXS2RKVlFfX2cteXp1cmd2cm9OcFo3OTQ2eTE0Vm1wSTd0TU400gHDAUFVX3lxTE9Eemw0R3U4aERvOC1CNGVISlJNdXRpUVlQV1BENVlLNmZrQnEwc24ycTFYM3VPWEI2aTRHV2U3cjNCMWhLRkVNVlNmbEZId2tuRDBYT0tCYTB3bjkxcHBRZGJoRjdwR1VDamZFLUNydUV1QUo5TzY0XzdqbGRDeXpSeDB4NGkzMUwzOHJJQmRBNnJUakVnODFLUk01T3BTN1FGUHpjMmZ3SlFHT3JRbFk3V29KU25RWUozZ2JHbGlSS09pQQ?oc=5",
       "published": "Fri, 27 Nov 2026 21:04:00 GMT",
-      "snippet": "Advanced DNA technology identifies human remains found, ‘ending a 24-year mystery’ &nbsp;&nbsp; KMOV",
-      "source": "KMOV",
+      "snippet": "Advanced DNA technology identifies human remains found, ‘ending a 24-year mystery’ &nbsp;&nbsp; WBRC 6 News",
+      "source": "WBRC 6 News",
       "category": "technology"
     },
     {
@@ -156,52 +165,52 @@
       "category": "technology"
     },
     {
-      "title": "Ukraine used Israeli technology for major attack on Russia amid Starlink speed limit - report",
-      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOUEx6bnM2Sk9DZXFpeVZaVE50Z01tWTE1OEIyR1BUUGRwdE1wdEJYVWx1azlqNDZXS3N6ZHB0ZlJvRlF3YlhKY25rLXNFcWtvb041UVljbU80S2pNUDFBWkJveHgyVm9SRDFzOHFqS3JnWWFXMnNZZTZTZnNMVXVTWno3cFpVZHVDV3c?oc=5",
-      "published": "Sat, 28 Nov 2026 17:41:57 GMT",
-      "snippet": "Ukraine used Israeli technology for major attack on Russia amid Starlink speed limit - report &nbsp;&nbsp; The Jerusalem Post",
-      "source": "The Jerusalem Post",
+      "title": "Spectrum outage affects technology at the Norfolk City Jail",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNQWJJam9PRjBQdV8tdXBkUkowZlg0Q3NSb0I4bWdSX0YyMzd4aUo2WTBfYnF4NEFGTVhsWnlfamtZMVExU2lxU01ZVW1lb2pFMHh1UXBiRkk3NUltTXMtYzV6VnVTTWszMUtpSzlOeHlvVF9kM1JxWTFvNHpId1FacE1WakNWZDkzLS1WbUlwRUxuQVBHMVFhZlNsTDRWbUNnNm5RZmZJVU7SAa4BQVVfeXFMUE5lYTN4UWFGbWE3MmhjQlBZclpmWkZoT2FSXzlnMG5kci1VampwX1hDUnVWck1rUzVMdlBLTmJ0anRsdFZtc1Y4VDR6bHNKT3FEMjJBRlVJc1o0MmpZNUxSY1hTOUhQR1dFNnlqNTFta1lzbnYydG1RTDF0SjkxNnFmV08wSmdTMVdRLU80VnpCak1oeHhYb0l3NVFfVzEyR3JkRXV2eGd2ZUJmVlFn?oc=5",
+      "published": "Sun, 29 Nov 2026 04:20:19 GMT",
+      "snippet": "Spectrum outage affects technology at the Norfolk City Jail &nbsp;&nbsp; WAVY.com",
+      "source": "WAVY.com",
       "category": "technology"
     },
     {
-      "title": "Utah technology expert discusses reported Air Force cybersecurity breach",
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOWDhacnlNeHNmZnQtQlB6Smd4cFdjUzhoQ3pEbG5RbjVxemRJN1UxLWZhMXlrU195ajRSbm9WV2NWTDluSU5tc2xfcUpTeENxRHdDNUM5SmlNb0g3VG95VHA2WWU0OUgxM3Z4dTQ2U19PYlRnWHEzWjFwNnVsaVhFTmstcTExOEZfUFlGemQwQ1VPYzJtMGZsNEd5SnNBZXJFN0E?oc=5",
-      "published": "Fri, 27 Nov 2026 22:12:55 GMT",
-      "snippet": "Utah technology expert discusses reported Air Force cybersecurity breach &nbsp;&nbsp; KUTV",
-      "source": "KUTV",
+      "title": "Lip-Bu Tan says one of his 40 semiconductor investments has placed a large order for Intel technology",
+      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBSNEFlUTJFSTZ6MllfNWFETXYya2liT0U1RUtTMzFLWGFaeG03SGhBV0t3Vm84d2VKRFUyWFExN0lKbEtzWUlCMTY5cE96aWg3ekFnMXNXSTVuVklKSnZndzk1dmpPa3c?oc=5",
+      "published": "Sun, 29 Nov 2026 10:05:00 GMT",
+      "snippet": "Lip-Bu Tan says one of his 40 semiconductor investments has placed a large order for Intel technology &nbsp;&nbsp; CTech",
+      "source": "CTech",
       "category": "technology"
     },
     {
-      "title": "The AI trade is faltering. Analysts like these stocks that don't depend on the technology",
-      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPRlY0QmtsdG9RMGVlV0VFS041c1Y3NUtOSTJrZ1hvNTA5VmVtWmtaZ2JSenVfNUhBQ3A2R093T3lyR3ROZkRRcEZmMGlMZ0tEdWw0dTBhVHFzVVBueTJnNmRTeEo5WWttd05LV0lBc2diN3FvMjMybGJuaTJJdXJkU2tn?oc=5",
-      "published": "Sun, 29 Nov 2026 12:22:40 GMT",
-      "snippet": "The AI trade is faltering. Analysts like these stocks that don't depend on the technology &nbsp;&nbsp; CNBC",
-      "source": "CNBC",
+      "title": "Why Some A.I. Evangelists Aren’t Bothered by the Potential for Human Extinction",
+      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOSjlyd2E5RXotcDlldWU0Z3d4MDl3VWYybTRic0NrWnRyelg3Ym13b2c0WXpWX0xyV3hDV1BpYkdwbzRqaWxXc1A2NVhuT0Q4TkVCYVlGTFVFUGgyT18yRnR5T05oc2Q0QlpQWjY2ajZCR2dqa2cxMlFGVTgweTVldVhrZ05TNkRfaXpV?oc=5",
+      "published": "Fri, 27 Nov 2026 10:01:01 GMT",
+      "snippet": "Why Some A.I. Evangelists Aren’t Bothered by the Potential for Human Extinction &nbsp;&nbsp; The New York Times",
+      "source": "The New York Times",
       "category": "technology"
     },
     {
-      "title": "Broadcom vs. Intel: Which Technology Stock Is a Better Buy for 2027?",
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQa002eGZfVzAwVTRoYVdCcHFPMV9QWXVSVGZtY2Z5Qm9Zb0l1aGpkXzFpRkRnYzduRjJqOFIyVVNQNWlCdWZhck1KNHV6Mk5JY3ROb3VJeDlQeXdIYk1TN2VHd1pON0FmeU1pWFRvczVXa2ZJZXJhMkpRaUluUGdfUmZid292bXFrVXVoZEFjZ2V1MUVNMUJsd2hBUlRybFZq?oc=5",
-      "published": "Sat, 28 Nov 2026 17:32:02 GMT",
-      "snippet": "Broadcom vs. Intel: Which Technology Stock Is a Better Buy for 2027? &nbsp;&nbsp; Yahoo Finance",
-      "source": "Yahoo Finance",
+      "title": "Technology Choices: Event Summary from the Second Convening of the High-Level Panel on Universal Energy Abundance",
+      "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxOdFJFVVgtUTFROVJvSmEyb2FPd1gxU3hCd3ZNT1VLcmwxbkxTM3g0TVN0QUF1TkxudUlucWJHNWE3azVzNW1sS0dLRlJocUx4YUVQUnk0TlJWN1gteDZ4Zkh0Z2NoNU1YZVFUTjhqb1E2bVlzazJrelo5eHhvY25SSzNWRVE4eDZqbmNIUGs2QkdOc0taRTJuZ0Q3eC1LWVFIMXNlYzgwRTQ4NXRTa2hYemV1N2hPVVc5bVRGcDMxMHk5dGtQc2RnYTNlT1c0Wk1YbFY0WjNrTnE4UVdnc2xZWnZIRzVWcmNuZF9OOUdZR1pGUWZjMklR?oc=5",
+      "published": "Sun, 29 Nov 2026 20:23:34 GMT",
+      "snippet": "Technology Choices: Event Summary from the Second Convening of the High-Level Panel on Universal Energy Abundance &nbsp;&nbsp; CGEP",
+      "source": "CGEP",
       "category": "technology"
     },
     {
-      "title": "A future for all workers: Technology and worker power",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxONG5HYjBYTEJ5MFUwLTFWbEVZNjl2WEY0SDF6RDJGUl9HYllsSThseEttTmdodk5RT2VGSnltNWRYVC1KNkZDUzJpejlnMVAwTnR1T0d0X1FTMGJ2ODdXV1IzNUpsbXRROHpjYWIwY095NTk2a2ZYaHRSYkpZQ1FhUURfQ1NrX08zRUpTSW50NlFxaU1pbE5N?oc=5",
-      "published": "Sun, 29 Nov 2026 07:59:07 GMT",
-      "snippet": "A future for all workers: Technology and worker power &nbsp;&nbsp; Equitable Growth",
-      "source": "Equitable Growth",
+      "title": "Augusta mayor-elect asks commission to delay vote on proposed technology campus",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOWHZLU0J2dlZJVVA3UjU4bWY2Z2lfeVpmY2MyM01KU2tDLWNDNlFUbHExZGFCWVZmNEdrYW5VTEt6eDdzNmxNdVNOLTh3TXBucF9LWGk1cmc4SGcxN3JSVUVPdmRvb1BiUVRKZWxLYWJFWWxoR3hRcU14SkZBejZXSEtxVHJ4VlZONVF2OTNRRVVVd3RTcUtNNFpYdmJ2bTk0Wmozam9KQ2ZsUdIBvgFBVV95cUxPTU0xQjE2THppNzFnN2VYaENvSVRXSE1VVUE1RkY3czZvbm13ejdQVzZ2SjItT1hyZVhEaWptblY3Wng2Rk1VT3UtSkFzN2gtQjhRbmdHeVI5SEJHYnZIRDlBR2JUWGZGa1ZOQ0QzSXVhcWNGdDdtckpYaWxXNjZqTmpWbzFkcm5yUnpwakVFSFlHeDhzVnBFQkhXWjZCQ2hHeDI3eWo5RTdPVUtCQ0UzdjJJMlotblA4OTlHaTZn?oc=5",
+      "published": "Sun, 29 Nov 2026 21:01:02 GMT",
+      "snippet": "Augusta mayor-elect asks commission to delay vote on proposed technology campus &nbsp;&nbsp; WRDW",
+      "source": "WRDW",
       "category": "technology"
     },
     {
-      "title": "Will too much technology hamper our children’s communication skills?",
-      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNVGpJRHBic1hXb1BqRXdtMXVocjVZWURrQlZHQmZLU25JcnBSVG1oY2JiUm9lSmdaX0h6aktXSlVOR1lnTFBuMlg3eXd5UnFpdF9DVC0tYjA5cjRzd1JjcHV4Y1NoazNUOVpfVEpDaWxacnlJUlNmVEc0dWlYcXFkRWdja1NYc002ZktvX2RnMlFRc2NUOFZVdnNzNDZlZkhrNmt3R1puNA?oc=5",
-      "published": "Sun, 29 Nov 2026 13:35:08 GMT",
-      "snippet": "Will too much technology hamper our children’s communication skills? &nbsp;&nbsp; AFRO News",
-      "source": "AFRO News",
-      "category": "technology"
+      "title": "Texas just went blue. Here's why business leaders aren’t panicking.",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOZ3Y4b2FoS1FndERKWTNkdkMtc2FFQVdxX2pkSmlaUjBnM1RnUU1VbHQ2ZjU5ZHdYcFFhWXdpSldPQldBcTBjTzc3ZHlBVUF0RTRpM0xJVUVKUEVTY2NSYy1veGtRT3JDRDhXY0VxQnFneEplQy0tVml5clBseUtWazVqejgyLWtRdXlsVjhFcUItQmpMNEE?oc=5",
+      "published": "Fri, 27 Nov 2026 19:00:00 GMT",
+      "snippet": "Texas just went blue. Here's why business leaders aren’t panicking. &nbsp;&nbsp; Politico",
+      "source": "Politico",
+      "category": "business"
     },
     {
       "title": "AI agents are coming for big business",
@@ -212,187 +221,163 @@
       "category": "business"
     },
     {
-      "title": "School IB business management class: Shell to sell Australian gas stake to Abu Dhabi’s XRG for $1.45bn",
-      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9RUUYwM0xaRDdUOC1UajZzRDNkc1NuZ3VrcjZtdkdxc2RjcERaY2pBbGZhMm5HbVZPSHNCektyWWZhcC1UNVhaemQwVmhQVURDVklMenRsaktGOFU3ZnI5RkRqNE13N2UxbEtsSzdONlo?oc=5",
-      "published": "Sun, 29 Nov 2026 14:36:18 GMT",
-      "snippet": "School IB business management class: Shell to sell Australian gas stake to Abu Dhabi’s XRG for $1.45bn &nbsp;&nbsp; Financial Times",
-      "source": "Financial Times",
-      "category": "business"
-    },
-    {
-      "title": "Feds shut down $6B bank in largest financial shuttering in 3 years",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPWmUxXzZOdzhlVjZyNTNEb3l1dGd1TzVTcGZIRlRWUC1WVUQ3dHBmSWtKSlZYWHRKZkVZdzhIdHdGRFBfejRkOWU1YzJzeGdGZm1rZXVlS2RmcDRpN0EyaGVKZDRCcHVHdjhERDBvNks5VTBMMjFmWDRYRVQyejRwY0tkTXZBVEt5Um9FUEJaRjZJSWNoUmozS0w3d9IBoAFBVV95cUxQd2NyUlNfdlBZUlQxOG4yVFE3NkJCNGtvWHV2WXJ1UUQ2WGVxbFFTOEs0dzdFLVlhclNGcVdycGp4QW53cVVCNFpZdlpER2dldnM2Rk8zanRQWjQxLV9BZ0dncGt3RWhER2hpeW1vTXZnbUgyUWZfbTVac0lOa2NUS3VRbU9XZ3hkMDM5Y1Z4bUpVNDNHUWpKYzRUUjk5Y2pP?oc=5",
-      "published": "Sat, 28 Nov 2026 17:50:50 GMT",
-      "snippet": "Feds shut down $6B bank in largest financial shuttering in 3 years &nbsp;&nbsp; Fox Business",
-      "source": "Fox Business",
-      "category": "business"
-    },
-    {
-      "title": "American companies got rich off Chinese households. They're shutting the doors.",
-      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPUVRST1RTUGd5ekM3SWV2X1NLY0EySEVRODc3RnMybjV6Sng1VFBtOU5FODZCZWlxMG9jdlpxSlRVYXpfRllZQXFKQXhZNlNBX09qRUFyaC1VTWlQZkpIY1Q1c1lVQl9BNHFlbmRaQUhmbXpmeEdjeWs3VWNBcS14RUVZcGQ5XzZSYzVtTWgwdXVmVnJXdHEzeUdOaUlGNndGbGllQ2s2MA?oc=5",
-      "published": "Sun, 29 Nov 2026 10:33:00 GMT",
-      "snippet": "American companies got rich off Chinese households. They're shutting the doors. &nbsp;&nbsp; Business Insider",
-      "source": "Business Insider",
-      "category": "business"
-    },
-    {
-      "title": "Former Massachusetts teacher starts mobile coffee roasting business",
-      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOQkVuMktLQXNaaEhwN0NiRlRwSG5ucGxtMUVJNS1lWUdQWmJQa2tUTkZBTlo5YUhfb0R6TTRNekF5dHdPRUJSU19GbmJBcWRvcDBwaGlXVy1ybUF3dDZBSlNjdEM0QmRoZXI0elMzMzJxV2RkSVZqZTl3c1Q5NFh4dHlLM1dpekdScnhrdEw0WjNrd1BaTWRmcnM2LXJTRXVIb3dZQmc0eXY?oc=5",
-      "published": "Sun, 29 Nov 2026 14:00:00 GMT",
-      "snippet": "Former Massachusetts teacher starts mobile coffee roasting business &nbsp;&nbsp; CBS News",
+      "title": "Baltimore police search for three suspects after four Canton business burglaries",
+      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNY3pmSDlwcmlpNEFxS2VWV1h3X1ZZTjUzQU9aNldrdzhORTJOckVkUWtRTTlqck5PLWl4c1BTc0V0MDRDaG9uMFJoMWZXYl9kSDdNSlBUOGNpWkNWczdCenB1MnItNTBhUTRhUUxycm5sdXRzcXFnM2V4Z19pMTF2RjM1YTg5WjB2UVdENGxTWm1lMUsyV2c2bmUwcWdtV0hlaGR5ZUJGRVloOXJ0ZVRVdko2ZEI5Nl9zNDNoZg?oc=5",
+      "published": "Sun, 29 Nov 2026 22:46:57 GMT",
+      "snippet": "Baltimore police search for three suspects after four Canton business burglaries &nbsp;&nbsp; CBS News",
       "source": "CBS News",
       "category": "business"
     },
     {
-      "title": "Kentucky hemp business braces for looming THC product ban as lawmakers debate industry limits",
-      "link": "https://news.google.com/rss/articles/CBMijAJBVV95cUxNdUtYMG1FNExsUjhmSXZXbXp5U3UycHFIYnR0ZjZCOVhmc2lKX0ZRTV8tVkJiajZnVXk4X2tDTkpsVTNjdzJOQm1GZjRtenpYNEJuSlc4M1hTSGl3a2RIT1BVWVFtLXdRemVIZk1TdXZtTmRFRjQ0Tnl6YnVmMEZJX3pMSU5WTHdETzRQZi1la3kzOVlvVnRkQVY3elUzbmNPaV9XQ2hNeWV3YTFTY0luSjl1c0VydVREVkFSUmZIQ2hhcmdWUTUzbGNfeTdsY1V5ZlczbDBOSjZvaDl4dlA1eS1HWFdsYW9VM0JyM2dvTjBuZ0JHenRweHNzd0FDbFFFeGxlb3FrREJySFha?oc=5",
-      "published": "Sun, 29 Nov 2026 04:43:00 GMT",
-      "snippet": "Kentucky hemp business braces for looming THC product ban as lawmakers debate industry limits &nbsp;&nbsp; WHAS11",
-      "source": "WHAS11",
+      "title": "CEO SUNDAY: From college gamble to national chain, Sweetgreen boss says the 'American dream is alive and well'",
+      "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNdVlIVnNOU1BYbGtCUFlzTzBZSnlSQlU0VWZURjYxME5FaV9YcU9qcml0OTlBbEZWbzVfaWctY0RhOG9jcGhDaUxkU1NqNU9UdmpVUEl0Qkx4eGM1cGJUQW9VSlU3NGVwekpjSTQ1c0prVGRtZ3JoaUdaYkVZcEE4SXdxUWhHclNiTjdrX3BLR2FtT3RTenVqX1I3V3dRaGVka1RmOXZmYUtPb0ZmbDFUQ1JDUTctSkVNN0pXcU1YenRpWTFWWGxOR3U0UDRxczlIdFNB0gHYAUFVX3lxTE5DM2NIZW5RQVRZTzY5ZzVOS0VES01tNkFmSGpreWlac0dOREF4MUppVlJIWG4tNDgzQkpKVG1xY2JLSm56TmRPdUtKOGlRQXpnSllMa2luYTRrS29icmo1V0JqdG9wZHF3U2tSV3pEbzFPdnpyU1NNelY1aEEtcXpoNHNZX013NjkyNXZsTzQ5Ul9OZ0ZNbzZvbDNfTGZYRjRnQWxYOVUxbVRfSlN2SzFlY2FmOC1PMHB2VjU2LWl4SDdnZXdvUmU5TDJQdGpyMEdZdTh1bkRUeA?oc=5",
+      "published": "Sun, 29 Nov 2026 12:00:00 GMT",
+      "snippet": "CEO SUNDAY: From college gamble to national chain, Sweetgreen boss says the 'American dream is alive and well' &nbsp;&nbsp; Fox Business",
+      "source": "Fox Business",
       "category": "business"
     },
     {
-      "title": "Perry County business honors beloved regular killed on Thanksgiving, fundraises for family",
-      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQM3FlbGliRk5jZFpnbE04bWhnNTVRdTRxYVlUdnBEM2lhYjEtdkRZcU5RUVFsRXRZV2NNcnVPNW5SY284OVhJUGhSWkZhWFZoVy1YWks3R09xSWxSb0c2cmZ1by1QM2d5V1RkTVVmVk56WWJGekV1dU42cjRoU3NMUjBhemNkTTJqQzgxaFhIY09vajRpSGxXeTFEZTNuQlROQmo2V29JN1NnNXBjenhGNnR1TUNEaVl0eDRLbUFOdlNwQQ?oc=5",
-      "published": "Sun, 29 Nov 2026 05:12:33 GMT",
-      "snippet": "Perry County business honors beloved regular killed on Thanksgiving, fundraises for family &nbsp;&nbsp; WHP Harrisburg",
-      "source": "WHP Harrisburg",
-      "category": "business"
-    },
-    {
-      "title": "'You're supporting a family,' Small Business Saturday keeps dreams alive",
-      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1Bb1ZpMGJYWlEtdXdJX2xnRVkzMlZZcDNCM3pTMFdMbS1uZXFNLXBVamJwbEhoZGVqSGkwRjM0X043TnJ0bE95bnVfZmJZam1VSFpaUkF5MC1qLU1zaUJhbjRXaUJQY1JiQmFLYWxWZEZqRDJPemRZcHpn?oc=5",
-      "published": "Sun, 29 Nov 2026 01:05:36 GMT",
-      "snippet": "'You're supporting a family,' Small Business Saturday keeps dreams alive &nbsp;&nbsp; WRAL",
-      "source": "WRAL",
-      "category": "business"
-    },
-    {
-      "title": "Small Business Saturday draws shoppers to Church Street",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPYTNMbVdGTG5ROXhHdG92bVdwWk0ycWtJNmlrNEVxZlJsWU8xc3RjeU9jSk9ZUkliSUFoVWVGSmJ0el80RXpPTmo0VFh6S2QtOFltM0huTVJINll6bkZvYnA3ZU5iMm5pSnM3S2FtUjVZUlc2V0FjYk9PWkZPVWZGTEhtbzYxN3daU2VZSWVR0gGiAUFVX3lxTE1ZcVc2dEp4NkVOSTR3ampfSXpQNDBoZ1ZwZ2lYVUVRemZGOHVUbjd3Uzlkekp3c1hvWDBHaTNTNExHVDdXNTZJRlRINzZNWVJ3MWpSaV9HdEE1TkxlTlB3dVBCRmdDdDFIeVlRc1FKZmpuZHF2dWtNR0lkYl9sUm1fV0tZZHYtUnF5ZXNqaVJoZnExYjZnUG5kTU5uN3VsVjMydw?oc=5",
-      "published": "Sun, 29 Nov 2026 00:57:00 GMT",
-      "snippet": "Small Business Saturday draws shoppers to Church Street &nbsp;&nbsp; WCAX",
-      "source": "WCAX",
-      "category": "business"
-    },
-    {
-      "title": "Small Business Saturday highlights new rewards program aimed at supporting local businesses",
-      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNVUpPbW9hVFR3TGZEdTdmNnVQLUkzejN4Mk5DbDRmeG12aDg3X2lJYnFwVmZQWl9rNElRcWF6THExcGxyRFNzcHBnSTFyVVJ6QmRvTjBnYWFfZDBNUWowOFlKQk5mLVpGYzNwaFV1VTY5SGNzdDBqay1qckNHUmFGZkhpWGpsdkJqc3B4SzBBbzZ5QURteU9uaks5LWM0YnhFb0Jzbm8yZkxPN2p0ZHktTm5tSk5FcUtYMUZpNTVSYlA1T19pVFRZ?oc=5",
-      "published": "Sun, 29 Nov 2026 00:08:08 GMT",
-      "snippet": "Small Business Saturday highlights new rewards program aimed at supporting local businesses &nbsp;&nbsp; 5 EYEWITNESS NEWS",
-      "source": "5 EYEWITNESS NEWS",
-      "category": "business"
-    },
-    {
-      "title": "NH's Business: Artificial Intelligence changing the way New Hampshire businesses operate",
-      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9ZWGNaQ0otX1RmUmduVmg0d0JUUlZYU2pZcjlURlZiSTRFTkZZYVlCRmduZUZPX0RsaW9xbm8zbXBsWEZvRzlWVW8zQnZJQWJSNWdXY3Y2NFRqcmpQdHFvOWx3M3l3UzlGQ0JaVlhmMFYzR0Zq?oc=5",
-      "published": "Sun, 29 Nov 2026 14:25:00 GMT",
-      "snippet": "NH's Business: Artificial Intelligence changing the way New Hampshire businesses operate &nbsp;&nbsp; WMUR",
-      "source": "WMUR",
-      "category": "business"
-    },
-    {
-      "title": "Eastside Holiday Market brings community together for Small Business Saturday",
-      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOMzlZVFNWY0g4eWVqaUkzUzlhdklkWjBsRUxwSE16eWZOTFZjQkdrel95YUtuTUpmcGloNUhkbFJ6ZFc3RHZ1UU9fRFpjZ1JDekdLZHRtNVB5YmpnYW1wbXY2ckVnSTlraThnQU41ckJwc2ZDMF9Zd2NkOFV5RzlfMlhhUGNoY3pTR2Nma0RxaU1UWENCYUpFYUFWTnI?oc=5",
-      "published": "Sat, 28 Nov 2026 23:59:23 GMT",
-      "snippet": "Eastside Holiday Market brings community together for Small Business Saturday &nbsp;&nbsp; Yahoo",
-      "source": "Yahoo",
-      "category": "business"
-    },
-    {
-      "title": "The doctor, the patient and the smartwatch: What physicians think of the third voice at your appointment",
-      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNa3RIQ05NSFZUcXpHaUoyRzY2TUhmM2l2X3JEZEpKeVo0Tk0wQVd5THJUYTVKdmZ3LWNQX3Uza2xPVnhVYXNub2I4WGtDQkdwT3J6RWJhenpQR00tVGVJRGFYMmptaVpHb01aMmJyQ1dQU0Z1QlpGZDY1VFNpX3FVR0wtSdIBiAFBVV95cUxQbmN1NnFKQW9oSnNFNHpBN0lSeUo2eFF0SUp5MVU0RzdxcWR2a0pzc3Z3dTJfX0t0c0o3X0dQZDI5c3hZSURCZV9Zb3hjSXlfTUJVVFFNODdFYTlvZUxSUUxFRVY0X0s4UmxKUVJTN2FRcU1NaTlJeW04OUlGS1pUNmFEbFhiaWc1?oc=5",
-      "published": "Sat, 28 Nov 2026 13:00:02 GMT",
-      "snippet": "The doctor, the patient and the smartwatch: What physicians think of the third voice at your appointment &nbsp;&nbsp; CNBC",
-      "source": "CNBC",
-      "category": "health"
-    },
-    {
-      "title": "The deal Abdul El-Sayed and Donald Trump could strike on health care",
-      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPNWtza0V2TDdsX1F2WThzdnZEcGZmZnkyQnhKNm0yRERMcEs0Vk5WajNWN1Z5dkJTd0w1Q0k0c1d4TjU0MjBZMVBrdUpzQ25HSF9EQXgwT0M3aEJEQ1lMYzN1dVVydkd2ejIzUG8xeFRZdWJvaE5ZLTJSTU0wbEFSNzdPeDRnLXFDM3pLVkE2QWluQ1lmNHF1emE4REtpRzFqaG95UUhVbUdkQmg1ckhlRC1DZUZGbzdpV2c?oc=5",
-      "published": "Sat, 28 Nov 2026 23:30:00 GMT",
-      "snippet": "The deal Abdul El-Sayed and Donald Trump could strike on health care &nbsp;&nbsp; New York Post",
-      "source": "New York Post",
-      "category": "health"
-    },
-    {
-      "title": "How a Cold War Peptide Landed on the F.D.A.’s Agenda",
-      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOYkpEX29nTGlkY0R3QjdiMFpKbUI4dHVhc01ISTczNElPeGdFRk1Dalc5U0tKVXd5UGVwWEpITmNBdFVNdG9LLWlSZkp0RHNBYjdhc0lBeDlvUEUyOXcwNGVKR0lPcWhGaDZRWUp5LUxnTjU5Qm1kX1ZlQ0VEc3V0ajZFbXVNZw?oc=5",
-      "published": "Sat, 28 Nov 2026 10:01:50 GMT",
-      "snippet": "How a Cold War Peptide Landed on the F.D.A.’s Agenda &nbsp;&nbsp; The New York Times",
-      "source": "The New York Times",
-      "category": "health"
-    },
-    {
-      "title": "3 memory changes experts warn you should never ignore as you’re aging",
-      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPSzJyNzV4MEdjNkpxbWoxY2VSU3FOMmNCYjB5THppVDFpeFpFNGgtZUtxSDJlUUp4RDJoOENaOC1kMGhlU3AtTnh0WUxpOHNtQXNHckZrMlMydGpSMElGN1J4U3BKdHZ2amQwQ3dxcEVFX1RFeV9OMWc0ckRpYjlDS3dJTHNScGJsSDdsOUJZZ0YtZFhMd0xCVTFGV19jbk0zb2RxOGowbklVcGFYYWZWVE00cw?oc=5",
-      "published": "Sat, 28 Nov 2026 20:35:04 GMT",
-      "snippet": "3 memory changes experts warn you should never ignore as you’re aging &nbsp;&nbsp; The Washington Post",
-      "source": "The Washington Post",
-      "category": "health"
-    },
-    {
-      "title": "Yale scientists may have found a shortcut to the anti-aging benefits of eating less",
-      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBxOVdfaUVLQ0VOZTNYVExIZXVKZXpQWVYzUG4yZFNPejFTaHZmTjJoQXpWUlpPNzNoSl9OdktCeHhzamEyWUF5ZEtwclhLdW91U3JpSXB6MWszVUZwSkhsT2FkU0pwNGU5UmtuMnVBZw?oc=5",
-      "published": "Sat, 28 Nov 2026 13:45:53 GMT",
-      "snippet": "Yale scientists may have found a shortcut to the anti-aging benefits of eating less &nbsp;&nbsp; Science Daily",
-      "source": "Science Daily",
-      "category": "health"
-    },
-    {
-      "title": "For aging priests, retirement comes with a question: Who will care for them?",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNVGdFOENkQTRMSEo2bzYtalgxZUJEREhqUll4dDhHdGpBc2JuVHdpcXQ3U2ZLRjJveHo3Q253TmN1OEloVm41V3dPeXgzQ2w4TU1ybVM4ZUxXbl9BbW5DRzZwZlBMYnZaSVhRanZZeWlpdlZNSDFrVmRUVHhQS2NHb1g2ZERwNVNoTGJUWlk0Y2U?oc=5",
-      "published": "Sun, 29 Nov 2026 11:00:00 GMT",
-      "snippet": "For aging priests, retirement comes with a question: Who will care for them? &nbsp;&nbsp; Star Tribune",
-      "source": "Star Tribune",
-      "category": "health"
-    },
-    {
-      "title": "5-minute walking habit beats a 45-minute workout if you sit all day, study finds",
-      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQTTB4dnRQOTA1X2thcGVtb0ROcTJuQTJSTnpyOXlHZXN1NEttQXdNczBuQUZ5TWlpWC14bmhycFR4ZkRpTkFhSnNmclljQ012M2VPeDdIRVo2RmNLdnQ3WXVWZThjbEY1TE5udHI4aE9SWlliekx3c2pGVWUzcG9oYUxETjRjTWNNYUFpSGx4M2lyU3F0RE5LMUYtbEFnSmRLMDZR0gGoAUFVX3lxTE54aWZnV2IxQVdfZnRfaThRZThsZ3FiVVRPQ1QwM3NCNVpyeVJ3YTlQdHVTZXM1M2M1dzFPRXZCN3JEVlJQX2RQV1A0aExvTVdIVm5ZLU5jODRRQXVJYkZpTjVjYzIxNjVtV3ZmM1BOQUtLaEhnbHhyeXRDbThVdHVERXNoc3B5VlhBYnJ6WTl2Rzgzdm5Nd1loa3gyeC1qb09HaVRqeVphSg?oc=5",
-      "published": "Sun, 29 Nov 2026 13:00:38 GMT",
-      "snippet": "5-minute walking habit beats a 45-minute workout if you sit all day, study finds &nbsp;&nbsp; Fox News",
-      "source": "Fox News",
-      "category": "health"
-    },
-    {
-      "title": "Why Perennial Procrastination Is So Bad for Your Health",
-      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQX1M0R282Uk1CemZYNFNKV0lZRWQtX1dnQ2JWME5pNENHRkZCNFkyc29oSXRoREI2emN5cDk0cVF2M2N0d1dfYzZfZnJjTUFDTVR0aXNHcTBQbzBEOTNoMFVJOGx4SmV5VUgtcWNScjJodE9mZ2NQYktNT2lva1pKa2MxREt0dEQ2YXNRX1hjd2diUUFYeExOdU9zdF9nTDRaT3ZCcHFxdmV2Vy1INWZxVEdmdC10RTlFY2c1NFViR3ZDS00?oc=5",
-      "published": "Sat, 28 Nov 2026 18:35:38 GMT",
-      "snippet": "Why Perennial Procrastination Is So Bad for Your Health &nbsp;&nbsp; Psychology Today",
-      "source": "Psychology Today",
-      "category": "health"
-    },
-    {
-      "title": "Pedro Pascal Cries While Discussing His Mother’s Death by Suicide and His Own Struggles with Mental Health",
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPMnpDQXNSVHJlSUVvTmpHUjlDcUx5VWJhNm43d3dRM2Nsd2I4cDB4eHY0UVlmNmxPZnZTd0REV1AyRGgtNmdmVnFUS3E0OFRabnltZklXVFJlcHdVS3JxSzk5alEwLWc3a2ZraEFzUEZXOVhKNXRLQ0tVN2FCNHh1eGdoNUFJVldheTBUa0ttbWdQRXRmbU9DRklrbktVWVVu?oc=5",
-      "published": "Sat, 28 Nov 2026 22:40:19 GMT",
-      "snippet": "Pedro Pascal Cries While Discussing His Mother’s Death by Suicide and His Own Struggles with Mental Health &nbsp;&nbsp; People.com",
-      "source": "People.com",
-      "category": "health"
-    },
-    {
-      "title": "I'm an American living in Germany. Here are 3 things I love and 3 things I don't about the healthcare system.",
-      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPU1htMjNJQTItWEFLVE5XSVMxRFF3NHVNcEp4eThJNUwzRzBNMXpQbEpsMTc1WExxY2NiRWhoS3JEYXYtc2N1OXF6VXRnUjhibHNZQWF1N0xGbXJXZldTSHQzb2ktb29NV1FSZGZZY253RmhPaFdmcFJnUlZsaTM1cmU2ZWd5UDVWc3d2cUxnbw?oc=5",
-      "published": "Sat, 28 Nov 2026 16:42:00 GMT",
-      "snippet": "I'm an American living in Germany. Here are 3 things I love and 3 things I don't about the healthcare system. &nbsp;&nbsp; Business Insider",
+      "title": "What smart people are saying about Leopold Aschenbrenner's leaked investor letter",
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOU01MMUFQOVhWbzZsZDFQXzQ0RWwwblNfNXRZT3dqLXlXU2VCOTQxZ0xlYVhCcUdwcnk0eWFVYldSYm9nVVd3YVloRE9ORk9fMDNJMHJBUUo0eHBHdDV1QzJlUHktMmRxUGZHSEFWOUxjN2s5UHVxTUtqUFFUWWlCSEJWQXkzdmRKRW01M3Zob0pia3l6MHhtc1JiXzhONHhTV01CVHdNYkZKQ0k4MFpBVg?oc=5",
+      "published": "Sun, 29 Nov 2026 14:50:00 GMT",
+      "snippet": "What smart people are saying about Leopold Aschenbrenner's leaked investor letter &nbsp;&nbsp; Business Insider",
       "source": "Business Insider",
+      "category": "business"
+    },
+    {
+      "title": "Magic Johnson's former insurer put $12.3 billion into businesses tied to Dodgers owner Mark Walter, who is now under federal investigation",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOXzhPeXc4b21kcDVWTjczQV9tOEtQSnMxY3RNVVYyNGhQejlHbEpPVWlmTUQzdmZJYTRNWXBtOGhFWFVPbjdtcm5oNUpMc3lqZ2VoUzZtdzNwUWkyZ080NEpEa1ZNbWkzZkpxUDhpVXVHekgxSVRrd3IyRk5NZ0dhdXM0QWpQd0t3cVFMemxFQllFZFBhS2pwUQ?oc=5",
+      "published": "Sun, 29 Nov 2026 09:48:00 GMT",
+      "snippet": "Magic Johnson's former insurer put $12.3 billion into businesses tied to Dodgers owner Mark Walter, who is now under federal investigation &nbsp;&nbsp; Fortune",
+      "source": "Fortune",
+      "category": "business"
+    },
+    {
+      "title": "Who will reap the riches of the AI Gilded Age?",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQNEZRSFNjUzEyLW1VamdEcmw3ZFc5V3JjQWFqcG1adzg1bVlMZFRmSnZqTGE5bTFTajBLNGxta2RQSnpBbFhBVjB6VldRc1RDaDlmWTFJcUttQjZ2UjNCMkRzdmlMRkFlOGQ2MS0waWJkdnlGclFDVkZOWjhKV0NlVEdFaUR6UW04eDJidUJpLVk5aTdRSnpoQldiMGdBUQ?oc=5",
+      "published": "Sun, 29 Nov 2026 11:00:00 GMT",
+      "snippet": "Who will reap the riches of the AI Gilded Age? &nbsp;&nbsp; The Guardian",
+      "source": "The Guardian",
+      "category": "business"
+    },
+    {
+      "title": "Houston shoppers pack storefronts for Small Business Saturday",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOd2t4Z0JyQjlsR0NsU0lLQ3VfTEx1S2FDenVLLUZ5N1c3QUk1Q0xWRVhoN1F0c2kxSWxVUUxqQ2VVc1NfbmdCQVNLNk1hVEhFRjlnak5kSHZOMVI3ak5Eem9YcXFFMGV1RDRlUTNFR0ZvM3BZVm9OVDJMSmd2ckpoeXVMX3Q1bXIxR01IelQwNFBMNXpJ0gGaAUFVX3lxTFBPeFFjUDJkWlhCZkdxNjczLUx4TE00cHA3ZXdYTHZFQTZlY0U0YnJUUUZ2aktDS0tyNnR3eUJ6UlFkYUExN1BHVEVMZXhjSGRxeWVZN3FGS09FYWZETnM5M1B0Q0R5V3U5UjFfWnowN09NdnBXTElkQXRPNWlxbThzNTlYRTVmN3Z1SnlJczVYanc1UlJvdHNJbGc?oc=5",
+      "published": "Sun, 29 Nov 2026 03:23:24 GMT",
+      "snippet": "Houston shoppers pack storefronts for Small Business Saturday &nbsp;&nbsp; ABC13 Houston",
+      "source": "ABC13 Houston",
+      "category": "business"
+    },
+    {
+      "title": "Belmont-DeVilliers hosts first Shop Small Business Saturday holiday market in Pensacola",
+      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOZTBITzF2U3R6bnRNV0ZlZHFyc1lYdGdnbGYtaFpMaTM5bDBnM1NaVGpjRW5WbkVqLVE5Ul90c2JzTy1FYnFCQ1dscm1NNjZUM0RwN2p0cm93VkNZWnpfeUdXQ09MSmZncTFOOXBnUU5jMDdBMURDLWdHQUV1MXpDWVNWcGtPRGFfbklEVGpkSWtSc3JSQlpsZVJqRW9WcE85WGNXMFdMaVhBMTNlRU5ybEswYXlqUjg1?oc=5",
+      "published": "Sat, 28 Nov 2026 23:42:42 GMT",
+      "snippet": "Belmont-DeVilliers hosts first Shop Small Business Saturday holiday market in Pensacola &nbsp;&nbsp; WEAR-TV",
+      "source": "WEAR-TV",
+      "category": "business"
+    },
+    {
+      "title": "Small Business Saturday crowds pack locally-owned stores in downtown Edmonds",
+      "link": "https://news.google.com/rss/articles/CBMipwJBVV95cUxNOW9TMlBQQjBhUTBadHI4emE2Q1FSWHhWS2Y3UDE3T0tpTExSbENFa2JQamNjYmotYXBZRHRCUlNDYmxjNVEyZ2NqZ2h5YmppbVVZM095NnJwdl93N29YOEJMSXkxQ21QWDZYTmNZMmtPZVVtUEN4VXZhVnQ3c1J3UFVVa0RTSUxyT2JhWm9BV1E2MFNtZUVfLXJ0eU5aa1RYMmVhM2lHNTdsYmgwNlQ0LTNidFhudnZ1TWFBTFNUejNZcFN3QXhXNkZVV0ZGN1NQekFSbTBCanhSc3J0QWVKU2xkbENIVHVqQ2xWclFPUV9uUEw0TDdMTVdqc3FuUV9qTnNHcFU1S2NmejUxbXpSVEFISmxQa0NHaGRLcVMzcno3NHlZQkVr?oc=5",
+      "published": "Sun, 29 Nov 2026 02:46:08 GMT",
+      "snippet": "Small Business Saturday crowds pack locally-owned stores in downtown Edmonds &nbsp;&nbsp; KOMO",
+      "source": "KOMO",
+      "category": "business"
+    },
+    {
+      "title": "America is snatching many of Europe’s best founders",
+      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPX2ZnYXB0bElQd0x5WkJaWWJyMDFQc2ZULV9TRW5yVmltSTJOZC1aUXFwMldITkNfcEVSQjNJVXBHVEVwVHh5b2tENUo4c0JyTzQ0NTNibE9WSEVfcng3a04xTzdpQkh5bFZoczNVYXZERDFNWWVDbE1qa2RvNHZFQW1FR2FmYWZ4WlA4UE1xZjk0WmtLdlBxaHR5bTU?oc=5",
+      "published": "Sun, 29 Nov 2026 20:53:47 GMT",
+      "snippet": "America is snatching many of Europe’s best founders &nbsp;&nbsp; The Economist",
+      "source": "The Economist",
+      "category": "business"
+    },
+    {
+      "title": "Amazon Angles to Take On Nvidia With Its Own AI Chip Business",
+      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPTjB1TUFSQXdkZkNpMTJNR1Vpb1ptYk52WkpSVTlvVkloRVJoeDdrNHZkaHN4ak1UbXZRcUJRWUl4eEJWTlFRVlVIdDNMX0MzaEFqYmhGRWxjakpocW54LWM2QUdVSFMtWVMyX0wwWW1pRENjaUQ3NXNRRnBkc2IyT0liNnZpN2tvTDE5ZW9wVUt5Q0w2a3dRTDFZaGFud2J6c0g3X0RYOWdERTdLY1FMOE5kN0Z3N3hIRzgw?oc=5",
+      "published": "Sun, 29 Nov 2026 22:00:05 GMT",
+      "snippet": "Amazon Angles to Take On Nvidia With Its Own AI Chip Business &nbsp;&nbsp; Bloomberg.com",
+      "source": "Bloomberg.com",
+      "category": "business"
+    },
+    {
+      "title": "What Walking Just 20 Minutes a Day Can Do for Your Heart Health",
+      "link": "https://www.health.com/how-a-daily-20-minute-walk-can-support-heart-health-12258006",
+      "published": "Fri, 27 Nov 2026 06:20:00 GMT",
+      "snippet": "Walking is good for your physical and mental health. Here’s how a daily 20-minute walk can affect your mood and heart health.",
+      "source": "health.com",
       "category": "health"
     },
     {
-      "title": "‘I Am Not a Doomer’: Mark Cuban on Health Care, A.I. and Texas Politics",
-      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOekFDSnU2Z0Q5UnVwdEJrc0lNanN2YUJWR01PdE9PUmc2Q1JTS2xMbThCYXdJbDNxZ3VKdGFJVTk0dFdrN3VKN094VlhqZ3FTM0JlRk9yQ3VRbHZWbE5UNjJwbEw1LVUtaUlqblRRTllIOHl6dm43U3JrbmJ6WVNEZWEzNjZpYzdQa3VjclRmMW1TNUk?oc=5",
-      "published": "Sun, 29 Nov 2026 10:01:55 GMT",
-      "snippet": "‘I Am Not a Doomer’: Mark Cuban on Health Care, A.I. and Texas Politics &nbsp;&nbsp; The New York Times",
-      "source": "The New York Times",
+      "title": "What the Color of Your Fruits and Vegetables Can Tell You About Their Health Benefits",
+      "link": "https://www.verywellhealth.com/what-the-color-of-fruits-and-veggies-means-for-your-health-12199299",
+      "published": "Sat, 28 Nov 2026 06:20:00 GMT",
+      "snippet": "Learn how different fruit and vegetable colors support your health, and why eating a variety can help you get more beneficial nutrients.",
+      "source": "verywellhealth.com",
       "category": "health"
     },
     {
-      "title": "Major Weight Loss and Brain Health: Early Findings in Obesity",
-      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQdDJUVUJWMFpvbGZ3LVBJU1VRVGQ5cWxEa3ZRX3QxelZLandxUTRHNEU5MjJfQmZmMlF0NmxIV0VSQUpyRjF5UERpT0g1VjNhRWlraS14WGhPbktxUThCdFBwQW0wLUR2dTNlOGh1d0c1enctVldjUkxPWG85Q25scUNjS2V3ZTBsQVFRN2NOU3lJb2RWbGZocjduNURJX0hiTVNjN1lB?oc=5",
-      "published": "Sun, 29 Nov 2026 08:02:22 GMT",
-      "snippet": "Major Weight Loss and Brain Health: Early Findings in Obesity &nbsp;&nbsp; EMJ",
-      "source": "EMJ",
+      "title": "Health Insurance Facts And Statistics",
+      "link": "https://www.forbes.com/advisor/health-insurance/health-insurance-statistics-and-facts/",
+      "published": "Wed, 01 Jan 2025 21:45:00 GMT",
+      "snippet": "Health insurance is a vital part of financial planning that helps pay for your healthcare. This can include doctor and hospital bills, annual doctor visits, specialist visits, prescription drugs, ...",
+      "source": "forbes.com",
+      "category": "health"
+    },
+    {
+      "title": "Top Health and Nutrition Trends for 2026",
+      "link": "https://health.usnews.com/wellness/articles/top-health-and-nutrition-trends-for-2026",
+      "published": "Mon, 05 Jan 2026 01:00:00 GMT",
+      "snippet": "The top health trend for 2026 is the expansion of GLP-1 medications, which experts believe will increasingly be used for managing a wide range of chronic conditions beyond just obesity and Type 2 ...",
+      "source": "health.usnews.com",
+      "category": "health"
+    },
+    {
+      "title": "Your Guide to Behavioral Health Therapies",
+      "link": "https://www.healthline.com/health/mental-health/what-is-behavioral-health",
+      "published": "Wed, 12 Jul 2023 00:13:00 GMT",
+      "snippet": "Behavioral health practices focus on the ways that your thoughts and emotions influence your behavior. “Behavioral health” is a term for a wide-reaching field that looks at mental health, lifestyle, ...",
+      "source": "healthline.com",
+      "category": "health"
+    },
+    {
+      "title": "What Is a Mental Health Crisis?",
+      "link": "https://psychcentral.com/health/what-is-a-mental-health-crisis",
+      "published": "Wed, 02 Mar 2022 06:32:00 GMT",
+      "snippet": "The signs of a mental health crisis differ from person to person. Still, there are ways you can be ready in an emergency. Share on Pinterest CACTUS Creative Studio/Stocksy United A mental health ...",
+      "source": "psychcentral.com",
+      "category": "health"
+    },
+    {
+      "title": "Health care costs reach a breaking point",
+      "link": "https://newsroom.heart.org/news/health-care-costs-reach-a-breaking-point",
+      "published": "Wed, 29 Apr 2026 17:00:00 GMT",
+      "snippet": "New American Heart Association Presidential Advisory outlines contributors to and consequences of the current health care affordability crisis, proposes five guiding principles for action by lawmakers ...",
+      "source": "newsroom.heart.org",
+      "category": "health"
+    },
+    {
+      "title": "Health disparities among the many unique challenges for people in rural America",
+      "link": "https://newsroom.heart.org/news/health-disparities-among-the-many-unique-challenges-for-people-in-rural-america",
+      "published": "Mon, 06 Nov 2023 16:01:00 GMT",
+      "snippet": "The American Heart Association is celebrating the promise of healthier rural living in recognition of National Rural Health Day Nov. 16 DALLAS, Nov. 7, 2023 — Where you live should not determine how ...",
+      "source": "newsroom.heart.org",
+      "category": "health"
+    },
+    {
+      "title": "Catastrophic Health Insurance: What Is It And How Does It Work?",
+      "link": "https://www.forbes.com/advisor/health-insurance/catastrophic-health-insurance/",
+      "published": "Mon, 02 Nov 2026 20:08:00 GMT",
+      "snippet": "Les Masterson is a deputy editor and insurance analyst at Forbes Advisor. He has been a journalist, reporter, editor and content creator for more than 25 years. He has covered insurance for a decade, ...",
+      "source": "forbes.com",
+      "category": "health"
+    },
+    {
+      "title": "How Public Health Took Part in Its Own Downfall",
+      "link": "https://www.theatlantic.com/health/archive/2021/10/how-public-health-took-part-its-own-downfall/620457/",
+      "published": "Sat, 23 Oct 2021 05:00:00 GMT",
+      "snippet": "There was a time, at the start of the 20th century, when the field of public health was stronger and more ambitious. A mixed group of physicians, scientists, industrialists, and social activists all ...",
+      "source": "theatlantic.com",
       "category": "health"
     },
     {
@@ -404,35 +389,11 @@
       "category": "science"
     },
     {
-      "title": "Should Scientists Ignore Philosophers of Science?",
-      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNbkFBMTR1Y1pIRWZick1pemc3djMyeTNjWl9vWnpEdkxJWTFJdEwxZ3RsRFdBYVlPZkhzTVp1RmpTWlVkRGU1WmpTWnhBcEVPNFByWGQ1dnVmbHNNNTJ6bUYwWVJDS1VYR21VNjZnMjljdzBYcXRBWHgzLXdvNm8xdzdOa3c1bVEtd0N6LWVMX05rQ2xOOUk2c0IySVkzalVRa3pHbWloNkFKb3dkQnNSY2N3aG5JUU03dEE?oc=5",
-      "published": "Thu, 26 Nov 2026 13:17:05 GMT",
-      "snippet": "Should Scientists Ignore Philosophers of Science? &nbsp;&nbsp; Psychology Today",
-      "source": "Psychology Today",
-      "category": "science"
-    },
-    {
-      "title": "Do other planets have auroras?",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9lcmk5QUttTGVtSFI4OUxxNW5ESERLRjdiVkYyYXpwakxFbUVDa21Sa3NPeWZpMTQzTXRPbFplT0V5aDM5ZVE3MzFUZ21BNE11cGdFVjd4SGluNUEzbkZNelZ0QnlYWEtJNmpyVE5B?oc=5",
-      "published": "Sun, 29 Nov 2026 12:51:00 GMT",
-      "snippet": "Do other planets have auroras? &nbsp;&nbsp; Popular Science",
-      "source": "Popular Science",
-      "category": "science"
-    },
-    {
-      "title": "Ice at Mars’ north pole is far cleaner than scientists thought",
-      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9FZzU1cWhvbFBrTFJJYzlyU1lWZTBwS1NqQ1B4cTdMQ3lzdm5yVDlJTlVpRlBEdUVTdzJRN1Z5RlJUT3BLQ1lMN1YtU0pMT1NpT0Y0QjI0RmV5TW80MXh6OGt2NXVycFpNYzBEeTJFOA?oc=5",
-      "published": "Sun, 29 Nov 2026 12:57:17 GMT",
-      "snippet": "Ice at Mars’ north pole is far cleaner than scientists thought &nbsp;&nbsp; Science Daily",
-      "source": "Science Daily",
-      "category": "science"
-    },
-    {
-      "title": "Early humans collected strange stones 500,000 years ago. Scientists may know why",
-      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9FZmdQRXRXMmNjclNwajU3YlNCV1hnMU82eUE1NG9uOXF1WkpNeWxYYzA1MlVNdWM4VndGekpLR3BSSTdQXzAtVzMyZGZOZFUzQzRORHA1QnpjMDZZV18zWVhSN2FJTjFFUm1FU213Zw?oc=5",
-      "published": "Sun, 29 Nov 2026 13:37:46 GMT",
-      "snippet": "Early humans collected strange stones 500,000 years ago. Scientists may know why &nbsp;&nbsp; Science Daily",
-      "source": "Science Daily",
+      "title": "NASA Science, Cargo Launch Aboard Northrop Grumman CRS-25",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPeHFyY3JucXdjakJGTW5OUTg2NVRzYVRyNU5nMVJiU2Q1YkE1cnlBVjRtMzVSakNwSXNCQ3VDdkp1TWV3aUpNaTluaUxmbFpTcTJ3eG1SeVB2VE9pNFNzUzhNTlU0TFFlcFloT2RTUFlrMkhWbVc0ZTU3YUZ2dXdmcnhlTWxGZTdheFZJWFNFQkgzblprLWc?oc=5",
+      "published": "Sun, 29 Nov 2026 20:18:44 GMT",
+      "snippet": "NASA Science, Cargo Launch Aboard Northrop Grumman CRS-25 &nbsp;&nbsp; NASA (.gov)",
+      "source": "NASA (.gov)",
       "category": "science"
     },
     {
@@ -444,11 +405,11 @@
       "category": "science"
     },
     {
-      "title": "APOD: 2026 November 29 - Barnard 68: Dark Molecular Cloud",
-      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPcTBUdGNHMUpNcllpeUFUMU51ZkVJWV9LaldMcjIydVl6cUJma3E3elJNYVgwTlQyOVY0VzJ5RjFQMHA3a3dGYy1xQldlWWpkQU5va2RrTDBXS1VwWHFvVlIyRlEtTXhNYnpaVEtZT1ZHSFQxMVNYdDNlZkZBRmFscjdiRm5mMEcweFlGNkdJRjdDTlZWREdBaQ?oc=5",
-      "published": "Sun, 29 Nov 2026 05:05:00 GMT",
-      "snippet": "APOD: 2026 November 29 - Barnard 68: Dark Molecular Cloud &nbsp;&nbsp; NASA Science (.gov)",
-      "source": "NASA Science (.gov)",
+      "title": "Yale scientists may have found a shortcut to the anti-aging benefits of eating less",
+      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBxOVdfaUVLQ0VOZTNYVExIZXVKZXpQWVYzUG4yZFNPejFTaHZmTjJoQXpWUlpPNzNoSl9OdktCeHhzamEyWUF5ZEtwclhLdW91U3JpSXB6MWszVUZwSkhsT2FkU0pwNGU5UmtuMnVBZw?oc=5",
+      "published": "Sat, 28 Nov 2026 13:45:53 GMT",
+      "snippet": "Yale scientists may have found a shortcut to the anti-aging benefits of eating less &nbsp;&nbsp; Science Daily",
+      "source": "Science Daily",
       "category": "science"
     },
     {
@@ -460,11 +421,11 @@
       "category": "science"
     },
     {
-      "title": "The Leading Universities For Social And Behavioral Science Research Spending",
-      "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPRm9ET3dnSlZGcjh2UVZtbmdIa216c3RPYnk2TGFiTGVPN3ZmMUxINmJDZmtxVUlZSGNVVnNyU3V5aXNKNnFFNTdSak9DSFZNamtaUGZGelhXeDJ3all4MjJ3VmxmeFNFazZJVnlxcXZZbkV3RGRtNGxueVF6cXE2cERGTEgzWUhuTzJmX0hyQlJHbU5hcjlENjdWUDVsU0NQWVRuY3pDSGlxc2ZDZmxDM09ycGoxcENRb050T0VDR2g5Rksza0VHSGxWLVB1Zw?oc=5",
-      "published": "Sat, 28 Nov 2026 11:56:13 GMT",
-      "snippet": "The Leading Universities For Social And Behavioral Science Research Spending &nbsp;&nbsp; Forbes",
-      "source": "Forbes",
+      "title": "Schoolchildren set for lessons on AI and financial scams - as science and geography face content cuts",
+      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNdzRkOXJIbnpfdjdZVUczWHdmRzk4NEQzLTc2VkJZeHZLVkFGY01TYUE1eEs2YU5WUnk4RlJadlVEVjFSX1dpc1V3c2g5WWFjMm5TdjRfMG4tUUxtaWRJblI5S0RfQlJfSmVLZUlpNnRYNExMMVJkdFgyRFJnRWRSSl9CTWpHM2FlcGJiRlN4N2pyUmxZMEwxd0dzd3R0U3NXSi1WcTBNVGJ5RzFENnBIX2F3RjJaVEp4?oc=5",
+      "published": "Sun, 29 Nov 2026 16:29:51 GMT",
+      "snippet": "Schoolchildren set for lessons on AI and financial scams - as science and geography face content cuts &nbsp;&nbsp; Sky News",
+      "source": "Sky News",
       "category": "science"
     },
     {
@@ -476,19 +437,43 @@
       "category": "science"
     },
     {
-      "title": "What Kids' Cross-Country Races Reveal About How We Learn to Pace",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNbW5fR1lrYlNLcTZGMnE0dHJKTW1zeGZFVmkycE1NRGJnOVRvVEFpMjY5SHJWRThxb2hnaHdRcmZab3dLOU40cGVrME8wcUp2eE1XRFBpNXdrTE1JT18wMjVlSE9nOVd3ZFE1aGowTUpYRW40ZkhWVVN6cG1XU240SENsbURLVkF3bF9RVmwzSDBUTi1QdW9rZEFjNA?oc=5",
-      "published": "Sun, 29 Nov 2026 10:30:32 GMT",
-      "snippet": "What Kids' Cross-Country Races Reveal About How We Learn to Pace &nbsp;&nbsp; Outside Magazine",
-      "source": "Outside Magazine",
+      "title": "The Leading Universities For Social And Behavioral Science Research Spending",
+      "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPRm9ET3dnSlZGcjh2UVZtbmdIa216c3RPYnk2TGFiTGVPN3ZmMUxINmJDZmtxVUlZSGNVVnNyU3V5aXNKNnFFNTdSak9DSFZNamtaUGZGelhXeDJ3all4MjJ3VmxmeFNFazZJVnlxcXZZbkV3RGRtNGxueVF6cXE2cERGTEgzWUhuTzJmX0hyQlJHbU5hcjlENjdWUDVsU0NQWVRuY3pDSGlxc2ZDZmxDM09ycGoxcENRb050T0VDR2g5Rksza0VHSGxWLVB1Zw?oc=5",
+      "published": "Sat, 28 Nov 2026 11:56:13 GMT",
+      "snippet": "The Leading Universities For Social And Behavioral Science Research Spending &nbsp;&nbsp; Forbes",
+      "source": "Forbes",
       "category": "science"
     },
     {
-      "title": "Beloved science teacher facing unimaginable diagnosis surprised with gift from a Secret Santa",
-      "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQQ2V5UktBb0drdllmVHhuM2Q0T2tXNC1DYmc0aDdiSjdvelVfNWp5dl8yQmV1ZzB1bFRzSDREbEtETU1JRGpCbGxaU3ctRU9TS3BjNnAySVFHc0ZSNDduNE10WTlTU2pKcEhLRV9vbGY0VmFOQUVaeGl5Y080MjYzMzd2WUg5RXptYUtHdE1wdGJwaG5pY3hXUlRaZUFqYkRpZ3pPNWhROS1IemxBSkRkZzJUcFMxNzBwOHA3R2JmZGQwUnVwb2RFSV9GZGY?oc=5",
-      "published": "Sun, 29 Nov 2026 14:00:00 GMT",
-      "snippet": "Beloved science teacher facing unimaginable diagnosis surprised with gift from a Secret Santa &nbsp;&nbsp; East Idaho News",
-      "source": "East Idaho News",
+      "title": "Physicists Sent a Quantum Probe Into a Black Hole. It Never Reached The Center.",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQdWlwclowN0dId3VnZTZkdExTbVZjVDZNNHpOdF9RMjdtdWFadHdKeWl5OW1oU3FWNE5XOWpDZTVkVmxhRURSTkx3NnVUSlhidVNfNkZyZHRieVVFMmctZ1NOaXFkZDBoNk9oek55cWJ6clpaUU11a08xMktYcFZ5MUhFZHFWZDFMNTJ6QTlKQzZ4X3gyMVAzbTVwcDhBOF95OUpIM0lXME1JZw?oc=5",
+      "published": "Sun, 29 Nov 2026 12:04:06 GMT",
+      "snippet": "Physicists Sent a Quantum Probe Into a Black Hole. It Never Reached The Center. &nbsp;&nbsp; ScienceAlert",
+      "source": "ScienceAlert",
+      "category": "science"
+    },
+    {
+      "title": "Chinese device breaks efficiency limit for making oxygen on Mars",
+      "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPUzVWT3RDdGYzcUE4ek14MnVERE9FUXRwLVNTNWxUZUFRcnZYam5UZHJvWm94N1g2MzhtS1ZnTHF4S212YktuMmdyZFpEdHNsbHB0allvSjJWR0xvVEZPQ095TXZwaDJYamduYXJLZFk4RkVBc0QtM0JrTm90UHp1RjE1dDZZTUg5WHdRYTlJV001dVoxVGJDV2phSXBmRXNuME1Bbno1RE5tWDlTYU5xMVduMTdXNFU2TC14VWV6RlI2cDBlelZWRWJDcFBmRzBuWmfSAdIBQVVfeXFMTmtFS0hkVDI0WDJTbW1LeHBwVmdLYjVKb0NZTjMweU5NRUxnVURwUTI5eVh6WkFQQ1dBSWhBbG40RjVPcThYNlBnZXRmMTV2MmdlQ2h1dXlXQ3YxMkZFeEh1b1lhYXNhdjY3bXlmUzlueUd3VVNmdGc2bVpMZDZydHNGaUx4dzlpemtQek5RQTN5NnlibDJXRGYwNS1iNlhlemJCVEt4cFp5TGR0NEdmTm1GRi1kRTN6TjZqc1B4Vmk0NFNjemhvQ19oSGIwZXVxM1pB?oc=5",
+      "published": "Sun, 29 Nov 2026 07:00:16 GMT",
+      "snippet": "Chinese device breaks efficiency limit for making oxygen on Mars &nbsp;&nbsp; South China Morning Post",
+      "source": "South China Morning Post",
+      "category": "science"
+    },
+    {
+      "title": "LANL: Dedicated Science Fair Volunteer Alicia Martinez Wins Community Relations Medal For Decades Of Support For STEM Education",
+      "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxON1hjSWdYZTlxcElISUFZR0NkTHVjLTRQRk5vVFNlcEZtMHdaWTkza0cxMWcyTE9hM3FCOTRkcktyYmtQclRVUTk5cHZDSi1NLUwwMDJhRDlXOEJmZDRkNjJkSDR1bWxFMXpmVExZTGxFZDF1ZEMzRmNNWThsZW50V1BiU1FNbV9XZVhEQXlPazZQekNQVTJDWXdOMmd2YUtXUjlLY3djcWRGWWlpRVVsbno1ZDVBU1Jqc09YTmJvWUN4T1Y5TE9YSXV2NXk5SFhvUTFMMWZKcHViZFNxaUtyOWdwOVVtRkhiZ0E5ZlJPT1dHTENaVUFhZW9xam4?oc=5",
+      "published": "Sun, 29 Nov 2026 16:38:52 GMT",
+      "snippet": "LANL: Dedicated Science Fair Volunteer Alicia Martinez Wins Community Relations Medal For Decades Of Support For STEM Education &nbsp;&nbsp; Los Alamos Reporter",
+      "source": "Los Alamos Reporter",
+      "category": "science"
+    },
+    {
+      "title": "La Sal pikas open Science On Tap's winter season Dec. 2 at Woody's Tavern",
+      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQZExRanhBc1drZTUzbUVXY3FlYmJhYlhtVU80U1VXcU8zbjlqbGZlNGFUc2djV0t3Qm55enZjSmdicmo4d2NfVkthNFRPbnMyNzJCakZzV1ctWFVWZ0xSV3lDTDdweV8wdHFMTkg0R1Y1em9UaWVCYVM5aUppemludFR1X1Y?oc=5",
+      "published": "Sun, 29 Nov 2026 16:00:00 GMT",
+      "snippet": "La Sal pikas open Science On Tap's winter season Dec. 2 at Woody's Tavern &nbsp;&nbsp; Moab Sun News",
+      "source": "Moab Sun News",
       "category": "science"
     }
   ]
