@@ -107,6 +107,15 @@ function safeLink(href) {
   }
 }
 
+// 1 for a direct publisher link, 0 for a Google News redirect link.
+function isDirectLink(href) {
+  try {
+    return new URL(href).hostname === 'news.google.com' ? 0 : 1;
+  } catch {
+    return 0;
+  }
+}
+
 // ---------------------------------------------------------------------------
 // Model profile (BYOK) + mode.
 // ---------------------------------------------------------------------------
@@ -751,7 +760,9 @@ function renderTicker(items) {
   const dated = items
     .filter((i) => i && i.title && safeLink(i.link) && i.published)
     .map((i) => ({ ...i, time: Date.parse(i.published) || 0 }))
-    .sort((a, b) => b.time - a.time)
+    // Direct publisher links first (a Google News redirect is a worse
+    // destination), then newest first.
+    .sort((a, b) => (isDirectLink(b.link) - isDirectLink(a.link)) || (b.time - a.time))
     .slice(0, 6);
   if (dated.length === 0) return;
   strip.replaceChildren();

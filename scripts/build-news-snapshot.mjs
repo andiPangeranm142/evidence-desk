@@ -2,15 +2,25 @@
 /**
  * Build data/news-snapshot.json from public news RSS feeds.
  *
- * Bing News RSS is tried first for each category (its links resolve to real
- * publisher URLs); Google News RSS is the fallback (its links still open in
- * a browser, but are obfuscated). The script writes the snapshot only when
- * the collection clears a quality bar (see MIN_* below), so a degraded run
- * never overwrites a good snapshot with a thin or stale one.
+ * Three tiers, in order — every tier must yield direct publisher links,
+ * because the site links to them from the ticker and from verdict evidence:
+ *   1. Bing News RSS (aggregates many outlets; real publisher URLs).
+ *   2. Direct publisher feeds (DIRECT_FEEDS below) — the reliable tier.
+ *   3. Google News RSS, last resort only: its links are obfuscated
+ *      news.google.com redirects that do not reliably reach the publisher
+ *      (verified 5 Dec 2026: the redirect shows a warning, then a blank
+ *      page, in a real browser).
+ * The script writes the snapshot only when the collection clears a quality
+ * bar (see MIN_* below), so a degraded run never overwrites a good snapshot
+ * with a thin or stale one.
  *
  * Incident 24 Nov 2026: one scheduled run wrote only 10 stale health items
  * (Google feed down, Bing returned evergreen articles); the old "at least
  * one item" guard let it through. The quality bar below prevents that.
+ *
+ * Incident 5 Dec 2026: Bing returned an HTML page (zero <item> elements)
+ * for 4 of 5 categories, so 47 of 57 snapshot links were obfuscated Google
+ * redirects. Direct publisher feeds were added as tier 2 the same day.
  *
  * No dependencies. Run: node scripts/build-news-snapshot.mjs [--out PATH]
  */
@@ -29,6 +39,36 @@ const CATEGORIES = [
   { key: 'health', query: 'health' },
   { key: 'science', query: 'science' },
 ];
+// Direct publisher feeds per category. Every URL below was verified
+// 5 Dec 2026 to return RSS 2.0 (or Atom, for The Verge) with direct
+// article links. Per-feed cap in fetchDirectFeeds is 6, so a category
+// mixes at least two outlets; a second pass tops up to MAX_PER_CATEGORY
+// from any feed's remaining items.
+const DIRECT_FEEDS = {
+  world: [
+    'https://feeds.bbci.co.uk/news/world/rss.xml',
+    'https://www.theguardian.com/world/rss',
+    'https://www.aljazeera.com/xml/rss/all.xml',
+  ],
+  technology: [
+    'https://www.theverge.com/rss/index.xml', // Atom
+    'https://www.engadget.com/rss.xml',
+    'https://feeds.arstechnica.com/arstechnica/index',
+  ],
+  business: [
+    'https://feeds.bbci.co.uk/news/business/rss.xml',
+    'https://www.cnbc.com/id/10001147/device/rss/rss.html',
+    'https://www.marketwatch.com/rss/topstories',
+  ],
+  health: [
+    'https://www.sciencedaily.com/rss/top/health.xml',
+  ],
+  science: [
+    'https://www.sciencedaily.com/rss/top/science.xml',
+    'https://phys.org/rss-feed/',
+    'https://www.nasa.gov/rss/dyn/breaking_news.rss',
+  ],
+};
 const MAX_PER_CATEGORY = 12;
 const FETCH_TIMEOUT_MS = 20000;
 const RETRY_BACKOFF_MS = [10000, 25000];
@@ -94,6 +134,7 @@ function stripTags(text) {
 
 function parseItems(xmlText) {
   const items = [];
+  // RSS 2.0 <item> entries.
   const itemRe = /<item>([\s\S]*?)<\/item>/gi;
   let m;
   while ((m = itemRe.exec(xmlText)) !== null) {
@@ -110,6 +151,33 @@ function parseItems(xmlText) {
       link,
       published: get('pubDate'),
       snippet: stripTags(get('description')).slice(0, 280),
+    });
+  }
+  if (items.length) return items;
+  // Atom <entry> entries (e.g. The Verge): link lives in an href attribute.
+  const entryRe = /<entry>([\s\S]*?)<\/entry>/gi;
+  while ((m = entryRe.exec(xmlText)) !== null) {
+    const block = m[1];
+    const get = (tag) => {
+      const mm = block.match(new RegExp(`<${tag}(?:\\s[^>]*)?>([\\s\\S]*?)</${tag}>`, 'i'));
+      return mm ? decodeEntities(mm[1]).trim() : '';
+    };
+    const title = stripTags(get('title'));
+    const linkTags = [...block.matchAll(/<link\s[^>]*>/gi)];
+    let link = '';
+    for (const tag of linkTags) {
+      const href = tag[0].match(/href="([^"]+)"/i);
+      if (!href) continue;
+      const rel = tag[0].match(/rel="([^"]+)"/i);
+      if (!rel || rel[1] === 'alternate') { link = decodeEntities(href[1]).trim(); break; }
+      if (!link) link = decodeEntities(href[1]).trim();
+    }
+    if (!title || !link) continue;
+    items.push({
+      title,
+      link,
+      published: get('published') || get('updated'),
+      snippet: stripTags(get('summary') || get('content')).slice(0, 280),
     });
   }
   return items;
@@ -143,8 +211,48 @@ function googleUrl(query) {
   return `https://news.google.com/rss/search?${q.toString()}`;
 }
 
+// Tier 2: direct publisher feeds. Up to 6 items per feed (mix outlets),
+// then top up to MAX_PER_CATEGORY from any feed's remaining items.
+async function fetchDirectFeeds(category) {
+  const feeds = DIRECT_FEEDS[category.key] || [];
+  const collected = [];
+  const extras = [];
+  const seen = new Set();
+  for (const url of feeds) {
+    if (collected.length >= MAX_PER_CATEGORY && extras.length === 0) break;
+    try {
+      const xml = await fetchText(url, BROWSER_UA);
+      const items = parseItems(xml)
+        .map((it) => ({
+          ...it,
+          link: it.link,
+          source: hostOf(it.link),
+          category: category.key,
+        }))
+        .filter((it) => it.title && it.link && !seen.has(it.link));
+      let taken = 0;
+      for (const it of items) {
+        seen.add(it.link);
+        if (taken < 6 && collected.length < MAX_PER_CATEGORY) {
+          collected.push(it);
+          taken += 1;
+        } else {
+          extras.push(it);
+        }
+      }
+    } catch (err) {
+      console.warn(`[snapshot] Direct feed failed for ${category.key}: ${url} (${err.message})`);
+    }
+  }
+  for (const it of extras) {
+    if (collected.length >= MAX_PER_CATEGORY) break;
+    collected.push(it);
+  }
+  return collected.slice(0, MAX_PER_CATEGORY);
+}
+
 async function fetchCategory(category) {
-  // Bing first: real publisher URLs.
+  // Tier 1 — Bing News RSS first: real publisher URLs.
   try {
     const xml = await fetchText(bingUrl(category.query), BROWSER_UA);
     const items = parseItems(xml);
@@ -162,7 +270,12 @@ async function fetchCategory(category) {
   } catch (err) {
     console.warn(`[snapshot] Bing failed for ${category.key}: ${err.message}`);
   }
-  // Google News fallback.
+  // Tier 2 — direct publisher feeds.
+  const direct = await fetchDirectFeeds(category);
+  if (direct.length) {
+    return { source: 'direct', items: direct };
+  }
+  // Tier 3 — Google News fallback (obfuscated links; last resort only).
   const xml = await fetchText(googleUrl(category.query), BOT_UA);
   const items = parseItems(xml);
   return {

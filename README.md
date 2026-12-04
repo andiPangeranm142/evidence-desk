@@ -57,8 +57,11 @@ it. Peer URL: `https://andipangeranm142.github.io/evidence-desk/evidence_desk`
 snippet) in five categories: world, technology, business, health, science.
 It is rebuilt every 6 hours by
 [`.github/workflows/news-snapshot.yml`](.github/workflows/news-snapshot.yml)
-from public news RSS feeds — Bing News RSS first (real publisher URLs),
-Google News RSS as fallback — by
+from public news RSS feeds — Bing News RSS first, then direct publisher feeds
+(BBC, The Guardian, Al Jazeera, The Verge, Engadget, Ars Technica, CNBC,
+MarketWatch, ScienceDaily, Phys.org, NASA), with Google News RSS only as a
+last resort, because its links are obfuscated redirects that do not reliably
+reach the publisher — by
 [`scripts/build-news-snapshot.mjs`](scripts/build-news-snapshot.mjs).
 The script only overwrites the snapshot when the collection clears a
 quality bar (at least 30 items, 3 non-empty categories, 5 items published

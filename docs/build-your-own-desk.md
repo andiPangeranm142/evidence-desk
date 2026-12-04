@@ -47,8 +47,13 @@ cd my-desk
 
 - **`scripts/build-news-snapshot.mjs`** — edit `CATEGORIES` (the five
   `{ key, query }` pairs) to the topics your desk covers, and `MAX_PER_CATEGORY`
-  (12) if you want more or fewer headlines per topic. The script fetches Bing
-  News RSS first and Google News RSS as a fallback.
+  (12) if you want more or fewer headlines per topic. The script fetches in
+  three tiers: Bing News RSS first, then direct publisher feeds
+  (`DIRECT_FEEDS`: BBC, The Guardian, Al Jazeera, The Verge, Engadget, Ars
+  Technica, CNBC, MarketWatch, ScienceDaily, Phys.org, NASA — add or swap
+  feeds there; the parser handles RSS 2.0 `<item>` and Atom `<entry>` items),
+  and Google News RSS only as a last resort, because its links are
+  obfuscated redirects that do not reliably reach the publisher.
 - **Quality bar** — the script only overwrites the live snapshot when the
   collection clears it: at least 30 items (`MIN_TOTAL_ITEMS`), 3 non-empty
   categories (`MIN_NONEMPTY_CATEGORIES`), 5 items published within 72 hours
