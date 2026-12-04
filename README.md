@@ -75,6 +75,12 @@ python3 -m http.server 8000
 Add a model in **Model settings** (an OpenRouter key with a `:free` model works
 without spending anything), then verify a claim.
 
+## Build your own desk
+
+The runtime, network format, and snapshot workflow are reusable: fork this
+repo, swap in your own network and feeds, and deploy your own desk. Step by
+step: [docs/build-your-own-desk.md](./docs/build-your-own-desk.md).
+
 ## Tests
 
 ```sh

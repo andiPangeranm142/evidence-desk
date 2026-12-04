@@ -736,9 +736,37 @@ async function loadSnapshotBadge() {
       el('strong', null, `${snap.items.length} headlines`),
       ` · refreshed ${when} · ${cats}`,
     );
+    renderTicker(snap.items || []);
   } catch {
     badge.textContent = 'Coverage snapshot unavailable — the agents will say so rather than invent sources.';
   }
+}
+
+// Newest headlines from the snapshot, as a scrollable strip. Titles come
+// from RSS feeds, so they are added with textContent only — never as HTML.
+function renderTicker(items) {
+  const section = $('coverage-ticker');
+  const strip = $('ticker-strip');
+  if (!section || !strip) return;
+  const dated = items
+    .filter((i) => i && i.title && safeLink(i.link) && i.published)
+    .map((i) => ({ ...i, time: Date.parse(i.published) || 0 }))
+    .sort((a, b) => b.time - a.time)
+    .slice(0, 6);
+  if (dated.length === 0) return;
+  strip.replaceChildren();
+  for (const item of dated) {
+    const a = el('a', 'ticker-item');
+    a.href = safeLink(item.link);
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.setAttribute('role', 'listitem');
+    a.appendChild(el('span', 'ticker-title', item.title));
+    a.appendChild(el('span', 'ticker-source',
+      `${item.source || 'Unknown source'} · ${new Date(item.time).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}`));
+    strip.appendChild(a);
+  }
+  section.hidden = false;
 }
 
 async function boot() {
@@ -780,6 +808,18 @@ async function boot() {
   });
 
   $('settings-btn').addEventListener('click', openSettings);
+  // One-click on-device trial: surface the WebLLM path from the main page
+  // instead of leaving it buried in settings. The drawer explains the
+  // ~1 GB download and the reliability caveat before anything loads.
+  $('webllm-try-btn').addEventListener('click', () => {
+    if (!WebLLMClient.isSupported()) {
+      showNotice('This browser does not expose WebGPU, so the on-device model is unavailable here. Add a router and key in Model settings instead.');
+      openSettings();
+      return;
+    }
+    openSettings();
+    initWebllm();
+  });
   $('settings-close').addEventListener('click', closeSettings);
   $('settings-drawer').addEventListener('click', (ev) => {
     if (ev.target === $('settings-drawer')) closeSettings();

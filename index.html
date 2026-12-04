@@ -37,6 +37,11 @@
     <p id="snapshot-badge" class="snapshot-badge" role="status">Loading coverage snapshot&hellip;</p>
   </section>
 
+  <section class="ticker" id="coverage-ticker" aria-label="Latest headlines in the coverage snapshot" hidden>
+    <p class="ticker-label">Latest in the coverage snapshot</p>
+    <div id="ticker-strip" class="ticker-strip" role="list"></div>
+  </section>
+
   <section class="card claim-card" aria-label="Verify a claim">
     <label class="field-label" for="claim-input">Claim or pasted article text</label>
     <textarea id="claim-input" rows="3" maxlength="4000"
@@ -50,6 +55,7 @@
     </div>
     <div class="claim-actions">
       <button id="verify-btn" class="btn btn-primary" type="button">Verify this claim</button>
+      <button id="webllm-try-btn" class="btn btn-secondary" type="button">Try without a key — on-device model</button>
       <p class="fineprint">Agents cite only the recent-coverage snapshot or text you paste.
         If a claim is not in the coverage, the verdict says so &mdash; it never invents a source.</p>
     </div>
@@ -102,6 +108,8 @@
     <h2>For agents and other agentic websites</h2>
     <p>This site publishes its agent network for anyone to call. The network runs in the caller&rsquo;s browser
       on the caller&rsquo;s model; this site never receives the caller&rsquo;s key.</p>
+    <p>Build your own desk: the runtime, network format, and snapshot workflow are reusable &mdash;
+      <a href="https://github.com/andiPangeranm142/evidence-desk/blob/main/docs/build-your-own-desk.md" target="_blank" rel="noopener">step-by-step guide</a>.</p>
     <dl class="spec-links">
       <div><dt>Agent network</dt><dd><code>https://andipangeranm142.github.io/evidence-desk/evidence_desk</code></dd></div>
       <div><dt>Manifest</dt><dd><a href="./agent-manifest.json">agent-manifest.json</a></dd></div>
