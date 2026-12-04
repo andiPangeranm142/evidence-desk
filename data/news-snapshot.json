@@ -1,71 +1,103 @@
 {
-  "generated_at": "2026-12-03T14:12:23.960Z",
+  "generated_at": "2026-12-04T09:25:31.267Z",
   "sources": [
     "bing",
     "google"
   ],
   "categories": {
     "world": 12,
-    "technology": 11,
-    "business": 12,
+    "technology": 12,
+    "business": 11,
     "health": 10,
     "science": 12
   },
   "items": [
     {
-      "title": "Tech companies issue urgent call for advanced security over AI threat",
-      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE14LURyVGRyUHdHNlEtM3BzNlVCVjFLMDd2YWN0emxVcUFGSy00Skp3b2FqcFh1Y3N4c2EwYlpod1dfZFdPaGpPODZOTGVuVG9WQ3EtUHJIZmNTcDA?oc=5",
-      "published": "Thu, 03 Dec 2026 10:52:23 GMT",
-      "snippet": "Tech companies issue urgent call for advanced security over AI threat &nbsp;&nbsp; BBC",
+      "title": "US 'concerned' by reported plans to extend BBC licence fee to streaming platforms",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE11T0tFUVZXWXpPRXZkcDNxNnNTY3dRbVhnc3BDSnRLMEhUWERfbThiaFA2ZVBMZ2w1SUcxbGpsX2dvT3p3SFFlaGk0eHlTSnpUaW5yQnFJLWFGMkU?oc=5",
+      "published": "Fri, 04 Dec 2026 07:12:22 GMT",
+      "snippet": "US 'concerned' by reported plans to extend BBC licence fee to streaming platforms &nbsp;&nbsp; BBC",
       "source": "BBC",
       "category": "world"
     },
     {
-      "title": "‘We were told it was impossible’: world’s largest wildlife bridge opens in Los Angeles",
-      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNLS1FdXg0UE5yNVg1VWM4QTRhWFRtMWJ4LTNTa1ZfbFVIaU4yb0lrQ1lNQWZoS2hqVkp5YTNlUUdmbGJnTUtPUndlTjhpUG9aOEpyUWlPRkk4UDB5dnlxcWN4aXhIRkRFall5Mk1yd0xEblh3eG8wMlQyTlJsNzBJX3RKc1FKRmJhN1hGMA?oc=5",
-      "published": "Thu, 03 Dec 2026 01:31:00 GMT",
-      "snippet": "‘We were told it was impossible’: world’s largest wildlife bridge opens in Los Angeles &nbsp;&nbsp; The Guardian",
-      "source": "The Guardian",
-      "category": "world"
-    },
-    {
-      "title": "US is not inviting IMF, World Bank heads to G20 summit, Bloomberg News reports",
-      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQVVY5ajNiS3RfdnhqSlk2NDJqX2VTcHpOS1lqTEw5UjV0dGRiRGpwenJ0TTdrdGcyLWo5Q1lTemlDVzlpQlJmZVMtN2ViSDRiNWJSMERVWGdGSkNGaHZ4NGVDT3FoeTQyMG96Q21jenFzdXJ3RUZWQTIyTWZfVFRSZ2NyWXlfSW1vZlFNM2dTQ3ZJaGV6QThwdnNYV2NQQ0VTTGRKQTdoZTR1dlMxejM0Wm1JYVJldw?oc=5",
-      "published": "Thu, 03 Dec 2026 04:58:00 GMT",
-      "snippet": "US is not inviting IMF, World Bank heads to G20 summit, Bloomberg News reports &nbsp;&nbsp; Reuters",
+      "title": "NSA and Big Tech sound alarm over AI threat to encryption",
+      "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQOGZzYmdnckFCalFGY2VzcTF6Wk1seEJPSWxXVUdPVHdYTUlJYjZmRWdCbnFiQ1BaWDBha09YUHlvVElVTWdQbU0wVzFrN3E4TzBZU3VwbXpQdlpoS0lJNi1DUFdtNVlYUUVnSWltZmVqam5pU2ljMUs2MWlaTTFmX1BYdloySkJmUUI3SFRGV0ZvTXBGNjdqVl9yY3l5QkdqN0pzNEowaDVxbTFtOHRKUDBYQTNwVmQtNUt4b2VHODE4SktjRy1FbVU0WS1RQQ?oc=5",
+      "published": "Thu, 03 Dec 2026 05:28:00 GMT",
+      "snippet": "NSA and Big Tech sound alarm over AI threat to encryption &nbsp;&nbsp; Reuters",
       "source": "Reuters",
       "category": "world"
     },
     {
-      "title": "Vatican report finds 'many' of the world's nuns and friars in religious orders abused by superiors",
+      "title": "Trump grants pardons and commutations to more than 60 people",
+      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5kRDl5dmlvZ21IY1pKbjVLOXp2VUxaN0dlUDRpcW9kdjIwS0RreWVNVnNQSXZCSjR4b2g4RjhBdTYtczhLd3gxSGFaRzlVUVhBcm1BeE1HQ0hUV09WVV9kUnZBdXZLLXU0WDJNZVk3OE1PbTZxdm9aTU9TY3M0a3M?oc=5",
+      "published": "Thu, 03 Dec 2026 21:34:00 GMT",
+      "snippet": "Trump grants pardons and commutations to more than 60 people &nbsp;&nbsp; The Guardian",
+      "source": "The Guardian",
+      "category": "world"
+    },
+    {
+      "title": "Inside the Iranian school turned into a memorial after deadly missile strike",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPUFRyVTBlaGtDYmhxZVJrY3RYc1h5bFU2RVppNm9WNGs2MVQ1Y2owYUxZTW1jQUlrUjdnVVBJMXNUQWZiY00yMUUzMS1qNmVPR3RSa0t6bVlKS29QLXJ1Ql8teURad242WU9nTU5SVTRJcWxoaG41UVNkQl9sWEtZVlRZX3U0Uy11MTQ5X0wxMENNcEFEOU5BdjkzRHYwbnMtR0VuY0hBVlVWNWhybS1V?oc=5",
+      "published": "Thu, 03 Dec 2026 20:40:11 GMT",
+      "snippet": "Inside the Iranian school turned into a memorial after deadly missile strike &nbsp;&nbsp; CNN",
+      "source": "CNN",
+      "category": "world"
+    },
+    {
+      "title": "Vatican finds ‘exploding’ caseload of nuns and friars in religious orders abused by superiors",
       "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOV1BZZHZ0M1Ayd3FyUkpoRmdLZ0RNanlscVozRHNUV0g2T09DR1FpZjRuZkV4aXdnaHRTQlBiRTRpMGR5RmxfMlpzZFI4Ym5DWS1SckhXRlBPRFB4NE5Pd2dEbzdkWG5pelNzM2tCbjdqbm5KUDlTb3dUTTc0UFFKdGV5TE9xVC1XVl9nNTk1eHdEWDBiMTlwLUV1REhhUQ?oc=5",
-      "published": "Thu, 03 Dec 2026 11:00:00 GMT",
-      "snippet": "Vatican report finds 'many' of the world's nuns and friars in religious orders abused by superiors &nbsp;&nbsp; AP News",
+      "published": "Thu, 03 Dec 2026 14:53:00 GMT",
+      "snippet": "Vatican finds ‘exploding’ caseload of nuns and friars in religious orders abused by superiors &nbsp;&nbsp; AP News",
       "source": "AP News",
       "category": "world"
     },
     {
-      "title": "Fort Hood shooter Nidal Hasan set to be executed by firing squad on Saturday",
-      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQOEdmbjRRa19tVGlLRkpYclR5bXkyUkFHaVlEVkhDMnBocGpYcmMtdHdXWmREM0Q4ZW5RV0JTX09Ua25TYkxPd0R3UFV2RDduelhrUGNLQTkxcDFRRmNDRnhWR2NyZG9pZl9aYjdaV1o1YXNqY2hKTG5pd01rME91dVR2bGpDTkVZS1dqdUJJX0g2V2ViVE1KbjdrU0NwYU1qd2ZKLUNvYXMwZ2RCSWhScUNB?oc=5",
-      "published": "Thu, 03 Dec 2026 04:34:36 GMT",
-      "snippet": "Fort Hood shooter Nidal Hasan set to be executed by firing squad on Saturday &nbsp;&nbsp; Sky News",
+      "title": "'Far deadlier than drones': The glide bombs devastating Ukraine's frontline cities",
+      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPaTZaR0kweTIwUW5DUnNzVURHSEtGaFF2OUozMmtENUFiRXUzWnZrYnFpSllTcXJCQzdmUW5fS0Z6Sy13NTNjaWZrS1dybXVTVC02X2ZSenFBRUJJaU1BcV92OVVtQWUtUXRhenB5dHBwQ01MRm40U2tldklTb3pSOVF3eWFFOUljZTA5YzFtQ0l4dDJ6YlZwVWVEcDR2UjR5OEVnTEJpbkF0S2FWNEY5VWtOOHg?oc=5",
+      "published": "Fri, 04 Dec 2026 03:40:00 GMT",
+      "snippet": "'Far deadlier than drones': The glide bombs devastating Ukraine's frontline cities &nbsp;&nbsp; Sky News",
       "source": "Sky News",
       "category": "world"
     },
     {
-      "title": "Made in America on 'World News Tonight with David Muir' is back for 15th year - ABC News",
-      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNSVk4TDlMOVYtdlpOcE44LTFoY1FSV1pUVFpFMm9QRUZ5d0RVaV9zVXJ5SXZZTFJpbUNhMzE1d1ZBbGpjcG1tWE1RTzBRS0F1XzB0ak85d3pwN1JBTU9EWU04bW9QZjBPbkNNQTU4WWdvM2ZVWnVEMDY5ZkstLWZORXNDQVNmdFQwaDVrMy1BblRIZTjSAZgBQVVfeXFMTUFhbnI5Mk9RM0tPM242NzFOTlhtMXJDRHhKTnIybFNWYjVZWWxuODRDUmxKVDhMNzFRU0xIVFdpV2hkY3BNMlpaYmRMOU9FVEhNXzV2U19zWVFEYmUzdjZaUEVsWHg2OFJLVkRlMm9tRFo3a3ZXYTYyLXZhNlQzdndhM1hXckJFdHZFR3VvSnk1Y0ZCenVOY3Y?oc=5",
-      "published": "Tue, 01 Dec 2026 00:14:24 GMT",
-      "snippet": "Made in America on 'World News Tonight with David Muir' is back for 15th year &nbsp;&nbsp; ABC News - Breaking News, Latest News and Videos",
-      "source": "Breaking News, Latest News and Videos",
+      "title": "Nepal declares nearly 4,000 missing flood victims dead as survivors face bitter Himalayan winter",
+      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQT2lSR1Bkd21pRU8wSUNQTzMxRXh2cnkwU1h2RWdwVGo5ZFpwWHBYekJORGtpNzd1MDJfTHgxYWxDZW1fLU05TWc1TzFsNDJZbmdXRE5wODVNUkxyaG1oNHJ4RnpaRmpIVjE1LWs4VzU1RThQdDdoZ183a3VSNmZrQ0V3R2tBVmRCVTNfUUxFc1RmcjdZaE1CbnRRemRmTHFWdlFELVJHM0VDN1BORHlickhCZmNQZ01EMElKU1BrRdIBxAFBVV95cUxOZjhlS1VSNTJaV3lvMHZTMWVwOTByYmpVTkl5ZGtUdFhOTmRrOVZONEVSZjR1bU81QmdqQXVhTmF2azVpOEdEUkd2dDc3TG5ybmd2RFRlQUpORnByY19ySDZXcW52NjF1THdCTXhQbnBsQ1JPYURnY2VibEs0YmdESlBoQWJfQS10MDMzU3BEZG5pRXNOWDgzeWNtbzBMTDh6Z1RzSGg0YU1yS0ljUXgyVTJ4cjlVcTlGN2tMcG1jeDhxTEZF?oc=5",
+      "published": "Thu, 03 Dec 2026 21:27:44 GMT",
+      "snippet": "Nepal declares nearly 4,000 missing flood victims dead as survivors face bitter Himalayan winter &nbsp;&nbsp; Fox News",
+      "source": "Fox News",
       "category": "world"
     },
     {
-      "title": "US general says 500 troops could deploy to Gaza within 60 days, and other Mideast news",
-      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNeWNGcUNJd3hzTldIdEM3am1KUHVEaVc0WXZ2Y1loT05RNkVoR1ZXQ21WREhidXZjY3pBcDg5NVZkU09yR2p0V29rZVVyeWF4bkRxQ3RxSTRmWV8wMThoTjhEMVhBWGFfVkdMTlg1SUVWTXhTZlp1YW1Pc0dIR2VxYkxFUkFham5HS0ZpMWZKUkVrTmtEMW9BZm53M2lGOVQ1dVd1UDgwRERjZTdMYVdDMVczV3kzZG5jZ0RiNlktMWFQUzE5bkR2ZA?oc=5",
-      "published": "Thu, 03 Dec 2026 11:51:47 GMT",
-      "snippet": "US general says 500 troops could deploy to Gaza within 60 days, and other Mideast news &nbsp;&nbsp; KSAT",
-      "source": "KSAT",
+      "title": "New Covid Variant 'Perijove' Spreads Across 18 Countries, Raises Concerns Ahead Of Winter",
+      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxObUUyRGhGTmpRa084RmFRY0hOcE5QbDJ0bmU0M1RpS1RyTFJLVW1Gby1JYUhRT1A0a0ZfZUJzQy14SXVzaEYtS21BRVhvYlhISTFrekoxSE1Rd3B1Q2MxQ255eEpLRUJXWTYyQy1iemliZjNtaUY4bzVIMjFZMXJmSWM0Y3h4MjFKOUswejhCSjUxcThlazR5bi0wVVVmMHJpejcwTGw3S3VoWEF6QjcwTldMc0NvUm5FdVp0SnE1cWZFX2JYSmfSAc4BQVVfeXFMUGZUdkozY245cUxvcnZyc1M4UTFxdUFjNTQ3TkxYcGgtVEp1S1YxbzBGZ3NEOUM1cXM5M0Jpc1lpVmFwMEdQWHlvNHpCYWhsUDRoZDRMZTVNYUwxQ3o1SFh2OFRYRnlkbUMyVzV4aG4tMzZfR1ZYcEJsTl84Mi01Mkhsdm1neVRXd0RmNjBZRlg5VGUzd0ZZSmxUdURPcG41ekZneWJnc0R0NHdncGFoWk83MUZ1M0VTdVdqN292LUVHUE1SYVNzNFZ1MTRnNHc?oc=5",
+      "published": "Thu, 03 Dec 2026 09:18:37 GMT",
+      "snippet": "New Covid Variant 'Perijove' Spreads Across 18 Countries, Raises Concerns Ahead Of Winter &nbsp;&nbsp; NDTV",
+      "source": "NDTV",
+      "category": "world"
+    },
+    {
+      "title": "Hong Kong influencer Abby Choi's ex-husband and in-laws convicted of her murder",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBtWXVua2l3YmZ5RXJ4R24zb3FJWVEweWkyem1fWWlLX3dsYzFDMlFvUkVtQzAtM3BCTW9vMGdyMnc0bGtOSXZNMHhVbTFMb0E4ZWtDNzRPWTBpTXc?oc=5",
+      "published": "Fri, 04 Dec 2026 04:38:48 GMT",
+      "snippet": "Hong Kong influencer Abby Choi's ex-husband and in-laws convicted of her murder &nbsp;&nbsp; BBC",
+      "source": "BBC",
+      "category": "world"
+    },
+    {
+      "title": "Number of billionaires hits record high, banking giant says",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFAyblE1R0RIYUdyWG1jTGY3ZUk4cDBuZmUyZHU4TFpMVEE0aTRQOUlsOU50SHoxbWNtd013bWxURjFJcWxzeHkyN3RnRHpxejZkalgwTWZaZF84Ylk?oc=5",
+      "published": "Fri, 04 Dec 2026 01:51:56 GMT",
+      "snippet": "Number of billionaires hits record high, banking giant says &nbsp;&nbsp; BBC",
+      "source": "BBC",
+      "category": "world"
+    },
+    {
+      "title": "In the News: Tommie Athletes Compete on the World Stage",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQUzkzb2x6amtXOUM0Vms3Sl8tcUJsLXJ1eWQ0LTFNXzEzbmVtQWVwTHczZEc1RzQwN21BeUZfUmRBX1BOdHZwNWFOam54YlZnR2Nyc1RsRnVNWW9mSDVtRXFudlp1NnlKWVJhNFBHUkxpRGpYZFdINWE5WmNOTEJkYTlrVW5oOTRK?oc=5",
+      "published": "Thu, 03 Dec 2026 21:22:30 GMT",
+      "snippet": "In the News: Tommie Athletes Compete on the World Stage &nbsp;&nbsp; Newsroom | University of St. Thomas",
+      "source": "Newsroom | University of St. Thomas",
       "category": "world"
     },
     {
@@ -77,51 +109,43 @@
       "category": "world"
     },
     {
-      "title": "Trump Personally Asked For $25 Million As Ballroom Donation, Says Jensen Huang",
-      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPWG8yYkdicTFIMWI0S3NTWE9Ja1dzQTVvOG9RQzhCMHp5TmxBUjh1VFltMFZGYV9zZVFTZmI1OGtJRG5xMVVjSG45cmV0a1ZiSjZySEI1TVhTTEZOWFdBRnJaLU9IVjdzUE8weFNENUxPU3ZsREd6aEdTeV9JMXlCQTM5bEl3bGxHSmt2aUdrU3dneE9pN3JhQ0VOSjBOVWVmV3NlUkhrS3YwVnFvaW9ZVThTeXpyNVVvcWl6S9IBxAFBVV95cUxQX19PMDktaS1RMVBUZGFqeXBUaHE4VGZtUjNodXk2UFIxNVVMLXdwV3VOREQyV2RtVHRzRWdaSEtQMmdHX0pjV01DcXRjeFZnaEdsVjdFUXVzaXFGU2VOSjhLZW10Tk1xQ3ZZYzN6LS1MRnhTRzJRNktWb1JiT2dzc0x4VmVHdi1ycklqc3p4aDdwUHRYNVZ1eVZnU1d1eE44N0FPcHdhUE9HX0lhTllWQlRMUnFycldyNGJqRV9xampEWjlw?oc=5",
-      "published": "Wed, 02 Dec 2026 18:29:03 GMT",
-      "snippet": "Trump Personally Asked For $25 Million As Ballroom Donation, Says Jensen Huang &nbsp;&nbsp; NDTV",
-      "source": "NDTV",
-      "category": "world"
-    },
-    {
-      "title": "Trump allows aid to Syria",
-      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5VVmhvMDh3WEJNck1Sa1VFNkZXZ2pkSE84ZS1hWXg5TE91dWl1REp5ZkxVZGxZOGc1VFFkM0NSUVNrMjZUODJDLUdtbUFOMXlkR1Z3dEprRzhEem1VU0xwYUZLbVZpYkdUTU85eFU0MXlHN0dy?oc=5",
-      "published": "Thu, 03 Dec 2026 10:06:41 GMT",
-      "snippet": "Trump allows aid to Syria &nbsp;&nbsp; Hürriyet Daily News",
-      "source": "Hürriyet Daily News",
-      "category": "world"
-    },
-    {
-      "title": "News | CoStar World News for Dec. 3",
-      "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE91a2k4VVNpd0RDXzdzMEJHaXhHR0dzUFlxMWt1eWFKNWM4a1lxTHBBNnlTR3ZOX3NVWlB4eEJpRm5BaFFwMHZTNmtKWVp2c2JHTTZDdXVJSWIwT2R5SGhaNWhMSjV2czJ6OC1OY1M0d3RYN0lUcGNv?oc=5",
-      "published": "Wed, 02 Dec 2026 23:57:56 GMT",
-      "snippet": "News | CoStar World News for Dec. 3 &nbsp;&nbsp; CoStar",
-      "source": "CoStar",
-      "category": "world"
-    },
-    {
-      "title": "Record-breaking El Niño set to continue until at least March 2027",
-      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQcURxODBza2ZUZGtNUEM1ZHpvMmVjTENFYW5KYnFXb3pIZTRwbkFoWnFGWGprU043WlZZYmQ5UFFXUVk0VkUyQzlwNXYwTWMtd01aWWxyaGtRZWJDRmV1cVhnalNfUkJ5TmJnOHR5T2RLemJJaGVrSFBNZzY1dElhUEduTTFxb2g4Q1M4UFhUVXpCUjBval9oQg?oc=5",
-      "published": "Thu, 03 Dec 2026 07:04:15 GMT",
-      "snippet": "Record-breaking El Niño set to continue until at least March 2027 &nbsp;&nbsp; World Meteorological Organization WMO",
-      "source": "World Meteorological Organization WMO",
-      "category": "world"
-    },
-    {
-      "title": "Alex Corrigan Is Our New Chief Technology Officer",
-      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPWVgxSmNoc0VPQmlfcVNDZHRNTTYtdjdRYmxJWWZoZF9MMWJfeU9WejBFUjNEWkFIUDl6Y3JKUkJGd3gta3VlRXVLd0lrTGVTWldXOTJuMG5HdzRsak8xLThYVlNLTVI5d3IyVk5XOTRsZzRMeTFPT3VKMkdvMmNkTi1KSXk?oc=5",
-      "published": "Thu, 03 Dec 2026 01:32:45 GMT",
-      "snippet": "Alex Corrigan Is Our New Chief Technology Officer &nbsp;&nbsp; The New York Times Company",
-      "source": "The New York Times Company",
+      "title": "Tech companies issue urgent call for advanced security over AI threat",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE14LURyVGRyUHdHNlEtM3BzNlVCVjFLMDd2YWN0emxVcUFGSy00Skp3b2FqcFh1Y3N4c2EwYlpod1dfZFdPaGpPODZOTGVuVG9WQ3EtUHJIZmNTcDA?oc=5",
+      "published": "Thu, 03 Dec 2026 14:55:41 GMT",
+      "snippet": "Tech companies issue urgent call for advanced security over AI threat &nbsp;&nbsp; BBC",
+      "source": "BBC",
       "category": "technology"
     },
     {
-      "title": "NVIDIA and US Technology Leaders Make Agents Faster and Safer",
-      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNdExuY1JOUDJYVHY0MGhsVEFFQ1RZdG1LZjNfRXRIQTFhbW5QYS1OZXNodzVEOXlsbGV2RS1DN09ReWxBSzFsTUF1VHN2dWctTjFmX2szNEpVVHdqNHZYSU1LLTdLU05XSk5UMHM4eDRMcGRqWGhaMFViSWpBMTdlcENUVXBtbXdFbENlLUY5RjNjS1AxWEF3LUlra24?oc=5",
-      "published": "Tue, 01 Dec 2026 10:10:21 GMT",
-      "snippet": "NVIDIA and US Technology Leaders Make Agents Faster and Safer &nbsp;&nbsp; NVIDIA Newsroom",
-      "source": "NVIDIA Newsroom",
+      "title": "Anthropic says it has cracked form of advanced data protection encryption",
+      "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQZ1I2a3FEWXdoX0NNdFZuMk0xWi1KU0o3QTM4NGJZTGNDZWZfdHpMb2hqZGJpRTZGdmcycHFPakwyTUxzSmxyaEhQQWdiOHllLWN4SEVxQjF5cVhYQTVRWjBwSXpiNjNCSF9YQ3RncjFPQlFOOEtKTk03dWdBU0g5Ul9fLVBJSi0zNjJ1M29BS2VEQnUtYnkwTU83RF9yTGdkY1Z2ZWphNFhnNEpQQzBFRjYyMzJYZG1aVlB0WS1IVmYtZFUtTVhINFpROG4tZ0NPb0l6X0xkRjliaDRw?oc=5",
+      "published": "Mon, 30 Nov 2026 18:30:00 GMT",
+      "snippet": "Anthropic says it has cracked form of advanced data protection encryption &nbsp;&nbsp; The Guardian",
+      "source": "The Guardian",
+      "category": "technology"
+    },
+    {
+      "title": "Here’s what you need to know about AI’s potential threat to encryption",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNeHlpOUdkVWFLTjRYMF9oQVdHZ3p6aEZCU1E5N2hOZDc2cFZiUDVmejJ4Sng1N281dXZxaTVoc25TM0hHOHhkdlFobWFoNkhUZ1d4N0pDdVRBaEZ5U1BYVEVoQnhDcWpHYjc3bUZFRlM1Q2lLVkNWT1FxaWJ6SUVnN2dEQndaWW9VX2lzdl80Yk1BS3BLNGfSAZsBQVVfeXFMT1JYMWZ6SmJDMi1oakpUd3N3bzZwdktUcElRaDF6TnNKRUxwcTZuSGdrLUNiMURETl9NLWhLei1tLXl3X3BneDNOMUpyQWVvenJOTU1mU2pGV0REck5RdnhJSGpyWFp4VnRwSVNUTXJIVnNnZ29Wd0x2UDUzZEFEbGNCblhUZ1BFUXlMUHNMMENRNWliR2t4SU15dmM?oc=5",
+      "published": "Mon, 30 Nov 2026 16:40:30 GMT",
+      "snippet": "Here’s what you need to know about AI’s potential threat to encryption &nbsp;&nbsp; MIT Technology Review",
+      "source": "MIT Technology Review",
+      "category": "technology"
+    },
+    {
+      "title": "Art Basel Miami 2026: artists confront onset of AI and advanced technology",
+      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOLWYybmFvMlF0M2hrbzJ4UlkyLWtGUWx0X0JvVFJTY1ROUEVWR3Q3S1lRTnI3Snp1MmY2WDBPWU9NTEZDTTE0LW9zSU5nZXBBRW1iazlOdWc2YXlpbUljUHhWRDBFVFNUSV93cll6SmFkVmJjRGwtazU4cGFYYXBVVUtzdFlBSTF5Z2c?oc=5",
+      "published": "Thu, 03 Dec 2026 13:46:00 GMT",
+      "snippet": "Art Basel Miami 2026: artists confront onset of AI and advanced technology &nbsp;&nbsp; The Guardian",
+      "source": "The Guardian",
+      "category": "technology"
+    },
+    {
+      "title": "India's JSW launches own-brand car leveraging Chinese technology",
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOZm44UEtkN3l4XzFacm1rUkdObm9zVWNWWnMtNkRZdldreUZ4ZUw3WFN6MUlva3EzQjEzUWc1aEVzN0VsZlhnTnhWVDVTNnowdnM0eE11aE5KcndSSUJiVTYyX09CeG1vRkp5bmQtbG9GWFRsOWwtdm54N2pzbENCY1dWSGVkNlF4cDZUSFg1TWdPLWJvNW1wWnk0bU9xTG1Pbm44Wkx0Q183N1VZZ0ctUw?oc=5",
+      "published": "Fri, 04 Dec 2026 04:56:30 GMT",
+      "snippet": "India's JSW launches own-brand car leveraging Chinese technology &nbsp;&nbsp; Reuters",
+      "source": "Reuters",
       "category": "technology"
     },
     {
@@ -133,147 +157,131 @@
       "category": "technology"
     },
     {
-      "title": "Ford Fathom pickup will be first to get new hands-free technology",
-      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQa0ZWQ3Q4WWF2WE1vWFA5b1BhOThVMTV1RHZhY21aWE8yMEpNYUtuTjR2eE50VWhVdzd0Y3hpRTJnODdZVHR2ZFdIOEdhV3l2Zk0yaHJSZjBHa3Rac3dvdmdyNWtseUViVHM5bDE2M3R0UjU5VE05bnlmU1ZsV0pibWRwT0dvd1c0NGVNazJxbTJFamMyUlFrbDl4ZWs4Wkx0QTkxMVBZRW02aEVfeHUxSHNJYjNvUUhoRllLU21BSTZ2YUlvOTdtUGdEQUlrSU0?oc=5",
-      "published": "Thu, 03 Dec 2026 14:01:00 GMT",
-      "snippet": "Ford Fathom pickup will be first to get new hands-free technology &nbsp;&nbsp; Detroit Free Press",
-      "source": "Detroit Free Press",
+      "title": "The Myth of Jensen Huang Is Unraveling",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNMHNpXzFDbWdRcV84NWlFTjI2SXVKZ3VNeU1kYkE2S2hCYVR3UFhUek5zbVE5UlhrM3IzRXdBMlVoZTFiNUtieTF2RHFLT1lvQUZoSW5lQ2V0ZUYwSFNiT1pWWnYwODhwSTdUMDVteV83N3ZsU05WQllTRk4xUFhHU1VpTjI3dU1PTWFuSEJ6UHhNT0k?oc=5",
+      "published": "Thu, 03 Dec 2026 20:57:00 GMT",
+      "snippet": "The Myth of Jensen Huang Is Unraveling &nbsp;&nbsp; The Atlantic",
+      "source": "The Atlantic",
       "category": "technology"
     },
     {
-      "title": "The Technology Sector Did Something Witnessed Only 8 Times in 10 Years -- and History Is Crystal Clear About What Happens Next",
-      "link": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxQYUM4RkpSME45NzF4ckZGcUM1NzNiTkdIWV9JME9fcko1bDNaRC1sWmhwU2pDMGdJUS1yVWVfcU1CMGhMYWRfcDdtXzJlak9VMjJnM1ZnMVoyV2tPa3N3MVNTa1FiQS1QVXRzeGZaZkV5aW9fRF9HSmIyLTcxVmdHQUM0aFRaNmtvMzF1WkNBWU44Z0xDTGFxZDlmSjBpZG9kZnNsU2FYbmQ4c2ZzWURVWHV1cU1WT09zb3RRaDh3ZkFwSDB4OVc4Y0pxeGRNeWxudFFyRTlsenZ4V3Z1Q0VHX1h2QVpMcTFQNnUtaDdjcW5yVVhtRTJrV19B?oc=5",
-      "published": "Thu, 03 Dec 2026 14:02:01 GMT",
-      "snippet": "The Technology Sector Did Something Witnessed Only 8 Times in 10 Years -- and History Is Crystal Clear About What Happens Next &nbsp;&nbsp; The Motley Fool",
-      "source": "The Motley Fool",
+      "title": "Flock Safety cuts 28% of workforce, vows new safeguards amid ‘most challenging year’",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPZFVXSlBfdllHYVJhUmc5UlRjWDFYR2FxdExBZGtrTy1tZkFyR21TNG5xN1hhZGJZQTRoMUJETEQ4VkEtZnlydVA3M25RYl9XOHZVTzJtQUlMck1rSUluVWdfb2xTTkU2SzR3V3RZVXV2TFRlRTc5ZlNNN0tWRW1PNGpoVFNjT3FyWHRPTVVKYXpBcHdNR1E?oc=5",
+      "published": "Thu, 03 Dec 2026 21:04:37 GMT",
+      "snippet": "Flock Safety cuts 28% of workforce, vows new safeguards amid ‘most challenging year’ &nbsp;&nbsp; Yahoo Finance",
+      "source": "Yahoo Finance",
       "category": "technology"
     },
     {
-      "title": "'Don't panic': Cryptography experts urge action, not alarm, over AI warnings",
-      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPUE5Dd0ROVUp2d1FtdDR0R1R1TUN5TWlLcDFUS1FsdEZvbFlxRlpZZERPamk2UzVraDNqcWpFanc3LVo0ekxmZ2FpdS03aUd0UDQ4LTQ2UGJaUTB2eTBLc2ZnTWNzSERzR2gxYnE5c3NQdExfdVUtS3RRemVTcnQ2azBZQUpDVWhZczNqdmQ0b2E1WXh2MnVJdGI1NDJrVVFlVzdQS0ZHWklvdDhwTzU1eThQQVNXUVFB?oc=5",
-      "published": "Thu, 03 Dec 2026 12:38:29 GMT",
-      "snippet": "'Don't panic': Cryptography experts urge action, not alarm, over AI warnings &nbsp;&nbsp; Reuters",
-      "source": "Reuters",
+      "title": "VA wants industry to ‘show, not tell’ in technology buying",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOZDI2VU1nWGVsSTJVRWhoS193alJsRWZQUzNRbF90UlZ6dkg3THF0eklyZldIRGthTmFHSHdXRy1fYjdzc2VZRHFOVUx5QWRpNzhwTjhIOGMxSGMzQVNOX1E2N2lUZ3dDU2xLNnNBWm5OU3FZZTJIeVd1YnFFeTZ2Qlc1UEJpejdlRmxDSy1LZHlvd3J4TGZnQ2VWNEhvLWtMV2o1Y0k2b1c5cnBHTkJEMDVn?oc=5",
+      "published": "Wed, 02 Dec 2026 23:28:33 GMT",
+      "snippet": "VA wants industry to ‘show, not tell’ in technology buying &nbsp;&nbsp; Federal News Network",
+      "source": "Federal News Network",
       "category": "technology"
     },
     {
-      "title": "‘No longer a drill’: OpenAI, Anthropic and Microsoft call for urgent switch to advanced encryption",
-      "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQX1FSZ09tVjg4ZHNFUDhuMEZTSGtUSktLLXhwNTBpTWw3Uk5iR2F3Z1paTzVJUmZNTWlsMjI4Nml5eXVJclVNT2R5ZHNoTDM0NFhoLXFrN0RDY1R3b1pKS0JRYU5Ed3NIYk5aRDJpcTNhT1F0QzhJaGYyZ29VbENYbUFZZGtiTzl4cVFTenl4N20xUDFTMTZaYW5fVmVEZlBVSWpGQ3IwSGY1dXUtYzlpdlg1ZkhhZWcwS1g4aENZc0pvYmpmc083UGM1c0ZJYUIzbmN6MU5rRHphOTUwS3c?oc=5",
-      "published": "Thu, 03 Dec 2026 06:24:00 GMT",
-      "snippet": "‘No longer a drill’: OpenAI, Anthropic and Microsoft call for urgent switch to advanced encryption &nbsp;&nbsp; The Guardian",
-      "source": "The Guardian",
+      "title": "PlayStation Link wireless technology expands to more gaming accessories",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPczNnSUhpQ2RXSHVoTTNLRG95U0VmcEQ1eW5neTRMQjc3OHZRVmV6RGw4VVlKSHFzMVlnOUVscEZmbHg1dDVfVFFvTEJCb2pFeXcyY0J6elhSQnBHVGhuZ2h6RHNyOXp6bUhiVmpWNnMyMWtxWEEyZlNScHpUNTdKVHczNXJpNlFRNXk0eDJ5WGdwcVhqVjdJaC1PSlppWm9FVWlHTkl1RENPYWR0VFVtQ3hn?oc=5",
+      "published": "Thu, 03 Dec 2026 14:31:04 GMT",
+      "snippet": "PlayStation Link wireless technology expands to more gaming accessories &nbsp;&nbsp; PlayStation.Blog",
+      "source": "PlayStation.Blog",
       "category": "technology"
     },
     {
-      "title": "How Jensen Huang Operates as Silicon Valley’s Most Powerful Deal Maker",
-      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9sSkc2OUo4bDhERXdORU5Ub2U3cEJDbHdRLS04bnpma0VnQ2ltYWdGUHYyOUpMeFJETUNGWk1pMV9ieDRWTGExVUZONy1wU1pma0Y3UkpQUWVEVHlZWVRYUmR6VW9EOGxmSXlEQ3dfMXhod2Q0dndxd2JR?oc=5",
-      "published": "Thu, 03 Dec 2026 10:04:43 GMT",
-      "snippet": "How Jensen Huang Operates as Silicon Valley’s Most Powerful Deal Maker &nbsp;&nbsp; The New York Times",
-      "source": "The New York Times",
-      "category": "technology"
-    },
-    {
-      "title": "Delta Air Lines technology disruption causes early morning flight delays",
-      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQSVUtX0FYTnUwd01EdjNXWEtsMnVIdXFzNm15XzRtYkg4N2ZzVUVTNlZtXzFHcWtpQ3VES3VWSFBzMjk5bGNZdGdhVjYwUDUzdjFKWEl3UW54VU5oVldndU5KNXg4RGp2MUhLdWxDVUVwZE5ZbGNWQlV2UVdzbGRyLVpRd2JoSTdWbGxneldtQVFiUlRVYk9hLVhxV3VRbnZOVG9fNFdGMTdZU1pnRkE4?oc=5",
-      "published": "Thu, 03 Dec 2026 11:18:38 GMT",
-      "snippet": "Delta Air Lines technology disruption causes early morning flight delays &nbsp;&nbsp; CBS News",
-      "source": "CBS News",
-      "category": "technology"
-    },
-    {
-      "title": "Investigators hopeful advancements in technology and AI can help solve Amy Yeary's death",
-      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxONC1BdXFUbERjNW41QnpNdzd1VGZxVEc5Z1ZZVTR6dmlBYV8wZVJQbV9sMzdwSjJWVGc3VHE2cV9TLWVzU2pZYXBCQWUzWW92VlJVUm5HMktFbDdLUVlqRTVnc2tNSE0yR2x3RENKVzlHTmFFX1FLVmNTbmNxYWtVUmJVbzdwQUFsazB5VDE2THFtM19tTkI0MnBPb2EwY1FXM01ySlZERHdqTXRWNThBNnVhTUFFSFNkMW1QSVpyaw?oc=5",
-      "published": "Wed, 02 Dec 2026 23:25:43 GMT",
-      "snippet": "Investigators hopeful advancements in technology and AI can help solve Amy Yeary's death &nbsp;&nbsp; WLUK",
-      "source": "WLUK",
-      "category": "technology"
-    },
-    {
-      "title": "Bernie Sanders calls AI a national emergency, urges bold action",
-      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNc0ZITV9oS3NaTVpocERhVlFyMVBncU9EWTN2NTQ5WFZfM2J2MjgwU2M5TjAtR2Y3dXVTUmZOLTV1cmM2YmVOeU1tdUhrYlZLenZ1VXpJbF9tVk9Hdy1sV0c2TUlBM0lvVXNjVFFNMkg4VzJnMUhkUE5OYVkwOC1VaWNyaVJrWkdLYVpMbkg1b1ZNWUZNWVhxaEp0WEwtT0xESGRuV0dYWHdCQdIBrwFBVV95cUxPTFBpMkttTWUyaWctUm1aRE1KckVpREJzMTJ2SmtaajRFSnVUZTY2VThVMmxoQVExQkpKR2JYcFdqd1RSR2M2Rzh4WnBrSUcyRjQzcVlzOEQ4VU85TW11bTdpektZZWVoM2hZR2ZGc0xKUkYyZzNXUnJncGZiOW1WaG05OS13NWt6XzJUU21nOW1Gb09pV3h3RS1aajQ0V29Kb2RBU0ZvQzg0aFJDMzZr?oc=5",
-      "published": "Wed, 02 Dec 2026 22:02:15 GMT",
-      "snippet": "Bernie Sanders calls AI a national emergency, urges bold action &nbsp;&nbsp; Al Jazeera",
+      "title": "AI enables mass surveillance and profiling of the public, study warns",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNSTJDQjdmM3lZejBjYlZ5dWpXV0V5SHlJQllhSDlCMDkxMi1KNXVYR3VMdDlhUEtBNU1wZmI3dWIzMUEyZlJhNzdldkk1MGMyV25Cd2N2eWZxVkVTRmUybEk1cU0zZTUtYkJ6cFUzTUg3UkpvZ1VGYnpJOW5JcFctcUloRElxWlNHM2MyTzZJdHBkYW5CWGp1dXpjeUt5cFNxcW1WQlZyTmM2cVBkeGc3ZzRR0gG3AUFVX3lxTFBDR044YWFNdFY5c2ExVEY5MWJzUXluZzdzWENlOUN6XzdTTjFCdGVuR25iejdmQ1FTWVhocTlGeWlMSEdWcG1GSG9CekpMUEIzVXYyRS1ldEJEclRjMFVRdGxBazdIdHpxYWpiNGpLQW83aGxsVEc5NllaUHFaWkZnaDhVOV9IN055eWZtTHpMcTBtdVFhZS0yVDFiU21pR3p3aDJPZjBRdUhsenpnSlNXSlVrbTRzVQ?oc=5",
+      "published": "Fri, 04 Dec 2026 04:28:09 GMT",
+      "snippet": "AI enables mass surveillance and profiling of the public, study warns &nbsp;&nbsp; Al Jazeera",
       "source": "Al Jazeera",
       "category": "technology"
     },
     {
-      "title": "U.S. warns new Chinese rules pose 'heightened risks' for businesses",
-      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1yNV9BMmRqWUMxV0ZaNFpYSDRvRENVQXEwQ05hdWlsYU4xRDJUYXNxaTl4SnkzTzExem5XMmktVHlWbUJUZFJuZTNIQWQ4aUVXV3NCQUc5WmdhamxBRGd4MWIwUVFhVl9Rbll5aHg4NlhQT3pZSFFxLTZR0gF_QVVfeXFMUFkxemxUYTU5d25XbFFzSVdyV0VKYzVQUXBHeWROMERsakl5dHNlT29VTlhqampXQWROMDFmZjZ6bTBzY2ZHMUR3MVJOLTczdWtiWkRCcFVpQ0V0cFVFREh2bzBUOHp4WldTYk9zaF9vNXBDanQxTG4tbWlFSDZJMA?oc=5",
-      "published": "Mon, 30 Nov 2026 22:02:52 GMT",
-      "snippet": "U.S. warns new Chinese rules pose 'heightened risks' for businesses &nbsp;&nbsp; CNBC",
-      "source": "CNBC",
+      "title": "Fujitsu accelerates transformer-based LLMs up to 10x with new AI architecture and model conversion technology",
+      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5ieDlRcU1jV3J2VnV0clFCNlNkd01ocktMeGFFNG1ZRDh6eHVjT0ZpbWtFS05hbGx3ZTFoTk1uQzlScDNwUmx5Vkp0REkxeTVjUkhhemFheGRkeUxNNlE1WDVndnc?oc=5",
+      "published": "Fri, 04 Dec 2026 02:12:22 GMT",
+      "snippet": "Fujitsu accelerates transformer-based LLMs up to 10x with new AI architecture and model conversion technology &nbsp;&nbsp; Fujitsu Global",
+      "source": "Fujitsu Global",
+      "category": "technology"
+    },
+    {
+      "title": "How Warren Buffett and Charlie Munger Built the Greatest Business Partnership Ever",
+      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNMktTQ2tjeTd0bnllTUJTcWVMeVU2TDB3aHBmTjRSTmI3TmdRWXZKQ3l1SE5kQ3dZNVVnVzRzTTJ2bVkwLTFKa3J3b05IeGpRUEJmMUNZdW9aUm5MZ3lHTGRvbFBvT1U5Q19CUkdCRTJWVlY5bC1sQTRwRlA0dmpvOERjMHJzWFU2OGtKM2otcmRqMnltNTVlOXpFd3JsOFRTWmtIN05rek9MYk1jaXQ4aHZtTFNyZk9kbWI3TlYtSm9TQmc5SXgzVQ?oc=5",
+      "published": "Wed, 02 Dec 2026 19:52:00 GMT",
+      "snippet": "How Warren Buffett and Charlie Munger Built the Greatest Business Partnership Ever &nbsp;&nbsp; WSJ",
+      "source": "WSJ",
       "category": "business"
     },
     {
-      "title": "‘Going quiet’: Read one of Warren Buffett’s final letters to shareholders",
-      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQUW5wZmNyMk5hc1o5a1BrZjc0ZWlTazRjYVJCczNuUXRYXzh0cVpCZTdCRzMtTkYwSjE5eVZQaE9TakhvLUZRQ0JhRHR6U2xXOTFnclRNUHVwdG9hQlFidVBlS3M2RHU3cnRHNWZVUEp2d3V5OXFISnRNYlZDbmphenI3cTNoUUxIZm5Jeg?oc=5",
-      "published": "Wed, 02 Dec 2026 00:50:00 GMT",
-      "snippet": "‘Going quiet’: Read one of Warren Buffett’s final letters to shareholders &nbsp;&nbsp; CNN",
+      "title": "'Rule No. 1: Never lose money': 15 Warren Buffett aphorisms on business, investing and life",
+      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPR0liMmhFVFl3ZGotblM0akxfTnM4T3dDNWZiQ2FHZjdDV1Z3azVQZjV5ckxHRWdHc1EtQVZ5TE5RNVVfLS1NQlRMalY1M2xFRklJbUlXdlVHcmVGaWYzaXRxalVVbjBqV0xhanNHZHZ5MERzc0lud29BQ2xfNmZKbERSN3EyLWpFWXJjbEhQUUE2UFFqcFdvSjZEamJJbzRVb0dzMVg1UWh4UnFiNmRaSkNhZGtadTdoYTBBSjlwak5tc094RnVOZF9qcDdMVEU?oc=5",
+      "published": "Wed, 02 Dec 2026 07:07:42 GMT",
+      "snippet": "'Rule No. 1: Never lose money': 15 Warren Buffett aphorisms on business, investing and life &nbsp;&nbsp; Reuters",
+      "source": "Reuters",
+      "category": "business"
+    },
+    {
+      "title": "Warren Buffett, legendary investor, dies at 96",
+      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFAyNVVPQzlsak1oT3lLaFZkTHdUOTJicXkxT08ya3VweXQ1X2hyNHBDMlhLOXd4cnNqWk5WeEFJZjVYUkRUYjJoRTNHeENPT2xzTEF6alpuN1N1ZmNkUlZLYWVGVm1uWlR3a2dsWjR6NA?oc=5",
+      "published": "Tue, 01 Dec 2026 23:13:25 GMT",
+      "snippet": "Warren Buffett, legendary investor, dies at 96 &nbsp;&nbsp; CNN",
       "source": "CNN",
       "category": "business"
     },
     {
-      "title": "What Warren Buffett Meant for Business, Markets and More",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOVFFMX051cDFlN3JGZG5UQl9IT3RuR1Q2WkpRb3BYZDNKbEE5c3ZieVF5RXR6V2EzYVpfdDZORFh6TlJWaktuTTBUbVR2bGlhaDJpc0g5ZzVRYnFqRENvNmlLMXRBN21vS2pLVVNmdDA0dWNyazlsX2xDMUJXTXlYdDgyQnhCQkxfNlNmbEhZdWs?oc=5",
-      "published": "Wed, 02 Dec 2026 13:29:26 GMT",
-      "snippet": "What Warren Buffett Meant for Business, Markets and More &nbsp;&nbsp; The New York Times",
-      "source": "The New York Times",
-      "category": "business"
-    },
-    {
-      "title": "Where Warren Buffett's $157B fortune goes next — and the strict rule his three kids must follow",
-      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPelc5NFBBOFd5Mlc3bDAxX1c3NEtvRGdWdGVtM2xmQjlyYXlUYllTblZIVGR5YlNuTEdybTZMbks3enljcV8td0dELXV1S0JfbTd3X21Zc2tSTUZmVXU1bVllYnVVUGtuRzdTeVJNZ1J5eTNEQUZVdVNOZldCMlZLbFU3Q1dSMmd1MUUtTGxqUXJMM01wZDZZYlp2SXE1d3VuRjhyMHVJTkx6alV4QzRKMnVXTVBwU1FjTWhEdmd3N2pwVzFZcnRV0gHMAUFVX3lxTE5qem1MMjNGZ2dPTkF1NEdkMzBDVHowV3ZZY0lGTFozWGk1T2p5NWdCTVFqRWlKR0hMWGR0d1RkVkk4eHV4UzVZZ1pNWVJ6TGMtWF9TLUJ1U2c5bmpiNW1xZkVpRGZic011Y3NEejZVV19JZ29jX3JBTVROeTRGU1VDS1VDZlJpZ0NheE1SWmJxQWstSlhIbThaNEhveUNkd2k3LTgydmU1ZkZIUkk3Y19jU2h6dDRjRFBnZlBwY05uV1ZVNGVGWnNMY1YxSQ?oc=5",
-      "published": "Wed, 02 Dec 2026 13:16:00 GMT",
-      "snippet": "Where Warren Buffett's $157B fortune goes next — and the strict rule his three kids must follow &nbsp;&nbsp; Fox Business",
-      "source": "Fox Business",
-      "category": "business"
-    },
-    {
-      "title": "Nvidia CEO faces fresh questions over chip diversion ahead of Senate testimony",
-      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNbTg4WEZOcHhwNFQzVUNJZkZqU192YzVoWXpXbU5YZ0UtTTB3R1p4UVdNRVJqbURzUTZad3h4RjluVzB1NVRtZG1Ma2ZJb3RZQlZRNWZzN3JNX0M4QVhoLWxzZmYzelUzWkdEZHRJajBqZ2lhTWg1eXBFdkdUOTRKWTM4ZzBHc0NDMkFYdFJtQTloTlBMWFFmVVhsQVl3M0JFZ0JHcVRTSkFWWDJ2bFNQeFllNndlVTU1VXJKStIBwgFBVV95cUxPMWxDcUloTXFsQzNoTk54MFV3NzcwOGxJa09ZMkVvZ2NnSzd0Y3o1RU9FR3gtXzE5X3FIc2haU2pfbWxDYjMtYVc4TWJTVU9aT1VHMjdyc29PdjlOZFh5aW9uUG9qQmZkV0RXT1JoRlJ1THlMazBJNFc4TDZ0UVcyNG5ldWVqYnRxX014clVzRmt2UnFuM1BNSVNNSEVhSVZVc1FvdS14NVNrZi1xSk9Ya3plNVhGeWVQSHhpbGJhVXRZUQ?oc=5",
-      "published": "Thu, 03 Dec 2026 07:27:00 GMT",
-      "snippet": "Nvidia CEO faces fresh questions over chip diversion ahead of Senate testimony &nbsp;&nbsp; Fox Business",
-      "source": "Fox Business",
-      "category": "business"
-    },
-    {
-      "title": "Amazon, Nvidia, and OpenAI can't stay out of each other's business: Chart",
-      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxORWtyZ3hsdFdyM2pxenJkYTU2MF9vcWNOV19rOGZaeHVnRHNwa3lWOTFEdjcycWFfY3dUcGt6b3AzNDM0R3diZzVhWkNsdjNoeHVkQUlyWGM5WlR4WkNWNldlV3FZX2dEREdQN010bGhoQ0tNTlA0SUx1WWlGdGxDRktYMHMwM1Y4dU5rYlByRVpodTgyZ0ktQnN4ZWlselFoaTVaV195YXV6WUN0OUJmOHFZdk04bzF2R012NGZJVndQYl9LRmVR?oc=5",
-      "published": "Wed, 02 Dec 2026 16:06:27 GMT",
-      "snippet": "Amazon, Nvidia, and OpenAI can't stay out of each other's business: Chart &nbsp;&nbsp; Yahoo Finance",
-      "source": "Yahoo Finance",
-      "category": "business"
-    },
-    {
-      "title": "Lawmakers frustrated after Jensen Huang’s testimony and business titans pay tribute to Warren Buffett: Morning Rundown",
-      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOMWRnRWxTRzA0WXFBX1NiVzhDaTltcldrTDQyTG5ZMkR0SHVVTlU5Um5aUkdOWmdPN1JkdVUwQ3dqTUlmY0R3X2ozN2xWdUx1ZEZwVmotUW1KeC12MkgzbGVoQXhiQ2U4bzE1N3daNFpTWTZJM20wSExFUjVEYW5IWjZZVHAtR0pIbm91RExkOFRqdS1HVEdsYmdJdHp3TzRnNmJFOVN2VzZGX1BEVjRnUXFB?oc=5",
-      "published": "Wed, 02 Dec 2026 12:01:43 GMT",
-      "snippet": "Lawmakers frustrated after Jensen Huang’s testimony and business titans pay tribute to Warren Buffett: Morning Rundown &nbsp;&nbsp; NBC News",
-      "source": "NBC News",
+      "title": "US issues rare warning over risks of doing business in China",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5XRkwwX3BmMGlNcFNLSjVQWGQ3LThnSkJXendTRFZTR2tfcTFpX2gtRXFwTmhNNG1meDFocmhkT01aQkY5WlRCWWdab1dseFFtSUVHUEo3U1hHajQ?oc=5",
+      "published": "Tue, 01 Dec 2026 01:55:03 GMT",
+      "snippet": "US issues rare warning over risks of doing business in China &nbsp;&nbsp; BBC",
+      "source": "BBC",
       "category": "business"
     },
     {
       "title": "Michael Caine Was the Most Impersonated Voice in the Business",
       "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9pQXBaSDJyWFdWcjNCN0c0SnBGXy1LeERkbVM2NzFUUDJDOVd5aDg4Y2NDYWNXd0tGZEU1VDA1MFE0WEVkTWZaUW5aaGlzak4xUWFKelFlQy1uNjgwSGZhaTVKTnhFX0xjNUdJNUQ4ZnFmZ1FqYl8yQUpVLWQ?oc=5",
-      "published": "Wed, 02 Dec 2026 19:26:51 GMT",
+      "published": "Wed, 02 Dec 2026 13:23:59 GMT",
       "snippet": "Michael Caine Was the Most Impersonated Voice in the Business &nbsp;&nbsp; The New York Times",
       "source": "The New York Times",
       "category": "business"
     },
     {
-      "title": "No 10 says UK has ‘some of strongest defences in world’ after tech giants’ encryption warning; Bitcoin tumbles most in four years – business live",
-      "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNNWZ3RmVsRnB3NjhRQVlnU05PTTVuNkNxSnJOdlQ1RW01OC1Ebmg4RGNDd19EcW12T1A3ZGN6UHZxaEc5VE5Sd3V2cmc5WnpodzNIbHFxTUJxNUlXRTF4MVI2LXRPTGdoTzB6NE4xVE1oUTNLSEwxNVRXczBPampaQ3NVZ2NIZTBWTXhBTjlhWG9JbDZGWDVqeXMtMHYxZ1loNVdJaVpDVUtqcVZ2SGFTbEFNZ2xnYXZVeFNvbm5OVjh1bG92SHRRRmEtbnRZa3hYNTlRSjk3cGpOajQ?oc=5",
-      "published": "Thu, 03 Dec 2026 07:41:00 GMT",
-      "snippet": "No 10 says UK has ‘some of strongest defences in world’ after tech giants’ encryption warning; Bitcoin tumbles most in four years – business live &nbsp;&nbsp; The Guardian",
+      "title": "Stocks hit as OpenAI ‘missing revenue targets’, and encryption fears hurt bitcoin – business live",
+      "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNYjhhUE9YUXIyeEc4TkFGUlZrN3FQT0I0QmVlWnNIT01VRWlmQVdVR19qZnd5SWxwaWNZaHdfcWhvVG5HVlV0bjdVcVhHREh1TmFFTE9FSjFuOTluWlNsTnpKZ1F1YTVsNTlxZ1h0WkxNdGxHV2E2LXBYakFscEZIU1dJaEZHZnBBenJoemFIWXE4Yk9jbnByOEdFMnBvc3dieWZmT2RJQ0lFRnRXdWhoWnFUM2xCbGowVEU5S0RneTZkNGgzMGlGclFSal8?oc=5",
+      "published": "Fri, 04 Dec 2026 07:33:00 GMT",
+      "snippet": "Stocks hit as OpenAI ‘missing revenue targets’, and encryption fears hurt bitcoin – business live &nbsp;&nbsp; The Guardian",
       "source": "The Guardian",
       "category": "business"
     },
     {
-      "title": "Long-running Settergren hardware business to be sold to Chris Pohlad",
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNWTQwME9zMGprdDk3cEt6dHZ3Q1BKakVtV2REUjJpRjMtbEJyWl80MGNOQ0NqLWxDQm93SHRwbmVnc0dfMU5ZTDdYdVpvSzV5WHhVdU9hcWEyWldqZXFOaXFuQmZuTWd2amk2M21BMUhITTZ2R3FBUzBvSWkzLVppeHZQRHRaNGI3bE9NZV9pbDVldnYxMUtFcWc4aDg1SG5sc2c?oc=5",
-      "published": "Thu, 03 Dec 2026 11:10:08 GMT",
-      "snippet": "Long-running Settergren hardware business to be sold to Chris Pohlad &nbsp;&nbsp; Axios",
-      "source": "Axios",
+      "title": "China was watching Jensen Huang’s hearing too — and people got really locked in on these 4 things",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOR0J3cENlNzlTcWZVNW1mTUpFRjlVamwxS0s1ekp2emtwN0JMMVd1S0tOc2FXek9BM3BKcnNfd01zT3pfcGQtZVdab2JnVzJlTk1zaFNHM3VieEhrRHl0akpBbl9yYXZRSTg2UzhVRUFqTjJFdkdzeFZoMGlldFNnM3BnYTVhNEVfTUI3bXdtYllsbXRyUzNOMVpfSmNEUUVNU3Nfbg?oc=5",
+      "published": "Fri, 04 Dec 2026 07:20:00 GMT",
+      "snippet": "China was watching Jensen Huang’s hearing too — and people got really locked in on these 4 things &nbsp;&nbsp; Business Insider",
+      "source": "Business Insider",
+      "category": "business"
+    },
+    {
+      "title": "Salesforce Gives AI Agents Their Own Identity and a Shared Understanding of the Business",
+      "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE84XzN1V3N4Y3BwRm5hMHZEaEh5TTN5bUJWMUgyQkhfbVBVMHNEeS1OX1hKM0I3VDNpM1ZwWkNzY1A5S3ktazhNY2MtSzBpaFBIR2NKd3JHV1ZrTVl6TlJoSEg1WkR6MUpxVWVieDBHTXpXenZVbXFIOTRTY3U?oc=5",
+      "published": "Thu, 03 Dec 2026 13:17:38 GMT",
+      "snippet": "Salesforce Gives AI Agents Their Own Identity and a Shared Understanding of the Business &nbsp;&nbsp; Salesforce",
+      "source": "Salesforce",
+      "category": "business"
+    },
+    {
+      "title": "Police: More victims possible in Durham business owner sex crimes investigation",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNSHVOaWxrUE1aRHdQcHJZdTF4YWg1UGJSM2RuaW1qc0tNd1drbmpnc3J1cGQyT1dEVXltcldkOWdQVmUwd05JSVgtT1BuWWNMN084M2Y0MFZzVHJnMlZaVjdENFdDN1dVcnRLWlNLaUFMYnBrWUNkVXdUcDN0TzYtTC1DVmxOdzlaZ1FKaGszSXVBN0JROExsVl9PS2owV0Vh?oc=5",
+      "published": "Fri, 04 Dec 2026 08:20:16 GMT",
+      "snippet": "Police: More victims possible in Durham business owner sex crimes investigation &nbsp;&nbsp; WRAL",
+      "source": "WRAL",
+      "category": "business"
+    },
+    {
+      "title": "Not every planned data center is a reliable infrastructure investment: NextEra business manager",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPT05Rb0tpNGdGeDg2cmVhckhMeUdxMThhZVJzTlB1dEh3NkpoRWlXTGwwbEM2RG9aZjFyRXhjNnBhVWNTYWlndG1BdkVxNXNIN21kYUVESW41RnlxLUViY0YxR0dEZHRCTlhJbTdBbU9QaWxIdG5neFJUZUF5ZjY4RV9VLUpCcDdWckRqRE1yTWRMeno1Zk9DUTMwSjNzZ0tBR1ctNTNhcnpTX2hCSGJQeWNoTQ?oc=5",
+      "published": "Thu, 03 Dec 2026 16:36:34 GMT",
+      "snippet": "Not every planned data center is a reliable infrastructure investment: NextEra business manager &nbsp;&nbsp; Utility Dive",
+      "source": "Utility Dive",
       "category": "business"
     },
     {
@@ -285,26 +293,18 @@
       "category": "business"
     },
     {
-      "title": "'Do not ignore this': Tech leaders and the NSA issue stark new warning about AI cracking encryption",
-      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPZm5TVmJLTWtuWXA0SlJUdTd2d3VGZFRGdEFXd2ZjQTRHb1EwT21xWF8yTmNBTTJheXVGT0Jmd0hTSlRxSW5rcGZmVGZWMzBxenFmaTZ1V1JmcFJyMnBmcDFrMlVWaEh4aHdGdDlMS0taQVZIZVJxdlBwTkEySm9NY3VYSTBpN0pJZWNGXzNLLXlhVFkwUzIwT3U3Y2dac0tiS0tDWWFoaGF1Q2tH?oc=5",
-      "published": "Thu, 03 Dec 2026 12:10:00 GMT",
-      "snippet": "'Do not ignore this': Tech leaders and the NSA issue stark new warning about AI cracking encryption &nbsp;&nbsp; Business Insider",
-      "source": "Business Insider",
-      "category": "business"
+      "title": "I’m a Hormone Expert. I Practice These 6 Habits Daily to Protect My Brain Health in Perimenopause",
+      "link": "https://www.today.com/health/womens-health/daily-habits-brain-health-perimenopause-doctor-rcna612394",
+      "published": "Thu, 03 Dec 2026 06:10:00 GMT",
+      "snippet": "What I do now should set me up to be healthier, more functional and independent when I’m in my 80s,” she says.",
+      "source": "today.com",
+      "category": "health"
     },
     {
       "title": "11 Best Fruits a Cardiac Nurse Recommends for Heart Health",
       "link": "https://www.health.com/best-fruits-for-your-heart-health-12293346",
       "published": "Wed, 02 Dec 2026 14:59:00 GMT",
       "snippet": "The best fruits for heart health may help lower your blood pressure, improve your cholesterol, protect your blood vessels, and reduce inflammation.",
-      "source": "health.com",
-      "category": "health"
-    },
-    {
-      "title": "5 Best Fruits To Eat for Better Kidney Health",
-      "link": "https://www.health.com/fruits-for-better-kidney-health-12245574",
-      "published": "Wed, 02 Dec 2026 05:31:00 GMT",
-      "snippet": "Certain fruits provide nutrients known to support kidney health, like potassium, magnesium, and anti-inflammatory plant compounds.",
       "source": "health.com",
       "category": "health"
     },
@@ -317,11 +317,11 @@
       "category": "health"
     },
     {
-      "title": "Top Health and Nutrition Trends for 2026",
-      "link": "https://health.usnews.com/wellness/articles/top-health-and-nutrition-trends-for-2026",
-      "published": "Mon, 05 Jan 2026 01:00:00 GMT",
-      "snippet": "The top health trend for 2026 is the expansion of GLP-1 medications, which experts believe will increasingly be used for managing a wide range of chronic conditions beyond just obesity and Type 2 ...",
-      "source": "health.usnews.com",
+      "title": "Health Insurance Facts And Statistics",
+      "link": "https://www.forbes.com/advisor/health-insurance/health-insurance-statistics-and-facts/",
+      "published": "Wed, 01 Jan 2025 21:45:00 GMT",
+      "snippet": "Health insurance is a vital part of financial planning that helps pay for your healthcare. This can include doctor and hospital bills, annual doctor visits, specialist visits, prescription drugs, ...",
+      "source": "forbes.com",
       "category": "health"
     },
     {
@@ -333,11 +333,11 @@
       "category": "health"
     },
     {
-      "title": "Health Insurance Facts And Statistics",
-      "link": "https://www.forbes.com/advisor/health-insurance/health-insurance-statistics-and-facts/",
-      "published": "Wed, 01 Jan 2025 21:45:00 GMT",
-      "snippet": "Health insurance is a vital part of financial planning that helps pay for your healthcare. This can include doctor and hospital bills, annual doctor visits, specialist visits, prescription drugs, ...",
-      "source": "forbes.com",
+      "title": "Top Health and Nutrition Trends for 2026",
+      "link": "https://health.usnews.com/wellness/articles/top-health-and-nutrition-trends-for-2026",
+      "published": "Mon, 05 Jan 2026 01:00:00 GMT",
+      "snippet": "The top health trend for 2026 is the expansion of GLP-1 medications, which experts believe will increasingly be used for managing a wide range of chronic conditions beyond just obesity and Type 2 ...",
+      "source": "health.usnews.com",
       "category": "health"
     },
     {
@@ -349,19 +349,19 @@
       "category": "health"
     },
     {
-      "title": "Health care costs reach a breaking point",
-      "link": "https://newsroom.heart.org/news/health-care-costs-reach-a-breaking-point",
-      "published": "Wed, 29 Apr 2026 17:00:00 GMT",
-      "snippet": "New American Heart Association Presidential Advisory outlines contributors to and consequences of the current health care affordability crisis, proposes five guiding principles for action by lawmakers ...",
-      "source": "newsroom.heart.org",
-      "category": "health"
-    },
-    {
       "title": "Your Guide to Behavioral Health Therapies",
       "link": "https://www.healthline.com/health/mental-health/what-is-behavioral-health",
       "published": "Wed, 12 Jul 2023 00:13:00 GMT",
       "snippet": "Behavioral health practices focus on the ways that your thoughts and emotions influence your behavior. “Behavioral health” is a term for a wide-reaching field that looks at mental health, lifestyle, ...",
       "source": "healthline.com",
+      "category": "health"
+    },
+    {
+      "title": "Health disparities among the many unique challenges for people in rural America",
+      "link": "https://newsroom.heart.org/news/health-disparities-among-the-many-unique-challenges-for-people-in-rural-america",
+      "published": "Mon, 06 Nov 2023 16:01:00 GMT",
+      "snippet": "The American Heart Association is celebrating the promise of healthier rural living in recognition of National Rural Health Day Nov. 16 DALLAS, Nov. 7, 2023 — Where you live should not determine how ...",
+      "source": "newsroom.heart.org",
       "category": "health"
     },
     {
@@ -381,91 +381,91 @@
       "category": "science"
     },
     {
-      "title": "Dual-cycle CO₂ fixation: expanding the metabolic architecture of photosynthesis",
-      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE11TG03UEhpcDNzZXBlSWtGdW5Ud29UcGxnVU1aSE1XVXZBS1duMjRHQmprdmhRQ1lQdFIxS3FNTVFjcUo4WTFFeUpSU3cycWdQTE5hMnk1UjN4RmJna0xr?oc=5",
-      "published": "Thu, 03 Dec 2026 13:20:32 GMT",
-      "snippet": "Dual-cycle CO₂ fixation: expanding the metabolic architecture of photosynthesis &nbsp;&nbsp; Nature",
-      "source": "Nature",
+      "title": "Mars May Have Been Habitable Just 500,000 Years Ago and Scientists Say Life Could Still Survive There Today",
+      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOVDlMTTNBNDJsZ1c0X3lsVVFUaC1kUEl3QnY4NXFsd2wxQkZNZjIxd2E0cmV5ZUFvYWtSU2NFbjFKNHdOeGlLblV0S1lxcmhCcEF5NTdkNGZ0d01nR0dHejNsUXJjOG9aWFZpZDVMazZUWTU3dGlUZW8zZmFpZmk2REk0QjQ?oc=5",
+      "published": "Thu, 03 Dec 2026 19:01:53 GMT",
+      "snippet": "Mars May Have Been Habitable Just 500,000 Years Ago and Scientists Say Life Could Still Survive There Today &nbsp;&nbsp; ZME Science",
+      "source": "ZME Science",
       "category": "science"
     },
     {
-      "title": "APOD: 2026 December 3 - The Dragon's Egg",
-      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPXzNmU2c3TWE1aXhRbVMwSUxoUDM1V08xWGxjaXhuM01zRFBXWkRFX1hGTHpBYmUyMWtlbFA3ZTV3T2FualFmVi1TTnpROXFCaUl3SkJDdHFmUGFIZTVuMjc4RVlzb0JVUEpIUDJaelBuWUplQ1luX1NmR09QajN6ZVNR?oc=5",
-      "published": "Thu, 03 Dec 2026 05:05:00 GMT",
-      "snippet": "APOD: 2026 December 3 - The Dragon's Egg &nbsp;&nbsp; NASA Science (.gov)",
-      "source": "NASA Science (.gov)",
+      "title": "Cop31 taught me climate is not just about science – it is a matter of power and justice",
+      "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNWU1rajBlZWNZRUt4MmJaTFhZZ2Q4dWNTSDBvLThQdkcwY3lISGQtbnFsZ3NrbGFpM1RaMVBpUmNreW9jcXNBSllzRWpJRmJEc1ZKa2g5b3pUU1BSNU0zc3k4ZExBdFFPU2FJTVBvTDRfX2xicFhHblVDRXl6T3hKSVJaZnpqZkpRckw2Zk9YQjhIc0ZxZmszb2YwTVMyOXVTM2s1YmplaW5kcFN5N3dzTVJQNTdFMW5LZjREejZLSmhNZlB4WFpyamZCZ3J5SlhiaUN3?oc=5",
+      "published": "Fri, 04 Dec 2026 07:01:00 GMT",
+      "snippet": "Cop31 taught me climate is not just about science – it is a matter of power and justice &nbsp;&nbsp; The Guardian",
+      "source": "The Guardian",
       "category": "science"
     },
     {
-      "title": "Independent Scientists Find No Lead Contamination After Iowa Army Blast",
-      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5yeGlxS3VHY3hUSkF0X1UtUElGT0MxbGc0WkdTaUpYRTFRaXdZdnRaYVZFRzBtdjZvb05uUFo5dUM5WlhhcGM0WEd0NUlldDNHenF3WHJXS1ZIMDkwVEJHb0V2Ui1JNUp4c1FFN283TExlV1V1THJlX2JDQQ?oc=5",
-      "published": "Wed, 02 Dec 2026 21:52:35 GMT",
-      "snippet": "Independent Scientists Find No Lead Contamination After Iowa Army Blast &nbsp;&nbsp; The New York Times",
+      "title": "Scientists Can Now Print Health Sensors Directly Onto Your Skin and You Can Barely Feel Them",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPdkVxRHVrRW9FbFF1UzRNc2dnZHRyQ2NscUdQMFNZNjBNU0ZObkNITkZfbmtKTG5MRjdzN0N1Z3NYNVRtai1TQWMxc3NuM1RfcWtvcVQzaERJWERkVnYwWlhNTFIzeTltSTZOVXpVazBVeXBISDdROFpJUzNsMU1WU0JRYnFUeXZGN1gwY1lJdUNXQVN2M3c?oc=5",
+      "published": "Fri, 04 Dec 2026 07:17:36 GMT",
+      "snippet": "Scientists Can Now Print Health Sensors Directly Onto Your Skin and You Can Barely Feel Them &nbsp;&nbsp; ZME Science",
+      "source": "ZME Science",
+      "category": "science"
+    },
+    {
+      "title": "What science really says about cortisol, the latest internet health villain",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNbU8zOXR3azd5UEQxVWh5VzhadlhKYlZGT3dRRXJ4VUt6ejFOdVBGSDFjcjVLbk1OTmY2NVRrYnlLWmRZNnNfbHl0MlJjTklRTzNuYzBTQzREMTF0eHo5bzRDeEtIT3Z5bTJtQ29zNjdwZFNHUmlFUGlkLXh3SExhUzBqYVFNSkpGdkpzVlZWaTlkSEJkeXpJODJvb2k4OUk?oc=5",
+      "published": "Thu, 03 Dec 2026 18:00:00 GMT",
+      "snippet": "What science really says about cortisol, the latest internet health villain &nbsp;&nbsp; The Washington Post",
+      "source": "The Washington Post",
+      "category": "science"
+    },
+    {
+      "title": "How Do Octopus and Squid Brains Get So Big?",
+      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOc3ZlTDNhNThySHV4cGNFN2Fob0hLTVFVWHRMT2RDVlJ5eVExRS1Zb2dqWnNjZnJlNDdmS1F5eHVfWEQ3R0ZoalhrSXl1UHdIZnVhaTc0bWRBNHBIX1NPZzlKSmk5aGY3Y1MwRWhNQnF3SjhHRzhuaFVRNjU4MXI3aXpn?oc=5",
+      "published": "Thu, 03 Dec 2026 19:00:09 GMT",
+      "snippet": "How Do Octopus and Squid Brains Get So Big? &nbsp;&nbsp; The New York Times",
       "source": "The New York Times",
       "category": "science"
     },
     {
-      "title": "It’s too early to declare victory against the Trump administration’s war on science",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQNTEtODJ1Z0dhc0V3Y083eGNhN1RPZGJRejZLTTJjUVlkcjVwSkl4TVNXcGx0VnR5NnRhQ2p4MFpna3dTSVozVjgxR3VfdWlpSkZybmE4S1FMbWdSaVZxSE44a2dWUDBtX2FwZ1BVUXU2UzJxLTNqWlF1aTdjY25POEk4YWV1Uk9JRDA3YXczV3h6dw?oc=5",
-      "published": "Thu, 03 Dec 2026 09:30:37 GMT",
-      "snippet": "It’s too early to declare victory against the Trump administration’s war on science &nbsp;&nbsp; STAT",
-      "source": "STAT",
+      "title": "America’s First Homestead Claim",
+      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOQ0pRelUxLThJMVdYeUtWT1RXNk02VTVzVDlUNDF0TU5waERwNDIzZkMzNHRoNlFQbWsyR3lQeHJQLTdQYnlTRlJYVnd2M3VZOEpUUnJfZWF3VElBbmI0Tmg0Qkc3TENHeVdqdFFQZTVzYjRtOGZzem5DVlUtZGFhWEZHTExCajA?oc=5",
+      "published": "Thu, 03 Dec 2026 05:01:00 GMT",
+      "snippet": "America’s First Homestead Claim &nbsp;&nbsp; NASA Science (.gov)",
+      "source": "NASA Science (.gov)",
       "category": "science"
     },
     {
-      "title": "Popular brain-boosting supplement ingredient linked to shorter lifespan in men",
-      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1vdmdtUXdRRHVJdEI3N1NtcGdaM0UxVkhoaTZkajI1czIxb05SbXFTZ0Y5WjVCdlVaUEFlbm05LUlNRHNpWW9UVS1oX1J3UUN1d3hOakVHc0NMTFFvaEpqYjJhMHZUZGplejQ0Rjltaw?oc=5",
-      "published": "Thu, 03 Dec 2026 05:52:09 GMT",
-      "snippet": "Popular brain-boosting supplement ingredient linked to shorter lifespan in men &nbsp;&nbsp; Science Daily",
-      "source": "Science Daily",
+      "title": "Chinese implants used to treat depression achieve 100% efficacy in early trials",
+      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQc210dnJjRlgzaXJMVUVadkdOdjNQcTNnOG5oYnd0SzZrb3ZOTmdmeVVPVFlxbUM5d1lKaDhtTms3NHRBOEVHRnlfSnB5ZnlUc1F1cVdOZXRhZjRQOVJxR3JydmpEcDhMRHl6b1N0Tzk0eEluMkJKZWQyMHRTS0Nxa0d5WDZnWHZua0JsVy16aExOdVE5czNFTmYzbUJCU0pUazkwM3NLQmJkY3NIa1BpYmRRSElvakdNRG1Vc0Rjek1vVHJGTkpkcktyLUhSWUXSAc8BQVVfeXFMUF8zaVlfbi02WnlDeGlPSVlyUVUyRjBWWVEyS0tWMlJ4Z0FZSHhiTUFldU5nNTRLWnVCZnN1S1VmUVN1X0NjQXlLRGhQQjJvSnhWWmxraFhsaFNOdnd5M2dFWlR5NXlXeTRJUGVfMnZkdExZeExnWVBETFJrSFVNZEl1UzgxMThvaGVXRlVmRjhtYUhWSnpEUm5ya2VUNjAyUnhkbGd6RHVzQm9pbDZmOHJYN3JWT0c5UVhJTlhLRi0wT09vd19HV0RPVHpCZDJN?oc=5",
+      "published": "Fri, 04 Dec 2026 07:38:23 GMT",
+      "snippet": "Chinese implants used to treat depression achieve 100% efficacy in early trials &nbsp;&nbsp; South China Morning Post",
+      "source": "South China Morning Post",
       "category": "science"
     },
     {
-      "title": "Is a Bidet Better Than Toilet Paper? Here’s What the Science Says",
-      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQY2Y4QW9UdzBGaFQyYmVTc1Qta2tmZ3VCLTFXZ1M4SFJhWmk4a1l5WU1rbEZmdUs5WFpHR3J2czBSQWpyNjhfWHdvNW9DdVh6N0xWMFVNNmg1b1JsZFZJal9tM0l5aVU2S1hoVHVzbFhSSG0tcHBMVEp3clRPQ3VESnNheE45dXpyRjRzN0ZwcThRc1VlX3ZoTC1R?oc=5",
-      "published": "Tue, 01 Dec 2026 12:00:04 GMT",
-      "snippet": "Is a Bidet Better Than Toilet Paper? Here’s What the Science Says &nbsp;&nbsp; Time Magazine",
-      "source": "Time Magazine",
+      "title": "Science Lab: The Time Variable in Dallas",
+      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1HTDlVR2RHVHRTc3pWMVo1M1k4S3hZQVdiLUE3dnUySUFCajY5VU1TN0dfejhkWTVFcFlLY0hWMmVtNUhNYVJNY2g5X2gxMWpSRVVpclJwR1BfSDVjOUhLd0dWX1JESG5pOVBTVGs0LXBCTWhxZHJhZmlYTGlhclE?oc=5",
+      "published": "Thu, 03 Dec 2026 17:25:51 GMT",
+      "snippet": "Science Lab: The Time Variable in Dallas &nbsp;&nbsp; Dallas Cowboys | Official Site of the Dallas Cowboys",
+      "source": "Dallas Cowboys | Official Site of the Dallas Cowboys",
       "category": "science"
     },
     {
-      "title": "Starting HPV shots earlier could protect more kids from cancer",
-      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5vbzJNRmFjME11a0hVQ1dTYWY3aDFsei1PZjBCV2hfQXJlcVpZeWFTNzZBMkh3V3NUdGhjNWJUSUdxaURFcXF4NUx2cXRUYkJreHlIY1VBRUlvRlQtRU5kZzBQb01xNjNrVHI5V1RxRmgwTFIxLVlDMEN3?oc=5",
-      "published": "Wed, 02 Dec 2026 18:00:00 GMT",
-      "snippet": "Starting HPV shots earlier could protect more kids from cancer &nbsp;&nbsp; Science News",
+      "title": "People may have sailed the seas with wallabies in tow 42,000 years ago",
+      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQck5JNnAxSjUwSkxyRmt5UGFUNHdXMkVIUW5kb2lGRXlXUzl1XzdQb0pySDdFcFZ0NzFQOFNFeFBFRmdzOXU5VFJVQXVjVWJPQ0QwQVJTQW9ZcEpEbEwxSWNGejVxTkYwWXFQc3VuOUJPMGdvLUhmbFlzdGVvRlV0dw?oc=5",
+      "published": "Thu, 03 Dec 2026 19:00:00 GMT",
+      "snippet": "People may have sailed the seas with wallabies in tow 42,000 years ago &nbsp;&nbsp; Science News",
       "source": "Science News",
       "category": "science"
     },
     {
-      "title": "23,000-year-old skeleton of woman found in France reveals genetic ties with Siberians — and Neanderthals",
-      "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNSi1PUWM2cFZtZ2xyX2h3aHFCRUlNX29MUWlaNU9iNFlobmRSaE9GWGVTWEFJY3ZFNHh5X3VVTFdoaFc0YUhJUTBoTmdSREFYbFZSbUFvOEh2dTZVNlJSdHd0R1FhOUJDRTRzS1pnMElld3d1ZDNyWU1JQ05Zb3VaemN4X3B3akE1c1VMTnE2Ui1IdXB4UFJ6aFJ0U25yWUtNdVZfemcweVpVR2pYZVFwZFNuVk5XeVE4Y3ZFWng0cTNpeGpBb0s0MVBJelMxTGRfZHhEYk53dDYyOEVVS3hIbW9obnFRWW0teVA3UFlTaw?oc=5",
-      "published": "Wed, 02 Dec 2026 16:00:00 GMT",
-      "snippet": "23,000-year-old skeleton of woman found in France reveals genetic ties with Siberians — and Neanderthals &nbsp;&nbsp; Live Science",
-      "source": "Live Science",
+      "title": "New Science Research Building advances toward groundbreaking milestone",
+      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNZXRCVUozUXozNG1mVTdQbTJJYTliT3BfX2M3OG5pWnNBMWJGWDlVOXQ2OHVvWm9jMmVlWFNuR2VOMk5IT2ZXY1c0X2NjLTF2VG40V1NXT0kwNGZ6YjdxaDVQN09iZl9uRmJtN0lDTVBLNGtCdkgydDBZNnR3TmFrYzBzRC1xc2gyQk0yX2Y0YlVaYUVPanRjQUV5cGs2VUVaWk45QjR1WnI4WGRjVVNNNVJaR1E?oc=5",
+      "published": "Thu, 03 Dec 2026 16:50:32 GMT",
+      "snippet": "New Science Research Building advances toward groundbreaking milestone &nbsp;&nbsp; Boise State University",
+      "source": "Boise State University",
       "category": "science"
     },
     {
-      "title": "By thinking laterally, scientists create new, inexpensive infrared sensor",
-      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQc0lGSjd0cmJfVWpZbmo2amF6T09HbG9TUlIzS0hwVGwxbVZ3T05GSm92M0s3anQ5a1JCSVVvcFBEY2tqUFc5SmJ2NEFEc2lrNjh0dU5FOXhtUENnbVFGZExUN1Y1a0x1VWZPNzMyM04xWFJpR25GODRqV1drVDQ4TndodEREOWtqaXNF?oc=5",
-      "published": "Tue, 01 Dec 2026 14:20:01 GMT",
-      "snippet": "By thinking laterally, scientists create new, inexpensive infrared sensor &nbsp;&nbsp; Phys.org",
-      "source": "Phys.org",
-      "category": "science"
-    },
-    {
-      "title": "Research Infrastructures in the AU–EU Partnership: Advancing Science Diplomacy",
-      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOTzNfWVJjcllLeW10OGFnSUhJZHNzYUNwOGxlSzF1T1ZXZzUxaEF2LVlTdXNMVkhZTmZOekZCaGZudV9HOWNXTC1OYXJWM19rcjZ3NkpGVTZJMEw1MGNTU2w0ck1DLW03dG1yZkFTR2pGR2xTUl9kMkJwLUh4U3d6WHJvWldObkJpV3cyaDJQTkotdW53SXNZUDJralNoRGJ2N19ub2pQMFVycWZCODEtV3ZCRXhuMERNVGk3dTMxOThRS0o2ZFhYTA?oc=5",
-      "published": "Thu, 03 Dec 2026 13:53:56 GMT",
-      "snippet": "Research Infrastructures in the AU–EU Partnership: Advancing Science Diplomacy &nbsp;&nbsp; EEAS",
-      "source": "EEAS",
-      "category": "science"
-    },
-    {
-      "title": "Where science meets scent",
-      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9KTzF4dWVQMUFteGdQeDh2WUROOXg0UC1CZlZlYzllcUdacFlYNDl5RVRMc0lyV2VEekZoUHRfYUNBNFRHblhXak05WkpOLUQwVy01OXljdHAtemJU?oc=5",
-      "published": "Thu, 03 Dec 2026 13:18:56 GMT",
-      "snippet": "Where science meets scent &nbsp;&nbsp; Susquehanna University",
-      "source": "Susquehanna University",
+      "title": "Florida's revised science standards bring evolution back into focus",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNekJsdi16RjF4NGUxdUprVlhZN0l5OTFZclRxSDRpTGNTc3lxRlA4R2ZkdldtTlJQSGdRZmdGVkkyWFMtWnNUVW4tSDRQOVMxbDVNSlNORl9VSGhHMWx1bTRaOW93N2FzckRrMHlpcklkT2JlV05vLTFTaC1aUGhMLUx2TEV4VmdkVXhYcFhsVVNXakx3N19vR2N0WnZuSjZWM0ZtX2k4ODZhdkc0MTk1MDFn?oc=5",
+      "published": "Thu, 03 Dec 2026 21:24:00 GMT",
+      "snippet": "Florida's revised science standards bring evolution back into focus &nbsp;&nbsp; Central Florida Public Media",
+      "source": "Central Florida Public Media",
       "category": "science"
     }
   ]
