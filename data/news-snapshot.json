@@ -1,46 +1,53 @@
 {
-  "generated_at": "2026-12-04T20:07:52.278Z",
+  "generated_at": "2026-12-05T05:22:30.217Z",
   "sources": [
-    "bing",
     "direct"
   ],
   "categories": {
     "world": 12,
     "technology": 12,
-    "business": 11,
-    "health": 10,
-    "science": 12
+    "business": 12,
+    "health": 12,
+    "science": 9
   },
   "items": [
     {
-      "title": "Five killed in explosion at Russian nuclear centre, officials say",
-      "link": "https://www.bbc.co.uk/news/articles/c8zx9325q13eo?at_medium=RSS&at_campaign=rss",
-      "published": "Fri, 04 Dec 2026 18:19:52 GMT",
-      "snippet": "Emergency officials say there is \"no threat\" after the incident at the nuclear weapons development and research facility.",
+      "title": "Pilot rescued after US fighter jet downed in Strait of Hormuz",
+      "link": "https://www.bbc.co.uk/news/articles/ck868y92xjy6o?at_medium=RSS&at_campaign=rss",
+      "published": "Sat, 05 Dec 2026 03:57:42 GMT",
+      "snippet": "Donald Trump says the pilot \"is in great shape\" and \"nobody knows exactly what happened to the plane\".",
       "source": "bbc.co.uk",
       "category": "world"
     },
     {
-      "title": "Trump defends Jensen Huang day after Nvidia CEO's grilling in Congress",
-      "link": "https://www.bbc.co.uk/news/articles/cm4gn0k3yl1do?at_medium=RSS&at_campaign=rss",
-      "published": "Fri, 04 Dec 2026 18:24:10 GMT",
-      "snippet": "The US president called chips \"the most powerful weapon in the world\" and said Huang must be protected.",
+      "title": "Huang said 'I do not recall' and 'I don't know' more than 250 times in closed-door testimony",
+      "link": "https://www.bbc.co.uk/news/articles/c3zxv7r15wpno?at_medium=RSS&at_campaign=rss",
+      "published": "Sat, 05 Dec 2026 03:44:06 GMT",
+      "snippet": "Newly released transcripts show that the Nvidia boss said \"I don't recall\" 138 times and \"I do not know\" 122 times during nearly 12 hours of testimony.",
+      "source": "bbc.co.uk",
+      "category": "world"
+    },
+    {
+      "title": "The biggest revelations of Jensen Huang's week in Washington",
+      "link": "https://www.bbc.co.uk/news/articles/cw1l0r63np6qo?at_medium=RSS&at_campaign=rss",
+      "published": "Sat, 05 Dec 2026 02:08:26 GMT",
+      "snippet": "The Nvidia boss was questioned for many hours by lawmakers in public and private hearings.",
       "source": "bbc.co.uk",
       "category": "world"
     },
     {
       "title": "Ex-Trump adviser John Bolton jailed for mishandling classified material",
       "link": "https://www.bbc.co.uk/news/articles/cwvg2ryy4np3o?at_medium=RSS&at_campaign=rss",
-      "published": "Fri, 04 Dec 2026 20:03:18 GMT",
+      "published": "Sat, 05 Dec 2026 03:48:08 GMT",
       "snippet": "Trump's former national security adviser is sentenced to six months for sharing diary entries covering high-level briefings and meetings with his family.",
       "source": "bbc.co.uk",
       "category": "world"
     },
     {
-      "title": "Hong Kong influencer Abby Choi's ex-husband and in-laws convicted of her brutal murder",
-      "link": "https://www.bbc.co.uk/news/articles/ckm2my74gn6ro?at_medium=RSS&at_campaign=rss",
-      "published": "Fri, 04 Dec 2026 04:38:48 GMT",
-      "snippet": "The case sent shockwaves through Hong Kong due to Choi's prominence and the violent nature of her death.",
+      "title": "She spent millions on her ex-husband and his family - then they brutally killed her",
+      "link": "https://www.bbc.co.uk/news/articles/cw987pe0mj3go?at_medium=RSS&at_campaign=rss",
+      "published": "Fri, 04 Dec 2026 19:02:19 GMT",
+      "snippet": "The murder of Abby Choi is one of the most notorious murder cases to ever shake Hong Kong.",
       "source": "bbc.co.uk",
       "category": "world"
     },
@@ -53,60 +60,84 @@
       "category": "world"
     },
     {
-      "title": "Nvidia shares tumble and US markets slide on ongoing AI concerns",
-      "link": "https://www.bbc.co.uk/news/articles/cqgm340l8x41o?at_medium=RSS&at_campaign=rss",
-      "published": "Fri, 04 Dec 2026 18:33:59 GMT",
-      "snippet": "Several key issues in the tech and AI were weighing on investors, driving down key AI shares and broader US markets.",
-      "source": "bbc.co.uk",
-      "category": "world"
-    },
-    {
-      "title": "Pakistani female squash star: ‘Turn your deafness into a strength’",
-      "link": "https://www.aljazeera.com/video/newsfeed/2026/12/4/pakistani-female-squash-star-turn-your-deafness-into-a?traffic_source=rss",
-      "published": "Fri, 04 Dec 2026 19:34:49 +0000",
-      "snippet": "Pakistan’s top-ranked female squash player Sana Bahadar says a hearing and speech impairment haven’t kept her back.",
+      "title": "Trump mocks California county, renames forest after John Wayne",
+      "link": "https://www.aljazeera.com/video/newsfeed/2026/12/5/trump-mocks-california-county-renames-forest-after-john-wayne?traffic_source=rss",
+      "published": "Sat, 05 Dec 2026 05:03:35 +0000",
+      "snippet": "US President Donald Trump signed executive orders to rename California landmarks after John Wayne.",
       "source": "aljazeera.com",
       "category": "world"
     },
     {
-      "title": "Why is Jared Kushner suing over a book about his Middle East dealings?",
-      "link": "https://www.aljazeera.com/news/2026/12/4/why-is-jared-kushner-suing-over-a-book-about-his-middle-east-dealings?traffic_source=rss",
-      "published": "Fri, 04 Dec 2026 19:28:06 +0000",
-      "snippet": "Trump’s son-in-law is suing an author and his publisher over claims that Gulf leaders gave him access to at least $2bn.",
+      "title": "Fire breaks out in Chinese traffic tunnel, kills 26",
+      "link": "https://www.aljazeera.com/news/2026/12/5/fire-breaks-out-in-chinese-traffic-tunnel-kills-26?traffic_source=rss",
+      "published": "Sat, 05 Dec 2026 04:42:38 +0000",
+      "snippet": "Truck caught fire at about midnight in Fujian province and spread to other vehicles in tunnel, according to state media.",
       "source": "aljazeera.com",
       "category": "world"
     },
     {
-      "title": "US judge says Kennedy Center can close in bump for Trump",
-      "link": "https://www.aljazeera.com/news/2026/12/4/us-judge-says-kennedy-center-can-close-in-bump-for-trump?traffic_source=rss",
-      "published": "Fri, 04 Dec 2026 18:53:21 +0000",
-      "snippet": "Renovation of performing arts venue one of several efforts Trump has made to transform US capital in his likeness.",
+      "title": "Man in hospital after being shot by ICE officer in Texas",
+      "link": "https://www.aljazeera.com/news/2026/12/5/man-in-hospital-after-being-shot-by-ice-officer-in-texas?traffic_source=rss",
+      "published": "Sat, 05 Dec 2026 04:33:57 +0000",
+      "snippet": "Incident in San Antonio is latest in string of shootings across US as agents carry out Trump's mass deportation drive.",
       "source": "aljazeera.com",
       "category": "world"
     },
     {
-      "title": "What is Sarov, and why is it central to Russia’s nuclear weapons programme?",
-      "link": "https://www.aljazeera.com/news/2026/12/4/what-is-sarov-and-why-is-it-central-to-russias-nuclear-weapons-programme?traffic_source=rss",
-      "published": "Fri, 04 Dec 2026 18:47:22 +0000",
-      "snippet": "Sarov, a closed Russian city, remains shrouded in secrecy following a deadly blast at its nuclear research facility.",
+      "title": "Trump says US F-16 pilot rescued after crash near Strait of Hormuz",
+      "link": "https://www.aljazeera.com/video/newsfeed/2026/12/5/trump-says-us-f-16-pilot-rescued-after-crash-near-strait-of-hormuz?traffic_source=rss",
+      "published": "Sat, 05 Dec 2026 04:16:28 +0000",
+      "snippet": "US President Trump confirmed an F-16 pilot was safely rescued after the fighter jet crashed off the coast of Oman.",
       "source": "aljazeera.com",
       "category": "world"
     },
     {
-      "title": "Democrats secure 260 seats in US House – the most in more than 30 years",
-      "link": "https://www.aljazeera.com/news/2026/12/4/democrats-secure-260-seats-in-us-house-the-most-in-more-than-30-years?traffic_source=rss",
-      "published": "Fri, 04 Dec 2026 18:46:21 +0000",
-      "snippet": "The win in a rural district in Minnesota will help set up a contentious final two years of Trump’s presidency.",
+      "title": "Nvidia CEO accused of ‘willful blindness’ after transcript released",
+      "link": "https://www.aljazeera.com/news/2026/12/5/nvidia-ceo-accused-of-willful-blindness-after-transcript-released?traffic_source=rss",
+      "published": "Sat, 05 Dec 2026 03:48:59 +0000",
+      "snippet": "Transcript shows Jensen Huang said 'I don't recall' and 'I don’t know' at least 200 times during closed-door testimony.",
       "source": "aljazeera.com",
       "category": "world"
     },
     {
-      "title": "Trump’s ex-national security adviser Bolton sentenced to six months in prison",
-      "link": "https://www.aljazeera.com/news/2026/12/4/trump-ex-national-security-adviser-bolton-sentenced-to-six-months-in-prison?traffic_source=rss",
-      "published": "Fri, 04 Dec 2026 18:31:20 +0000",
-      "snippet": "Top Trump critic, who served in president's first term, pleaded guilty to mishandling classified info in June.",
+      "title": "Armed fighters take foreign hostages at Pakistan’s Barrick copper-gold mine",
+      "link": "https://www.aljazeera.com/news/2026/12/5/armed-fighters-take-foreign-hostages-at-pakistans-barrick-copper-gold-mine?traffic_source=rss",
+      "published": "Sat, 05 Dec 2026 03:10:28 +0000",
+      "snippet": "Operation to release ‌hostages by Pakistani security forces is ongoing, Balochistan province's chief minister says.",
       "source": "aljazeera.com",
       "category": "world"
+    },
+    {
+      "title": "Chamberlain is giving itself a permanent license to your data and may use it to train AI",
+      "link": "https://www.theverge.com/tech/1050757/chamberlain-garage-door-smart-home-camera-tos-terms-service-train-ai-license",
+      "published": "2026-12-04T18:32:35-05:00",
+      "snippet": "Chamberlain Group, the company behind the vast majority of garage door openers in the United States through its LiftMaster, MyQ, and Chamberlain brands, seems to be giving itself the right to reach into your home and do anything it likes with what it sees. On January 6th, 2027, i",
+      "source": "theverge.com",
+      "category": "technology"
+    },
+    {
+      "title": "TSMC breaks ground on fifth Arizona chipmaking plant",
+      "link": "https://www.theverge.com/gadgets/1050784/tsmc-us-chipmaking-groundbreaking-3nm",
+      "published": "2026-12-04T17:57:28-05:00",
+      "snippet": "Taiwan Semiconductor Manufacturing Company (TSMC) broke ground on its fifth chipmaking facility in Arizona on Friday, CNBC and the Associated Press report. President Donald Trump joined major tech leaders, including former Apple CEO Tim Cook, AMD CEO Lisa Su, Broadcom CEO Hock Ta",
+      "source": "theverge.com",
+      "category": "technology"
+    },
+    {
+      "title": "Drugs aren’t good for everyone",
+      "link": "https://www.theverge.com/tldr/1050779/dare-for-adults",
+      "published": "2026-12-04T17:57:14-05:00",
+      "snippet": "You know, I had been hoping that someone else would write this, but it's been long enough and the field of journalism has contracted enough that it has occurred to me that I may be one of the few fuck-up party girls left. So, fine, I will say it: Some people should not do drugs. ",
+      "source": "theverge.com",
+      "category": "technology"
+    },
+    {
+      "title": "Ex-NASA contractor admits he tried to sell a stolen rover wheel on Facebook",
+      "link": "https://www.theverge.com/science/1050754/nasa-viper-moon-rover-stolen-wheel-facebook",
+      "published": "2026-12-04T16:42:36-05:00",
+      "snippet": "Former NASA contractor Christopher Garcia pleaded guilty to theft of government property on Wednesday after stealing a rover wheel worth over $40,000, according to the US Attorney's Office for the Southern District of Texas. The wheel Garcia stole was from NASA's Volatiles Invest",
+      "source": "theverge.com",
+      "category": "technology"
     },
     {
       "title": "The Verge’s 2026 holiday gift guide",
@@ -125,35 +156,19 @@
       "category": "technology"
     },
     {
-      "title": "Apple’s latest entry-level AirPods are on sale for just $99 today",
-      "link": "https://www.theverge.com/gadgets/1050460/apple-airpods-5-earbuds-cyber-week-2026-deal-sale",
-      "published": "2026-12-04T12:53:03-05:00",
-      "snippet": "Black Friday has come and gone, and with it, the excellent deal we saw on the AirPods Pro 3. However, if you missed your chance to pick up a set of wireless earbuds during the lengthy shopping holiday, the standard AirPods 5 are now on sale at Amazon, Best Buy, and Target for $99",
-      "source": "theverge.com",
+      "title": "YouTube is cutting off AI music from subscription revenue",
+      "link": "https://www.engadget.com/2336963/youtube-is-cutting-off-ai-music-from-subscription-revenue/",
+      "published": "Fri, 04 Dec 2026 23:38:51 +0000",
+      "snippet": "YouTube isn't banning AI music, but it is taking a step down that path.",
+      "source": "engadget.com",
       "category": "technology"
     },
     {
-      "title": "Sonos adds iPhone home screen widgets to its iOS app",
-      "link": "https://www.theverge.com/tech/1050352/sonos-ios-mobile-app-iphone-home-screen-widgets",
-      "published": "2026-12-04T11:00:12-05:00",
-      "snippet": "After adding support for iOS' Live Activities in August, an update to the Sonos iPhone app earlier this week introduced three home screen widgets providing quick access to playback controls and favorites without having to completely open the app. The Recently Played widget starts",
-      "source": "theverge.com",
-      "category": "technology"
-    },
-    {
-      "title": "The director of The Incredibles made a slick sci-fi caper for Netflix",
-      "link": "https://www.theverge.com/entertainment/1050313/ray-gunn-review-netflix",
-      "published": "2026-12-04T11:00:00-05:00",
-      "snippet": "Few directors have had the impact on animation that Brad Bird has. His first three projects as director were The Iron Giant, The Incredibles, and Ratatouille, all of which left a lasting mark on the field, with a level of appreciation that only seems to have grown over time. This",
-      "source": "theverge.com",
-      "category": "technology"
-    },
-    {
-      "title": "Jensen Huang’s testimony does not compute",
-      "link": "https://www.theverge.com/podcast/1050329/jensen-huangs-testimony-does-not-compute",
-      "published": "2026-12-04T10:03:43-05:00",
-      "snippet": "Nvidia CEO Jensen Huang spent most of this week in Washington, DC, answering questions from members of Congress. Much of it was in a marathon private session that did not seem to appease lawmakers; the rest of it was a public hearing on Thursday that might have made things even w",
-      "source": "theverge.com",
+      "title": "Paramount sued for allegedly failing to protect employees from a data breach",
+      "link": "https://www.engadget.com/2336894/paramount-sued-for-allegedly-failing-to-protect-employees-from-a-data-breach/",
+      "published": "Fri, 04 Dec 2026 22:16:37 +0000",
+      "snippet": "A new class-action lawsuit claims a group called Inception stole 5.9 terabytes of the company's employee data.",
+      "source": "engadget.com",
       "category": "technology"
     },
     {
@@ -165,7 +180,7 @@
       "category": "technology"
     },
     {
-      "title": "US teens, and only teens, can now opt out of the Instagram algorithm",
+      "title": "US teens, and only teens, can have a 'Following' feed as a default on Instagram",
       "link": "https://www.engadget.com/2336210/us-teens-and-only-teens-can-now-opt-out-of-the-instagram-algorithm/",
       "published": "Fri, 04 Dec 2026 17:04:48 +0000",
       "snippet": "Meta made the change as part of its multibillion-dollar settlement with state attorneys general.",
@@ -189,26 +204,18 @@
       "category": "technology"
     },
     {
-      "title": "Samsung Odyssey G8 6K review: When more pixels don't make for a better gaming monitor",
-      "link": "https://www.engadget.com/2335006/samsung-odyssey-g8-6k-review/",
-      "published": "Fri, 04 Dec 2026 13:30:00 +0000",
-      "snippet": "This version of the Odyssey G8 is the first 6K gaming monitor, but far from the best one today.",
-      "source": "engadget.com",
-      "category": "technology"
+      "title": "Nvidia shares tumble and US markets slide on ongoing AI concerns",
+      "link": "https://www.bbc.co.uk/news/articles/cqgm340l8x41o?at_medium=RSS&at_campaign=rss",
+      "published": "Fri, 04 Dec 2026 21:14:42 GMT",
+      "snippet": "Several key issues in the tech and AI were weighing on investors, driving down key AI shares and broader US markets.",
+      "source": "bbc.co.uk",
+      "category": "business"
     },
     {
-      "title": "Meta opens up WhatsApp group chats to third-party EU message apps",
-      "link": "https://www.engadget.com/2335812/meta-opens-up-whatsapp-group-chats-to-third-party-eu-message-apps/",
-      "published": "Fri, 04 Dec 2026 11:32:04 +0000",
-      "snippet": "Meta is allowing people to join WhatsApp multi-party chats from external apps for the first time.",
-      "source": "engadget.com",
-      "category": "technology"
-    },
-    {
-      "title": "OECD upgrades UK growth outlook but  says inflation risks remain",
-      "link": "https://www.bbc.co.uk/news/articles/ckj05n9p4v3mo?at_medium=RSS&at_campaign=rss",
-      "published": "Fri, 04 Dec 2026 12:17:21 GMT",
-      "snippet": "The research organisation says higher energy costs and weather volatility could undermine growth next year.",
+      "title": "Trump defends Jensen Huang day after Nvidia CEO's grilling in Congress",
+      "link": "https://www.bbc.co.uk/news/articles/cm4gn0k3yl1do?at_medium=RSS&at_campaign=rss",
+      "published": "Sat, 05 Dec 2026 02:34:15 GMT",
+      "snippet": "The US president called chips \"the most powerful weapon in the world\" and said Huang must be protected.",
       "source": "bbc.co.uk",
       "category": "business"
     },
@@ -229,10 +236,10 @@
       "category": "business"
     },
     {
-      "title": "State pension and child maintenance sites back online after cyber-attack",
-      "link": "https://www.bbc.co.uk/news/articles/c64gnrgdxex7o?at_medium=RSS&at_campaign=rss",
-      "published": "Fri, 04 Dec 2026 19:29:18 GMT",
-      "snippet": "Millions were affected by services being pulled offline, with officials slowly restoring systems.",
+      "title": "OECD upgrades UK growth outlook but  says inflation risks remain",
+      "link": "https://www.bbc.co.uk/news/articles/ckj05n9p4v3mo?at_medium=RSS&at_campaign=rss",
+      "published": "Fri, 04 Dec 2026 12:17:21 GMT",
+      "snippet": "The research organisation says higher energy costs and weather volatility could undermine growth next year.",
       "source": "bbc.co.uk",
       "category": "business"
     },
@@ -293,83 +300,99 @@
       "category": "business"
     },
     {
-      "title": "I’m a Hormone Expert. I Practice These 6 Habits Daily to Protect My Brain Health in Perimenopause",
-      "link": "https://www.today.com/health/womens-health/daily-habits-brain-health-perimenopause-doctor-rcna612394",
-      "published": "Thu, 03 Dec 2026 06:10:00 GMT",
-      "snippet": "What I do now should set me up to be healthier, more functional and independent when I’m in my 80s,” she says.",
-      "source": "today.com",
+      "title": "Popular joint pain supplement glucosamine linked to faster Alzheimer’s progression",
+      "link": "https://www.sciencedaily.com/releases/2026/12/261203012316.htm",
+      "published": "Fri, 04 Dec 2026 13:28:02 EST",
+      "snippet": "Researchers have uncovered a troubling link between glucosamine, a popular joint health supplement, and a 25% higher likelihood of progressing from mild cognitive impairment to dementia. The findings point to a hidden metabolic dysfunction that may contribute to Alzheimer’s progr",
+      "source": "sciencedaily.com",
       "category": "health"
     },
     {
-      "title": "Health Insurance Facts And Statistics",
-      "link": "https://www.forbes.com/advisor/health-insurance/health-insurance-statistics-and-facts/",
-      "published": "Wed, 01 Jan 2025 21:45:00 GMT",
-      "snippet": "Health insurance is a vital part of financial planning that helps pay for your healthcare. This can include doctor and hospital bills, annual doctor visits, specialist visits, prescription drugs, ...",
-      "source": "forbes.com",
+      "title": "This popular fermented food could help flush nanoplastics from your body",
+      "link": "https://www.sciencedaily.com/releases/2026/12/261202040834.htm",
+      "published": "Thu, 03 Dec 2026 05:34:09 EST",
+      "snippet": "A beneficial bacterium isolated from kimchi may offer an unexpected way to help the body eliminate nanoplastics. The bacterium demonstrated a remarkable ability to capture tiny plastic particles, even under conditions resembling the human intestine. Mice given the probiotic excre",
+      "source": "sciencedaily.com",
       "category": "health"
     },
     {
-      "title": "Catastrophic Health Insurance: What Is It And How Does It Work?",
-      "link": "https://www.forbes.com/advisor/health-insurance/catastrophic-health-insurance/",
-      "published": "Tue, 01 Dec 2026 02:51:00 GMT",
-      "snippet": "Les Masterson is a deputy editor and insurance analyst at Forbes Advisor. He has been a journalist, reporter, editor and content creator for more than 25 years. He has covered insurance for a decade, ...",
-      "source": "forbes.com",
+      "title": "Scientists discover a hidden bone-building switch that could fight osteoporosis",
+      "link": "https://www.sciencedaily.com/releases/2026/12/261202040430.htm",
+      "published": "Fri, 04 Dec 2026 02:36:17 EST",
+      "snippet": "Scientists have discovered a molecular switch that helps build stronger bones while preventing their breakdown, offering a promising new approach to treating osteoporosis. An experimental compound that activates this switch strengthened bones in mice and has previously been shown",
+      "source": "sciencedaily.com",
       "category": "health"
     },
     {
-      "title": "What is Population Health Management?",
-      "link": "https://www.snhu.edu/about-us/newsroom/health/what-is-population-health-management",
-      "published": "Thu, 08 Jan 2026 16:00:00 GMT",
-      "snippet": "While many healthcare professionals focus on treating individual patients, others, such as population health managers, take a broader view by identifying health concerns and allocating resources to ...",
-      "source": "snhu.edu",
+      "title": "Popular artificial sweetener contains a chemical that can break apart human DNA",
+      "link": "https://www.sciencedaily.com/releases/2026/12/261202040211.htm",
+      "published": "Wed, 02 Dec 2026 04:02:11 EST",
+      "snippet": "A chemical found in the popular artificial sweetener sucralose and produced during its digestion can damage DNA in human cells, laboratory experiments reveal. Researchers also uncovered concerning effects on gut health and gene activity, raising fresh questions about the sweetene",
+      "source": "sciencedaily.com",
       "category": "health"
     },
     {
-      "title": "Top Health and Nutrition Trends for 2026",
-      "link": "https://health.usnews.com/wellness/articles/top-health-and-nutrition-trends-for-2026",
-      "published": "Mon, 05 Jan 2026 01:00:00 GMT",
-      "snippet": "The top health trend for 2026 is the expansion of GLP-1 medications, which experts believe will increasingly be used for managing a wide range of chronic conditions beyond just obesity and Type 2 ...",
-      "source": "health.usnews.com",
+      "title": "New drug burns fat even on a diet packed with fat and sugar",
+      "link": "https://www.sciencedaily.com/releases/2026/11/261130230713.htm",
+      "published": "Tue, 01 Dec 2026 07:56:20 EST",
+      "snippet": "Researchers have developed an experimental drug that keeps mice slim and healthy despite a lifelong diet rich in sugar and fat. The drug works by limiting magnesium transport into mitochondria, effectively releasing a hidden brake on metabolism and allowing cells to process fats ",
+      "source": "sciencedaily.com",
       "category": "health"
     },
     {
-      "title": "What Is a Mental Health Crisis?",
-      "link": "https://psychcentral.com/health/what-is-a-mental-health-crisis",
-      "published": "Wed, 02 Mar 2022 06:32:00 GMT",
-      "snippet": "The signs of a mental health crisis differ from person to person. Still, there are ways you can be ready in an emergency. Share on Pinterest CACTUS Creative Studio/Stocksy United A mental health ...",
-      "source": "psychcentral.com",
+      "title": "A common vitamin could help fight fatty liver disease at its roots",
+      "link": "https://www.sciencedaily.com/releases/2026/11/261130220647.htm",
+      "published": "Wed, 02 Dec 2026 05:58:12 EST",
+      "snippet": "Researchers have identified a hidden genetic driver of fatty liver disease and discovered that a familiar vitamin may help counteract it. A small RNA molecule called miR-93 disrupts healthy liver metabolism, triggering fat accumulation, inflammation, and scarring. After screening",
+      "source": "sciencedaily.com",
       "category": "health"
     },
     {
-      "title": "Your Guide to Behavioral Health Therapies",
-      "link": "https://www.healthline.com/health/mental-health/what-is-behavioral-health",
-      "published": "Wed, 12 Jul 2023 00:13:00 GMT",
-      "snippet": "Behavioral health practices focus on the ways that your thoughts and emotions influence your behavior. “Behavioral health” is a term for a wide-reaching field that looks at mental health, lifestyle, ...",
-      "source": "healthline.com",
+      "title": "Popular brain-boosting supplement ingredient linked to shorter lifespan in men",
+      "link": "https://www.sciencedaily.com/releases/2026/11/261130220504.htm",
+      "published": "Thu, 03 Dec 2026 00:41:43 EST",
+      "snippet": "Higher levels of tyrosine, an amino acid found in protein-rich foods and popular brain-boosting supplements, may shorten men's lifespan by nearly one year. The surprising absence of a similar effect in women points to an overlooked biological difference in how men and women age.",
+      "source": "sciencedaily.com",
       "category": "health"
     },
     {
-      "title": "Health care costs reach a breaking point",
-      "link": "https://newsroom.heart.org/news/health-care-costs-reach-a-breaking-point",
-      "published": "Wed, 29 Apr 2026 17:00:00 GMT",
-      "snippet": "New American Heart Association Presidential Advisory outlines contributors to and consequences of the current health care affordability crisis, proposes five guiding principles for action by lawmakers ...",
-      "source": "newsroom.heart.org",
+      "title": "Scientists uncover a hidden link between breathing, brainwaves, and memory",
+      "link": "https://www.sciencedaily.com/releases/2026/11/261130075029.htm",
+      "published": "Fri, 04 Dec 2026 11:48:15 EST",
+      "snippet": "Scientists have discovered that the brain closely tracks the unique shape of every breath, with subtle changes in breathing reflected in brainwaves associated with memory, emotion, and thinking. The findings reveal a previously underappreciated connection between breathing and th",
+      "source": "sciencedaily.com",
       "category": "health"
     },
     {
-      "title": "Health disparities among the many unique challenges for people in rural America",
-      "link": "https://newsroom.heart.org/news/health-disparities-among-the-many-unique-challenges-for-people-in-rural-america",
-      "published": "Mon, 06 Nov 2023 16:01:00 GMT",
-      "snippet": "The American Heart Association is celebrating the promise of healthier rural living in recognition of National Rural Health Day Nov. 16 DALLAS, Nov. 7, 2023 — Where you live should not determine how ...",
-      "source": "newsroom.heart.org",
+      "title": "Scientists discover how Viagra may help stop cancer from spreading",
+      "link": "https://www.sciencedaily.com/releases/2026/11/261130004245.htm",
+      "published": "Tue, 01 Dec 2026 05:21:03 EST",
+      "snippet": "Viagra may help prevent cancer from spreading by cutting off cancer cells’ access to cholesterol, a resource essential for forming new tumors in distant organs. Researchers also discovered that combining Viagra with statins may enhance this effect, with medical records revealing ",
+      "source": "sciencedaily.com",
       "category": "health"
     },
     {
-      "title": "How Public Health Took Part in Its Own Downfall",
-      "link": "https://www.theatlantic.com/health/archive/2021/10/how-public-health-took-part-its-own-downfall/620457/",
-      "published": "Sat, 23 Oct 2021 05:00:00 GMT",
-      "snippet": "There was a time, at the start of the 20th century, when the field of public health was stronger and more ambitious. A mixed group of physicians, scientists, industrialists, and social activists all ...",
-      "source": "theatlantic.com",
+      "title": "600 years of collective happiness research points to one surprisingly simple secret",
+      "link": "https://www.sciencedaily.com/releases/2026/11/261130004241.htm",
+      "published": "Mon, 30 Nov 2026 07:25:06 EST",
+      "snippet": "Drawing on 600 years of collective research, leading happiness scientists have identified strong personal relationships as one of the most powerful ingredients of a happy life. Their findings suggest that happiness can be cultivated through meaningful activities, gratitude, gener",
+      "source": "sciencedaily.com",
+      "category": "health"
+    },
+    {
+      "title": "A nutrient found in red meat and fitness supplements may fuel inflammation",
+      "link": "https://www.sciencedaily.com/releases/2026/11/261130004239.htm",
+      "published": "Thu, 03 Dec 2026 05:50:49 EST",
+      "snippet": "Yale researchers have discovered that L-carnitine, a nutrient abundant in red meat and popular fitness supplements, can unexpectedly amplify inflammation. In mice experiencing sepsis-like inflammation, the molecule activated an immune alarm system that worsened outcomes and incre",
+      "source": "sciencedaily.com",
+      "category": "health"
+    },
+    {
+      "title": "Vitamin B12 may be far more important for healthy aging than we thought",
+      "link": "https://www.sciencedaily.com/releases/2026/11/261130004236.htm",
+      "published": "Mon, 30 Nov 2026 06:56:34 EST",
+      "snippet": "Scientists at Cornell University have uncovered previously unknown roles of vitamin B12 that could have significant implications for metabolism, muscle health, and aging. Their research reveals that B12 deficiency disrupts energy production in muscle cells, while supplementation ",
+      "source": "sciencedaily.com",
       "category": "health"
     },
     {
@@ -381,10 +404,10 @@
       "category": "science"
     },
     {
-      "title": "Scientists discover a hidden bone-building switch that could fight osteoporosis",
-      "link": "https://www.sciencedaily.com/releases/2026/12/261202040430.htm",
-      "published": "Fri, 04 Dec 2026 02:36:17 EST",
-      "snippet": "Scientists have discovered a molecular switch that helps build stronger bones while preventing their breakdown, offering a promising new approach to treating osteoporosis. An experimental compound that activates this switch strengthened bones in mice and has previously been shown",
+      "title": "Scientists discover fish from the 1800s still swimming in an American river",
+      "link": "https://www.sciencedaily.com/releases/2026/12/261201200715.htm",
+      "published": "Fri, 04 Dec 2026 12:53:21 EST",
+      "snippet": "Scientists have discovered that blue suckers swimming in Montana’s Missouri River can live for more than 130 years, making them some of North America’s longest-lived vertebrates. Remarkably, some of these fish have been alive since the dawn of the automobile, but their extraordin",
       "source": "sciencedaily.com",
       "category": "science"
     },
@@ -397,74 +420,50 @@
       "category": "science"
     },
     {
-      "title": "New drug burns fat even on a diet packed with fat and sugar",
-      "link": "https://www.sciencedaily.com/releases/2026/11/261130230713.htm",
-      "published": "Tue, 01 Dec 2026 07:56:20 EST",
-      "snippet": "Researchers have developed an experimental drug that keeps mice slim and healthy despite a lifelong diet rich in sugar and fat. The drug works by limiting magnesium transport into mitochondria, effectively releasing a hidden brake on metabolism and allowing cells to process fats ",
-      "source": "sciencedaily.com",
-      "category": "science"
-    },
-    {
-      "title": "Two gorillas form an ingenious “living ladder” to outsmart an electric fence",
-      "link": "https://www.sciencedaily.com/releases/2026/11/261130075010.htm",
-      "published": "Thu, 03 Dec 2026 23:21:49 EST",
-      "snippet": "Two female gorillas have surprised researchers by repeatedly forming a “living ladder” to reach food that neither could access alone. One willingly positions herself as a platform while the other climbs onto her back to reach overhead branches. Remarkably, the gorillas rarely dis",
-      "source": "sciencedaily.com",
-      "category": "science"
-    },
-    {
-      "title": "Astronomers discover a triple-star system that should not exist just 28 light-years away",
-      "link": "https://www.sciencedaily.com/releases/2026/11/261130075004.htm",
-      "published": "Thu, 03 Dec 2026 04:34:08 EST",
-      "snippet": "Astronomers hunting for exoplanets have discovered a bizarre triple-star system just 28 light-years from Earth that seemingly should not exist. The system contains two dead stars and a red dwarf that somehow survived the dramatic transformation of its closest stellar companion. I",
-      "source": "sciencedaily.com",
-      "category": "science"
-    },
-    {
-      "title": "Archive treasure hunt finds black holes aren't depleting their galaxies' cores of star-forming gas",
-      "link": "https://phys.org/news/2026-12-archive-treasure-black-holes-depleting.html",
-      "published": "Fri, 04 Dec 2026 15:00:01 EST",
-      "snippet": "Astronomers have a long-standing suspect for why some galaxies stop making new stars: the supermassive black hole at their center. When a black hole is actively feeding on surrounding material, it can blast out radiation and winds powerful enough to push gas out of the galaxy ent",
+      "title": "Online sexual activities' positive effects are often overlooked, survey suggests",
+      "link": "https://phys.org/news/2026-12-online-sexual-positive-effects-overlooked.html",
+      "published": "Fri, 04 Dec 2026 23:40:01 EST",
+      "snippet": "While societal attitudes—and much of the research—about online sexual activities focus on harmful effects and negative stereotypes about those who participate in them, researchers at the University of Illinois Urbana-Champaign found in a new study that these activities can provid",
       "source": "phys.org",
       "category": "science"
     },
     {
-      "title": "Hidden ocean influence on atmospheric waves linked to deadly winter cold snaps",
-      "link": "https://phys.org/news/2026-12-hidden-ocean-atmospheric-linked-deadly.html",
-      "published": "Fri, 04 Dec 2026 14:40:05 EST",
-      "snippet": "Scientists have uncovered the mechanism that contributed to a much-studied atmospheric phenomenon linked to a deadly bout of winter cold outbreaks.",
+      "title": "Cyborg insects selected for earthquake rescue field trials",
+      "link": "https://phys.org/news/2026-12-cyborg-insects-earthquake-field-trials.html",
+      "published": "Fri, 04 Dec 2026 22:20:02 EST",
+      "snippet": "Remote-controlled \"cyborg\" insects developed at The University of Queensland will be put through simulated search and rescue scenarios as part of a new research agreement with Fire and Rescue NSW (FRNSW).",
       "source": "phys.org",
       "category": "science"
     },
     {
-      "title": "Ground-based lidar identifies ice crystal types in clouds",
-      "link": "https://phys.org/news/2026-12-ground-based-lidar-ice-crystal.html",
-      "published": "Fri, 04 Dec 2026 14:40:02 EST",
-      "snippet": "A newly developed ground-based lidar method can identify different types of ice crystals in clouds and distinguish their mixtures. The method was developed by a team led by professor Liu Dong at the Hefei Institutes of Physical Science of the Chinese Academy of Sciences.",
+      "title": "Bird flu infects five dairy workers in Oregon and Washington",
+      "link": "https://phys.org/news/2026-12-bird-flu-infects-dairy-workers.html",
+      "published": "Fri, 04 Dec 2026 21:00:01 EST",
+      "snippet": "In a report, the European Centre for Disease Prevention and Control (ECDC) summarized five recent human cases of H5N1 avian flu in Washington state and Oregon, a cluster that emerged with a spike of infections in dairy cattle in the region.",
       "source": "phys.org",
       "category": "science"
     },
     {
-      "title": "PFAS may remain in N.C. drinking water for decades",
-      "link": "https://phys.org/news/2026-12-pfas-nc-decades.html",
-      "published": "Fri, 04 Dec 2026 14:30:01 EST",
-      "snippet": "A new study finds that per- and polyfluoroalkyl substances (PFAS) in groundwater near the Chemours Fayetteville Works fluorochemical manufacturing facility may remain there for nearly 30 years or more, beyond the limit of a consent order requiring Chemours to provide treatment.",
+      "title": "4 shark myths Hollywood keeps swimming back to",
+      "link": "https://phys.org/news/2026-12-shark-myths-hollywood.html",
+      "published": "Fri, 04 Dec 2026 20:00:01 EST",
+      "snippet": "Sharks have been swimming in our oceans for more than 400 million years. They survived mass extinctions and ice ages, but in recent decades sharks have had to deal with Hollywood.",
       "source": "phys.org",
       "category": "science"
     },
     {
-      "title": "A carbon-for-nitrogen trade helps ocean algae get by where sunlight and nutrients are scarce",
-      "link": "https://phys.org/news/2026-12-carbon-nitrogen-ocean-algae-sunlight.html",
-      "published": "Fri, 04 Dec 2026 14:20:01 EST",
-      "snippet": "A study in Science Advances provides new insights into how nitrogen-fixing microorganisms function within their host cells. The research focuses on UCYN-A, a widespread bacterium that lives symbiotically within a single-celled marine alga.",
+      "title": "Colosseum laser scans suggest lost inscription may have honored an emperor the Senate tried to erase",
+      "link": "https://phys.org/news/2026-12-colosseum-laser-scans-lost-inscription.html",
+      "published": "Fri, 04 Dec 2026 19:20:01 EST",
+      "snippet": "A collaboration between an ancient historian and 3D imaging specialists at the University of Warwick has produced new insight into Roman history. In the 1990s, a widely accepted reconstruction of missing letters on Rome's Colosseum suggested that the text credited the emperor Ves",
       "source": "phys.org",
       "category": "science"
     },
     {
-      "title": "Midpoint amplifier could overcome a key barrier to long-distance quantum communication",
-      "link": "https://phys.org/news/2026-12-midpoint-amplifier-key-barrier-distance.html",
-      "published": "Fri, 04 Dec 2026 14:00:11 EST",
-      "snippet": "Griffith University researchers have demonstrated a new way to boost quantum communication signals that could help overcome one of the biggest barriers to future quantum networks: signal loss over long distances.",
+      "title": "Portable test strip can detect phosphate pollution in water",
+      "link": "https://phys.org/news/2026-12-portable-phosphate-pollution.html",
+      "published": "Fri, 04 Dec 2026 19:00:01 EST",
+      "snippet": "Researchers at Clarkson University have developed a portable test strip that can rapidly detect phosphate in water without the need for expensive laboratory equipment, offering a practical tool for monitoring water quality and identifying nutrient pollution before it causes signi",
       "source": "phys.org",
       "category": "science"
     }
