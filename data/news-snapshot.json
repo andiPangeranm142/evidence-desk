@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T14:55:27.547Z",
+  "generated_at": "2026-12-06T23:47:00.742Z",
   "sources": [
     "bing",
     "direct"
@@ -21,6 +21,22 @@
       "category": "world"
     },
     {
+      "title": "Democratic Senate leader Chuck Schumer will not seek re-election in 2028",
+      "link": "https://www.bbc.co.uk/news/articles/c804w3w6el56o?at_medium=RSS&at_campaign=rss",
+      "published": "Sun, 06 Dec 2026 18:02:44 GMT",
+      "snippet": "The incoming Senate majority leader, who first won office in 1974, says that \"this is where I pass the baton\".",
+      "source": "bbc.co.uk",
+      "category": "world"
+    },
+    {
+      "title": "New Yorkers march to honour immigrant chef killed in subway attack",
+      "link": "https://www.bbc.co.uk/news/articles/cr782l5pwg94o?at_medium=RSS&at_campaign=rss",
+      "published": "Sun, 06 Dec 2026 16:45:33 GMT",
+      "snippet": "Liang Jie Cai, a 42-year-old chef and Chinese immigrant, was riding the train home from work in November when three teenagers attacked him.",
+      "source": "bbc.co.uk",
+      "category": "world"
+    },
+    {
       "title": "Hamas military chief killed in overnight Gaza strike",
       "link": "https://www.bbc.co.uk/news/articles/cmkgk17zkgqeo?at_medium=RSS&at_campaign=rss",
       "published": "Sun, 06 Dec 2026 12:17:02 GMT",
@@ -29,84 +45,92 @@
       "category": "world"
     },
     {
-      "title": "US military executes Fort Hood attacker by firing squad",
-      "link": "https://www.bbc.co.uk/news/articles/cv8e0507432jo?at_medium=RSS&at_campaign=rss",
-      "published": "Sat, 05 Dec 2026 21:48:29 GMT",
-      "snippet": "The execution, the first carried out by the US military since 1961, had been the subject of a years-long legal battle.",
+      "title": "Iran says women can ride motorcycles - but only if they wear a hijab",
+      "link": "https://www.bbc.co.uk/news/articles/cm9d74128nzpo?at_medium=RSS&at_campaign=rss",
+      "published": "Sun, 06 Dec 2026 16:45:42 GMT",
+      "snippet": "Tehran has launched a programme allowing women to receive a motorcycle licence - with conditions from police.",
       "source": "bbc.co.uk",
       "category": "world"
     },
     {
-      "title": "Surfer dies in shark attack in eastern Australia",
-      "link": "https://www.bbc.co.uk/news/articles/cqg7le3xp31eo?at_medium=RSS&at_campaign=rss",
-      "published": "Sun, 06 Dec 2026 13:24:41 GMT",
-      "snippet": "Police identified the surfer as 22-year-old Phillip Davies, local media report.",
+      "title": "French presidential hopeful Le Pen joins Italy's Meloni for right-wing festival",
+      "link": "https://www.bbc.co.uk/news/articles/c83vge4n64qyo?at_medium=RSS&at_campaign=rss",
+      "published": "Sun, 06 Dec 2026 17:18:09 GMT",
+      "snippet": "Le Pen, a one-time ally of Meloni, met privately with the Italian prime minister before the event.",
       "source": "bbc.co.uk",
       "category": "world"
     },
     {
-      "title": "Luigi Mangione's lawyers ask for 25-year maximum prison sentence",
-      "link": "https://www.bbc.co.uk/news/articles/crgj3zn13qy1o?at_medium=RSS&at_campaign=rss",
-      "published": "Sat, 05 Dec 2026 20:46:13 GMT",
-      "snippet": "Luigi Mangione, 28, pleaded guilty in August to federal charges for the 2024 murder of UnitedHealthcare CEO Brian Thompson.",
-      "source": "bbc.co.uk",
-      "category": "world"
-    },
-    {
-      "title": "'Cutting contact with my family was devastating, but I found peace'",
-      "link": "https://www.bbc.co.uk/news/articles/cqkgmknzj3n8o?at_medium=RSS&at_campaign=rss",
-      "published": "Sun, 06 Dec 2026 08:58:29 GMT",
-      "snippet": "Some young people in Africa are moving away from the traditional view of family life and becoming more individualistic.",
-      "source": "bbc.co.uk",
-      "category": "world"
-    },
-    {
-      "title": "Which teams have qualified for the FIFA Women’s World Cup 2027?",
-      "link": "https://www.aljazeera.com/sports/2026/12/6/which-teams-have-qualified-for-the-fifa-womens-world-cup-2027?traffic_source=rss",
-      "published": "Sun, 06 Dec 2026 14:22:41 +0000",
-      "snippet": "Full list of the 29 qualified teams, shock eliminations and final phase of playoffs for the 2027 World Cup in Brazil.",
+      "title": "US says F-16 likely downed by ‘incorrect targeting’ near Iran",
+      "link": "https://www.aljazeera.com/news/2026/12/6/us-says-f-16-likely-downed-by-incorrect-targeting-near-iran?traffic_source=rss",
+      "published": "Sun, 06 Dec 2026 23:36:49 +0000",
+      "snippet": "A preliminary US assessment supports Iran's claim that another US aircraft targeted the fighter jet.",
       "source": "aljazeera.com",
       "category": "world"
     },
     {
-      "title": "UK protesters demand more AI oversight",
-      "link": "https://www.aljazeera.com/video/newsfeed/2026/12/6/uk-protesters-demand-more-ai-oversight?traffic_source=rss",
-      "published": "Sun, 06 Dec 2026 14:12:52 +0000",
-      "snippet": "Protesters in London have voiced concerns over how AI may be erasing jobs and eroding quality of life.",
+      "title": "Trump calls for ‘giant’ rate cut ahead of Federal Reserve meeting",
+      "link": "https://www.aljazeera.com/economy/2026/12/6/trump-calls-for-giant-rate-cut-ahead-of-federal-reserve-meeting?traffic_source=rss",
+      "published": "Sun, 06 Dec 2026 23:28:36 +0000",
+      "snippet": "The US president argues lower borrowing costs would benefit businesses and consumers, despite inflation concerns.",
       "source": "aljazeera.com",
       "category": "world"
     },
     {
-      "title": "Former envoy to Yemen says US should be more involved",
-      "link": "https://www.aljazeera.com/video/newsfeed/2026/12/6/former-envoy-to-yemen-says-us-should-be-more-involved?traffic_source=rss",
-      "published": "Sun, 06 Dec 2026 14:03:59 +0000",
-      "snippet": "Former US envoy to Yemen says the US should ‘play a more vigorous role’ in resolving the crisis.",
+      "title": "Qatar PM says Middle East security must come from within the region",
+      "link": "https://www.aljazeera.com/news/2026/12/6/qatar-pm-says-middle-east-security-must-come-from-within-the-region?traffic_source=rss",
+      "published": "Sun, 06 Dec 2026 22:19:56 +0000",
+      "snippet": "Sheikh Mohammed says restoring Palestinians' rights is key to regional stability and normalisation with Israel.",
       "source": "aljazeera.com",
       "category": "world"
     },
     {
-      "title": "Le Pen to meet Meloni: Can Europe’s far right unite?",
-      "link": "https://www.aljazeera.com/news/2026/12/6/le-pen-to-meet-meloni-can-europes-far-right-unite?traffic_source=rss",
-      "published": "Sun, 06 Dec 2026 13:56:54 +0000",
-      "snippet": "The French politician’s visit to Rome comes ahead of crucial elections in France and Italy next year.",
+      "title": "Qatar’s PM says ending violence against Palestinians is a priority",
+      "link": "https://www.aljazeera.com/video/newsfeed/2026/12/6/qatars-pm-says-ending-violence-against-palestinians-is-a-priority?traffic_source=rss",
+      "published": "Sun, 06 Dec 2026 22:07:48 +0000",
+      "snippet": "Qatar’s Prime Minister said that Qatar ‘is going to support’ whoever Palestinians choose to govern them.",
       "source": "aljazeera.com",
       "category": "world"
     },
     {
-      "title": "What brought down the US F-16 over Hormuz: Iran or friendly fire?",
-      "link": "https://www.aljazeera.com/news/2026/12/6/what-brought-down-the-us-f-16-over-hormuz-iran-or-friendly-fire?traffic_source=rss",
-      "published": "Sun, 06 Dec 2026 13:40:49 +0000",
-      "snippet": "Iran first claimed it shot the jet down, then blamed US friendly fire. Washington says it is investigating the cause.",
+      "title": "The Gambia’s incumbent Barrow re-elected for third presidential term",
+      "link": "https://www.aljazeera.com/news/2026/12/6/the-gambias-incumbent-barrow-re-elected-for-third-presidential-term?traffic_source=rss",
+      "published": "Sun, 06 Dec 2026 21:19:03 +0000",
+      "snippet": "Results show Barrow wins 39 percent of the vote, defeating main opposition candidate Ousainou Darboe.",
       "source": "aljazeera.com",
       "category": "world"
     },
     {
-      "title": "Tottenham Hotspur vs Arsenal – Premier League",
-      "link": "https://www.aljazeera.com/sports/liveblog/2026/12/6/tottenham-hotspur-vs-arsenal-premier-league?traffic_source=rss",
-      "published": "Sun, 06 Dec 2026 13:30:00 +0000",
-      "snippet": "Follow updates from the north London derby, including the build-up, analysis and live text commentary of the game.",
+      "title": "Five children killed as landslide buries family home in Ecuador",
+      "link": "https://www.aljazeera.com/news/2026/12/6/five-children-killed-as-landslide-buries-family-home-in-ecuador?traffic_source=rss",
+      "published": "Sun, 06 Dec 2026 21:17:08 +0000",
+      "snippet": "Heavy rains linked to El Nino also caused flooding on Ecuador’s coast, where at least three people died.",
       "source": "aljazeera.com",
       "category": "world"
+    },
+    {
+      "title": "Apple could build an App Store for AI agents",
+      "link": "https://www.theverge.com/ai-artificial-intelligence/1051081/apple-ai-agent-app-store",
+      "published": "2026-12-06T14:11:59-05:00",
+      "snippet": "We know Apple is racing to turn Siri into a fully agentic AI chatbot and is working to integrate it with third-party services. There had been speculation that those third-party extensions could get their own section of the App Store. But the latest from Bloomberg's Mark Gurman su",
+      "source": "theverge.com",
+      "category": "technology"
+    },
+    {
+      "title": "The uncredited father of the CD has died",
+      "link": "https://www.theverge.com/tech/1051076/the-uncredited-father-of-the-cd-has-died",
+      "published": "2026-12-06T13:25:27-05:00",
+      "snippet": "James T. Russell conceived the idea of replacing the phonograph needle with a beam of light and storing music digitally as far back as 1964. He even developed an error correction process that could go back over digitally encoded music and remove cracks and pops. Unlike CDs, his v",
+      "source": "theverge.com",
+      "category": "technology"
+    },
+    {
+      "title": "YouTube is demonetizing AI music",
+      "link": "https://www.theverge.com/ai-artificial-intelligence/1051064/youtube-demonetizing-ai-music",
+      "published": "2026-12-06T11:21:15-05:00",
+      "snippet": "YouTube is demonetizing AI-generated music across its platforms. The move comes after other streaming platforms including Tidal and Deezer have taken steps to remove most fully AI-generated music from their royalty pools. It's also launching a new likeness detection tool for flag",
+      "source": "theverge.com",
+      "category": "technology"
     },
     {
       "title": "Framework’s Laptop 12 is still flawed but it’s more fun with Linux",
@@ -133,74 +157,50 @@
       "category": "technology"
     },
     {
-      "title": "Yo, one of the most pointless apps ever, is back",
-      "link": "https://www.theverge.com/tech/1050940/yo-social-app-back",
-      "published": "2026-12-05T15:55:57-05:00",
-      "snippet": "A decade after it originally shut down, Yo is back. In 2014, one of the silliest apps ever created, Yo, debuted. It allowed you to send a \"yo\" to a friend - literally just the word \"yo\" - and then they could send one back. That was it. It eventually added some actual features, bu",
-      "source": "theverge.com",
-      "category": "technology"
-    },
-    {
-      "title": "Fortnite launches its ‘next era’ with a new way to play",
-      "link": "https://www.theverge.com/games/1050746/fortnite-infinite-battle-royale-first-person",
-      "published": "2026-12-05T15:33:04-05:00",
-      "snippet": "Epic Games is rebooting Fortnite once again, and the game's \"next era,\" called Fortnite Infinite, comes with a major change. If you win a battle royale match, you can appear in another live match with the loadout you had from your previous one. When you show up in the new match, ",
-      "source": "theverge.com",
-      "category": "technology"
-    },
-    {
-      "title": "OpenAI and Anthropic found ‘weaknesses’ in internet cryptography",
-      "link": "https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography",
-      "published": "2026-12-05T14:49:32-05:00",
-      "snippet": "OpenAI and Anthropic released a joint statement saying they had separately identified weaknesses in the cryptography that underlies internet security. These flaws are baked into the mathematics of our current cryptographic systems. The companies say they immediately disclosed the",
-      "source": "theverge.com",
-      "category": "technology"
-    },
-    {
-      "title": "Is your old Kindle still getting updates? Here's how to check",
-      "link": "https://www.engadget.com/2333625/check-old-kindle-for-updates/",
-      "published": "Sun, 06 Dec 2026 14:45:00 +0000",
-      "snippet": "Amazon sets a security update end date for every Kindle model. Find your generation, compare it with Amazon's dates and learn how to update over Wi-Fi or USB.",
+      "title": "iOS vs. Android: How their security approaches differ",
+      "link": "https://www.engadget.com/2335031/ios-vs-android-security-differences/",
+      "published": "Sun, 06 Dec 2026 23:30:00 +0000",
+      "snippet": "Android and iOS take their own approaches to security, which affects what you can expect from your phone (and for how long).",
       "source": "engadget.com",
       "category": "technology"
     },
     {
-      "title": "How to properly clean a keyboard",
-      "link": "https://www.engadget.com/2333604/how-to-clean-keyboard/",
-      "published": "Sun, 06 Dec 2026 14:30:00 +0000",
-      "snippet": "Regular cleaning helps any keyboard last longer. Find the right tools and steps for laptop, membrane and mechanical models, from quick wipes to keycap soaks.",
+      "title": "Samsung's One UI 9 update may have slowed your phone down, but there's a fix",
+      "link": "https://www.engadget.com/2334559/samsung-one-ui-9-slowed-phone-down-fix/",
+      "published": "Sun, 06 Dec 2026 23:00:00 +0000",
+      "snippet": "Did Samsung's One UI 9 update leave your Galaxy phone lagging? Find out why post-update slowdowns happen and how to restore smooth performance.",
       "source": "engadget.com",
       "category": "technology"
     },
     {
-      "title": "5 tips to keep your solar panels working efficiently this winter",
-      "link": "https://www.engadget.com/2333551/tips-to-keep-solar-panels-working-this-winter/",
-      "published": "Sun, 06 Dec 2026 14:15:00 +0000",
-      "snippet": "Less daylight and more inclement weather makes solar harder in the winter.",
+      "title": "4 ways to make your old iPad feel faster",
+      "link": "https://www.engadget.com/2334804/ways-make-old-ipad-feel-faster/",
+      "published": "Sun, 06 Dec 2026 22:30:00 +0000",
+      "snippet": "Your older iPad might be a bit slower, but it doesn't have to be painfully slow when you put a few tips into practice.",
       "source": "engadget.com",
       "category": "technology"
     },
     {
-      "title": "Four reasons why you might want to rethink building your own server",
-      "link": "https://www.engadget.com/2333508/disadvantages-of-building-own-home-server/",
-      "published": "Sun, 06 Dec 2026 14:00:00 +0000",
-      "snippet": "Rising hardware costs are making this decision trickier than it used to be.",
+      "title": "5 cool apps you should try out on your iPhone Duo",
+      "link": "https://www.engadget.com/2334619/iphone-duo-cool-apps-to-try/",
+      "published": "Sun, 06 Dec 2026 22:15:00 +0000",
+      "snippet": "Apple's first foldable is only as good as its software. These five iPhone Duo apps go beyond bigger layouts to make the most of the hinge and inner screen.",
       "source": "engadget.com",
       "category": "technology"
     },
     {
-      "title": "How to stop Outlook from syncing your personal data to Microsoft Cloud",
-      "link": "https://www.engadget.com/2333475/stop-outlook-from-syncing-to-microsoft-cloud/",
-      "published": "Sun, 06 Dec 2026 13:45:00 +0000",
-      "snippet": "Keeping your information off of Microsoft Cloud servers when you use Outlook is doable, for the most part. Here's how.",
+      "title": "This Pixel Camera feature will make sure you look your best in every photo",
+      "link": "https://www.engadget.com/2334468/google-pixel-best-take-camera-feature/",
+      "published": "Sun, 06 Dec 2026 22:00:00 +0000",
+      "snippet": "Getting you or your friends to look your best in a photo can require a ton of retakes, but Google's Pixel phones have a clever AI-powered solution.",
       "source": "engadget.com",
       "category": "technology"
     },
     {
-      "title": "How to cast any device to your Google TV",
-      "link": "https://www.engadget.com/2333320/how-to-cast-devices-google-tv/",
-      "published": "Sun, 06 Dec 2026 13:30:00 +0000",
-      "snippet": "Use this guide to cast from Android, iPhone, iPad or Chrome to a Google TV. It covers Wi-Fi requirements, app casting, screen mirroring and Cast settings.",
+      "title": "4 ways to test your PC's power supply and find out if it's failing",
+      "link": "https://www.engadget.com/2334454/how-to-test-your-pc-power-supply/",
+      "published": "Sun, 06 Dec 2026 21:45:00 +0000",
+      "snippet": "You can't always rely on symptoms to figure out whether you have a faulty PSU or some other component has failed, so these PSU tests can be very useful.",
       "source": "engadget.com",
       "category": "technology"
     },
@@ -209,6 +209,14 @@
       "link": "https://www.bbc.co.uk/news/articles/cwm2j1j8j2g1o?at_medium=RSS&at_campaign=rss",
       "published": "Sun, 06 Dec 2026 14:43:37 GMT",
       "snippet": "Jonathan Reynolds says blocking progress in the sector would see the UK lose access to new models.",
+      "source": "bbc.co.uk",
+      "category": "business"
+    },
+    {
+      "title": "The powerful figures and detail behind Man City deception - over 958 pages",
+      "link": "https://www.bbc.co.uk/sport/football/articles/c60rkx81qxg7o?at_medium=RSS&at_campaign=rss",
+      "published": "Sun, 06 Dec 2026 18:46:09 GMT",
+      "snippet": "BBC Sport looks at the key points from the 958-page judgement of an independent commission into Man City's financial breaches.",
       "source": "bbc.co.uk",
       "category": "business"
     },
@@ -241,14 +249,6 @@
       "link": "https://www.bbc.co.uk/news/articles/c94gnlype6g8o?at_medium=RSS&at_campaign=rss",
       "published": "Fri, 04 Dec 2026 13:26:00 GMT",
       "snippet": "Round the clock trading will kick off this Sunday for five US stock exchanges, including the tech-heavy Nasdaq.",
-      "source": "bbc.co.uk",
-      "category": "business"
-    },
-    {
-      "title": "Warren Buffett made billions - here's what you can learn from his approach to money",
-      "link": "https://www.bbc.co.uk/news/articles/ck879lwz3xl9o?at_medium=RSS&at_campaign=rss",
-      "published": "Sat, 05 Dec 2026 01:32:28 GMT",
-      "snippet": "Experts say there are things ordinary people can learn from Buffett's approach to money - even if you're not a professional investor.",
       "source": "bbc.co.uk",
       "category": "business"
     },
@@ -301,35 +301,11 @@
       "category": "business"
     },
     {
-      "title": "Health Insurance Facts And Statistics",
-      "link": "https://www.forbes.com/advisor/health-insurance/health-insurance-statistics-and-facts/",
-      "published": "Wed, 01 Jan 2025 21:45:00 GMT",
-      "snippet": "Health insurance is a vital part of financial planning that helps pay for your healthcare. This can include doctor and hospital bills, annual doctor visits, specialist visits, prescription drugs, ...",
-      "source": "forbes.com",
-      "category": "health"
-    },
-    {
       "title": "Top Health and Nutrition Trends for 2026",
       "link": "https://health.usnews.com/wellness/articles/top-health-and-nutrition-trends-for-2026",
       "published": "Mon, 05 Jan 2026 01:00:00 GMT",
       "snippet": "The top health trend for 2026 is the expansion of GLP-1 medications, which experts believe will increasingly be used for managing a wide range of chronic conditions beyond just obesity and Type 2 ...",
       "source": "health.usnews.com",
-      "category": "health"
-    },
-    {
-      "title": "Catastrophic Health Insurance: What Is It And How Does It Work?",
-      "link": "https://www.forbes.com/advisor/health-insurance/catastrophic-health-insurance/",
-      "published": "Tue, 01 Dec 2026 02:51:00 GMT",
-      "snippet": "Les Masterson is a deputy editor and insurance analyst at Forbes Advisor. He has been a journalist, reporter, editor and content creator for more than 25 years. He has covered insurance for a decade, ...",
-      "source": "forbes.com",
-      "category": "health"
-    },
-    {
-      "title": "What is Population Health Management?",
-      "link": "https://www.snhu.edu/about-us/newsroom/health/what-is-population-health-management",
-      "published": "Thu, 08 Jan 2026 16:00:00 GMT",
-      "snippet": "While many healthcare professionals focus on treating individual patients, others, such as population health managers, take a broader view by identifying health concerns and allocating resources to ...",
-      "source": "snhu.edu",
       "category": "health"
     },
     {
@@ -341,11 +317,35 @@
       "category": "health"
     },
     {
+      "title": "Health Insurance Facts And Statistics",
+      "link": "https://www.forbes.com/advisor/health-insurance/health-insurance-statistics-and-facts/",
+      "published": "Wed, 01 Jan 2025 21:45:00 GMT",
+      "snippet": "Health insurance is a vital part of financial planning that helps pay for your healthcare. This can include doctor and hospital bills, annual doctor visits, specialist visits, prescription drugs, ...",
+      "source": "forbes.com",
+      "category": "health"
+    },
+    {
       "title": "Your Guide to Behavioral Health Therapies",
       "link": "https://www.healthline.com/health/mental-health/what-is-behavioral-health",
       "published": "Wed, 12 Jul 2023 00:13:00 GMT",
       "snippet": "Behavioral health practices focus on the ways that your thoughts and emotions influence your behavior. “Behavioral health” is a term for a wide-reaching field that looks at mental health, lifestyle, ...",
       "source": "healthline.com",
+      "category": "health"
+    },
+    {
+      "title": "Catastrophic Health Insurance: What Is It And How Does It Work?",
+      "link": "https://www.forbes.com/advisor/health-insurance/catastrophic-health-insurance/",
+      "published": "Tue, 01 Dec 2026 02:51:00 GMT",
+      "snippet": "Les Masterson is a deputy editor and insurance analyst at Forbes Advisor. He has been a journalist, reporter, editor and content creator for more than 25 years. He has covered insurance for a decade, ...",
+      "source": "forbes.com",
+      "category": "health"
+    },
+    {
+      "title": "Health Insurance at Age 26: Leaving Your Parent's Plan",
+      "link": "https://www.valuepenguin.com/health-insurance-age-26",
+      "published": "Wed, 07 Oct 2026 11:41:00 GMT",
+      "snippet": "Fortunately, it's easy to find plans on HealthCare.gov or your state's health marketplace with affordable rates and quality coverage if you don't have insurance through your job. The government offers ...",
+      "source": "valuepenguin.com",
       "category": "health"
     },
     {
@@ -365,11 +365,11 @@
       "category": "health"
     },
     {
-      "title": "Over 70 percent of Americans are more health-conscious post-pandemic",
-      "link": "https://nypost.com/2022/10/26/over-70-of-americans-are-more-health-conscious/",
-      "published": "Wed, 26 Oct 2022 07:00:00 GMT",
-      "snippet": "Two in three Americans credit the past two years with teaching them how important their health really is. That’s according to a poll of 2,000 U.S. adults aged 30 and above, where just as many said ...",
-      "source": "nypost.com",
+      "title": "Health care costs reach a breaking point",
+      "link": "https://newsroom.heart.org/news/health-care-costs-reach-a-breaking-point",
+      "published": "Wed, 29 Apr 2026 17:00:00 GMT",
+      "snippet": "New American Heart Association Presidential Advisory outlines contributors to and consequences of the current health care affordability crisis, proposes five guiding principles for action by lawmakers ...",
+      "source": "newsroom.heart.org",
       "category": "health"
     },
     {
@@ -429,50 +429,50 @@
       "category": "science"
     },
     {
-      "title": "Rare Texas bison jump shows Southern Plains hunters drove herds off the same cliff for 3,000 years",
-      "link": "https://phys.org/news/2026-11-rare-texas-bison-southern-plains.html",
-      "published": "Sun, 06 Dec 2026 09:20:03 EST",
-      "snippet": "For thousands of years, groups of Native Americans would drive frenzied herds of bison over cliff edges to their deaths. The gory massacre below would become a bounty of meat, fat and other spoils. Called bison jumping, the phenomenon is well known in the Northern Plains but almo",
+      "title": "Elephant seal tracking suggests birds are more likely to carry bird flu between seal colonies",
+      "link": "https://phys.org/news/2026-12-elephant-tracking-birds-bird-flu.html",
+      "published": "Sun, 06 Dec 2026 17:20:01 EST",
+      "snippet": "A new study published in Movement Ecology has drawn on one of the Southern Ocean's longest-running time series to investigate whether southern elephant seals could carry highly pathogenic H5N1 bird flu between breeding colonies. The findings suggest that seals could pass the viru",
       "source": "phys.org",
       "category": "science"
     },
     {
-      "title": "Tiny chest plates identify a whip spider family's first known fossils",
-      "link": "https://phys.org/news/2026-12-tiny-chest-plates-spider-family.html",
-      "published": "Sun, 06 Dec 2026 07:00:01 EST",
-      "snippet": "The grasping arms of two whip spiders preserved in Brazilian limestone bristle with spines. Living members of their family have spines that form a pincer near the tip of each arm, an arrangement not seen in either fossil. The clue that paleontologists used to link the fossils to ",
+      "title": "Gaia observes the movements of galaxies—millions of light-years away",
+      "link": "https://phys.org/news/2026-12-gaia-movements-galaxies-millions-years.html",
+      "published": "Sun, 06 Dec 2026 16:20:01 EST",
+      "snippet": "Two billion stars. Hidden black holes and thousands of new exoplanets. Now the European Space Agency (ESA) is releasing the most detailed map of the Milky Way to date. The measurements even make it possible to study the movements of stars in galaxies millions of light-years away.",
       "source": "phys.org",
       "category": "science"
     },
     {
-      "title": "Simulations reveal what governs particle motion as a liquid approaches the glass transition",
-      "link": "https://phys.org/news/2026-12-simulations-reveal-particle-motion-liquid.html",
-      "published": "Sat, 05 Dec 2026 20:30:01 EST",
-      "snippet": "Computer simulations by Dr. Shubham Kumar and professor Shinji Saito at the Institute for Molecular Science show that the local structure that controls when particles escape their \"cage\" of neighbors changes as a model supercooled liquid is tuned by density from \"strong\" to \"frag",
+      "title": "AI can be new beginning for science, say Nobel medicine laureates",
+      "link": "https://phys.org/news/2026-12-ai-science-nobel-medicine-laureates.html",
+      "published": "Sun, 06 Dec 2026 15:29:48 EST",
+      "snippet": "Artificial intelligence can represent a new beginning for science and unlock discoveries, provided researchers use it as a tool rather than relying on it entirely, two winners of the 2026 Nobel Prize in medicine said Sunday.",
       "source": "phys.org",
       "category": "science"
     },
     {
-      "title": "Ancient brain region reveals an evolutionary home for diverse neural stem cells",
-      "link": "https://phys.org/news/2026-12-ancient-brain-region-reveals-evolutionary.html",
-      "published": "Sat, 05 Dec 2026 17:00:06 EST",
-      "snippet": "The mammalian brain did not evolve uniformly. While the neocortex expanded in some lineages, older regions such as the hippocampal formation remained comparatively conserved. Basal radial glia (bRG), neural progenitor cells that support neocortical growth, are abundant in primate",
+      "title": "How nickel water‑splitting electrodes work: Active layers seen in real time",
+      "link": "https://phys.org/news/2026-12-nickel-watersplitting-electrodes-layers-real.html",
+      "published": "Sun, 06 Dec 2026 15:00:02 EST",
+      "snippet": "Researchers from the Interface Science Department at the Fritz Haber Institute of the Max Planck Society watched nickel electrodes in action during water splitting and identified which surface layers form during the activation and are present when oxygen is generated.",
       "source": "phys.org",
       "category": "science"
     },
     {
-      "title": "Why do animals investigate their dead? Horse study suggests a surprising answer",
-      "link": "https://phys.org/news/2026-12-animals-dead-horse.html",
-      "published": "Sat, 05 Dec 2026 17:00:01 EST",
-      "snippet": "For centuries, accounts of animals' responses to death have captured the public imagination, from elephants investigating the bones of their own kind to primates carrying deceased infants.",
+      "title": "How mega-earthquakes alter the seafloor in the Pacific Northwest",
+      "link": "https://phys.org/news/2026-12-mega-earthquakes-seafloor-pacific-northwest.html",
+      "published": "Sun, 06 Dec 2026 13:00:02 EST",
+      "snippet": "Extending from Northern California through Oregon and Washington to British Columbia, the Cascadia Subduction Zone has a history of producing large earthquakes. A team of USGS and MBARI researchers combined ship-based, high-resolution seismic imaging with detailed seafloor maps f",
       "source": "phys.org",
       "category": "science"
     },
     {
-      "title": "How blood stem cells multiply while preserving their ability to transform into other cell types",
-      "link": "https://phys.org/news/2026-12-blood-stem-cells-ability-cell.html",
-      "published": "Sat, 05 Dec 2026 16:00:01 EST",
-      "snippet": "Researchers at Kumamoto University have uncovered a mechanism that enables blood-forming stem cells to multiply while retaining their ability to produce all types of blood cells. By targeting a key metabolic enzyme, the team successfully expanded functional mouse blood stem cells",
+      "title": "Researchers gain rare access near Area 51 to search for Earth's earliest animals",
+      "link": "https://phys.org/news/2026-12-gain-rare-access-area-earth.html",
+      "published": "Sun, 06 Dec 2026 12:30:01 EST",
+      "snippet": "University of Missouri scientists and collaborators have secured rare access to one of the nation's most restricted landscapes, where they will search for fossil evidence of some of Earth's earliest animals. For nearly 80 years, military operations and weapons testing have limite",
       "source": "phys.org",
       "category": "science"
     }
