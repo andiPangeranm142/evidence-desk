@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T04:58:45.719Z",
+  "generated_at": "2026-12-06T14:55:27.547Z",
   "sources": [
     "bing",
     "direct"
@@ -13,6 +13,22 @@
   },
   "items": [
     {
+      "title": "Crowds gather on Bondi Beach to mark anniversary of mass shooting",
+      "link": "https://www.bbc.co.uk/news/articles/cmy0e526n42jo?at_medium=RSS&at_campaign=rss",
+      "published": "Sun, 06 Dec 2026 10:51:18 GMT",
+      "snippet": "Thousands gathered in Sydney to commemorate a year since a deadly mass shooting at a Hanukkah celebration.",
+      "source": "bbc.co.uk",
+      "category": "world"
+    },
+    {
+      "title": "Hamas military chief killed in overnight Gaza strike",
+      "link": "https://www.bbc.co.uk/news/articles/cmkgk17zkgqeo?at_medium=RSS&at_campaign=rss",
+      "published": "Sun, 06 Dec 2026 12:17:02 GMT",
+      "snippet": "The IDF says Nafez Sabih, the head of Hamas's military wing, was killed \"to remove the threat he posed\".",
+      "source": "bbc.co.uk",
+      "category": "world"
+    },
+    {
       "title": "US military executes Fort Hood attacker by firing squad",
       "link": "https://www.bbc.co.uk/news/articles/cv8e0507432jo?at_medium=RSS&at_campaign=rss",
       "published": "Sat, 05 Dec 2026 21:48:29 GMT",
@@ -21,18 +37,10 @@
       "category": "world"
     },
     {
-      "title": "Three foreigners among eight killed in militant attack on Pakistan mine",
-      "link": "https://www.bbc.co.uk/news/articles/cm782xw1dw56o?at_medium=RSS&at_campaign=rss",
-      "published": "Sun, 06 Dec 2026 03:21:21 GMT",
-      "snippet": "Dozens more were held hostage in the attack on the Reko Diq mining project in Balochistan.",
-      "source": "bbc.co.uk",
-      "category": "world"
-    },
-    {
-      "title": "From 'Signalgate' to White House press secretary: Who is Trump's new spokesman Mike Waltz?",
-      "link": "https://www.bbc.co.uk/news/articles/cwvg2vqem094o?at_medium=RSS&at_campaign=rss",
-      "published": "Sat, 05 Dec 2026 10:04:08 GMT",
-      "snippet": "Waltz is set to take over in January, after the role was left vacant following Katie Zacharia's five-day tenure in October.",
+      "title": "Surfer dies in shark attack in eastern Australia",
+      "link": "https://www.bbc.co.uk/news/articles/cqg7le3xp31eo?at_medium=RSS&at_campaign=rss",
+      "published": "Sun, 06 Dec 2026 13:24:41 GMT",
+      "snippet": "Police identified the surfer as 22-year-old Phillip Davies, local media report.",
       "source": "bbc.co.uk",
       "category": "world"
     },
@@ -45,68 +53,76 @@
       "category": "world"
     },
     {
-      "title": "Pilot rescued after US fighter jet downed in Strait of Hormuz",
-      "link": "https://www.bbc.co.uk/news/articles/ck868y92xjy6o?at_medium=RSS&at_campaign=rss",
-      "published": "Sat, 05 Dec 2026 19:04:15 GMT",
-      "snippet": "Donald Trump says the pilot \"is in great shape\" and \"nobody knows exactly what happened to the plane\".",
+      "title": "'Cutting contact with my family was devastating, but I found peace'",
+      "link": "https://www.bbc.co.uk/news/articles/cqkgmknzj3n8o?at_medium=RSS&at_campaign=rss",
+      "published": "Sun, 06 Dec 2026 08:58:29 GMT",
+      "snippet": "Some young people in Africa are moving away from the traditional view of family life and becoming more individualistic.",
       "source": "bbc.co.uk",
       "category": "world"
     },
     {
-      "title": "Hezbollah says it is launching political campaign to defend its existence",
-      "link": "https://www.bbc.co.uk/news/articles/cklyezl0e366o?at_medium=RSS&at_campaign=rss",
-      "published": "Sat, 05 Dec 2026 18:55:01 GMT",
-      "snippet": "It comes after days of protests by Hezbollah supporters, marking a significant escalation of political tensions in Lebanon.",
-      "source": "bbc.co.uk",
-      "category": "world"
-    },
-    {
-      "title": "Albanian prosecutors probe former defence minister for corruption",
-      "link": "https://www.aljazeera.com/news/2026/12/6/albanian-prosecutors-probe-former-defence-minister-for-corruption?traffic_source=rss",
-      "published": "Sun, 06 Dec 2026 04:11:53 +0000",
-      "snippet": "Prosecutors suspect that funds for a public event were channelled to Olta Xhacka's husband using fake invoices.",
+      "title": "Which teams have qualified for the FIFA Women’s World Cup 2027?",
+      "link": "https://www.aljazeera.com/sports/2026/12/6/which-teams-have-qualified-for-the-fifa-womens-world-cup-2027?traffic_source=rss",
+      "published": "Sun, 06 Dec 2026 14:22:41 +0000",
+      "snippet": "Full list of the 29 qualified teams, shock eliminations and final phase of playoffs for the 2027 World Cup in Brazil.",
       "source": "aljazeera.com",
       "category": "world"
     },
     {
-      "title": "Flash floods injure at least five, displace dozens in Portugal’s Azores",
-      "link": "https://www.aljazeera.com/news/2026/12/6/flash-floods-injure-at-least-five-displace-dozens-in-portugals-azores?traffic_source=rss",
-      "published": "Sun, 06 Dec 2026 03:40:01 +0000",
-      "snippet": "Floodwaters sweep away cars and inundate homes on Sao Miguel, the archipelago's largest island.",
+      "title": "UK protesters demand more AI oversight",
+      "link": "https://www.aljazeera.com/video/newsfeed/2026/12/6/uk-protesters-demand-more-ai-oversight?traffic_source=rss",
+      "published": "Sun, 06 Dec 2026 14:12:52 +0000",
+      "snippet": "Protesters in London have voiced concerns over how AI may be erasing jobs and eroding quality of life.",
       "source": "aljazeera.com",
       "category": "world"
     },
     {
-      "title": "Hegseth calls Fort Hood execution by firing squad ‘justice’",
-      "link": "https://www.aljazeera.com/video/newsfeed/2026/12/6/hegseth-calls-fort-hood-execution-by-firing-squad?traffic_source=rss",
-      "published": "Sun, 06 Dec 2026 02:51:02 +0000",
-      "snippet": "US Defense Secretary Pete Hegseth called the firing squad execution of Fort Hood gunman Nidal Hasan ‘justice’.",
+      "title": "Former envoy to Yemen says US should be more involved",
+      "link": "https://www.aljazeera.com/video/newsfeed/2026/12/6/former-envoy-to-yemen-says-us-should-be-more-involved?traffic_source=rss",
+      "published": "Sun, 06 Dec 2026 14:03:59 +0000",
+      "snippet": "Former US envoy to Yemen says the US should ‘play a more vigorous role’ in resolving the crisis.",
       "source": "aljazeera.com",
       "category": "world"
     },
     {
-      "title": "Israeli ultra-Orthodox leaders discuss Eisenkot’s coalition proposal",
-      "link": "https://www.aljazeera.com/news/2026/12/6/israeli-ultra-orthodox-leaders-discuss-eisenkots-coalition-proposal?traffic_source=rss",
-      "published": "Sun, 06 Dec 2026 02:28:16 +0000",
-      "snippet": "Talks over military service exemptions continue as Eisenkot faces a deadline to form a new government.",
+      "title": "Le Pen to meet Meloni: Can Europe’s far right unite?",
+      "link": "https://www.aljazeera.com/news/2026/12/6/le-pen-to-meet-meloni-can-europes-far-right-unite?traffic_source=rss",
+      "published": "Sun, 06 Dec 2026 13:56:54 +0000",
+      "snippet": "The French politician’s visit to Rome comes ahead of crucial elections in France and Italy next year.",
       "source": "aljazeera.com",
       "category": "world"
     },
     {
-      "title": "Grenade injures Lebanese security forces during Hezbollah protests",
-      "link": "https://www.aljazeera.com/video/newsfeed/2026/12/6/aje-onl-nf_grenade-injures-lebanese-security-forces-hezbollah-051226?traffic_source=rss",
-      "published": "Sun, 06 Dec 2026 02:19:56 +0000",
-      "snippet": "More than 80 Lebanese soldiers and security personnel have been injured in clashes in pro-Hezbollah protests.",
+      "title": "What brought down the US F-16 over Hormuz: Iran or friendly fire?",
+      "link": "https://www.aljazeera.com/news/2026/12/6/what-brought-down-the-us-f-16-over-hormuz-iran-or-friendly-fire?traffic_source=rss",
+      "published": "Sun, 06 Dec 2026 13:40:49 +0000",
+      "snippet": "Iran first claimed it shot the jet down, then blamed US friendly fire. Washington says it is investigating the cause.",
       "source": "aljazeera.com",
       "category": "world"
     },
     {
-      "title": "Fears of another rebel takeover in DRC grow as fighting nears Uvira",
-      "link": "https://www.aljazeera.com/news/2026/12/6/fears-of-another-rebel-takeover-in-drc-grow-as-fighting-nears-uvira?traffic_source=rss",
-      "published": "Sun, 06 Dec 2026 02:02:16 +0000",
-      "snippet": "Renewed clashes force families from their homes with many fleeing to neighbouring Burundi.",
+      "title": "Tottenham Hotspur vs Arsenal – Premier League",
+      "link": "https://www.aljazeera.com/sports/liveblog/2026/12/6/tottenham-hotspur-vs-arsenal-premier-league?traffic_source=rss",
+      "published": "Sun, 06 Dec 2026 13:30:00 +0000",
+      "snippet": "Follow updates from the north London derby, including the build-up, analysis and live text commentary of the game.",
       "source": "aljazeera.com",
       "category": "world"
+    },
+    {
+      "title": "Framework’s Laptop 12 is still flawed but it’s more fun with Linux",
+      "link": "https://www.theverge.com/tech/1050996/framework-laptop-12-fedora-linux-intel-wildcat-lake-8gb-review",
+      "published": "2026-12-06T09:00:00-05:00",
+      "snippet": "From the modular ports to the easy repairs and upgradeability, using a Framework laptop always feels a little special. But that sense of empowerment you feel can be offset a bit by Windows 11. Windows is fine, and still necessary for some apps and games, but it wastes no time har",
+      "source": "theverge.com",
+      "category": "technology"
+    },
+    {
+      "title": "There are too many yearly app recaps",
+      "link": "https://www.theverge.com/column/1050556/year-recaps-spotify-apple-dunkin-too-many",
+      "published": "2026-12-06T08:00:00-05:00",
+      "snippet": "This is The Stepback, a weekly newsletter breaking down one essential story from the tech world. For more on tech trends, follow Emma Roth. The Stepback arrives in our subscribers' inboxes at 8AM ET. Opt in for The Stepback here. How it started Although many people associate year",
+      "source": "theverge.com",
+      "category": "technology"
     },
     {
       "title": "Brooklyn art space faces backlash after hosting Palantir holiday party",
@@ -141,90 +157,82 @@
       "category": "technology"
     },
     {
-      "title": "Telepathic Instruments co-founder Charl Laubscher feels ‘gross’ about how much he relies on Google",
-      "link": "https://www.theverge.com/tech/1050315/telepathic-instruments-charl-laubscher-interview",
-      "published": "2026-12-05T11:00:00-05:00",
-      "snippet": "Charl Laubscher doesn't have the name recognition of Tame Impala's Kevin Parker. But without him, the viral sensation that is the Orchid synth would not exist. Fourteen years ago, Laubscher founded the design firm Love and Money, which eventually led him to become a cofounder of ",
-      "source": "theverge.com",
-      "category": "technology"
-    },
-    {
-      "title": "Hallmark’s PlayStation ornament is a great console replica for just $20",
-      "link": "https://www.theverge.com/gadgets/1050844/hallmark-keepsake-sony-playstation-console-ornament-deal-sale",
-      "published": "2026-12-05T10:58:00-05:00",
-      "snippet": "As a child of the ’90s, I admittedly have a soft spot for Sony’s original PlayStation console, which hit store shelves in the halcyon days of ’95. That’s probably why Hallmark’s new-ish Keepsake ornament hits me as hard as it does, even if the MSRP of $28.99 has often discouraged",
-      "source": "theverge.com",
-      "category": "technology"
-    },
-    {
-      "title": "How to rename a Bluetooth device on your iPhone, iPad and Mac",
-      "link": "https://www.engadget.com/2333440/how-to-rename-bluetooth-device-on-iphone-ipad-mac/",
-      "published": "Sun, 06 Dec 2026 01:30:00 +0000",
-      "snippet": "Long and confusing Bluetooth device names don't help anyone. Rename your devices on Apple hardware to keep track of what's connected.",
+      "title": "Is your old Kindle still getting updates? Here's how to check",
+      "link": "https://www.engadget.com/2333625/check-old-kindle-for-updates/",
+      "published": "Sun, 06 Dec 2026 14:45:00 +0000",
+      "snippet": "Amazon sets a security update end date for every Kindle model. Find your generation, compare it with Amazon's dates and learn how to update over Wi-Fi or USB.",
       "source": "engadget.com",
       "category": "technology"
     },
     {
-      "title": "How long do solar batteries usually last?",
-      "link": "https://www.engadget.com/2332945/how-long-solar-batteries-last/",
-      "published": "Sun, 06 Dec 2026 01:00:00 +0000",
-      "snippet": "How many years can you really expect from a solar battery? Get the lowdown on lifespan, warranties and the signs it's time for a replacement.",
+      "title": "How to properly clean a keyboard",
+      "link": "https://www.engadget.com/2333604/how-to-clean-keyboard/",
+      "published": "Sun, 06 Dec 2026 14:30:00 +0000",
+      "snippet": "Regular cleaning helps any keyboard last longer. Find the right tools and steps for laptop, membrane and mechanical models, from quick wipes to keycap soaks.",
       "source": "engadget.com",
       "category": "technology"
     },
     {
-      "title": "Common problems with Fitbit devices and how to fix them",
-      "link": "https://www.engadget.com/2333051/fitbit-common-problems-how-to-fix-them/",
-      "published": "Sun, 06 Dec 2026 00:45:00 +0000",
-      "snippet": "Your Fitbit can hit snags at the worst possible moment. Learn about the most common trouble spots and what to try before you call it quits for good.",
+      "title": "5 tips to keep your solar panels working efficiently this winter",
+      "link": "https://www.engadget.com/2333551/tips-to-keep-solar-panels-working-this-winter/",
+      "published": "Sun, 06 Dec 2026 14:15:00 +0000",
+      "snippet": "Less daylight and more inclement weather makes solar harder in the winter.",
       "source": "engadget.com",
       "category": "technology"
     },
     {
-      "title": "5 Android phones that outlast the iPhone 18 Pro on battery life",
-      "link": "https://www.engadget.com/2332127/androids-with-better-battery-life-than-iphone-18-pro/",
-      "published": "Sun, 06 Dec 2026 00:30:00 +0000",
-      "snippet": "Apple's latest Pro iPhone is no slouch when it comes to battery life, but it's still no match for some Chinese flagships and one budget Motorola.",
+      "title": "Four reasons why you might want to rethink building your own server",
+      "link": "https://www.engadget.com/2333508/disadvantages-of-building-own-home-server/",
+      "published": "Sun, 06 Dec 2026 14:00:00 +0000",
+      "snippet": "Rising hardware costs are making this decision trickier than it used to be.",
       "source": "engadget.com",
       "category": "technology"
     },
     {
-      "title": "10 fun tiny gadgets you've probably never heard of",
-      "link": "https://www.engadget.com/2330826/tiny-gadgets-you-never-heard-of/",
-      "published": "Sun, 06 Dec 2026 00:15:00 +0000",
-      "snippet": "Tiny tech is great for saving space, and it's amazing what companies can pack into such small packages.",
+      "title": "How to stop Outlook from syncing your personal data to Microsoft Cloud",
+      "link": "https://www.engadget.com/2333475/stop-outlook-from-syncing-to-microsoft-cloud/",
+      "published": "Sun, 06 Dec 2026 13:45:00 +0000",
+      "snippet": "Keeping your information off of Microsoft Cloud servers when you use Outlook is doable, for the most part. Here's how.",
       "source": "engadget.com",
       "category": "technology"
     },
     {
-      "title": "What is a solar inverter and how does it work?",
-      "link": "https://www.engadget.com/2332825/what-is-solar-inverter-how-works/",
-      "published": "Sun, 06 Dec 2026 00:00:00 +0000",
-      "snippet": "Your solar panels can't power your home on their own. Learn what a solar inverter does and why it matters for your system's output and safety.",
+      "title": "How to cast any device to your Google TV",
+      "link": "https://www.engadget.com/2333320/how-to-cast-devices-google-tv/",
+      "published": "Sun, 06 Dec 2026 13:30:00 +0000",
+      "snippet": "Use this guide to cast from Android, iPhone, iPad or Chrome to a Google TV. It covers Wi-Fi requirements, app casting, screen mirroring and Cast settings.",
       "source": "engadget.com",
       "category": "technology"
     },
     {
-      "title": "Nvidia shares tumble and US markets slide on ongoing AI concerns",
-      "link": "https://www.bbc.co.uk/news/articles/cqgm340l8x41o?at_medium=RSS&at_campaign=rss",
-      "published": "Fri, 04 Dec 2026 21:14:42 GMT",
-      "snippet": "Several key issues in the tech and AI were weighing on investors, driving down key AI shares and broader US markets.",
+      "title": "Business secretary warns against laws to slow AI development",
+      "link": "https://www.bbc.co.uk/news/articles/cwm2j1j8j2g1o?at_medium=RSS&at_campaign=rss",
+      "published": "Sun, 06 Dec 2026 14:43:37 GMT",
+      "snippet": "Jonathan Reynolds says blocking progress in the sector would see the UK lose access to new models.",
       "source": "bbc.co.uk",
       "category": "business"
     },
     {
-      "title": "Trump defends Jensen Huang day after Nvidia CEO's grilling in Congress",
-      "link": "https://www.bbc.co.uk/news/articles/cm4gn0k3yl1do?at_medium=RSS&at_campaign=rss",
-      "published": "Sat, 05 Dec 2026 02:34:15 GMT",
-      "snippet": "The US president called chips \"the most powerful weapon in the world\" and said Huang must be protected.",
+      "title": "Jensen Huang's Senate grilling may be just a preview for what big tech has coming",
+      "link": "https://www.bbc.co.uk/news/articles/cmlywz07290po?at_medium=RSS&at_campaign=rss",
+      "published": "Sun, 06 Dec 2026 01:04:36 GMT",
+      "snippet": "Big Tech allied itself with Trump's Republicans. Soon, the Democrats will control Congress - and executives are rethinking",
       "source": "bbc.co.uk",
       "category": "business"
     },
     {
-      "title": "Surprise 6,000 fall in US jobs in November ahead of Fed rate decision",
-      "link": "https://www.bbc.co.uk/news/articles/c5y4jgzp8n3mo?at_medium=RSS&at_campaign=rss",
-      "published": "Fri, 04 Dec 2026 14:59:42 GMT",
-      "snippet": "Economists had expected the economy to add 90,000 in the month.",
+      "title": "Do you need a back-up bank account? Why millions of people already have one",
+      "link": "https://www.bbc.co.uk/news/articles/c6174zezjlvzo?at_medium=RSS&at_campaign=rss",
+      "published": "Sun, 06 Dec 2026 00:57:49 GMT",
+      "snippet": "From putting money aside to making budgeting easier, there are plenty of reasons why people have more than one account.",
+      "source": "bbc.co.uk",
+      "category": "business"
+    },
+    {
+      "title": "Two British men freed after 18 years in Dubai prison",
+      "link": "https://www.bbc.co.uk/news/articles/c6x208vg39yvo?at_medium=RSS&at_campaign=rss",
+      "published": "Sun, 06 Dec 2026 11:04:08 GMT",
+      "snippet": "Ryan Cornelius and Charles Ridley completed their 10-year prison sentences in 2018, but UAE authorities extended their detention.",
       "source": "bbc.co.uk",
       "category": "business"
     },
@@ -237,18 +245,10 @@
       "category": "business"
     },
     {
-      "title": "OECD upgrades UK growth outlook but  says inflation risks remain",
-      "link": "https://www.bbc.co.uk/news/articles/ckj05n9p4v3mo?at_medium=RSS&at_campaign=rss",
-      "published": "Fri, 04 Dec 2026 12:17:21 GMT",
-      "snippet": "The research organisation says higher energy costs and weather volatility could undermine growth next year.",
-      "source": "bbc.co.uk",
-      "category": "business"
-    },
-    {
-      "title": "Why people see totally different social media comments",
-      "link": "https://www.bbc.co.uk/news/articles/cwn70dlxn31vo?at_medium=RSS&at_campaign=rss",
-      "published": "Fri, 04 Dec 2026 00:14:54 GMT",
-      "snippet": "Why do Facebook and Instagram show different comments to different people and does it matter?",
+      "title": "Warren Buffett made billions - here's what you can learn from his approach to money",
+      "link": "https://www.bbc.co.uk/news/articles/ck879lwz3xl9o?at_medium=RSS&at_campaign=rss",
+      "published": "Sat, 05 Dec 2026 01:32:28 GMT",
+      "snippet": "Experts say there are things ordinary people can learn from Buffett's approach to money - even if you're not a professional investor.",
       "source": "bbc.co.uk",
       "category": "business"
     },
@@ -309,19 +309,19 @@
       "category": "health"
     },
     {
-      "title": "Catastrophic Health Insurance: What Is It And How Does It Work?",
-      "link": "https://www.forbes.com/advisor/health-insurance/catastrophic-health-insurance/",
-      "published": "Tue, 01 Dec 2026 02:51:00 GMT",
-      "snippet": "Les Masterson is a deputy editor and insurance analyst at Forbes Advisor. He has been a journalist, reporter, editor and content creator for more than 25 years. He has covered insurance for a decade, ...",
-      "source": "forbes.com",
-      "category": "health"
-    },
-    {
       "title": "Top Health and Nutrition Trends for 2026",
       "link": "https://health.usnews.com/wellness/articles/top-health-and-nutrition-trends-for-2026",
       "published": "Mon, 05 Jan 2026 01:00:00 GMT",
       "snippet": "The top health trend for 2026 is the expansion of GLP-1 medications, which experts believe will increasingly be used for managing a wide range of chronic conditions beyond just obesity and Type 2 ...",
       "source": "health.usnews.com",
+      "category": "health"
+    },
+    {
+      "title": "Catastrophic Health Insurance: What Is It And How Does It Work?",
+      "link": "https://www.forbes.com/advisor/health-insurance/catastrophic-health-insurance/",
+      "published": "Tue, 01 Dec 2026 02:51:00 GMT",
+      "snippet": "Les Masterson is a deputy editor and insurance analyst at Forbes Advisor. He has been a journalist, reporter, editor and content creator for more than 25 years. He has covered insurance for a decade, ...",
+      "source": "forbes.com",
       "category": "health"
     },
     {
@@ -333,19 +333,19 @@
       "category": "health"
     },
     {
+      "title": "What Is a Mental Health Crisis?",
+      "link": "https://psychcentral.com/health/what-is-a-mental-health-crisis",
+      "published": "Wed, 02 Mar 2022 06:32:00 GMT",
+      "snippet": "The signs of a mental health crisis differ from person to person. Still, there are ways you can be ready in an emergency. Share on Pinterest CACTUS Creative Studio/Stocksy United A mental health ...",
+      "source": "psychcentral.com",
+      "category": "health"
+    },
+    {
       "title": "Your Guide to Behavioral Health Therapies",
       "link": "https://www.healthline.com/health/mental-health/what-is-behavioral-health",
       "published": "Wed, 12 Jul 2023 00:13:00 GMT",
       "snippet": "Behavioral health practices focus on the ways that your thoughts and emotions influence your behavior. “Behavioral health” is a term for a wide-reaching field that looks at mental health, lifestyle, ...",
       "source": "healthline.com",
-      "category": "health"
-    },
-    {
-      "title": "Health care costs reach a breaking point",
-      "link": "https://newsroom.heart.org/news/health-care-costs-reach-a-breaking-point",
-      "published": "Wed, 29 Apr 2026 17:00:00 GMT",
-      "snippet": "New American Heart Association Presidential Advisory outlines contributors to and consequences of the current health care affordability crisis, proposes five guiding principles for action by lawmakers ...",
-      "source": "newsroom.heart.org",
       "category": "health"
     },
     {
@@ -365,14 +365,6 @@
       "category": "health"
     },
     {
-      "title": "How Public Health Took Part in Its Own Downfall",
-      "link": "https://www.theatlantic.com/health/archive/2021/10/how-public-health-took-part-its-own-downfall/620457/",
-      "published": "Sat, 23 Oct 2021 05:00:00 GMT",
-      "snippet": "There was a time, at the start of the 20th century, when the field of public health was stronger and more ambitious. A mixed group of physicians, scientists, industrialists, and social activists all ...",
-      "source": "theatlantic.com",
-      "category": "health"
-    },
-    {
       "title": "Over 70 percent of Americans are more health-conscious post-pandemic",
       "link": "https://nypost.com/2022/10/26/over-70-of-americans-are-more-health-conscious/",
       "published": "Wed, 26 Oct 2022 07:00:00 GMT",
@@ -381,10 +373,26 @@
       "category": "health"
     },
     {
+      "title": "How Public Health Took Part in Its Own Downfall",
+      "link": "https://www.theatlantic.com/health/archive/2021/10/how-public-health-took-part-its-own-downfall/620457/",
+      "published": "Sat, 23 Oct 2021 05:00:00 GMT",
+      "snippet": "There was a time, at the start of the 20th century, when the field of public health was stronger and more ambitious. A mixed group of physicians, scientists, industrialists, and social activists all ...",
+      "source": "theatlantic.com",
+      "category": "health"
+    },
+    {
       "title": "Popular joint pain supplement glucosamine linked to faster Alzheimer’s progression",
       "link": "https://www.sciencedaily.com/releases/2026/12/261203012316.htm",
       "published": "Fri, 04 Dec 2026 13:28:02 EST",
       "snippet": "Researchers have uncovered a troubling link between glucosamine, a popular joint health supplement, and a 25% higher likelihood of progressing from mild cognitive impairment to dementia. The findings point to a hidden metabolic dysfunction that may contribute to Alzheimer’s progr",
+      "source": "sciencedaily.com",
+      "category": "science"
+    },
+    {
+      "title": "Nuclear fusion breakthrough could help unlock the power of the Sun on Earth",
+      "link": "https://www.sciencedaily.com/releases/2026/12/261202080914.htm",
+      "published": "Sat, 05 Dec 2026 16:29:51 EST",
+      "snippet": "Scientists at EPFL have developed a new theory that could help overcome one of the biggest challenges in nuclear fusion: keeping superheated plasma stable enough to produce energy efficiently. For more than four decades, researchers have known that heating plasma beyond a critica",
       "source": "sciencedaily.com",
       "category": "science"
     },
@@ -421,11 +429,19 @@
       "category": "science"
     },
     {
-      "title": "Scientists discover fish from the 1800s still swimming in an American river",
-      "link": "https://www.sciencedaily.com/releases/2026/12/261201200715.htm",
-      "published": "Fri, 04 Dec 2026 12:53:21 EST",
-      "snippet": "Scientists have discovered that blue suckers swimming in Montana’s Missouri River can live for more than 130 years, making them some of North America’s longest-lived vertebrates. Remarkably, some of these fish have been alive since the dawn of the automobile, but their extraordin",
-      "source": "sciencedaily.com",
+      "title": "Rare Texas bison jump shows Southern Plains hunters drove herds off the same cliff for 3,000 years",
+      "link": "https://phys.org/news/2026-11-rare-texas-bison-southern-plains.html",
+      "published": "Sun, 06 Dec 2026 09:20:03 EST",
+      "snippet": "For thousands of years, groups of Native Americans would drive frenzied herds of bison over cliff edges to their deaths. The gory massacre below would become a bounty of meat, fat and other spoils. Called bison jumping, the phenomenon is well known in the Northern Plains but almo",
+      "source": "phys.org",
+      "category": "science"
+    },
+    {
+      "title": "Tiny chest plates identify a whip spider family's first known fossils",
+      "link": "https://phys.org/news/2026-12-tiny-chest-plates-spider-family.html",
+      "published": "Sun, 06 Dec 2026 07:00:01 EST",
+      "snippet": "The grasping arms of two whip spiders preserved in Brazilian limestone bristle with spines. Living members of their family have spines that form a pincer near the tip of each arm, an arrangement not seen in either fossil. The clue that paleontologists used to link the fossils to ",
+      "source": "phys.org",
       "category": "science"
     },
     {
@@ -457,22 +473,6 @@
       "link": "https://phys.org/news/2026-12-blood-stem-cells-ability-cell.html",
       "published": "Sat, 05 Dec 2026 16:00:01 EST",
       "snippet": "Researchers at Kumamoto University have uncovered a mechanism that enables blood-forming stem cells to multiply while retaining their ability to produce all types of blood cells. By targeting a key metabolic enzyme, the team successfully expanded functional mouse blood stem cells",
-      "source": "phys.org",
-      "category": "science"
-    },
-    {
-      "title": "Working two jobs: One ceramic catalyst switches between converting carbon dioxide and splitting water for hydrogen",
-      "link": "https://phys.org/news/2026-12-jobs-ceramic-catalyst-carbon-dioxide.html",
-      "published": "Sat, 05 Dec 2026 14:00:04 EST",
-      "snippet": "What if carbon dioxide emitted by factories could be converted into valuable raw materials for chemical products rather than released into the atmosphere, and water could be split to produce hydrogen fuel when needed? A research team at the Korea Advanced Institute of Science and",
-      "source": "phys.org",
-      "category": "science"
-    },
-    {
-      "title": "Medieval executions were bloody spectacles—but records show many witnesses couldn't stomach them",
-      "link": "https://phys.org/news/2026-12-medieval-bloody-spectacles-witnesses-couldnt.html",
-      "published": "Sat, 05 Dec 2026 14:00:01 EST",
-      "snippet": "Recent attempts in the United States to livestream a public execution have attracted significant worldwide scrutiny. Amnesty International noted that only Afghanistan and Iran are known to have carried out public executions in 2025. In Britain, the last execution happened in 1964",
       "source": "phys.org",
       "category": "science"
     }
