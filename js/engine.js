@@ -692,6 +692,32 @@ export class AgentEngine {
       // classifyToolRef already validated every reference, so 'invalid'
       // cannot occur here.
     }
+    // Site actions registered by this page are model tools in their own
+    // right (manifest actions.agentTools -> website_<name>), exactly as
+    // the reference runtime exposes them from its actions catalog. They
+    // are NOT listed in the network's tools array: the reference
+    // validator rejects website_* names there, and the reference
+    // examples keep tools lists to agents and full peer URLs only.
+    // Offer them here instead, for the local network only; peer
+    // networks running here get none of them (local-only by design).
+    // Agents whose instructions never mention website_* tools do not
+    // get them either, so cross_checker and verdict_writer keep
+    // reasoning only over the sources they were given.
+    if (scope.origin === 'local' && agent.instructions && agent.instructions.includes('website_')) {
+      for (const action of this.siteActions.values()) {
+        if (usedNames.has(`website_${action.name}`)) continue;
+        const fnName = claimName(`website_${action.name}`);
+        schemas.push({
+          type: 'function',
+          function: {
+            name: fnName,
+            description: action.description || `Run the site action ${action.name}.`,
+            parameters: action.parameters || { type: 'object', properties: {} },
+          },
+        });
+        dispatch.set(fnName, { kind: 'site-action', name: action.name });
+      }
+    }
     return { schemas, dispatch, unavailableNotes };
   }
 
