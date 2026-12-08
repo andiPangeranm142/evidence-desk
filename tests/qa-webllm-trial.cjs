@@ -1,15 +1,19 @@
-// Headless verification for the one-click on-device trial (no GPU here).
+// Headless verification for the one-click on-device trial (no real GPU here).
 //
 // The full on-device run cannot be verified in a headless cloud browser:
-// there is no WebGPU, so the model can never load. What IS verifiable:
-//   A. No WebGPU (plain headless): clicking "Try without a key" shows the
-//      honest no-WebGPU notice, opens the settings drawer, and starts no
-//      run. No console errors, no layout break.
-//   B. WebGPU mocked + the WebLLM CDN aborted: the load attempt shows the
-//      existing progress UI ("Loading the on-device engine…" + progress
-//      bar), then fails honestly in the drawer status, the button is
-//      re-enabled with its original label, and no run starts. The CDN
-//      abort is the test's own intervention, so its browser console noise
+// the model needs a real WebGPU device and a ~1 GB download. What IS
+// verifiable:
+//   A. No WebGPU (simulated: navigator.gpu removed before load, because
+//      headless Chromium on an https page DOES expose a SwiftShader
+//      navigator.gpu): clicking "Try without a key" shows the honest
+//      no-WebGPU notice, opens the settings drawer, and starts no run.
+//      No console errors, no layout break.
+//   B. WebGPU present (mocked) + the WebLLM CDN aborted: the load attempt
+//      shows the existing progress UI ("Loading the on-device engine…" +
+//      progress bar), then fails honestly in the drawer status, the
+//      button is re-enabled with its original label, and no run starts.
+//      A retry from the drawer re-attempts the load. The CDN abort is
+//      the test's own intervention, so its browser console noise
 //      (esm.run) is filtered out of the error check, and reported.
 // No OpenRouter calls are made anywhere in this script.
 //
@@ -71,7 +75,15 @@ function newErrorCollector() {
     unexpected() {
       // The aborted WebLLM CDN request is this test's own doing; its
       // browser noise is expected and reported separately, not a defect.
-      return this.errors.filter((e) => !e.includes('esm.run'));
+      // The request failure names esm.run, but the matching console line
+      // ("Failed to load resource") does not carry the URL, so drop it
+      // too when an aborted esm.run request is present.
+      const cdnAborted = this.errors.some((e) => e.includes('esm.run'));
+      return this.errors.filter((e) => {
+        if (e.includes('esm.run')) return false;
+        if (cdnAborted && e.startsWith('console: Failed to load resource: net::ERR')) return false;
+        return true;
+      });
     },
   };
 }
@@ -92,8 +104,17 @@ function newErrorCollector() {
       const page = await ctx.newPage();
       const col = newErrorCollector();
       col.attach(page);
+      // Headless Chromium on an https page exposes a SwiftShader
+      // navigator.gpu, so remove it to simulate a browser without WebGPU.
+      await page.addInitScript(() => {
+        Object.defineProperty(navigator, 'gpu', { value: undefined, configurable: true });
+      });
       await page.goto(`${SITE}?v=webllm-trial`, { waitUntil: 'domcontentloaded', timeout: 60000 });
       await page.waitForSelector('#webllm-try-btn', { timeout: 30000 });
+      // Boot wires the button listener only after its artifact fetches, so
+      // wait for the ticker (rendered by boot) before clicking, or the
+      // click lands on a button with no listener yet.
+      await page.waitForSelector('#ticker-strip .ticker-item', { timeout: 30000 });
       await page.click('#webllm-try-btn');
       await page.waitForSelector('#notice:not([hidden])', { timeout: 10000 });
       const notice = await page.textContent('#notice');
@@ -135,6 +156,8 @@ function newErrorCollector() {
       });
       await page.goto(`${SITE}?v=webllm-trial`, { waitUntil: 'domcontentloaded', timeout: 60000 });
       await page.waitForSelector('#webllm-try-btn', { timeout: 30000 });
+      // Same boot race as scenario A: wait for the ticker before clicking.
+      await page.waitForSelector('#ticker-strip .ticker-item', { timeout: 30000 });
       await page.click('#webllm-try-btn');
       // Poll while the load attempt runs: progress bar + label must show.
       let sawProgress = false;
