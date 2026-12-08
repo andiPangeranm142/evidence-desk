@@ -1,7 +1,7 @@
 # Evidence Desk
 
 An **open agentic website** that verifies a claim against recent news coverage.
-Paste a claim — or a paragraph from an article — and a small network of agents
+Paste a claim, or a paragraph from an article, and a small network of agents
 finds the sources, cross-checks them, and writes a sourced verdict with a
 confidence score. Everything runs in the visitor's browser, on the visitor's
 own model key.
@@ -26,7 +26,7 @@ The agent network (`evidence_desk.network.json`, front agent
 
 Grounding rule, enforced by the agents' instructions: agents cite **only** the
 recent-coverage snapshot or text the visitor pasted. If a claim is not in the
-coverage, the verdict says so — it never invents a source.
+coverage, the verdict says so. It never invents a source.
 
 After a verdict, the visitor can request a **citation audit**: the coordinator
 calls the [Citation Mirror](https://citation-mirror.vercel.app/) peer network,
@@ -38,13 +38,13 @@ visitor approves it on a consent card.
 
 | Requirement | Where |
 |---|---|
-| Public `agent-manifest.json` | [`agent-manifest.json`](./agent-manifest.json) — network, front agent, peer allow-list, LLM router metadata |
-| Resolved `.network.json` (Neuro SAN HOCON data model in JSON) | [`evidence_desk.network.json`](./evidence_desk.network.json) — fully resolved, no includes or substitutions |
-| Peer link map | [`links.json`](./links.json) — maps `citation_mirror` to its public URL |
-| Browser runtime | [`js/engine.js`](./js/engine.js) — an original runtime written from the spec: network validation, agent loop with streaming, local delegation, site actions, peer loading (§3.2), minimal MCP, execution bounds, consent, fail-closed errors |
-| User/agent interface | [`index.html`](./index.html) + [`js/app.js`](./js/app.js) — claim input, one-tap examples, live agent activity, structured verdict card |
-| LLM configuration (BYOK) | Model settings drawer — router base URL, model, key (localStorage, origin-scoped, deletable); presets for OpenRouter (`:free` models) and Mozilla Otari |
-| On-device inference (experimental) | WebLLM toggle in Model settings — a small Qwen model in the browser via WebGPU, no key needed |
+| Public `agent-manifest.json` | [`agent-manifest.json`](./agent-manifest.json): network, front agent, peer allow-list, LLM router metadata |
+| Resolved `.network.json` (Neuro SAN HOCON data model in JSON) | [`evidence_desk.network.json`](./evidence_desk.network.json): fully resolved, no includes or substitutions |
+| Peer link map | [`links.json`](./links.json): maps `citation_mirror` to its public URL |
+| Browser runtime | [`js/engine.js`](./js/engine.js): an original runtime written from the spec: network validation, agent loop with streaming, local delegation, site actions, peer loading (§3.2), minimal MCP, execution bounds, consent, fail-closed errors |
+| User/agent interface | [`index.html`](./index.html) + [`js/app.js`](./js/app.js): claim input, one-tap examples, live agent activity, structured verdict card |
+| LLM configuration (BYOK) | Model settings drawer: router base URL, model, key (localStorage, origin-scoped, deletable); presets for OpenRouter (`:free` models) and Mozilla Otari |
+| On-device inference (experimental) | WebLLM toggle in Model settings: a small Qwen model in the browser via WebGPU, no key needed |
 | Grounded capability | Site actions in [`js/site-actions.js`](./js/site-actions.js) read the same-origin news snapshot |
 
 The site is static and served with `Access-Control-Allow-Origin: *` (GitHub
@@ -57,16 +57,16 @@ it. Peer URL: `https://andipangeranm142.github.io/evidence-desk/evidence_desk`
 snippet) in five categories: world, technology, business, health, science.
 It is rebuilt every 6 hours by
 [`.github/workflows/news-snapshot.yml`](.github/workflows/news-snapshot.yml)
-from public news RSS feeds — Bing News RSS first, then direct publisher feeds
+from public news RSS feeds: Bing News RSS first, then direct publisher feeds
 (BBC, The Guardian, Al Jazeera, The Verge, Engadget, Ars Technica, CNBC,
 MarketWatch, ScienceDaily, Phys.org, NASA), with Google News RSS only as a
 last resort, because its links are obfuscated redirects that do not reliably
-reach the publisher — by
+reach the publisher. The builder is
 [`scripts/build-news-snapshot.mjs`](scripts/build-news-snapshot.mjs).
 The script only overwrites the snapshot when the collection clears a
 quality bar (at least 30 items, 3 non-empty categories, 5 items published
-within 72 hours), so a degraded run — a feed outage, or stale evergreen
-results — keeps the previous good snapshot instead of replacing it.
+within 72 hours), so a degraded run (a feed outage, or stale evergreen
+results) keeps the previous good snapshot instead of replacing it.
 
 ## Run locally
 
@@ -100,4 +100,4 @@ daily quota and verifies an in-coverage claim plus the full peer audit.
 
 ## License
 
-MIT — see [LICENSE](./LICENSE).
+MIT. See [LICENSE](./LICENSE).

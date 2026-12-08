@@ -17,7 +17,7 @@ const dns = require('dns').promises;
 
 const SITE = 'https://andipangeranm142.github.io/evidence-desk/';
 
-async function startForwarder(localPort = 3129) {
+async function startForwarder(localPort = 3130) {
   const raw = process.env.https_proxy || process.env.HTTPS_PROXY || '';
   const u = new URL(raw);
   const target = await dns.lookup(u.hostname, { family: 6 });
@@ -38,7 +38,7 @@ async function startForwarder(localPort = 3129) {
 
 (async () => {
   const forwarder = await startForwarder();
-  const browser = await chromium.launch({ headless: true, proxy: { server: 'http://127.0.0.1:3129' } });
+  const browser = await chromium.launch({ headless: true, proxy: { server: 'http://127.0.0.1:3130' } });
   const errors = [];
   for (const width of [390, 1280]) {
     const context = await browser.newContext({ viewport: { width, height: 844 }, ignoreHTTPSErrors: true });

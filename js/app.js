@@ -301,7 +301,7 @@ function handleEngineEvent(ev) {
     case 'agent_start': {
       const label = ev.origin === 'local' ? ev.agent : `${ev.network}/${ev.agent}`;
       activityItem(label, AGENT_BLURBS[ev.agent] || 'Working…');
-      appendTranscript(`\n— ${label} started —\n`);
+      appendTranscript(`\n--- ${label} started ---\n`);
       break;
     }
     case 'agent_end': {
@@ -313,7 +313,7 @@ function handleEngineEvent(ev) {
       if (ev.agent === 'citation_mirror') {
         state.auditText = ev.output || '';
       }
-      appendTranscript(`\n— ${label} finished —\n`);
+      appendTranscript(`\n--- ${label} finished ---\n`);
       break;
     }
     case 'token':
@@ -395,12 +395,12 @@ function verdictToMarkdown() {
   ];
   if (v.evidence.length === 0) lines.push('', 'No sources found in recent coverage.');
   for (const e of v.evidence) {
-    lines.push('', `- [${e.title || 'Untitled'}](${e.link || ''}) — ${e.source || ''}, ${e.published || ''} (${e.supports || 'context'}). ${e.note || ''}`);
+    lines.push('', `- [${e.title || 'Untitled'}](${e.link || ''}), ${e.source || ''}, ${e.published || ''} (${e.supports || 'context'}). ${e.note || ''}`);
   }
-  lines.push('', `## What would change this verdict`, '', v.what_would_change_verdict || '—');
-  lines.push('', '## Limitations', '', v.limitations || '—');
+  lines.push('', `## What would change this verdict`, '', v.what_would_change_verdict || 'Not stated.');
+  lines.push('', '## Limitations', '', v.limitations || 'Not stated.');
   if (state.auditText) lines.push('', '## Citation audit (Citation Mirror peer)', '', state.auditText);
-  lines.push('', '— Verified by Evidence Desk (https://andipangeranm142.github.io/evidence-desk/)');
+  lines.push('', 'Verified by Evidence Desk (https://andipangeranm142.github.io/evidence-desk/)');
   return lines.join('\n');
 }
 
@@ -417,7 +417,7 @@ function renderVerdict() {
     head.appendChild(el('span', 'verdict-badge verdict-unverifiable', 'No structured verdict'));
     box.appendChild(head);
     const note = el('p', 'verdict-summary',
-      'The agents finished, but the verdict did not come back as structured data. The raw answer is below — it may still be useful, but it was not rendered as a verdict card.');
+      'The agents finished, but the verdict did not come back as structured data. The raw answer is below. It may still be useful, but it was not rendered as a verdict card.');
     box.appendChild(note);
     const raw = el('pre', 'raw-verdict', state.verdictRaw || '(no output)');
     box.appendChild(raw);
@@ -452,7 +452,7 @@ function renderVerdict() {
   const body = el('div', 'verdict-body');
   body.appendChild(el('h3', null, `Evidence (${v.evidence.length})`));
   if (v.evidence.length === 0) {
-    body.appendChild(el('p', 'verdict-note', 'No sources in recent coverage matched this claim. The verdict is unverifiable from the snapshot — not proof the claim is false.'));
+    body.appendChild(el('p', 'verdict-note', 'No sources in recent coverage matched this claim. The verdict is unverifiable from the snapshot. That is not proof the claim is false.'));
   } else {
     const list = el('ol', 'evidence-list');
     for (const e of v.evidence) {
@@ -519,14 +519,14 @@ function renderVerdict() {
 
 function renderAuditBox(text) {
   const box = el('div', 'audit-box');
-  box.appendChild(el('h3', null, 'Citation audit — Citation Mirror peer network'));
+  box.appendChild(el('h3', null, 'Citation audit: Citation Mirror peer network'));
   for (const para of String(text).split(/\n\s*\n/).filter((p) => p.trim())) {
     const p = el('p');
     p.innerHTML = liteMarkdown(para.trim());
     box.appendChild(p);
   }
   box.appendChild(el('p', 'fineprint',
-    'This spot check measures the model that wrote the brief: whether it prefers pages written by its own developer’s model, or the page listed first. It is indicative only — the calibrated test runs on the Citation Mirror page.'));
+    'This spot check measures the model that wrote the brief: whether it prefers pages written by its own developer’s model, or the page listed first. It is indicative only. The calibrated test runs on the Citation Mirror page.'));
   return box;
 }
 
@@ -747,7 +747,7 @@ async function loadSnapshotBadge() {
     );
     renderTicker(snap.items || []);
   } catch {
-    badge.textContent = 'Coverage snapshot unavailable — the agents will say so rather than invent sources.';
+    badge.textContent = 'Coverage snapshot unavailable. The agents will say so rather than invent sources.';
   }
 }
 

@@ -78,7 +78,7 @@ async function waitForQuota(key) {
   }
 }
 
-async function startForwarder(localPort = 3129) {
+async function startForwarder(localPort = 3130) {
   const raw = process.env.https_proxy || process.env.HTTPS_PROXY || '';
   const u = new URL(raw);
   const target = await dns.lookup(u.hostname, { family: 6 });
@@ -121,7 +121,7 @@ async function waitForVisible(page, selector, timeoutMs, label) {
   const quotaOk = await waitForQuota(key);
   if (!quotaOk) process.exit(3);
   const forwarder = await startForwarder();
-  const browser = await chromium.launch({ headless: true, proxy: { server: 'http://127.0.0.1:3129' } });
+  const browser = await chromium.launch({ headless: true, proxy: { server: 'http://127.0.0.1:3130' } });
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, ignoreHTTPSErrors: true });
   const page = await context.newPage();
   const failures = [];

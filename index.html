@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Evidence Desk — Verify a claim against recent news</title>
+<title>Evidence Desk: Verify a claim against recent news</title>
 <meta name="description" content="Evidence Desk is an open agentic website: a multi-agent network that verifies a claim against recent news coverage, entirely in your browser.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,7 +30,7 @@
   <section class="hero">
     <p class="eyebrow">An open agentic website &middot; multi-agent verification, in your browser</p>
     <h1>Verify a claim against recent news.</h1>
-    <p class="lede">Paste a claim &mdash; or a paragraph from an article &mdash; and a small network of agents
+    <p class="lede">Paste a claim, or a paragraph from an article, and a small network of agents
       finds the sources, cross-checks them, and writes a sourced verdict with a confidence score.
       The agents run in <em>your</em> browser on <em>your</em> model key. This site never sees your key
       and never pays for inference.</p>
@@ -55,9 +55,9 @@
     </div>
     <div class="claim-actions">
       <button id="verify-btn" class="btn btn-primary" type="button">Verify this claim</button>
-      <button id="webllm-try-btn" class="btn btn-secondary" type="button">Try without a key — on-device model</button>
+      <button id="webllm-try-btn" class="btn btn-secondary" type="button">Try without a key: on-device model</button>
       <p class="fineprint">Agents cite only the recent-coverage snapshot or text you paste.
-        If a claim is not in the coverage, the verdict says so &mdash; it never invents a source.</p>
+        If a claim is not in the coverage, the verdict says so. It never invents a source.</p>
     </div>
     <p id="notice" class="notice" role="alert" hidden></p>
   </section>
@@ -87,7 +87,7 @@
       </li>
       <li>
         <span class="step-agent">source_finder</span>
-        <p>Searches the site&rsquo;s recent-coverage snapshot &mdash; headlines refreshed every 6 hours from public news RSS &mdash; and returns matching sources with links and dates.</p>
+        <p>Searches the site&rsquo;s recent-coverage snapshot (headlines refreshed every 6 hours from public news RSS) and returns matching sources with links and dates.</p>
       </li>
       <li>
         <span class="step-agent">cross_checker</span>
@@ -95,12 +95,12 @@
       </li>
       <li>
         <span class="step-agent">verdict_writer</span>
-        <p>Writes the verdict as structured data: supported, refuted, mixed, or unverifiable &mdash; with evidence, a confidence score, and what would change the verdict.</p>
+        <p>Writes the verdict as structured data: supported, refuted, mixed, or unverifiable, with evidence, a confidence score, and what would change the verdict.</p>
       </li>
     </ol>
     <p class="how-note">After a verdict, you can ask for a <strong>citation audit</strong>: this site calls the
       <a href="https://citation-mirror.vercel.app/" target="_blank" rel="noopener">Citation Mirror</a>
-      peer network, which runs a six-trial spot check on the model that wrote the brief &mdash; in your browser,
+      peer network, which runs a six-trial spot check on the model that wrote the brief, in your browser,
       on your key, and only after you approve it on a consent card.</p>
   </section>
 
@@ -108,14 +108,14 @@
     <h2>For agents and other agentic websites</h2>
     <p>This site publishes its agent network for anyone to call. The network runs in the caller&rsquo;s browser
       on the caller&rsquo;s model; this site never receives the caller&rsquo;s key.</p>
-    <p>Build your own desk: the runtime, network format, and snapshot workflow are reusable &mdash;
+    <p>Build your own desk: the runtime, network format, and snapshot workflow are reusable:
       <a href="https://github.com/andiPangeranm142/evidence-desk/blob/main/docs/build-your-own-desk.md" target="_blank" rel="noopener">step-by-step guide</a>.</p>
     <dl class="spec-links">
       <div><dt>Agent network</dt><dd><code>https://andipangeranm142.github.io/evidence-desk/evidence_desk</code></dd></div>
       <div><dt>Manifest</dt><dd><a href="./agent-manifest.json">agent-manifest.json</a></dd></div>
       <div><dt>Network definition</dt><dd><a href="./evidence_desk.network.json">evidence_desk.network.json</a></dd></div>
       <div><dt>Peer links</dt><dd><a href="./links.json">links.json</a></dd></div>
-      <div><dt>Runtime</dt><dd><a href="./js/engine.js">js/engine.js</a> &mdash; an original browser runtime for MVP Profile 0.3</dd></div>
+      <div><dt>Runtime</dt><dd><a href="./js/engine.js">js/engine.js</a>: an original browser runtime for MVP Profile 0.3</dd></div>
       <div><dt>Coverage snapshot</dt><dd><a href="./data/news-snapshot.json">data/news-snapshot.json</a></dd></div>
     </dl>
   </section>
@@ -168,7 +168,7 @@
 
     <hr class="drawer-divider">
     <h3>On-device model (experimental)</h3>
-    <p class="drawer-intro">Run a small model locally with WebLLM &mdash; no key needed. Requires a browser with
+    <p class="drawer-intro">Run a small model locally with WebLLM. No key needed. Requires a browser with
       WebGPU and downloads about 1&nbsp;GB of model weights on first use. Tool calling on a 1.5B model is
       less reliable than a hosted model; use it to try the site, not for careful verification.</p>
     <p id="webllm-status" class="profile-status" role="status"></p>
