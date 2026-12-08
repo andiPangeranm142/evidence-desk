@@ -234,7 +234,7 @@ textarea:focus, input:focus { border-color: var(--green-mid); box-shadow: 0 0 0 
 
 /* Activity */
 .section-head { display: flex; align-items: baseline; gap: 12px; justify-content: space-between; flex-wrap: wrap; }
-.section-head h2, .how h2, .for-agents h2 {
+.section-head h2, .how h2, .for-agents h2, .cases h2 {
   font-family: var(--font-serif);
   font-size: 24px;
   font-weight: 600;
@@ -383,8 +383,8 @@ textarea:focus, input:focus { border-color: var(--green-mid); box-shadow: 0 0 0 
   word-break: break-word;
 }
 
-/* How it works / for agents */
-.how, .for-agents { padding: 26px 0 6px; }
+/* How it works / for agents / case studies */
+.how, .for-agents, .cases { padding: 26px 0 6px; }
 .steps { list-style: none; margin: 18px 0 0; padding: 0; counter-reset: st; }
 .steps li {
   counter-increment: st;
@@ -411,6 +411,19 @@ textarea:focus, input:focus { border-color: var(--green-mid); box-shadow: 0 0 0 
 .step-agent { font-family: var(--font-mono); font-size: 14px; font-weight: 500; color: var(--green); }
 .steps p { margin: 2px 0 0; color: #33413a; font-size: 15px; }
 .how-note { margin-top: 16px; font-size: 15px; color: #33413a; }
+
+/* Case studies */
+.cases-intro { color: #33413a; margin: 10px 0 0; max-width: 68ch; }
+.case-card { margin-top: 18px; }
+.case-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.case-head .verdict-badge { font-size: 20px; padding: 4px 14px; }
+.case-date { font-size: 13px; color: var(--muted); font-weight: 600; }
+.case-claim { font-family: var(--font-serif); font-size: 21px; font-weight: 600; line-height: 1.35; letter-spacing: -0.01em; margin: 16px 0 0; }
+.case-summary { margin: 10px 0 0; color: #33413a; }
+.case-confidence { margin: 10px 0 0; font-size: 14px; font-weight: 600; color: var(--muted); }
+.case-confidence strong { color: var(--ink); }
+.case-evidence-heading { font-size: 13px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); margin: 20px 0 0; }
+.cases .fineprint { margin-top: 16px; }
 .for-agents p { color: #33413a; }
 .spec-links { margin: 16px 0 0; }
 .spec-links div {
