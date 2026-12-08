@@ -316,6 +316,26 @@ textarea:focus, input:focus { border-color: var(--green-mid); box-shadow: 0 0 0 
 .confidence-label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; color: var(--muted); }
 .confidence-bar { height: 8px; background: #efe9dc; border-radius: 999px; margin-top: 6px; overflow: hidden; }
 .confidence-fill { height: 100%; background: var(--green); border-radius: 999px; transition: width 0.6s ease; }
+.confidence-supported .confidence-fill { background: #1b7a4d; }
+.confidence-refuted .confidence-fill { background: var(--red); }
+.confidence-mixed .confidence-fill { background: var(--amber); }
+.confidence-unverifiable .confidence-fill { background: #5c665f; }
+
+/* Source agreement: stacked share of supporting / refuting / context items */
+.agreement { margin-top: 14px; }
+.agreement-label { font-size: 13px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+.agreement-bar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: #efe9dc; }
+.agreement-seg { height: 100%; }
+.agreement-seg-supports { background: #1b7a4d; }
+.agreement-seg-refutes { background: var(--red); }
+.agreement-seg-context { background: #c9c2b2; }
+.agreement-legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 8px; font-size: 13.5px; color: var(--muted); }
+.agreement-item { display: inline-flex; align-items: center; gap: 6px; }
+.agreement-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.agreement-dot-supports { background: #1b7a4d; }
+.agreement-dot-refutes { background: var(--red); }
+.agreement-dot-context { background: #c9c2b2; }
+.agreement-empty { font-size: 14px; color: var(--muted); margin: 8px 0 0; }
 .verdict-summary { padding: 16px 22px 0; font-size: 17px; line-height: 1.65; }
 .verdict-body { padding: 8px 22px 22px; }
 .verdict-body h3 { font-size: 13px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); margin: 20px 0 10px; }

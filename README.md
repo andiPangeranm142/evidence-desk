@@ -89,6 +89,7 @@ step: [docs/build-your-own-desk.md](./docs/build-your-own-desk.md).
 ```sh
 node --check js/engine.js js/llm.js js/site-actions.js js/app.js
 node scripts/test-engine.mjs   # offline: validation, mock-LLM run, peer protocol
+node tests/verdict-visual.cjs  # Playwright: verdict meter + agreement vs fixture verdicts, offline
 ```
 
 The offline tests use a scripted mock LLM and a local fixture peer site, so

@@ -371,7 +371,9 @@ function extractVerdictJson(text) {
       if (parsed && VERDICTS.includes(parsed.verdict) && typeof parsed.summary === 'string') {
         return {
           verdict: parsed.verdict,
-          confidence: typeof parsed.confidence === 'number' ? Math.min(1, Math.max(0, parsed.confidence)) : 0,
+          // Missing confidence stays null: the card shows no meter rather
+          // than a made-up 0%.
+          confidence: typeof parsed.confidence === 'number' ? Math.min(1, Math.max(0, parsed.confidence)) : null,
           summary: parsed.summary,
           evidence: Array.isArray(parsed.evidence) ? parsed.evidence : [],
           what_would_change_verdict: parsed.what_would_change_verdict || '',
@@ -386,8 +388,9 @@ function extractVerdictJson(text) {
 function verdictToMarkdown() {
   const v = state.verdict;
   if (!v) return '';
+  const confPart = typeof v.confidence === 'number' ? ` (${Math.round(v.confidence * 100)}% confidence)` : '';
   const lines = [
-    `# Verdict: ${v.verdict} (${Math.round(v.confidence * 100)}% confidence)`,
+    `# Verdict: ${v.verdict}${confPart}`,
     '',
     `Claim: ${state.claim}`,
     '',
@@ -404,6 +407,50 @@ function verdictToMarkdown() {
   if (state.auditText) lines.push('', '## Citation audit (Citation Mirror peer)', '', state.auditText);
   lines.push('', 'Verified by Evidence Desk (https://andipangeranm142.github.io/evidence-desk/)');
   return lines.join('\n');
+}
+
+// Counts of evidence by stance, computed from the verdict's own evidence
+// array. Anything that is not "supports" or "refutes" counts as context,
+// the same normalisation the evidence list uses.
+function agreementCounts(evidence) {
+  const counts = { supports: 0, refutes: 0, context: 0 };
+  for (const e of evidence || []) {
+    const key = e && ['supports', 'refutes'].includes(e.supports) ? e.supports : 'context';
+    counts[key] += 1;
+  }
+  return counts;
+}
+
+// Source agreement at a glance: a stacked bar whose segments are the share
+// of supporting, refuting, and context items, plus the exact counts. With
+// no evidence the bar stays empty and says so plainly.
+function renderAgreement(evidence) {
+  const counts = agreementCounts(evidence);
+  const total = counts.supports + counts.refutes + counts.context;
+  const wrap = el('div', 'agreement');
+  wrap.appendChild(el('p', 'agreement-label', 'Source agreement'));
+  const bar = el('div', 'agreement-bar');
+  bar.setAttribute('role', 'img');
+  bar.setAttribute('aria-label', `Sources: ${counts.supports} supporting, ${counts.refutes} refuting, ${counts.context} context`);
+  for (const key of ['supports', 'refutes', 'context']) {
+    if (counts[key] === 0) continue;
+    const seg = el('div', `agreement-seg agreement-seg-${key}`);
+    seg.style.width = `${(counts[key] / total) * 100}%`;
+    bar.appendChild(seg);
+  }
+  wrap.appendChild(bar);
+  const legend = el('div', 'agreement-legend');
+  for (const key of ['supports', 'refutes', 'context']) {
+    const item = el('span', 'agreement-item');
+    item.appendChild(el('span', `agreement-dot agreement-dot-${key}`));
+    item.append(` ${counts[key]} ${key}`);
+    legend.appendChild(item);
+  }
+  wrap.appendChild(legend);
+  if (total === 0) {
+    wrap.appendChild(el('p', 'agreement-empty', 'No sources in recent coverage to compare.'));
+  }
+  return wrap;
 }
 
 function renderVerdict() {
@@ -439,20 +486,27 @@ function renderVerdict() {
   head.appendChild(claimP);
   box.appendChild(head);
 
-  const conf = el('div', 'confidence');
-  const confLabel = el('div', 'confidence-label');
-  confLabel.append(el('span', null, 'Confidence'), el('span', null, `${Math.round(v.confidence * 100)}%`));
-  const bar = el('div', 'confidence-bar');
-  const fill = el('div', 'confidence-fill');
-  fill.style.width = `${Math.round(v.confidence * 100)}%`;
-  bar.appendChild(fill);
-  conf.append(confLabel, bar);
-  box.appendChild(conf);
+  // Confidence meter: shown only when the verdict JSON carries a number.
+  // The bar width uses the raw value (never rounded up); the label shows
+  // the same number rounded to a whole percent. The fill colour follows
+  // the verdict, reusing the badge palette.
+  if (typeof v.confidence === 'number') {
+    const conf = el('div', `confidence confidence-${v.verdict}`);
+    const confLabel = el('div', 'confidence-label');
+    confLabel.append(el('span', null, 'Confidence'), el('span', null, `${Math.round(v.confidence * 100)}%`));
+    const bar = el('div', 'confidence-bar');
+    const fill = el('div', 'confidence-fill');
+    fill.style.width = `${v.confidence * 100}%`;
+    bar.appendChild(fill);
+    conf.append(confLabel, bar);
+    box.appendChild(conf);
+  }
 
   box.appendChild(el('p', 'verdict-summary', v.summary));
 
   const body = el('div', 'verdict-body');
   body.appendChild(el('h3', null, `Evidence (${v.evidence.length})`));
+  body.appendChild(renderAgreement(v.evidence));
   if (v.evidence.length === 0) {
     body.appendChild(el('p', 'verdict-note', 'No sources in recent coverage matched this claim. The verdict is unverifiable from the snapshot. That is not proof the claim is false.'));
   } else {
@@ -951,3 +1005,18 @@ async function boot() {
 boot().catch((err) => {
   showNotice(`This site failed to start: ${err.message || err}`);
 });
+
+// Test hook for offline QA (tests/verdict-visual.cjs): renders a fixture
+// verdict in the card without a model call, and exposes the verdict
+// extractor so the fixture script can check the missing-confidence path.
+// It has no effect on normal use.
+window.__edTest = {
+  renderFixture(verdict, claim) {
+    state.verdict = verdict;
+    state.claim = claim || 'Fixture claim';
+    state.verdictRaw = '';
+    state.auditText = '';
+    renderVerdict();
+  },
+  extract: extractVerdictJson,
+};
