@@ -211,20 +211,26 @@ export class WebLLMClient {
       );
     }
     this.initPromise = (async () => {
-      let mod;
       try {
-        mod = await import(/* webpackIgnore: true */ WEBLLM_CDN);
+        let mod;
+        try {
+          mod = await import(/* webpackIgnore: true */ WEBLLM_CDN);
+        } catch (err) {
+          throw new EngineError(
+            `Could not load the on-device engine from the CDN. Check your connection and try again. (${err.message || err})`,
+            'webllm-load-failed',
+          );
+        }
+        const engine = await mod.CreateMLCEngine(this.model, {
+          initProgressCallback: (report) => this.onProgress(report),
+        });
+        this.engine = engine;
+        return engine;
       } catch (err) {
-        throw new EngineError(
-          `Could not load the on-device engine from the CDN. Check your connection and try again. (${err.message || err})`,
-          'webllm-load-failed',
-        );
+        // Let a later retry start a fresh load instead of replaying this failure.
+        this.initPromise = null;
+        throw err;
       }
-      const engine = await mod.CreateMLCEngine(this.model, {
-        initProgressCallback: (report) => this.onProgress(report),
-      });
-      this.engine = engine;
-      return engine;
     })();
     return this.initPromise;
   }

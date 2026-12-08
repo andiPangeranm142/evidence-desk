@@ -13,6 +13,7 @@
 import { AgentEngine, EngineError } from './engine.js';
 import { OpenAICompatibleClient, WebLLMClient, WEBLLM_MODEL } from './llm.js';
 import { createSiteActions } from './site-actions.js';
+import { pickSampleClaim } from './sample-claim.js';
 
 const PROFILE_KEY = 'evidence-desk:llm-profile';
 const MODE_KEY = 'evidence-desk:llm-mode';
@@ -53,6 +54,7 @@ const state = {
   engine: null,
   webllm: null,
   webllmReady: false,
+  snapshotItems: [], // headlines from the current coverage snapshot, for the trial picker
   sessionConsents: new Set(),
   running: false,
   claim: '',
@@ -629,6 +631,50 @@ async function runAudit() {
 }
 
 // ---------------------------------------------------------------------------
+// One-click on-device trial.
+// ---------------------------------------------------------------------------
+
+async function runWebllmTrial() {
+  if (state.running) return;
+  if (!WebLLMClient.isSupported()) {
+    showNotice('This browser does not expose WebGPU, so the on-device model is unavailable here. Add a router and key in Model settings instead.');
+    openSettings();
+    return;
+  }
+  const tryBtn = $('webllm-try-btn');
+  const originalLabel = tryBtn.textContent;
+  tryBtn.disabled = true;
+  try {
+    if (!state.webllmReady) {
+      // The drawer shows the download progress while the model loads.
+      tryBtn.textContent = 'Loading on-device model…';
+      openSettings();
+      const loaded = await initWebllm();
+      if (!loaded) return; // initWebllm already showed the honest error in the drawer
+      closeSettings();
+    }
+    // The model may be loaded while BYOK mode is active; the trial runs
+    // on-device, so switch the mode explicitly.
+    setMode('webllm');
+    updateModelStatus();
+    const chips = [...document.querySelectorAll('#example-chips .chip')]
+      .map((c) => c.dataset.claim)
+      .filter(Boolean);
+    const claim = pickSampleClaim(chips, state.snapshotItems) || chips[0];
+    if (!claim) {
+      showNotice('No sample claim is available. Enter a claim above instead.');
+      return;
+    }
+    $('claim-input').value = claim;
+    tryBtn.textContent = 'Running the sample claim…';
+    await runVerify();
+  } finally {
+    tryBtn.disabled = false;
+    tryBtn.textContent = originalLabel;
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Settings drawer.
 // ---------------------------------------------------------------------------
 
@@ -716,11 +762,13 @@ async function initWebllm() {
     status.textContent = 'On-device model loaded and active.';
     status.className = 'profile-status ok';
     updateModelStatus();
+    return true;
   } catch (err) {
     progress.hidden = true;
     status.textContent = `Could not load the on-device model: ${err.message || err}`;
     status.className = 'profile-status error';
     initBtn.disabled = false;
+    return false;
   }
 }
 
@@ -734,6 +782,7 @@ async function loadSnapshotBadge() {
     const res = await fetch('./data/news-snapshot.json', { headers: { Accept: 'application/json' } });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const snap = await res.json();
+    state.snapshotItems = Array.isArray(snap.items) ? snap.items : [];
     const date = new Date(snap.generated_at);
     const when = Number.isNaN(date.getTime())
       ? snap.generated_at
@@ -819,18 +868,11 @@ async function boot() {
   });
 
   $('settings-btn').addEventListener('click', openSettings);
-  // One-click on-device trial: surface the WebLLM path from the main page
-  // instead of leaving it buried in settings. The drawer explains the
-  // ~1 GB download and the reliability caveat before anything loads.
-  $('webllm-try-btn').addEventListener('click', () => {
-    if (!WebLLMClient.isSupported()) {
-      showNotice('This browser does not expose WebGPU, so the on-device model is unavailable here. Add a router and key in Model settings instead.');
-      openSettings();
-      return;
-    }
-    openSettings();
-    initWebllm();
-  });
+  // One-click on-device trial: load the on-device model if needed (the
+  // settings drawer shows the download progress), then run a sample claim
+  // end to end through the on-device model and render the verdict exactly
+  // like a normal BYOK run. No key, no router, no quota.
+  $('webllm-try-btn').addEventListener('click', runWebllmTrial);
   $('settings-close').addEventListener('click', closeSettings);
   $('settings-drawer').addEventListener('click', (ev) => {
     if (ev.target === $('settings-drawer')) closeSettings();

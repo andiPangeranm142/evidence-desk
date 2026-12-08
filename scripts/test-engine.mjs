@@ -26,6 +26,7 @@ import {
   validateNetwork,
 } from '../js/engine.js';
 import { createSiteActions } from '../js/site-actions.js';
+import { pickSampleClaim } from '../js/sample-claim.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -315,6 +316,29 @@ async function main() {
   const mcpOut = await mcpEngine.run(mcpNetwork, { frontMan: 'mcp_agent', networkName: 'mcp_test', input: { request: 'hi' } });
   check('unreachable MCP server does not break the run', mcpOut.text.includes('unavailable'));
   check('MCP failure reported as an event', mcpEvents.some((e) => e.type === 'mcp_error'));
+
+  console.log('\n[10] Sample-claim picker (on-device trial)');
+  const chips = [
+    'A major earthquake struck Indonesia this week.',
+    'A central bank raised interest rates this week.',
+    'Scientists announced a breakthrough in fusion energy.',
+    'A new COVID variant is spreading rapidly.',
+  ];
+  const items = [
+    { title: 'Nuclear fusion breakthrough could help unlock the power of the Sun on Earth' },
+    { title: 'Brazilian scientists discover world’s largest tropical marine forest' },
+    { title: 'YouTube to pay $415 million to air the Oscars in a multiyear deal' },
+  ];
+  check('picks the claim the snapshot covers (fusion)', pickSampleClaim(chips, items) === chips[2]);
+  check('first claim wins when nothing matches',
+    pickSampleClaim(chips, [{ title: 'Local football club wins the cup' }]) === chips[0]);
+  check('first claim when the snapshot is empty', pickSampleClaim(chips, []) === chips[0]);
+  check('first claim when the snapshot is missing', pickSampleClaim(chips, null) === chips[0]);
+  check('null when there are no claims', pickSampleClaim([], items) === null);
+  check('items without a title are ignored',
+    pickSampleClaim(chips, [{ link: 'https://example.com/' }, { title: 'COVID variant spreads in winter' }]) === chips[3]);
+  check('matching ignores case',
+    pickSampleClaim(chips, [{ title: 'FUSION energy milestone reached' }]) === chips[2]);
 
   server.close();
   console.log(`\n${passed} passed, ${failed} failed.`);
