@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T17:46:00.220Z",
+  "generated_at": "2026-12-09T03:05:10.386Z",
   "sources": [
     "bing",
     "direct"
@@ -7,7 +7,7 @@
   "categories": {
     "world": 12,
     "technology": 12,
-    "business": 10,
+    "business": 11,
     "health": 10,
     "science": 12
   },
@@ -15,7 +15,7 @@
     {
       "title": "World on borrowed time with AI safety, Microsoft warns",
       "link": "https://www.bbc.co.uk/news/articles/c5vg2zxnz743o?at_medium=RSS&at_campaign=rss",
-      "published": "Tue, 08 Dec 2026 16:51:37 GMT",
+      "published": "Tue, 08 Dec 2026 17:47:05 GMT",
       "snippet": "Microsoft president Brad Smith says the world should not wait for \"something truly catastrophic\" before acting.",
       "source": "bbc.co.uk",
       "category": "world"
@@ -29,9 +29,9 @@
       "category": "world"
     },
     {
-      "title": "Executive linked to Megaspeed charged with conspiring to divert Nvidia chips to China",
+      "title": "Executive linked to Megaspeed charged with diverting Nvidia chips worth billions to China",
       "link": "https://www.bbc.co.uk/news/articles/cm3wg2131z7yo?at_medium=RSS&at_campaign=rss",
-      "published": "Tue, 08 Dec 2026 17:25:56 GMT",
+      "published": "Tue, 08 Dec 2026 18:58:15 GMT",
       "snippet": "Megaspeed is a Singaporean firm at the heart of the ongoing scandal surrounding Nvidia.",
       "source": "bbc.co.uk",
       "category": "world"
@@ -39,8 +39,8 @@
     {
       "title": "Batman and Daredevil comic book author Frank Miller dies at 69",
       "link": "https://www.bbc.co.uk/news/articles/crgj3p5z121eo?at_medium=RSS&at_campaign=rss",
-      "published": "Tue, 08 Dec 2026 17:28:31 GMT",
-      "snippet": "Miller, best known for his works like Sin City and 300, died from atherosclerotic cardiovascular disease, his family said in a statement.",
+      "published": "Tue, 08 Dec 2026 19:15:56 GMT",
+      "snippet": "Best known for his acclaimed comic book series, including Sin City and 300, Miller died from a cardiovascular-related condition, his family said in a statement.",
       "source": "bbc.co.uk",
       "category": "world"
     },
@@ -61,148 +61,164 @@
       "category": "world"
     },
     {
-      "title": "AOC announces Senate bid, forgoing campaign for president",
-      "link": "https://www.aljazeera.com/video/newsfeed/2026/12/8/aoc-announces-senate-bid-forgoing-campaign-for-president?traffic_source=rss",
-      "published": "Tue, 08 Dec 2026 17:18:57 +0000",
-      "snippet": "US House Representative and progressive leader Alexandria Ocasio-Cortez says she’ll run for Senate in 2028.",
+      "title": "US Supreme Court weighs Arizona’s proof-of-citizenship voter requirements",
+      "link": "https://www.aljazeera.com/news/2026/12/9/us-supreme-court-weighs-arizonas-proof-of-citizenship-voter-requirements?traffic_source=rss",
+      "published": "Wed, 09 Dec 2026 02:08:01 +0000",
+      "snippet": "Republicans have largely backed the requirements, while advocacy groups warn they could disenfranchise eligible voters.",
       "source": "aljazeera.com",
       "category": "world"
     },
     {
-      "title": "China and Russia pledge closer security ties at Beijing talks",
-      "link": "https://www.aljazeera.com/news/2026/12/8/china-and-russia-pledge-closer-security-ties-at-beijing-talks?traffic_source=rss",
-      "published": "Tue, 08 Dec 2026 17:06:10 +0000",
-      "snippet": "China says both sides oppose Japan’s military build-up, while Russia seeks closer coordination at the United Nations.",
+      "title": "An economic ‘reckoning’? US Treasury’s Bessent announces new Iran sanctions",
+      "link": "https://www.aljazeera.com/news/2026/12/9/an-economic-reckoning-us-treasurys-bessent-announces-new-iran-sanctions?traffic_source=rss",
+      "published": "Wed, 09 Dec 2026 02:02:52 +0000",
+      "snippet": "The Treasury Department targets shipping companies, individuals and two tankers as part of Operation Economic Outcast.",
       "source": "aljazeera.com",
       "category": "world"
     },
     {
-      "title": "Barcelona vs Manchester City LIVE: UEFA Champions League",
-      "link": "https://www.aljazeera.com/sports/liveblog/2026/12/8/barcelona-vs-manchester-city-live-uefa-champions?traffic_source=rss",
-      "published": "Tue, 08 Dec 2026 16:59:15 +0000",
-      "snippet": "Follow updates with live build-up and team news coverage from our text commentary stream as Erling Haaland headlines.",
+      "title": "Houthi strike on Riyadh’s Kingdom Tower injures 13, damages site",
+      "link": "https://www.aljazeera.com/news/2026/12/9/houthi-strike-on-riyadhs-kingdom-tower-injures-13-damages-site?traffic_source=rss",
+      "published": "Wed, 09 Dec 2026 02:02:32 +0000",
+      "snippet": "The Houthis warned people to evacuate Kingdom Tower, calling it a 'legitimate target' ahead of Riyadh strike.",
       "source": "aljazeera.com",
       "category": "world"
     },
     {
-      "title": "Ebola outbreak set to worsen in DRC amid ongoing clashes, WHO warns",
-      "link": "https://www.aljazeera.com/news/2026/12/8/ebola-outbreak-set-to-worsen-in-drc-amid-ongoing-clashes-who-warns?traffic_source=rss",
-      "published": "Tue, 08 Dec 2026 16:53:12 +0000",
-      "snippet": "Medical supplies halted for weeks in conflict zones, while fighting exacerbates displacement of healthcare workers.",
+      "title": "Brazilian crime boss expelled by Bolivia after hospital shootout",
+      "link": "https://www.aljazeera.com/video/newsfeed/2026/12/9/brazilian-crime-boss-expelled-by-bolivia-after-hospital-shootout?traffic_source=rss",
+      "published": "Wed, 09 Dec 2026 01:55:43 +0000",
+      "snippet": "Bolivia has expelled alleged Brazilian crime boss Engir Junior de Almeida Maia a day after a brazen hospital shootout.",
       "source": "aljazeera.com",
       "category": "world"
     },
     {
-      "title": "How much will Lebanon pay for Hezbollah’s gamble?",
-      "link": "https://www.aljazeera.com/opinions/2026/12/8/how-much-will-lebanon-pay-for-hezbollahs-gamble?traffic_source=rss",
-      "published": "Tue, 08 Dec 2026 16:31:53 +0000",
-      "snippet": "Iran wants leverage, Washington wants Hezbollah taken out, and both can afford to wait longer than Lebanon can.",
+      "title": "US says Iran’s economic collapse in ‘acceleration phase’",
+      "link": "https://www.aljazeera.com/video/newsfeed/2026/12/9/us-says-irans-economic-collapse-in-acceleration?traffic_source=rss",
+      "published": "Wed, 09 Dec 2026 01:54:20 +0000",
+      "snippet": "US Treasury Secretary Scott Bessent says the world can live without Iranian oil.",
       "source": "aljazeera.com",
       "category": "world"
     },
     {
-      "title": "Inside one family’s fight against the US’s third-country deportations",
-      "link": "https://www.aljazeera.com/features/longform/2026/12/8/inside-one-familys-fight-against-the-uss-third-country-deportations?traffic_source=rss",
-      "published": "Tue, 08 Dec 2026 16:27:52 +0000",
-      "snippet": "Eric Gonzalez Pena fled persecution in Cuba. Now, he fears for his safety after the US deported him to Central Africa.",
+      "title": "PSG endure one of their ‘worst matches’ says Luis Enrique after Villa draw",
+      "link": "https://www.aljazeera.com/sports/2026/12/9/psg-endure-one-of-their-worst-matches-says-luis-enrique-after-villa-draw?traffic_source=rss",
+      "published": "Wed, 09 Dec 2026 01:36:16 +0000",
+      "snippet": "Holders Paris Saint-Germain rescue last 1-1 draw with Aston Villa in league phase of the UEFA Champions League.",
       "source": "aljazeera.com",
       "category": "world"
     },
     {
-      "title": "Kai Cenat signs Amazon deal that spans Twitch and Prime Video",
-      "link": "https://www.theverge.com/entertainment/1052061/amazon-kai-cenat-twitch-prime-video-deal",
-      "published": "2026-12-08T12:36:25-05:00",
-      "snippet": "Top streamer Kai Cenat has struck a multi-year agreement with Amazon, spanning Twitch, Prime Video, Amazon MGM Studios, and the company's podcasting platform, Wondery. The deal is worth up to $125 million, according to Variety, and involves Cenat producing livestreamed events wit",
+      "title": "Skydance’s co-CEO thinks it could be as big as YouTube",
+      "link": "https://www.theverge.com/streaming/1052429/skydance-viewership-compete-with-youtube",
+      "published": "2026-12-08T17:37:20-05:00",
+      "snippet": "Skydance co-CEO Ynon Kreiz says he believes the newly merged company will be able to keep up with YouTube's viewership. During the UBS Global Media and Communications Conference on Tuesday, Kreiz said, \"We believe we can compete with YouTube in terms of eyeballs,\" as reported ear",
       "source": "theverge.com",
       "category": "technology"
     },
     {
-      "title": "Google’s Nano Banana 3 AI image generator can match your custom style",
-      "link": "https://www.theverge.com/tech/1051620/google-gemini-nano-banana-3-ai-image-generator",
-      "published": "2026-12-08T12:00:00-05:00",
-      "snippet": "Google is announcing its new Nano Banana 3 image model today alongside an updated image generation experience in the Gemini app. As part of the changes, you can now build a \"custom style\" to use with images and make simple tweaks that sometimes would be done in more powerful edit",
+      "title": "Anthropic blocks Claude from cybersecurity research that could crack encryption",
+      "link": "https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research",
+      "published": "2026-12-08T16:31:00-05:00",
+      "snippet": "Anthropic will now prevent Claude from developing new or improved ways to break cryptography - the backbone of internet security. In its announcement, Anthropic says it's updating its usage policy in light of recent advancements that led its AI models to find weaknesses in crypto",
       "source": "theverge.com",
       "category": "technology"
     },
     {
-      "title": "The Apple Watch Series 12 has returned to its lowest price to date",
-      "link": "https://www.theverge.com/gadgets/1051670/apple-watch-series-12-magic-mouse-usb-c-deal-sale",
-      "published": "2026-12-08T11:43:23-05:00",
-      "snippet": "From the latest AirPods Pro to the new Amazon Echo Time, many of our favorite Black Friday deals have returned just in time for the holidays. One of our favorites extends to the Apple Watch Series 12, which has fallen to an all-time low of $299 ($100 off) at both Amazon and Best ",
+      "title": "Apple’s robot HomeView may launch next year",
+      "link": "https://www.theverge.com/tech/1052352/apple-robot-homeview",
+      "published": "2026-12-08T16:25:51-05:00",
+      "snippet": "Apple launched its HomeView smart display earlier this year, and it's looking to release a robotic version in 2027, Bloomberg reports. The rumored robot version will share \"design elements\" with the currently-available HomeView, but it has a rectangular 9-inch screen attached to ",
       "source": "theverge.com",
       "category": "technology"
     },
     {
-      "title": "Nothing’s Ear Note is a meeting recorder in a nice pair of headphones",
-      "link": "https://www.theverge.com/tech/1051816/nothing-ear-note-recorder-headphones",
-      "published": "2026-12-08T11:00:00-05:00",
-      "snippet": "The AI gadget era might still be a ways off, but there is one type of product that's already a hit. It goes by many names: Plaud, Pocket, Notta, HiDock. Its job is to record your life, or at least your meetings, and help you remember all the most important stuff. It's not the sex",
+      "title": "Brand-new PS5 games can ship on disc in 2028",
+      "link": "https://www.theverge.com/games/1052315/sony-playstation-disc-games-order-deadline",
+      "published": "2026-12-08T15:34:50-05:00",
+      "snippet": "Sony announced in July that it would stop producing PlayStation discs for new games starting in January 2028, and it has informed publishers that they have to submit orders for discs for new games by December 1st, 2027, Game File reports. The deadline gives publishers a date to w",
       "source": "theverge.com",
       "category": "technology"
     },
     {
-      "title": "Amazon’s testing delivery robots that will carry packages to your door",
-      "link": "https://www.theverge.com/tech/1051891/amazon-test-austin-delivery-robots-rivr",
-      "published": "2026-12-08T09:30:34-05:00",
-      "snippet": "Amazon already uses drones to deliver packages to customers' yards, but the company is now field testing a four-legged robot that brings packages from a vehicle parked on the curb to a home's front steps. The robots are designed to work alongside Amazon delivery drivers with the ",
+      "title": "With battery, MagSafe and kickstand, Mophie’s Juice Pack Extreme is the do-it-all iPhone case",
+      "link": "https://www.theverge.com/gadgets/1052267/with-battery-magsafe-and-kickstand-mophies-juice-pack-extreme-is-the-do-it-all-iphone-case",
+      "published": "2026-12-08T15:31:25-05:00",
+      "snippet": "When Mophie's famous Juice Pack returned in 2024, it had barely changed - still a boring black bumper with a big battery bump to extend your iPhone's day. Now, it's finally evolving with the new Juice Pack Extreme, a version with a built-in kickstand, better lens protection, an e",
       "source": "theverge.com",
       "category": "technology"
     },
     {
-      "title": "Roblox’s AI game-making tool is rolling out in the US",
-      "link": "https://www.theverge.com/games/1051753/roblox-build-ai-game-making-tool-us",
-      "published": "2026-12-08T09:00:00-05:00",
-      "snippet": "Roblox's Build feature, which lets users create games on their mobile phones with AI prompts, is rolling out in the US starting today. Players age 9 or older who have had their age verified will be eligible to use the tool, according to spokesperson Sophie Jennings. Roblox announ",
+      "title": "DOJ links Megaspeed to alleged Nvidia chip smuggling",
+      "link": "https://www.theverge.com/tech/1052234/megaspeed-chip-diversion-indictment-us-doj",
+      "published": "2026-12-08T14:40:46-05:00",
+      "snippet": "The US Department of Justice claims a Chinese tech executive worked on behalf of Megaspeed to divert Nvidia's powerful AI chips to China, as reported earlier by The Associated Press and The New York Times. The updated indictment, unsealed today, builds on a federal case against o",
       "source": "theverge.com",
       "category": "technology"
     },
     {
-      "title": "Used parts can make for a great gaming PC if you know what you're doing",
-      "link": "https://www.engadget.com/2335580/used-parts-for-great-gaming-pc/",
-      "published": "Tue, 08 Dec 2026 17:15:00 +0000",
-      "snippet": "Current costs have made buying a new PC a frightening concept, but there may be a way to cobble together pre-owned hardware into a high-powered rig.",
+      "title": "Improve your iPad experience by doing these simple things",
+      "link": "https://www.engadget.com/2335613/improve-ipad-experience-doing-simple-things/",
+      "published": "Wed, 09 Dec 2026 01:00:00 +0000",
+      "snippet": "If your iPad still feels like an oversized phone, a few simple setting changes can improve how it handles your work, notes and daily routine.",
       "source": "engadget.com",
       "category": "technology"
     },
     {
-      "title": "Dex is making its AI language learning camera even more useful for kids",
-      "link": "https://www.engadget.com/2339293/dex-is-making-its-ai-language-learning-camera-even-more-useful-for-kids/",
-      "published": "Tue, 08 Dec 2026 17:00:00 +0000",
-      "snippet": "The new Dex Pro camera is lighter and comes with a slew of new AI features.",
+      "title": "How to manage dual SIM cards on your Android phone",
+      "link": "https://www.engadget.com/2335611/how-to-manage-dual-sim-card-android/",
+      "published": "Wed, 09 Dec 2026 00:30:00 +0000",
+      "snippet": "Keeping work and personal numbers apart gets simpler once you know how to manage dual SIM cards on Android and switch SIM cards when your plans change.",
       "source": "engadget.com",
       "category": "technology"
     },
     {
-      "title": "Google's Nano Banana 3 can generate transparent images",
-      "link": "https://www.engadget.com/2339490/google-nano-banana-3-can-generate-transparent-images/",
-      "published": "Tue, 08 Dec 2026 17:00:00 +0000",
-      "snippet": "Google's AI-powered image generator now supports layers as well as transparent images.",
+      "title": "Your iPhone has a flashing notification light — here's how to enable it",
+      "link": "https://www.engadget.com/2335608/iphone-flashing-notification-light-how-to-enable/",
+      "published": "Wed, 09 Dec 2026 00:00:00 +0000",
+      "snippet": "Take control of your iPhone's flashing notification light, from switching it on for silent alerts to stopping your phone flashing at the wrong moments.",
       "source": "engadget.com",
       "category": "technology"
     },
     {
-      "title": "Why your AirPods sometimes charge unevenly",
-      "link": "https://www.engadget.com/2335573/why-airpods-charge-unevenly/",
-      "published": "Tue, 08 Dec 2026 16:45:00 +0000",
-      "snippet": "If your left and right AirPods never seem to show the same battery level, here's what usually causes the uneven charge and what you can do about it.",
+      "title": "Why your Roku device keeps losing its Wi-Fi connection",
+      "link": "https://www.engadget.com/2335606/roku-device-wifi-disconnecting-5ghz-fixes/",
+      "published": "Tue, 08 Dec 2026 23:30:00 +0000",
+      "snippet": "There are a few easy-to-fix problems that might be interfering with your connection.",
       "source": "engadget.com",
       "category": "technology"
     },
     {
-      "title": "The latest GTA 6 patch fixes that weird heat haze bug, among other things",
-      "link": "https://www.engadget.com/2339410/latest-gta-6-patch-fixes-that-weird-heat-haze-bug/",
-      "published": "Tue, 08 Dec 2026 16:22:36 +0000",
-      "snippet": "This is the third update by Rockstar since the game launched.",
+      "title": "Crypto casino Stake may end US operations after legal troubles",
+      "link": "https://www.engadget.com/2340346/crypto-casino-stake-may-end-us-operations-after-legal-troubles/",
+      "published": "Tue, 08 Dec 2026 23:25:01 +0000",
+      "snippet": "The platform has been banned in multiple states.",
       "source": "engadget.com",
       "category": "technology"
     },
     {
-      "title": "How to reduce the amount of RAM Discord is using",
-      "link": "https://www.engadget.com/2335562/how-to-reduce-ram-amount-discord-usage/",
-      "published": "Tue, 08 Dec 2026 16:15:00 +0000",
-      "snippet": "Discord has become integral to modern communications, but it's a resource-heavy app that can cause slow-down if you're not monitoring its RAM usage.",
+      "title": "Anyone with a YouTube account can now enroll in its deepfake detection feature",
+      "link": "https://www.engadget.com/2340320/anyone-with-a-youtube-account-can-now-enroll-in-its-deepfake-detection-feature/",
+      "published": "Tue, 08 Dec 2026 23:00:16 +0000",
+      "snippet": "You can now enroll in YouTube's deepfake detection feature via the mobile app.",
       "source": "engadget.com",
       "category": "technology"
+    },
+    {
+      "title": "Millions of people will get a £10 Christmas bonus - who gets it and when?",
+      "link": "https://www.bbc.co.uk/news/articles/cv8e08le9z0eo?at_medium=RSS&at_campaign=rss",
+      "published": "Wed, 09 Dec 2026 00:00:11 GMT",
+      "snippet": "Nearly 19 million people will receive a small amount of free money from the government in the run-up Christmas.",
+      "source": "bbc.co.uk",
+      "category": "business"
+    },
+    {
+      "title": "Anthropic restricts new AI models over hacking fears as cyber-security warnings grow",
+      "link": "https://www.bbc.co.uk/news/articles/cmg46px4gee7o?at_medium=RSS&at_campaign=rss",
+      "published": "Wed, 09 Dec 2026 01:52:49 GMT",
+      "snippet": "Tech giants have urged organisations to beef up cyber-security measures over fears of AI attacks.",
+      "source": "bbc.co.uk",
+      "category": "business"
     },
     {
       "title": "'Knock louder!' - Parcel delivery firms may face stricter rules",
@@ -221,19 +237,27 @@
       "category": "business"
     },
     {
-      "title": "Nvidia made 'non-public' agreement with China, top lawyer tells Congress",
-      "link": "https://www.bbc.co.uk/news/articles/cqpv9xw7dg8zo?at_medium=RSS&at_campaign=rss",
-      "published": "Tue, 08 Dec 2026 10:17:17 GMT",
-      "snippet": "Nvidia's general counsel Tim Teter was questioned about the terms to which his company agreed when acquiring an Israeli firm.",
+      "title": "A resurgence for the soap that grows on trees",
+      "link": "https://www.bbc.co.uk/news/articles/cmx29j2918xro?at_medium=RSS&at_campaign=rss",
+      "published": "Wed, 09 Dec 2026 00:00:08 GMT",
+      "snippet": "After centuries of use as a cleaning product, start-ups want to use soapnuts on a commercial scale.",
       "source": "bbc.co.uk",
       "category": "business"
     },
     {
-      "title": "India to release bulk whisky held in trade tariff row",
-      "link": "https://www.bbc.co.uk/news/articles/c6rrgp5nd1xpo?at_medium=RSS&at_campaign=rss",
-      "published": "Tue, 08 Dec 2026 11:13:22 GMT",
-      "snippet": "The row has centred over whether bulk whisky imports should be taxed at a higher rate than the levy on bottled whisky.",
-      "source": "bbc.co.uk",
+      "title": "GM CEO Mary Barra downplays retirement, says she has no immediate plans to leave",
+      "link": "https://www.cnbc.com/2026/12/08/mary-barra-gm-succession-retirement.html",
+      "published": "Tue, 08 Dec 2026 23:58:53 GMT",
+      "snippet": "General Motors CEO and Chair Mary Barra on Tuesday said she has no immediate plans to retire from the Detroit automaker.",
+      "source": "cnbc.com",
+      "category": "business"
+    },
+    {
+      "title": "Lululemon says it will exit footwear category, reports declining sales",
+      "link": "https://www.cnbc.com/2026/12/08/lululemon-lulu-q3-2026-earnings.html",
+      "published": "Tue, 08 Dec 2026 23:19:51 GMT",
+      "snippet": "Lululemon on Tuesday announced it's exiting the footwear category and laying off employees in that segment of the business.",
+      "source": "cnbc.com",
       "category": "business"
     },
     {
@@ -269,27 +293,11 @@
       "category": "business"
     },
     {
-      "title": "Robot startup Foundation CEO fires co-founder Mike LeBlanc after dispute over $4.6M loan",
-      "link": "https://www.cnbc.com/2026/12/03/foundation-mike-leblanc-loan-dispute.html",
-      "published": "Fri, 04 Dec 2026 02:13:48 GMT",
-      "snippet": "Foundation CEO Sankaet Pathak fired co-founder Mike LeBlanc after LeBlanc pressed him to repay a $4.6 million loan the startup made to Pathak, sources told CNBC.",
-      "source": "cnbc.com",
-      "category": "business"
-    },
-    {
-      "title": "YouTube to pay $415 million to air the Oscars in a multiyear deal",
-      "link": "https://www.cnbc.com/2026/12/03/youtube-oscars-rights-deal.html",
-      "published": "Thu, 03 Dec 2026 23:08:47 GMT",
-      "snippet": "YouTube will pay the Academy of Motion Picture Arts and Sciences a lower yearly average than what Disney currently pays for the awards show media rights.",
-      "source": "cnbc.com",
-      "category": "business"
-    },
-    {
-      "title": "New moms and mental health: Seeking fixes to a flawed safety net",
-      "link": "https://med.stanford.edu/news/insights/2026/12/new-moms-postpartum-mental-health.html",
-      "published": "Mon, 07 Dec 2026 12:07:00 GMT",
-      "snippet": "Stanford Health Care delivers the highest levels of care and compassion. SHC treats cancer, heart disease, brain disorders, primary care issues, and many more.",
-      "source": "med.stanford.edu",
+      "title": "Can Hormone Therapy Help With All Kinds of Health Conditions?",
+      "link": "https://www.nytimes.com/2026/12/08/well/live/hormone-therapy-menopause-brain-heart-health.html",
+      "published": "Tue, 08 Dec 2026 02:00:00 GMT",
+      "snippet": "Some influencers claim the benefits extend well beyond menopause symptoms. Here’s what the evidence shows for brain, heart and bone health.",
+      "source": "nytimes.com",
       "category": "health"
     },
     {
@@ -301,11 +309,11 @@
       "category": "health"
     },
     {
-      "title": "How Republicans Could Reform Health Care",
-      "link": "https://www.msn.com/en-us/news/other/how-republicans-could-reform-health-care/ar-AA2j1RGR",
-      "published": "Mon, 07 Dec 2026 03:00:00 GMT",
-      "snippet": "Instead of being defensive, Republicans should outline a vision that relies on the markets to produce more affordable health care and provide more choice.",
-      "source": "msn.com",
+      "title": "New moms and mental health: Seeking fixes to a flawed safety net",
+      "link": "https://med.stanford.edu/news/insights/2026/12/new-moms-postpartum-mental-health.html",
+      "published": "Mon, 07 Dec 2026 12:07:00 GMT",
+      "snippet": "Stanford Health Care delivers the highest levels of care and compassion. SHC treats cancer, heart disease, brain disorders, primary care issues, and many more.",
+      "source": "med.stanford.edu",
       "category": "health"
     },
     {
@@ -317,6 +325,14 @@
       "category": "health"
     },
     {
+      "title": "Catastrophic Health Insurance: What Is It And How Does It Work?",
+      "link": "https://www.forbes.com/advisor/health-insurance/catastrophic-health-insurance/",
+      "published": "Tue, 01 Dec 2026 02:51:00 GMT",
+      "snippet": "Les Masterson is a deputy editor and insurance analyst at Forbes Advisor. He has been a journalist, reporter, editor and content creator for more than 25 years. He has covered insurance for a decade, ...",
+      "source": "forbes.com",
+      "category": "health"
+    },
+    {
       "title": "What Is a Mental Health Crisis?",
       "link": "https://psychcentral.com/health/what-is-a-mental-health-crisis",
       "published": "Wed, 02 Mar 2022 06:32:00 GMT",
@@ -325,27 +341,11 @@
       "category": "health"
     },
     {
-      "title": "Charlie Health Review: What Experts Say",
-      "link": "https://www.forbes.com/health/mind/charlie-health-review/",
-      "published": "Mon, 22 Jul 2024 05:33:00 GMT",
-      "snippet": "Nina Chamlou is a writer, interviewer and storyteller from Portland, Oregon. She covers technology, healthcare, psychology, mental health and social justice issues. Her motto is that useful info ...",
-      "source": "forbes.com",
-      "category": "health"
-    },
-    {
-      "title": "Your Guide to Behavioral Health Therapies",
-      "link": "https://www.healthline.com/health/mental-health/what-is-behavioral-health",
-      "published": "Wed, 12 Jul 2023 00:13:00 GMT",
-      "snippet": "Behavioral health practices focus on the ways that your thoughts and emotions influence your behavior. “Behavioral health” is a term for a wide-reaching field that looks at mental health, lifestyle, ...",
-      "source": "healthline.com",
-      "category": "health"
-    },
-    {
-      "title": "Catastrophic Health Insurance: What Is It And How Does It Work?",
-      "link": "https://www.forbes.com/advisor/health-insurance/catastrophic-health-insurance/",
-      "published": "Tue, 01 Dec 2026 02:51:00 GMT",
-      "snippet": "Les Masterson is a deputy editor and insurance analyst at Forbes Advisor. He has been a journalist, reporter, editor and content creator for more than 25 years. He has covered insurance for a decade, ...",
-      "source": "forbes.com",
+      "title": "Invisible in the data: Broad ‘Asian American’ category obscures health disparities",
+      "link": "https://www.statnews.com/2023/11/21/asian-american-health-disparities-obscured/",
+      "published": "Tue, 21 Nov 2023 01:31:00 GMT",
+      "snippet": "They have roots in 50 countries that cover more than half of the globe’s surface. They make up more than 60% of the world’s population. They speak more than 100 different languages. Yet in medical ...",
+      "source": "statnews.com",
       "category": "health"
     },
     {
@@ -357,11 +357,19 @@
       "category": "health"
     },
     {
-      "title": "How Public Health Took Part in Its Own Downfall",
-      "link": "https://www.theatlantic.com/health/archive/2021/10/how-public-health-took-part-its-own-downfall/620457/",
-      "published": "Sat, 23 Oct 2021 05:00:00 GMT",
-      "snippet": "There was a time, at the start of the 20th century, when the field of public health was stronger and more ambitious. A mixed group of physicians, scientists, industrialists, and social activists all ...",
-      "source": "theatlantic.com",
+      "title": "Your Guide to Behavioral Health Therapies",
+      "link": "https://www.healthline.com/health/mental-health/what-is-behavioral-health",
+      "published": "Wed, 12 Jul 2023 00:13:00 GMT",
+      "snippet": "Behavioral health practices focus on the ways that your thoughts and emotions influence your behavior. “Behavioral health” is a term for a wide-reaching field that looks at mental health, lifestyle, ...",
+      "source": "healthline.com",
+      "category": "health"
+    },
+    {
+      "title": "Charlie Health Review: What Experts Say",
+      "link": "https://www.forbes.com/health/mind/charlie-health-review/",
+      "published": "Mon, 22 Jul 2024 05:33:00 GMT",
+      "snippet": "Nina Chamlou is a writer, interviewer and storyteller from Portland, Oregon. She covers technology, healthcare, psychology, mental health and social justice issues. Her motto is that useful info ...",
+      "source": "forbes.com",
       "category": "health"
     },
     {
@@ -413,50 +421,50 @@
       "category": "science"
     },
     {
-      "title": "Gold figurines suggest how people who inspired El Dorado legend came together to honor their gods",
-      "link": "https://phys.org/news/2026-12-gold-figurines-people-el-dorado.html",
-      "published": "Tue, 08 Dec 2026 12:40:13 EST",
-      "snippet": "A trove of gold artifacts unearthed at an archaeological site in Colombia is shedding new light on the religious practices of the Muisca, the people who inspired the legend of El Dorado.",
+      "title": "Why cleaner technology hasn't cut emissions per worker in most countries",
+      "link": "https://phys.org/news/2026-12-cleaner-technology-hasnt-emissions-worker.html",
+      "published": "Tue, 08 Dec 2026 22:00:01 EST",
+      "snippet": "Countries are getting better at limiting the pollution that comes with a given amount of production. But only 15 of the 89 countries we studied reduced their carbon dioxide emissions per worker between the early 1960s and the late 2010s.",
       "source": "phys.org",
       "category": "science"
     },
     {
-      "title": "Single laser enables a three-user quantum network on a 79-mile fiber loop",
-      "link": "https://phys.org/news/2026-12-laser-enables-user-quantum-network.html",
-      "published": "Tue, 08 Dec 2026 12:40:11 EST",
-      "snippet": "Researchers have demonstrated a three-user quantum key distribution (QKD) network spanning 127 km (79 miles) of optical fiber without the need for complex stabilization techniques used in earlier systems. The advance simplifies the technology needed to build practical, long-dista",
+      "title": "Researchers propose ways to move away from pesticide dependency",
+      "link": "https://phys.org/news/2026-12-ways-pesticide.html",
+      "published": "Tue, 08 Dec 2026 21:40:01 EST",
+      "snippet": "The European Parliament has paused its vote on the Omnibus proposal aiming to streamline pesticide regulation. \"EU pesticide law must offer a way out of chemical pesticide dependency,\" argue scientists at Leiden University and Wageningen University & Research in a timely Correspo",
       "source": "phys.org",
       "category": "science"
     },
     {
-      "title": "Want to cook at home but never learned how? 5 tips to get you started",
-      "link": "https://phys.org/news/2026-12-cook-home.html",
-      "published": "Tue, 08 Dec 2026 12:40:07 EST",
-      "snippet": "Love cooking or hate it, many factors shape our relationship with the kitchen. Early exposure plays a big role. I was raised in a family that loved cooking, and we were encouraged to try eating new foods and cooking new and old recipes from a young age.",
+      "title": "Measuring seafood waste not by dollars but by nutrients could encourage more sustainable food systems",
+      "link": "https://phys.org/news/2026-12-seafood-dollars-nutrients-sustainable-food.html",
+      "published": "Tue, 08 Dec 2026 21:30:02 EST",
+      "snippet": "A cod caught off the coast of Iceland could end up on two dinner tables thousands of miles apart—its filet served in a restaurant in the United States and its dried head used in a pot of soup in Nigeria. For Nordic fish processors, these heads are as much an exportable product wi",
       "source": "phys.org",
       "category": "science"
     },
     {
-      "title": "Research shows how cells protect themselves from misfolded proteins",
-      "link": "https://phys.org/news/2026-12-cells-misfolded-proteins.html",
-      "published": "Tue, 08 Dec 2026 12:20:05 EST",
-      "snippet": "About 30% of all cellular proteins are processed, sorted and sent to their destination by the Golgi apparatus. When proteins adopt an incorrect three-dimensional structure—a process known as misfolding—they can form aggregates and damage the cell. Effective protein quality contro",
+      "title": "Sands of time: What a single grain of sand can reveal about Earth's ancient past",
+      "link": "https://phys.org/news/2026-12-sands-grain-sand-reveal-earth.html",
+      "published": "Tue, 08 Dec 2026 21:00:04 EST",
+      "snippet": "As millions of Australians head to the beach this summer, they may be walking over tiny fragments of history that hold the secrets of vanished mountains, ancient rivers and landscapes that disappeared hundreds of millions of years ago.",
       "source": "phys.org",
       "category": "science"
     },
     {
-      "title": "97.5% of Florida leatherback eggs were fertilized, shifting focus to embryo survival",
-      "link": "https://phys.org/news/2026-12-florida-leatherback-eggs-fertilized-shifting.html",
-      "published": "Tue, 08 Dec 2026 12:20:01 EST",
-      "snippet": "Leatherback sea turtles (Dermochelys coriacea) are the largest of all sea turtle species, growing up to 7 feet (2.1 meters) long and weighing as much as 2,000 pounds (900 kilograms). These giants of the ocean face a troubling reproductive challenge: Only about half of their eggs ",
+      "title": "Oil spills: Just because contaminants disappear doesn't mean their toxicity does",
+      "link": "https://phys.org/news/2026-12-oil-contaminants-doesnt-toxicity.html",
+      "published": "Tue, 08 Dec 2026 21:00:02 EST",
+      "snippet": "As oil production and transport continue to expand in Canada, it's increasingly important to understand the environmental consequences in the event of infrastructure failures or oil spills. Given the sheer molecular complexity of oil, studying its behavior and its toxicity in the",
       "source": "phys.org",
       "category": "science"
     },
     {
-      "title": "Roman Space Telescope captures 300 million stars near Milky Way's center in under a day",
-      "link": "https://phys.org/news/2026-12-roman-space-telescope-captures-million.html",
-      "published": "Tue, 08 Dec 2026 12:00:11 EST",
-      "snippet": "A new image from NASA's Nancy Grace Roman Space Telescope showcases a large chunk of the band of the Milky Way, our edge-on view of our own spiral galaxy. The mosaic released Monday is a snapshot of future Milky Way movies Roman will make on the hunt for a dizzying array of plane",
+      "title": "DNA 'errors' made of RNA might help cells, not harm them",
+      "link": "https://phys.org/news/2026-12-dna-errors-rna-cells.html",
+      "published": "Tue, 08 Dec 2026 20:50:01 EST",
+      "snippet": "DNA and RNA, the two molecules at the core of life, are intimately interconnected. DNA stores genetic information, while RNA helps decode this genetic information and regulate how it's used.",
       "source": "phys.org",
       "category": "science"
     }
