@@ -24,11 +24,11 @@ const failures = [];
 function check(name, cond, detail = '') {
   if (cond) {
     passed += 1;
-    console.log(`  ok — ${name}`);
+    console.log(`  ok - ${name}`);
   } else {
     failed += 1;
     failures.push(name);
-    console.log(`  FAIL — ${name}${detail ? ` (${detail})` : ''}`);
+    console.log(`  FAIL - ${name}${detail ? ` (${detail})` : ''}`);
   }
 }
 
