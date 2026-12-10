@@ -515,6 +515,68 @@ textarea:focus, input:focus { border-color: var(--green-mid); box-shadow: 0 0 0 
 .consent-card { max-width: 480px; }
 .consent-card code { word-break: break-all; }
 
+/* Conformance self-check for builders */
+.self-check { padding: 26px 0 6px; }
+.self-check h2 {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+.check-card { margin-top: 18px; }
+.check-card textarea { font-family: var(--font-mono); font-size: 13px; }
+.check-results { margin-top: 18px; }
+.check-verdict {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: -0.01em;
+}
+.check-verdict-conforming { color: #1b7a4d; }
+.check-verdict-not-conforming { color: var(--red); }
+.check-verdict-conforming-with-notes { color: var(--amber); }
+.check-verdict-not-checked { color: var(--muted); }
+.check-headline { font-size: 16px; margin: 6px 0 0; }
+.check-counts { font-size: 13.5px; color: var(--muted); margin: 6px 0 0; }
+.check-summary .fineprint { margin-top: 10px; max-width: none; }
+.check-group h3 {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 22px 0 0;
+}
+.check-row {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14.5px;
+  align-items: flex-start;
+}
+.check-pill {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  border-radius: 999px;
+  padding: 3px 9px;
+  margin-top: 2px;
+  white-space: nowrap;
+}
+.check-pill-pass { background: #e2f2e9; color: #1b7a4d; }
+.check-pill-fail { background: #fdeceb; color: var(--red); }
+.check-pill-warn { background: #fdf3e3; color: var(--amber); }
+.check-pill-info { background: #f1ece1; color: var(--muted); }
+.check-pill-cannot-check { background: #f1ece1; color: var(--muted); }
+.check-body { min-width: 0; }
+.check-title { font-weight: 600; }
+.check-level { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: var(--muted); margin-left: 8px; }
+.check-detail { color: #33413a; margin: 2px 0 0; overflow-wrap: anywhere; }
+.self-check .fineprint { margin-top: 14px; max-width: 68ch; }
+
 /* Narrow screens */
 @media (max-width: 640px) {
   .topbar-right { width: 100%; padding-bottom: 10px; }

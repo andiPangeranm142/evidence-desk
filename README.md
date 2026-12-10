@@ -78,6 +78,21 @@ python3 -m http.server 8000
 Add a model in **Model settings** (an OpenRouter key with a `:free` model works
 without spending anything), then verify a claim.
 
+## Conformance self-check (community tool)
+
+Any builder can check their own site against the conformance rules this desk
+learned while reaching AgentCheck CONFORMING 28/0/1: paste a network JSON, or
+enter a site URL, in the **Conformance self-check for builders** section of
+the [live site](https://andipangeranm142.github.io/evidence-desk/#self-check).
+The checker ([`js/self-check.js`](./js/self-check.js)) runs entirely in the
+browser: manifest and CORS, network parsing, tool-reference rules (agents,
+full peer URLs, MCP descriptors, declared link slots; `website_*` names are
+rejected in tools lists), the front-agent peer rule, and whether site actions
+mentioned in instructions are declared in the manifest. Where a check cannot
+be done client-side it says so instead of guessing. It is a community
+self-check, not the official validator and not AgentCheck. Rules mirror
+AgentCheck 0.1.0 (MVP Profile 0.2, 6 Nov 2026).
+
 ## Build your own desk
 
 The runtime, network format, and snapshot workflow are reusable: fork this
@@ -87,8 +102,9 @@ step: [docs/build-your-own-desk.md](./docs/build-your-own-desk.md).
 ## Tests
 
 ```sh
-node --check js/engine.js js/llm.js js/site-actions.js js/app.js
+node --check js/engine.js js/llm.js js/site-actions.js js/app.js js/self-check.js js/self-check-ui.js
 node scripts/test-engine.mjs   # offline: validation, mock-LLM run, peer protocol
+node scripts/test-self-check.mjs  # offline: self-check rules, pass + each failing rule
 node tests/verdict-visual.cjs  # Playwright: verdict meter + agreement vs fixture verdicts, offline
 ```
 

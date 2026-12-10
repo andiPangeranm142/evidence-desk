@@ -179,6 +179,8 @@
       on the caller&rsquo;s model; this site never receives the caller&rsquo;s key.</p>
     <p>Build your own desk: the runtime, network format, and snapshot workflow are reusable:
       <a href="https://github.com/andiPangeranm142/evidence-desk/blob/main/docs/build-your-own-desk.md" target="_blank" rel="noopener">step-by-step guide</a>.</p>
+    <p>Check your own network against the same conformance rules this desk had to pass:
+      <a href="#self-check">conformance self-check</a> for builders.</p>
     <dl class="spec-links">
       <div><dt>Agent network</dt><dd><code>https://andipangeranm142.github.io/evidence-desk/evidence_desk</code></dd></div>
       <div><dt>Manifest</dt><dd><a href="./agent-manifest.json">agent-manifest.json</a></dd></div>
@@ -187,6 +189,30 @@
       <div><dt>Runtime</dt><dd><a href="./js/engine.js">js/engine.js</a>: an original browser runtime for MVP Profile 0.3</dd></div>
       <div><dt>Coverage snapshot</dt><dd><a href="./data/news-snapshot.json">data/news-snapshot.json</a></dd></div>
     </dl>
+  </section>
+
+  <section class="self-check" id="self-check" aria-label="Conformance self-check for builders">
+    <h2>Conformance self-check for builders</h2>
+    <p class="cases-intro">Building your own open agentic website? Paste your network JSON, or enter your site URL, and this page checks it against the conformance rules this desk learned while reaching AgentCheck CONFORMING 28/0/1. It checks the manifest, the network definition, tool references, the peer rule, and whether site actions are declared. Everything runs in your browser. Nothing you paste leaves this page.</p>
+    <div class="card check-card">
+      <label class="field-label" for="sc-url">Site, network, manifest, or network-definition URL</label>
+      <input id="sc-url" type="url" inputmode="url" autocomplete="off" spellcheck="false"
+        placeholder="https://your-site.example/your_network">
+      <div class="claim-actions">
+        <button id="sc-check-url" class="btn btn-primary" type="button">Check this site</button>
+        <button id="sc-check-own" class="btn btn-secondary" type="button">Check this site&rsquo;s own network</button>
+      </div>
+      <label class="field-label" for="sc-paste">Or paste a network JSON document</label>
+      <textarea id="sc-paste" rows="6" spellcheck="false"
+        placeholder="{ &quot;metadata&quot;: { &quot;description&quot;: &quot;...&quot; }, &quot;tools&quot;: [ ... ] }"></textarea>
+      <div class="claim-actions">
+        <button id="sc-check-paste" class="btn btn-primary" type="button">Check pasted JSON</button>
+      </div>
+      <p id="sc-status" class="profile-status" role="status"></p>
+      <div id="sc-results" class="check-results" aria-live="polite"></div>
+    </div>
+    <p class="fineprint">Community self-check, not the official validator. It mirrors the checks AgentCheck runs (MVP Profile 0.2, 6 Nov 2026), but it is not AgentCheck and not the official validation tool. Checks it cannot do in a browser say so instead of guessing: HOCON parsing, framing headers on a bridge page, and CORS when the site is the same origin as this page. If a cross-origin fetch fails, the browser cannot tell a CORS block from an unreachable host, and the report says that plainly.</p>
+    <p class="fineprint">Rules source: <a href="https://github.com/pratikpoddar/agentcheck" target="_blank" rel="noopener">AgentCheck</a> (checker.js, rules.js) and the <a href="https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md" target="_blank" rel="noopener">MVP specification</a>, sections 2.1, 2.2, 3.1, 3.2, 3.3, 3.4. The checker itself is <a href="./js/self-check.js">js/self-check.js</a>, free to reuse.</p>
   </section>
 
   <footer class="footer">
@@ -266,5 +292,6 @@
 </div>
 
 <script type="module" src="./js/app.js"></script>
+<script type="module" src="./js/self-check-ui.js"></script>
 </body>
 </html>
