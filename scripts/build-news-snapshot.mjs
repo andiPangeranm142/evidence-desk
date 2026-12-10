@@ -79,6 +79,11 @@ const MIN_TOTAL_ITEMS = 30;
 const MIN_NONEMPTY_CATEGORIES = 3;
 const MIN_RECENT_ITEMS = 5; // published within RECENT_WINDOW_MS
 const RECENT_WINDOW_MS = 72 * 60 * 60 * 1000;
+// Drop items older than 30 days: Bing sometimes returns evergreen articles
+// (e.g. 2022-2023 items seen in the 10 Dec 2026 audit), which do not belong
+// in a recent-coverage snapshot. Items with a missing or unparseable date
+// are kept; only a provably old date is dropped.
+const MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
 
 const BROWSER_UA =
   'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36';
@@ -308,6 +313,8 @@ async function main() {
       let added = 0;
       for (const item of found) {
         if (seen.has(item.link)) continue;
+        const t = Date.parse(item.published || '');
+        if (Number.isFinite(t) && t < Date.now() - MAX_AGE_MS) continue;
         seen.add(item.link);
         items.push(item);
         added += 1;

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T12:13:23.092Z",
+  "generated_at": "2026-12-10T16:18:51.086Z",
   "sources": [
     "bing",
     "direct"
@@ -8,15 +8,23 @@
     "world": 12,
     "technology": 12,
     "business": 12,
-    "health": 9,
+    "health": 4,
     "science": 12
   },
   "items": [
     {
-      "title": "Israeli parliament expected to approve new government with Eisenkot replacing Netanyahu as PM",
-      "link": "https://www.bbc.co.uk/news/articles/ck868dxzxpgyo?at_medium=RSS&at_campaign=rss",
-      "published": "Thu, 10 Dec 2026 05:49:20 GMT",
-      "snippet": "Gadi Eisenkot only needs a simple majority in the confidence vote on Thursday to oust Israel's longest-serving prime minister.",
+      "title": "Putin says conquest of east Ukraine 'inevitable' as Russians ask when war will end",
+      "link": "https://www.bbc.co.uk/news/articles/cxvg2mq375leo?at_medium=RSS&at_campaign=rss",
+      "published": "Thu, 10 Dec 2026 13:44:50 GMT",
+      "snippet": "In his annual marathon phone-in, Russia's leader vows to continue the war until victory.",
+      "source": "bbc.co.uk",
+      "category": "world"
+    },
+    {
+      "title": "Subject of 'real-life Truman Show' says TV hoax left him angry and embarrassed",
+      "link": "https://www.bbc.co.uk/news/articles/c59vw2yyp737o?at_medium=RSS&at_campaign=rss",
+      "published": "Thu, 10 Dec 2026 15:21:37 GMT",
+      "snippet": "Danish comedian Rasmus Wallbridge was told he was the subject of a documentary but it was an elaborate prank.",
       "source": "bbc.co.uk",
       "category": "world"
     },
@@ -29,26 +37,10 @@
       "category": "world"
     },
     {
-      "title": "Subject of 'real-life Truman Show' says TV hoax left him angry and embarrassed",
-      "link": "https://www.bbc.co.uk/news/articles/c59vw2yyp737o?at_medium=RSS&at_campaign=rss",
-      "published": "Thu, 10 Dec 2026 10:55:51 GMT",
-      "snippet": "Danish comedian Rasmus Wallbridge was told he was the subject of a documentary but it was an elaborate prank.",
-      "source": "bbc.co.uk",
-      "category": "world"
-    },
-    {
       "title": "New York City Mayor Mamdani apologised for response to subway attack, community leaders say",
       "link": "https://www.bbc.co.uk/news/articles/c3y0x45nk08ro?at_medium=RSS&at_campaign=rss",
-      "published": "Thu, 10 Dec 2026 10:27:49 GMT",
+      "published": "Thu, 10 Dec 2026 14:49:33 GMT",
       "snippet": "The New York mayor said he reacted late to the fatal beating of a Chinese chef, according to those who met him.",
-      "source": "bbc.co.uk",
-      "category": "world"
-    },
-    {
-      "title": "Kenya's capital risks running out of water by April 2027 if rains fail",
-      "link": "https://www.bbc.co.uk/news/articles/cvn0d7yn1n02o?at_medium=RSS&at_campaign=rss",
-      "published": "Thu, 10 Dec 2026 11:18:16 GMT",
-      "snippet": "Nairobi Water warns of 'Day Zero' as it introduces new rationing for residents of Kenya's capital.",
       "source": "bbc.co.uk",
       "category": "world"
     },
@@ -61,99 +53,131 @@
       "category": "world"
     },
     {
-      "title": "Russia to deploy upgraded military ‘assets’ in Kaliningrad: Putin",
-      "link": "https://www.aljazeera.com/news/2026/12/10/russia-to-deploy-upgraded-military-assets-in-kaliningrad-putin?traffic_source=rss",
-      "published": "Thu, 10 Dec 2026 11:49:09 +0000",
-      "snippet": "Russian president will not give timeline for end of Ukraine war, but says Russia is ready to sign security guarantees.",
-      "source": "aljazeera.com",
+      "title": "Chinese graduates are paying to secure office jobs - only to find they are being scammed",
+      "link": "https://www.bbc.co.uk/news/articles/cwx2e13md5k8o?at_medium=RSS&at_campaign=rss",
+      "published": "Wed, 09 Dec 2026 23:05:22 GMT",
+      "snippet": "Chinese graduates have lost tens of millions of dollars to recruitment rackets, a BBC investigation finds.",
+      "source": "bbc.co.uk",
       "category": "world"
     },
     {
-      "title": "Gadi Eisenkot’s incoming Israeli cabinet: Who might be in it?",
-      "link": "https://www.aljazeera.com/news/2026/12/10/gadi-eisenkots-incoming-israeli-cabinet-who-might-be-in-it?traffic_source=rss",
-      "published": "Thu, 10 Dec 2026 11:48:51 +0000",
-      "snippet": "Meet the rival hawks, returning Haredi ministers and controversial picks in Gadi Eisenkot’s potential Israeli cabinet.",
-      "source": "aljazeera.com",
+      "title": "Weaponisation of hunger in Sudan war is ‘affront to humanity’, says UK minister",
+      "link": "https://www.theguardian.com/world/2026/dec/10/starvation-used-as-a-weapon-of-war-in-sudan-investigators",
+      "published": "Thu, 10 Dec 2026 12:00:27 GMT",
+      "snippet": "Africa minister Kirsty McNeill says report shows hunger has become ‘a deliberate tactic inflicted on innocent civilians’ The use of starvation as a weapon of war in Sudan is “an affront to our shared humanity”, the UK’s Africa minister, Kirsty McNeill, has said after studying a r",
+      "source": "theguardian.com",
       "category": "world"
     },
     {
-      "title": "US confirms FBI’s Patel made unannounced trip to Russia",
-      "link": "https://www.aljazeera.com/news/2026/12/10/us-confirms-fbis-patel-made-unannounced-trip-to-russia?traffic_source=rss",
-      "published": "Thu, 10 Dec 2026 11:15:49 +0000",
-      "snippet": "Kush Patel reportedly met with the head of FSB in the first visit by an FBI director to Russia since 2013.",
-      "source": "aljazeera.com",
+      "title": "Home Office bans all Eritreans from visiting UK in unprecedented move",
+      "link": "https://www.theguardian.com/uk-news/2026/dec/10/home-office-bans-all-eritreans-uk-visits",
+      "published": "Thu, 10 Dec 2026 11:52:03 GMT",
+      "snippet": "Decision comes after Eritrean government’s refusal to take back criminals and rejected asylum seekers Tell us: are you affected by UK’s ban on entries from Eritrea? UK politics live – latest updates All Eritreans have been banned from visiting the UK in an unprecedented move by a",
+      "source": "theguardian.com",
       "category": "world"
     },
     {
-      "title": "Hezbollah calls for day of protest against Lebanon’s government",
-      "link": "https://www.aljazeera.com/news/2026/12/10/hezbollah-calls-for-day-of-protest-against-the-government-in-lebanon?traffic_source=rss",
-      "published": "Thu, 10 Dec 2026 10:56:29 +0000",
-      "snippet": "The day of protest is timed to coincide with a cabinet meeting that Hezbollah ministers are boycotting.",
-      "source": "aljazeera.com",
+      "title": "Top retailers sold real ostrich feathers labelled as fake, investigation finds",
+      "link": "https://www.theguardian.com/environment/2026/dec/10/top-retailers-sold-real-ostrich-feathers-labelled-as-fake-investigation-finds",
+      "published": "Thu, 10 Dec 2026 06:00:20 GMT",
+      "snippet": "Shoppers unwittingly supporting an industry that can subject birds to painful feather removal, campaigners say Seven leading fashion retailers, including River Island and Anthropologie, have been selling products made with real ostrich feathers labelled as fake, an investigation ",
+      "source": "theguardian.com",
       "category": "world"
     },
     {
-      "title": "Nvidia cuts Jensen Huang’s salary to $1: How will he get by?",
-      "link": "https://www.aljazeera.com/news/2026/12/10/nvidia-cuts-jensen-huangs-salary-to-1-how-will-he-get-by?traffic_source=rss",
-      "published": "Thu, 10 Dec 2026 10:35:26 +0000",
-      "snippet": "The chipmaker's CEO will give up bonuses and new stock awards until 2028, while Nvidia rewards its other executives.",
-      "source": "aljazeera.com",
+      "title": "UAE ‘tried to bully’ UN investigator over link to arms smuggled into Sudan",
+      "link": "https://www.theguardian.com/global-development/2026/dec/10/united-arab-emirates-uae-lana-nusseibeh-bully-united-nations-arms-smuggled-sudan",
+      "published": "Thu, 10 Dec 2026 06:00:20 GMT",
+      "snippet": "Exclusive: documents seen by Guardian renew controversy over UAE diplomat Lana Nusseibeh’s bid to lead UN The United Arab Emirates tried to “bully” a UN investigator who uncovered evidence linking the Gulf state to an arms smuggling route into Sudan, according to documents that r",
+      "source": "theguardian.com",
       "category": "world"
     },
     {
-      "title": "EU states agree deal to fast-track military movement across Europe",
-      "link": "https://www.aljazeera.com/news/2026/12/10/eu-states-agree-deal-to-fast-track-military-movement-across-europe?traffic_source=rss",
-      "published": "Thu, 10 Dec 2026 10:33:35 +0000",
-      "snippet": "The move to speed up military responses comes amid growing concern over Russian threats to the European continent.",
-      "source": "aljazeera.com",
+      "title": "Meet the toktokkie, the fog-basking beetle teaching researchers to harvest water",
+      "link": "https://www.theguardian.com/news/2026/dec/10/meet-the-toktokkie-the-fog-basking-beetle-teaching-researchers-to-harvest-water",
+      "published": "Thu, 10 Dec 2026 06:00:19 GMT",
+      "snippet": "Also known as the head-stander beetle, the toktokkie goes out at night to get water by immersing itself in fog Nobody really likes fog, with the exception of the toktokkie or head-stander beetle. This is an unusual insect found in the coastal Namib desert of south-western Africa.",
+      "source": "theguardian.com",
       "category": "world"
     },
     {
-      "title": "How do you capture a data center?",
-      "link": "https://www.theverge.com/tech/1048448/data-center-photography-stephen-voss",
-      "published": "2026-12-10T07:00:00-05:00",
-      "snippet": "A few years ago - before data centers were the hot-button issue they are now - I saw photographs of these enormous gray boxes coming out of Loudoun County, Virginia. The images were striking, beautiful, strange. They were captured by a photographer named Stephen Voss. This area o",
+      "title": "Chileans turn on far-right president who took power after election landslide",
+      "link": "https://www.theguardian.com/world/2026/dec/10/chileans-turn-on-rightwing-president-after-election-landslide-jose-antonio-kast",
+      "published": "Thu, 10 Dec 2026 11:00:26 GMT",
+      "snippet": "José Antonio Kast’s poll ratings have plunged amid anger over rising fuel prices and public spending cuts Breaking the wave? Latin America’s ‘orange’ tide of Trumpism turns sallow Eight months after taking office on the back of a landslide electoral victory, José Antonio Kast is ",
+      "source": "theguardian.com",
+      "category": "world"
+    },
+    {
+      "title": "YouTube is launching a new hub that’s all about books",
+      "link": "https://www.theverge.com/streaming/1053585/youtube-books-section-launch",
+      "published": "2026-12-10T11:00:00-05:00",
+      "snippet": "YouTube is rolling out a new space dedicated to book-related videos and audiobooks. The new youtube.com/books section organizes audiobooks into genres and makes it easier to find creator-hosted book clubs, read-alongs, reviews, recaps, and more. The new hub presents you with long",
       "source": "theverge.com",
       "category": "technology"
     },
     {
-      "title": "Nvidia finally releases Reflex 2 to reduce latency on all GeForce RTX GPUs",
-      "link": "https://www.theverge.com/news/1052753/nvidia-reflex-2-release-date-the-finals",
-      "published": "2026-12-10T05:00:00-05:00",
-      "snippet": "Nvidia is finally releasing its new latency-reducing technology, Reflex 2, almost two years after first announcing it. While more than 200 games already support the original Reflex tech, which reduces latency in multiplayer and single-player games, Reflex 2 is only launching in T",
+      "title": "Logitech’s Pro X2 Superstrike is a great PC gaming gift that’s $50 off",
+      "link": "https://www.theverge.com/gadgets/1053642/logitech-superstrike-mouse-pebblebee-hoto-deal-sale",
+      "published": "2026-12-10T10:58:54-05:00",
+      "snippet": "The G Pro X2 Superstrike from Logitech is one of the coolest gaming mice around, though its understated design doesn’t really tease at what makes it special. Under its main mouse buttons are haptics actuators that mimic the feeling of clicking mechanical switches surprisingly wel",
       "source": "theverge.com",
       "category": "technology"
     },
     {
-      "title": "Baseus’ solar-powered dash cam watches your parked car for two weeks, inside and out",
-      "link": "https://www.theverge.com/tech/1053106/baseus-security-v2-pro-dash-cam-4k-parking-sentry-solar-powered",
-      "published": "2026-12-10T00:00:00-05:00",
-      "snippet": "Last year, Baseus introduced a dash cam designed to record incidents outside your vehicle while it was left parked and unattended for an extended period of time. The new Baseus Security V2 Pro Dash Cam 4K the company announced today offers similar functionality using a rechargeab",
+      "title": "The Verge’s 2026 holiday gift guide for travelers",
+      "link": "https://www.theverge.com/gadgets/1021917/best-gifts-for-travelers-2026",
+      "published": "2026-12-10T10:00:00-05:00",
+      "snippet": "Everyone has that traveler in their life. That person who feels more at home on a 14-hour train ride than a quiet Sunday on the couch. They speak multiple languages, have a gut like a goat, and make friends wherever they go. Whether they're your kindred spirit or the person you l",
       "source": "theverge.com",
       "category": "technology"
     },
     {
-      "title": "House House confirms it pulled Untitled Goose Game from Xbox",
-      "link": "https://www.theverge.com/games/1053497/untitled-goose-game-house-house-xbox-store-pulled-boycott",
-      "published": "2026-12-09T19:45:02-05:00",
-      "snippet": "Untitled Goose Game developer House House has delisted the game from the Xbox Store in line with the Palestinian-led BDS (Boycott, Divestment, Sanctions) movement, it confirms to The Verge. The BDS movement designated Microsoft a \"priority\" target in 2025 because of the company's",
+      "title": "Meet the man who designed Anthropic’s wild corporate structure",
+      "link": "https://www.theverge.com/podcast/1049441/anthropic-ai-structure-noah-feldman-corporate-governance-ipo-control-dario-amodei",
+      "published": "2026-12-10T10:00:00-05:00",
+      "snippet": "Today, I’m talking with Noah Feldman, the Harvard Law professor who helped design Anthropic’s extremely unusual corporate structure, which features a Long-Term Benefit Trust (LTBT) that can hire and fire the majority of the board, a single share of stock owned by the seven founde",
       "source": "theverge.com",
       "category": "technology"
     },
     {
-      "title": "OpenAI says ChatGPT has new interventions for conversations involving a ‘risk of violence’ to others",
-      "link": "https://www.theverge.com/ai-artificial-intelligence/1053443/openai-chatgpt-violent-conversations",
-      "published": "2026-12-09T18:19:04-05:00",
-      "snippet": "OpenAI detailed new safeguards in ChatGPT to intervene in conversations that \"show persistent and concerning interest in violence,\" including automated in-chat warnings, ending conversations, and pausing users' account access. It claims that in testing, accounts with the protecti",
+      "title": "You can now ask Gemini for Home to remember things you might forget",
+      "link": "https://www.theverge.com/tech/1053563/google-gemini-for-home-assistant-remember-saved-info",
+      "published": "2026-12-10T09:33:51-05:00",
+      "snippet": "The next bi-weekly update for Google Home and Gemini for Home was announced yesterday. In addition to Google expanding early access for Gemini for Home to more countries including Brazil, India, and South Korea later this month, Google Home Premium subscribers in the US can now a",
       "source": "theverge.com",
       "category": "technology"
     },
     {
-      "title": "Dune: Part Three ends the trilogy in breathtaking form",
-      "link": "https://www.theverge.com/entertainment/1052942/dune-part-three-review",
-      "published": "2026-12-09T17:00:00-05:00",
-      "snippet": "With each of his previous Dune films, Denis Villeneuve managed to realize Frank Herbert's fantastical world of spice-fueled palace intrigue with a beauty and narrative clarity that felt almost supernatural. Dune: Part One and Part Two feel like prime examples of what is captivati",
+      "title": "I wore Google’s trendy new AI glasses for a week",
+      "link": "https://www.theverge.com/tech/1053553/warby-parker-gentle-monster-google-android-xr-smart-glasses-hands-on",
+      "published": "2026-12-10T09:00:00-05:00",
+      "snippet": "Earlier this week, I stood outside of the New York Public Library, yelling over the blare of taxis to chat with Gemini. The AI assistant, listening in through a pair of Android XR glasses on my head, recommended a few nearby coffee shops that served light bites and would look coo",
       "source": "theverge.com",
+      "category": "technology"
+    },
+    {
+      "title": "What actually happens when you mark an email as spam in Gmail?",
+      "link": "https://www.engadget.com/2342102/gmail-mark-email-as-spam-what-actually-happens/",
+      "published": "Thu, 10 Dec 2026 15:45:00 +0000",
+      "snippet": "The Spam button is the fastest way to deal with unwanted email in Gmail, but it isn't always the best one. Learn what it really does and what else you can try.",
+      "source": "engadget.com",
+      "category": "technology"
+    },
+    {
+      "title": "The Game Awards 2026: Live updates on winners and whether GTA 6 will nab GOTY",
+      "link": "https://www.engadget.com/2341735/the-game-awards-2026-live-blog/",
+      "published": "Thu, 10 Dec 2026 15:00:00 +0000",
+      "snippet": "Will GTA 6 win everything? What is this mystery technology that Geoff Keighley has been teasing?",
+      "source": "engadget.com",
+      "category": "technology"
+    },
+    {
+      "title": "Google Intelligent Eyewear review: The best vessel for Gemini yet",
+      "link": "https://www.engadget.com/2341637/google-intelligent-eyewear-review/",
+      "published": "Thu, 10 Dec 2026 14:00:00 +0000",
+      "snippet": "With help from partners like Samsung, Warby Parker and Gentle Monster, Google is taking ambient computing to a whole new level.",
+      "source": "engadget.com",
       "category": "technology"
     },
     {
@@ -181,28 +205,12 @@
       "category": "technology"
     },
     {
-      "title": "ChatGPT promised Tumbler Ridge shooter notoriety for mass killing in a disturbing novella",
-      "link": "https://www.engadget.com/2341471/chatgpt-promised-tumbler-ridge-shooter-notoriety-for-mass-killing-in-a-disturbing-novella/",
-      "published": "Wed, 09 Dec 2026 20:51:33 +0000",
-      "snippet": "In one exchange, the chatbot generated a story chronicling the aftermath of a mall shooting.",
-      "source": "engadget.com",
-      "category": "technology"
-    },
-    {
-      "title": "Polymarket is mounting a First Amendment defense against a ban in Utah",
-      "link": "https://www.engadget.com/2341416/polymarket-is-mounting-a-first-amendment-defense-against-a-ban-in-utah/",
-      "published": "Wed, 09 Dec 2026 20:25:59 +0000",
-      "snippet": "The prediction market platform argues it is actually a publisher.",
-      "source": "engadget.com",
-      "category": "technology"
-    },
-    {
-      "title": "We finally have a trailer for Spaceballs 2 and it's got plenty of Rick Moranis",
-      "link": "https://www.engadget.com/2341365/we-finally-have-a-trailer-for-spaceballs-2-and-its-got-plenty-of-rick-moranis/",
-      "published": "Wed, 09 Dec 2026 19:54:02 +0000",
-      "snippet": "The film is inexplicably not titled The Search for More Money.",
-      "source": "engadget.com",
-      "category": "technology"
+      "title": "Iceland supermarket bought jet before boss was made UK cost-of-living champion",
+      "link": "https://www.bbc.co.uk/news/articles/cwly4e14vxxzo?at_medium=RSS&at_campaign=rss",
+      "published": "Thu, 10 Dec 2026 14:17:21 GMT",
+      "snippet": "Iceland bought a private executive jet shortly before its boss was made the government's cost-of-living tsar.",
+      "source": "bbc.co.uk",
+      "category": "business"
     },
     {
       "title": "Nvidia cuts Jensen Huang's pay to $1 and warns of potential fines after alleged China spy scandal",
@@ -213,34 +221,26 @@
       "category": "business"
     },
     {
-      "title": "Ofcom not 'shying away from fight' with tech firms on under-16s social media ban",
-      "link": "https://www.bbc.co.uk/news/articles/c84gnypv12qxo?at_medium=RSS&at_campaign=rss",
-      "published": "Thu, 10 Dec 2026 08:18:07 GMT",
-      "snippet": "The regulator is laying out draft guidance for sites to stop under-16s accessing sites from 26 May.",
+      "title": "Royal Mail six-day delivery duty may need to change, regulator says",
+      "link": "https://www.bbc.co.uk/news/articles/cw8r72k8kp0xo?at_medium=RSS&at_campaign=rss",
+      "published": "Thu, 10 Dec 2026 12:48:14 GMT",
+      "snippet": "Royal Mail must currently deliver letters to UK addresses six days a week under its Universal Service Obligation.",
       "source": "bbc.co.uk",
       "category": "business"
     },
     {
-      "title": "Federal Reserve hikes US interest rate and signals further rises likely in 2027",
-      "link": "https://www.bbc.co.uk/news/articles/cxlylp5lg25vo?at_medium=RSS&at_campaign=rss",
-      "published": "Wed, 09 Dec 2026 21:02:37 GMT",
-      "snippet": "It comes after Trump called higher interest rates \"very unfair\" and said lower rates would help the government pay down its debt.",
+      "title": "Hargreaves Lansdown customers struggle to access checking service after cyber-attack",
+      "link": "https://www.bbc.co.uk/news/articles/c8lydr5k9wryo?at_medium=RSS&at_campaign=rss",
+      "published": "Thu, 10 Dec 2026 13:26:22 GMT",
+      "snippet": "Customers tell the BBC they are struggling to access a credit and identity monitoring service the firm has directed them towards.",
       "source": "bbc.co.uk",
       "category": "business"
     },
     {
-      "title": "Businesses told to patch systems over vulnerability in Microsoft software",
-      "link": "https://www.bbc.co.uk/news/articles/c6j9mpxz8e7go?at_medium=RSS&at_campaign=rss",
-      "published": "Wed, 09 Dec 2026 19:05:08 GMT",
-      "snippet": "The NCSC says the weakness could allow malicious actors to remotely execute code on a computer.",
-      "source": "bbc.co.uk",
-      "category": "business"
-    },
-    {
-      "title": "NI numbers and account information stolen in Hargreaves Lansdown cyber-attack",
-      "link": "https://www.bbc.co.uk/news/articles/c6vg2zw3z7wqo?at_medium=RSS&at_campaign=rss",
-      "published": "Wed, 09 Dec 2026 19:19:54 GMT",
-      "snippet": "Other personal information including names and dates of birth was compromised in the incident.",
+      "title": "A £17 foundation bought online left a burning rash. Here's how to spot fake make-up",
+      "link": "https://www.bbc.co.uk/news/articles/cqrmgvd2dg8mo?at_medium=RSS&at_campaign=rss",
+      "published": "Thu, 10 Dec 2026 12:03:26 GMT",
+      "snippet": "Giorgia Aloi details the skin reaction her mother got from a counterfeit foundation and experts share tips on how to spot the fakes.",
       "source": "bbc.co.uk",
       "category": "business"
     },
@@ -250,6 +250,22 @@
       "published": "Thu, 10 Dec 2026 00:00:10 GMT",
       "snippet": "Sales of the state's wines have been falling, but dynamic smaller producers are still growing.",
       "source": "bbc.co.uk",
+      "category": "business"
+    },
+    {
+      "title": "Why Gen Z is choosing screen-free gifts this holiday season",
+      "link": "https://www.cnbc.com/2026/12/10/gen-z-screen-free-gifts-holiday.html",
+      "published": "Thu, 10 Dec 2026 14:31:54 GMT",
+      "snippet": "Nearly 80% of Gen Z consumers say they are drawn to nostalgic, screen-free gifts, according to PwC's Holiday Outlook survey.",
+      "source": "cnbc.com",
+      "category": "business"
+    },
+    {
+      "title": "Stellantis' Maserati turnaround plan includes Chinese tie-ups, new products and an island in Dubai",
+      "link": "https://www.cnbc.com/2026/12/10/new-maserati-plan-includes-chinese-tie-ups-and-an-island-in-dubai.html",
+      "published": "Thu, 10 Dec 2026 14:59:50 GMT",
+      "snippet": "Maserati is planning a new Levante SUV for 2028 and a Quattroporte-inspired crossover for 2030.",
+      "source": "cnbc.com",
       "category": "business"
     },
     {
@@ -285,26 +301,10 @@
       "category": "business"
     },
     {
-      "title": "Rivian details new Anthropic Claude AI integration and Tesla-like driving technologies",
-      "link": "https://www.cnbc.com/2026/12/09/rivian-autonomy-ai-day.html",
-      "published": "Wed, 09 Dec 2026 22:35:23 GMT",
-      "snippet": "Ahead of its \"Autonomy & AI Day\" event, the EV maker also showed the design for a driverless rideshare vehicle that it expects to deploy with Uber in 2028",
-      "source": "cnbc.com",
-      "category": "business"
-    },
-    {
-      "title": "Southwest Airlines to build largest airport lounge in the U.S. in Denver",
-      "link": "https://www.cnbc.com/2026/12/09/southwest-airlines-denver-lounge.html",
-      "published": "Wed, 09 Dec 2026 17:22:45 GMT",
-      "snippet": "Southwest is planning a 70,000-square-foot airport lounge in Denver, which would be the biggest in the Americas.",
-      "source": "cnbc.com",
-      "category": "business"
-    },
-    {
-      "title": "New York health insurance changes in 2027: What to know",
-      "link": "https://www.msn.com/en-us/news/other/new-york-health-insurance-changes-in-2027-what-to-know/ar-AA2jfUcb",
-      "published": "Thu, 10 Dec 2026 01:58:12 GMT",
-      "snippet": "Switching New York health insurance in 2027? New rules let patients keep out-of-network doctors for 90 days during ongoing care. See eligibility & deadlines.",
+      "title": "Cardiologists share the 2 healthiest drinks for heart health—and 2 to skip",
+      "link": "https://www.msn.com/en-us/health/diet/cardiologists-share-the-2-healthiest-drinks-for-heart-health-and-2-to-skip/ar-AA2jgPra",
+      "published": "Thu, 10 Dec 2026 05:45:00 GMT",
+      "snippet": "Not all beverages are created equally. Here’s which two deserve a permanent spot in your daily routine and which ones doctors recommend limiting.",
       "source": "msn.com",
       "category": "health"
     },
@@ -317,30 +317,6 @@
       "category": "health"
     },
     {
-      "title": "Top Health and Nutrition Trends for 2026",
-      "link": "https://health.usnews.com/wellness/articles/top-health-and-nutrition-trends-for-2026",
-      "published": "Mon, 05 Jan 2026 01:00:00 GMT",
-      "snippet": "The top health trend for 2026 is the expansion of GLP-1 medications, which experts believe will increasingly be used for managing a wide range of chronic conditions beyond just obesity and Type 2 ...",
-      "source": "health.usnews.com",
-      "category": "health"
-    },
-    {
-      "title": "Health Insurance Facts And Statistics",
-      "link": "https://www.forbes.com/advisor/health-insurance/health-insurance-statistics-and-facts/",
-      "published": "Wed, 01 Jan 2025 21:45:00 GMT",
-      "snippet": "Health insurance is a vital part of financial planning that helps pay for your healthcare. This can include doctor and hospital bills, annual doctor visits, specialist visits, prescription drugs, ...",
-      "source": "forbes.com",
-      "category": "health"
-    },
-    {
-      "title": "Why Zero Stress Shouldn’t Be Your Goal",
-      "link": "https://time.com/6917636/how-stress-affects-your-health/",
-      "published": "Thu, 14 Mar 2024 09:28:00 GMT",
-      "snippet": "Follow this section to personalize your feed and get instant alerts. WHY FOLLOW? Update your preferences in Account Settings Personalized Content Follow this tag to personalize your feed and get ...",
-      "source": "time.com",
-      "category": "health"
-    },
-    {
       "title": "Catastrophic Health Insurance: What Is It And How Does It Work?",
       "link": "https://www.forbes.com/advisor/health-insurance/catastrophic-health-insurance/",
       "published": "Tue, 01 Dec 2026 02:51:00 GMT",
@@ -349,122 +325,106 @@
       "category": "health"
     },
     {
-      "title": "Invisible in the data: Broad ‘Asian American’ category obscures health disparities",
-      "link": "https://www.statnews.com/2023/11/21/asian-american-health-disparities-obscured/",
-      "published": "Tue, 21 Nov 2023 01:31:00 GMT",
-      "snippet": "They have roots in 50 countries that cover more than half of the globe’s surface. They make up more than 60% of the world’s population. They speak more than 100 different languages. Yet in medical ...",
-      "source": "statnews.com",
+      "title": "New York health insurance changes in 2027: What to know",
+      "link": "https://www.msn.com/en-us/news/other/new-york-health-insurance-changes-in-2027-what-to-know/ar-AA2jfUcb",
+      "published": "Thu, 10 Dec 2026 01:58:12 GMT",
+      "snippet": "Switching New York health insurance in 2027? New rules let patients keep out-of-network doctors for 90 days during ongoing care. See eligibility & deadlines.",
+      "source": "msn.com",
       "category": "health"
     },
     {
-      "title": "What Is a Mental Health Crisis?",
-      "link": "https://psychcentral.com/health/what-is-a-mental-health-crisis",
-      "published": "Wed, 02 Mar 2022 06:32:00 GMT",
-      "snippet": "The signs of a mental health crisis differ from person to person. Still, there are ways you can be ready in an emergency. Share on Pinterest CACTUS Creative Studio/Stocksy United A mental health ...",
-      "source": "psychcentral.com",
-      "category": "health"
-    },
-    {
-      "title": "Your Guide to Behavioral Health Therapies",
-      "link": "https://www.healthline.com/health/mental-health/what-is-behavioral-health",
-      "published": "Wed, 12 Jul 2023 00:13:00 GMT",
-      "snippet": "Behavioral health practices focus on the ways that your thoughts and emotions influence your behavior. “Behavioral health” is a term for a wide-reaching field that looks at mental health, lifestyle, ...",
-      "source": "healthline.com",
-      "category": "health"
-    },
-    {
-      "title": "One earthquake can trigger another thousands of miles away. Now we may know why",
-      "link": "https://www.sciencedaily.com/releases/2026/12/261208005146.htm",
-      "published": "Wed, 09 Dec 2026 07:31:22 EST",
-      "snippet": "Scientists have uncovered a potential explanation for how major earthquakes can trigger seismic activity thousands of miles away. Simulations suggest that passing seismic waves can increase fluid pressure inside geological faults, gradually weakening them without directly causing",
+      "title": "NASA’s Jupiter-bound Europa Clipper spacecraft reveals a hidden side of Earth",
+      "link": "https://www.sciencedaily.com/releases/2026/12/261209235641.htm",
+      "published": "Thu, 10 Dec 2026 07:01:33 EST",
+      "snippet": "NASA’s Europa Clipper captured spectacular infrared and crescent views of Earth during a flyby that accelerated its journey to Jupiter. The encounter provided a valuable test of the spacecraft’s ability to investigate Europa’s icy shell and search for conditions that could suppor",
       "source": "sciencedaily.com",
       "category": "science"
     },
     {
-      "title": "Man starts seeing his cat’s eyes on human faces after brain surgery",
-      "link": "https://www.sciencedaily.com/releases/2026/12/261208005142.htm",
-      "published": "Tue, 08 Dec 2026 23:22:14 EST",
-      "snippet": "A rare neurological condition causes a man to see features of his cat on human faces, revealing a surprising way in which the brain blends memory with reality. Scientists are using AI to recreate his extraordinary visual experiences and better understand the brain’s mysterious fa",
+      "title": "Our obsession with perfect sleep may be what’s keeping us awake",
+      "link": "https://www.sciencedaily.com/releases/2026/12/261209235634.htm",
+      "published": "Thu, 10 Dec 2026 07:14:59 EST",
+      "snippet": "A fascinating exploration of 3,000 years of sleep history uncovers bizarre remedies, dangerous treatments, and surprising myths that challenge our assumptions about how humans should sleep. Researchers reveal that our ancestors struggled with insomnia just as we do today, offerin",
       "source": "sciencedaily.com",
       "category": "science"
     },
     {
-      "title": "The universe’s ghostliest particles expose a hidden limit of quantum physics",
-      "link": "https://www.sciencedaily.com/releases/2026/12/261207182505.htm",
-      "published": "Tue, 08 Dec 2026 21:50:20 EST",
-      "snippet": "An ambitious proposal to create a laser from ghostly particles called neutrinos has collided with two fundamental barriers of physics. MIT researchers discovered that radioactive atoms recoil too violently to sustain the quantum effect needed to amplify neutrinos. Even more intri",
+      "title": "Astronomers discover the first known “disappearing planet”",
+      "link": "https://www.sciencedaily.com/releases/2026/12/261209060225.htm",
+      "published": "Thu, 10 Dec 2026 07:52:44 EST",
+      "snippet": "Astronomers have discovered the first known “disappearing planet,” a giant, scorching world whose orbit is being dramatically tilted by the gravity of an unseen neighbor. The planet will likely remain hidden from transit observations for decades, offering surprising clues about h",
       "source": "sciencedaily.com",
       "category": "science"
     },
     {
-      "title": "Scientists discover how to destroy nearly indestructible “forever chemicals”",
-      "link": "https://www.sciencedaily.com/releases/2026/12/261207182504.htm",
-      "published": "Mon, 07 Dec 2026 22:20:21 EST",
-      "snippet": "Scientists have developed an innovative technology that uses hydrogen and palladium nanoparticles to break apart notoriously persistent forever chemicals. The system removed more than 90% of six tested PFAS compounds while chemically dismantling much of their extraordinarily dura",
+      "title": "AI uncovers hidden Ozempic side effects in 400,000 Reddit posts",
+      "link": "https://www.sciencedaily.com/releases/2026/12/261209015451.htm",
+      "published": "Wed, 09 Dec 2026 20:15:44 EST",
+      "snippet": "Scientists used AI to analyze more than 400,000 Reddit posts, uncovering potentially overlooked symptoms among users of popular weight-loss and diabetes drugs such as Ozempic, Wegovy, Mounjaro, and Zepbound. Patients reported menstrual irregularities, chills, hot flashes, and oth",
       "source": "sciencedaily.com",
       "category": "science"
     },
     {
-      "title": "Meat-eating dinosaurs may have eaten very differently than we thought",
-      "link": "https://www.sciencedaily.com/releases/2026/12/261207182501.htm",
-      "published": "Wed, 09 Dec 2026 06:45:25 EST",
-      "snippet": "Meat-eating dinosaurs may have used their razor-sharp teeth more like steak knives than daggers. Experiments revealed that pulling their curved, serrated teeth backward through flesh required about one-third less force than biting straight down. The findings suggest that these pr",
+      "title": "A popular superfood could help fight vitamin B12 deficiency",
+      "link": "https://www.sciencedaily.com/releases/2026/12/261209014632.htm",
+      "published": "Thu, 10 Dec 2026 06:35:19 EST",
+      "snippet": "By manipulating light conditions, scientists have transformed spirulina into a sustainable source of biologically active vitamin B12 that rivals beef. The breakthrough could help tackle a widespread nutritional deficiency affecting over a billion people while reducing reliance on",
       "source": "sciencedaily.com",
       "category": "science"
     },
     {
-      "title": "Saturn’s icy moon may be making alien life easier to find",
-      "link": "https://www.sciencedaily.com/releases/2026/12/261207182459.htm",
-      "published": "Tue, 08 Dec 2026 08:42:23 EST",
-      "snippet": "Saturn’s moon Enceladus may have a natural mechanism that makes searching for alien life significantly easier. Researchers discovered that droplets from its hidden ocean undergo a freezing and fragmentation process that separates and concentrates chemical compounds into individua",
+      "title": "Robot submarine makes a record-breaking volcanic discovery in Earth’s deepest ocean trench",
+      "link": "https://www.sciencedaily.com/releases/2026/12/261208005148.htm",
+      "published": "Wed, 09 Dec 2026 22:10:07 EST",
+      "snippet": "An expedition to the Mariana Trench has uncovered evidence of the deepest explosive underwater volcanic eruptions ever recorded. Scientists discovered volcanic rocks in an unexpected location where conditions are generally considered unfavorable for magma formation.",
       "source": "sciencedaily.com",
       "category": "science"
     },
     {
-      "title": "Urban woodlice are less resilient than their rural counterparts",
-      "link": "https://phys.org/news/2026-12-urban-woodlice-resilient-rural-counterparts.html",
-      "published": "Thu, 10 Dec 2026 07:00:06 EST",
-      "snippet": "Most people are familiar with the woodlouse, the small, grayish-brown, armadillo-like crustacean that comes scurrying out when you move a stone or a piece of rotting wood. It thrives in damp, dark places, where it feeds on decaying plant matter, making it a very welcome guest in ",
+      "title": "Unraveling the anti-aging secrets of the 'immortal jellyfish'",
+      "link": "https://phys.org/news/2026-12-unraveling-anti-aging-secrets-immortal.html",
+      "published": "Thu, 10 Dec 2026 11:00:13 EST",
+      "snippet": "A brainless, boneless sea creature may hold the key to eternal life. Turritopsis dohrnii, more commonly referred to as the \"immortal jellyfish,\" can rewind the clock on its own development, transforming from an adult jellyfish back into its more guarded juvenile state when the en",
       "source": "phys.org",
       "category": "science"
     },
     {
-      "title": "2027 'very likely' to be hottest on record: UK weather agency",
-      "link": "https://phys.org/news/2026-12-hottest-uk-weather-agency.html",
-      "published": "Thu, 10 Dec 2026 06:50:01 EST",
-      "snippet": "Next year is \"very likely\" to be the warmest on record across the globe, the U.K.'s Met Office national weather service predicted Thursday.",
+      "title": "Are urban trees stressed out? Not particularly, says forest ecologist",
+      "link": "https://phys.org/news/2026-12-urban-trees-stressed-forest-ecologist.html",
+      "published": "Thu, 10 Dec 2026 11:00:11 EST",
+      "snippet": "Trees come with many advantages in urban environments. They offer shade and cooling as water evaporates from their leaves, reducing the temperature in a city by as much as 2 to 3 degrees Celsius. Urban trees improve air quality and reduce noise and light pollution while providing",
       "source": "phys.org",
       "category": "science"
     },
     {
-      "title": "Warning labels did little to blunt the pull of coordinated AI comments",
-      "link": "https://phys.org/news/2026-12-blunt-ai-comments.html",
-      "published": "Thu, 10 Dec 2026 06:49:47 EST",
-      "snippet": "Warning readers that a news comment was written by artificial intelligence did little to protect them from its influence, according to a new experiment involving 1,000 American adults. About one-third of the readers who saw AI-written comments shifted their opinions in the direct",
+      "title": "Green, digital and security goals are pulling innovation policy in different directions",
+      "link": "https://phys.org/news/2026-12-green-digital-goals-policy.html",
+      "published": "Thu, 10 Dec 2026 11:00:06 EST",
+      "snippet": "A new study has raised questions for the U.K. as well as the European Union, as governments across the continent try to balance the competitiveness of domestic manufacturers, the growth of clean technologies and a fairer spread of the benefits of innovation.",
       "source": "phys.org",
       "category": "science"
     },
     {
-      "title": "Massive galaxy groups stifle the flow of star-forming gas to their nearby, isolated neighbors",
-      "link": "https://phys.org/news/2026-12-massive-galaxy-groups-stifle-star.html",
-      "published": "Thu, 10 Dec 2026 06:40:04 EST",
-      "snippet": "Galaxies are primarily understood in terms of the massive number of stars that define them. But equally important is their gas. The way the gas moves around inside galaxies and in and out of galaxies determines their star formation, and that movement is anything but straightforwa",
+      "title": "Fast-eroding mountains add carbon to atmosphere, research shows",
+      "link": "https://phys.org/news/2026-12-fast-eroding-mountains-carbon-atmosphere.html",
+      "published": "Thu, 10 Dec 2026 10:40:07 EST",
+      "snippet": "Mountains that erode slowly are best for pulling carbon dioxide from the atmosphere, whereas ones that erode quickly can be a source of carbon emissions, according to new research by Oregon State University scientists.",
       "source": "phys.org",
       "category": "science"
     },
     {
-      "title": "Record November temps hit 1 billion people: Copernicus data",
-      "link": "https://phys.org/news/2026-12-november-temps-billion-people-copernicus.html",
-      "published": "Thu, 10 Dec 2026 06:31:16 EST",
-      "snippet": "More than 1 billion people experienced their hottest November on record last month, according to AFP calculations based on European climate data, as El Niño supercharges temperatures around the world.",
+      "title": "European green crabs will eat anything—that's a problem",
+      "link": "https://phys.org/news/2026-12-european-green-crabs-problem.html",
+      "published": "Thu, 10 Dec 2026 10:40:05 EST",
+      "snippet": "European green crabs aren't exactly picky eaters. And that could be an issue for New England's shellfish.",
       "source": "phys.org",
       "category": "science"
     },
     {
-      "title": "Atomic clocks in space could detect gravitational waves that current observatories miss",
-      "link": "https://phys.org/news/2026-12-atomic-clocks-space-gravitational-current.html",
-      "published": "Thu, 10 Dec 2026 06:00:01 EST",
-      "snippet": "Microwave atomic clocks were once the world's best timekeepers and are still used to define the second to a precision of 1 part in 10 million billion—16 decimal places.",
+      "title": "How would you rate the kind of relationship you have?",
+      "link": "https://phys.org/news/2026-12-kind-relationship.html",
+      "published": "Thu, 10 Dec 2026 10:20:06 EST",
+      "snippet": "Have cushions suddenly appeared on your sofa? Did he suddenly leave his toothbrush in your bathroom? Have you met the in-laws?",
       "source": "phys.org",
       "category": "science"
     }
