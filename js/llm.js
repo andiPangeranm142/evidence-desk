@@ -185,6 +185,137 @@ async function readChatStream(res, onToken) {
 const WEBLLM_CDN = 'https://esm.run/@mlc-ai/web-llm@0.2.79';
 export const WEBLLM_MODEL = 'Qwen2.5-1.5B-Instruct-q4f16_1-MLC';
 
+// ---------------------------------------------------------------------------
+// Manual function calling for WebLLM.
+//
+// Qwen2.5-1.5B-Instruct (web-llm 0.2.79) rejects ChatCompletionRequest.tools:
+// the model is not in web-llm's function-calling allow-list, so passing
+// `tools` fails the very first agent call. The model itself was trained to
+// emit <tool_call> blocks, so WebLLMClient asks for calls in text instead
+// and parses them back into the { content, toolCalls } shape the engine
+// expects. The model and the web-llm version stay fixed: the 1.5B weights
+// are already cached on visitors' devices, and a model change would force
+// a new multi-GB download.
+// ---------------------------------------------------------------------------
+
+/**
+ * Append the tool schemas and a call format to the system prompt, in the
+ * shape Qwen was trained on (# Tools / <tools> / <tool_call>). Returns a
+ * copy of the messages; the caller's array is never mutated.
+ */
+function buildManualToolPrompt(messages, tools) {
+  const lines = [
+    '# Tools',
+    '',
+    'You may call one or more functions to assist with the user query.',
+    '',
+    'You are provided with function signatures within <tools></tools> XML tags:',
+    '<tools>',
+    ...tools.map((t) => JSON.stringify(t)),
+    '</tools>',
+    '',
+    'For each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:',
+    '<tool_call>',
+    '{"name": <function-name>, "arguments": <args-json-object>}',
+    '</tool_call>',
+    '',
+    'Only call functions listed above, with valid JSON arguments. If no function is needed, answer in plain text instead.',
+  ];
+  const instruction = lines.join('\n');
+  const copy = messages.map((m) => ({ ...m }));
+  const systemIdx = copy.findIndex((m) => m.role === 'system');
+  if (systemIdx >= 0) {
+    copy[systemIdx] = { ...copy[systemIdx], content: `${copy[systemIdx].content}\n\n${instruction}` };
+  } else {
+    copy.unshift({ role: 'system', content: instruction });
+  }
+  return copy;
+}
+
+/**
+ * Parse a model text reply into { content, toolCalls }.
+ *
+ * Accepts Qwen native <tool_call>{"name": ..., "arguments": ...}</tool_call>
+ * blocks and fenced ```json blocks holding the same object shape. Only
+ * names in `toolNames` are accepted. Anything else degrades to plain
+ * content: malformed JSON, unknown tool names, and plain-text replies
+ * yield content with zero tool calls and never throw. Tool-call markup is
+ * always stripped from the returned content, so a verdict card never
+ * renders raw call JSON.
+ */
+export function parseManualToolCalls(text, toolNames) {
+  const known = new Set(Array.isArray(toolNames) ? toolNames : []);
+  const calls = [];
+  const seen = new Set();
+  let content = typeof text === 'string' ? text : '';
+
+  const addCall = (name, args) => {
+    if (typeof name !== 'string' || !known.has(name.trim())) return false;
+    const cleanName = name.trim();
+    let argsText;
+    if (typeof args === 'string') {
+      try {
+        JSON.parse(args);
+      } catch {
+        return false;
+      }
+      argsText = args;
+    } else if (args && typeof args === 'object') {
+      argsText = JSON.stringify(args);
+    } else if (args === undefined || args === null) {
+      argsText = '{}';
+    } else {
+      return false;
+    }
+    const key = `${cleanName}\n${argsText}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    calls.push({ id: `call_manual_${calls.length}`, name: cleanName, arguments: argsText });
+    return true;
+  };
+
+  const readCallObject = (obj) => {
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return false;
+    const name = obj.name || (obj.function && obj.function.name);
+    const args = obj.arguments !== undefined
+      ? obj.arguments
+      : (obj.function && obj.function.arguments);
+    return addCall(name, args);
+  };
+
+  // Qwen native <tool_call> blocks.
+  const tagRe = /<tool_call>([\s\S]*?)<\/tool_call>/g;
+  let m;
+  while ((m = tagRe.exec(content)) !== null) {
+    try {
+      readCallObject(JSON.parse(m[1].trim()));
+    } catch {
+      // Malformed block: dropped below with the rest of the markup.
+    }
+  }
+  content = content.replace(/<tool_call>[\s\S]*?<\/tool_call>/g, '');
+
+  // Fenced ```json (or plain ```) blocks holding a tool-call object.
+  // Verdict JSON and other prose fences have no known `name`, so they
+  // are left untouched.
+  const fenceRe = /```(?:json)?\s*\n?([\s\S]*?)```/g;
+  while ((m = fenceRe.exec(content)) !== null) {
+    let parsed = null;
+    try {
+      parsed = JSON.parse(m[1].trim());
+    } catch {
+      parsed = null;
+    }
+    if (parsed && readCallObject(parsed)) {
+      content = content.replace(m[0], '');
+      fenceRe.lastIndex = 0;
+    }
+  }
+
+  content = content.replace(/\n{3,}/g, '\n\n').trim();
+  return { content, toolCalls: calls };
+}
+
 export class WebLLMClient {
   constructor({ model = WEBLLM_MODEL, onProgress } = {}) {
     this.model = model;
@@ -242,9 +373,14 @@ export class WebLLMClient {
       err.name = 'AbortError';
       throw err;
     }
+    // This model rejects ChatCompletionRequest.tools, so tools are never
+    // passed to the engine. With tools, the schemas and call format go
+    // into the system prompt instead (see buildManualToolPrompt), and the
+    // text reply is parsed back into tool calls below.
+    const hasTools = Array.isArray(tools) && tools.length > 0;
+    const requestMessages = hasTools ? buildManualToolPrompt(messages, tools) : messages;
     const stream = await engine.chat.completions.create({
-      messages,
-      tools: tools && tools.length ? tools : undefined,
+      messages: requestMessages,
       stream: true,
       temperature: 0.2,
     });
@@ -278,6 +414,21 @@ export class WebLLMClient {
     const calls = [...toolCalls.values()]
       .filter((tc) => tc.name)
       .map((tc, i) => ({ id: tc.id || `call_${i}`, name: tc.name, arguments: tc.arguments || '{}' }));
-    return { content, toolCalls: calls };
+    if (!hasTools) return { content, toolCalls: calls };
+    const toolNames = tools
+      .map((t) => t && t.function && t.function.name)
+      .filter((n) => typeof n === 'string' && n);
+    const parsed = parseManualToolCalls(content, toolNames);
+    // Merge defensively: native delta.tool_calls cannot occur without a
+    // tools parameter, but if they ever do, keep them and dedupe by name
+    // and arguments so no call is dispatched twice.
+    const seen = new Set(calls.map((c) => `${c.name}\n${c.arguments}`));
+    for (const tc of parsed.toolCalls) {
+      if (!seen.has(`${tc.name}\n${tc.arguments}`)) {
+        seen.add(`${tc.name}\n${tc.arguments}`);
+        calls.push(tc);
+      }
+    }
+    return { content: parsed.content, toolCalls: calls };
   }
 }
