@@ -15,7 +15,7 @@
  * Exit code 0 when every check passes.
  */
 
-import { WebLLMClient, parseManualToolCalls } from '../js/llm.js';
+import { WebLLMClient, parseManualToolCalls, WEBLLM_CHAT_OPTS, WEBLLM_MAX_TOKENS } from '../js/llm.js';
 
 let passed = 0;
 let failed = 0;
@@ -102,6 +102,7 @@ async function main() {
     check('content keeps the prose, drops the markup', result.content === 'I will search the snapshot.');
     check('tools never passed to the engine', capture.request.tools === undefined, JSON.stringify(Object.keys(capture.request)));
     check('temperature stays 0.2', capture.request.temperature === 0.2);
+    check('output capped per call', capture.request.max_tokens === WEBLLM_MAX_TOKENS, String(capture.request.max_tokens));
     check('streaming stays on', capture.request.stream === true);
     const system = capture.request.messages.find((m) => m.role === 'system').content;
     check('system prompt carries the <tools> block', system.includes('<tools>') && system.includes('website_search_news_snapshot'));
@@ -221,6 +222,108 @@ async function main() {
       errName = err && err.name;
     }
     check('aborted signal throws AbortError before the call', errName === 'AbortError', errName);
+  }
+
+  console.log('\n[9] init passes the small context window to the engine factory');
+  {
+    const seen = {};
+    const engine = fakeEngine(['ok'], {});
+    const client = new WebLLMClient({
+      createEngine: async (model, config, chatOpts) => {
+        seen.model = model;
+        seen.config = config;
+        seen.chatOpts = chatOpts;
+        return engine;
+      },
+    });
+    const loaded = await client.init();
+    check('init returns the created engine', loaded === engine);
+    check('context window is 4096, not the packaged 32768',
+      seen.chatOpts && seen.chatOpts.context_window_size === 4096, JSON.stringify(seen.chatOpts));
+    check('chatOpts constant matches', WEBLLM_CHAT_OPTS.context_window_size === 4096);
+    check('progress callback is wired through', seen.config && typeof seen.config.initProgressCallback === 'function');
+    check('second init reuses the loaded engine', (await client.init()) === engine);
+  }
+
+  console.log('\n[10] a dead engine is forgotten, so the next call reloads from cache');
+  {
+    let unloadCalls = 0;
+    const dead = {
+      unload: async () => { unloadCalls += 1; },
+      chat: {
+        completions: {
+          create: async () => { throw new Error('Program terminated with exit(1)'); },
+        },
+      },
+    };
+    const good = fakeEngine(['recovered'], {});
+    let loads = 0;
+    const client = new WebLLMClient({
+      createEngine: async () => {
+        loads += 1;
+        return loads === 1 ? dead : good;
+      },
+    });
+    await client.init();
+    let errCode = '';
+    let errMessage = '';
+    try {
+      await client.chat({ messages: MESSAGES, tools: TOOLS });
+    } catch (err) {
+      errCode = err && err.code;
+      errMessage = err && err.message;
+    }
+    check('fatal crash becomes webllm-engine-lost', errCode === 'webllm-engine-lost', errCode);
+    check('error message is honest, not a raw WASM dump', errMessage.includes('ran out of memory'), errMessage);
+    check('dead engine was unloaded', unloadCalls === 1, String(unloadCalls));
+    check('client forgot the dead engine', client.engine === null && client.initPromise === null);
+    const result = await client.chat({ messages: MESSAGES, tools: TOOLS });
+    check('next call reloads and succeeds', result.content === 'recovered' && loads === 2, `loads=${loads}`);
+  }
+  {
+    // The second error in the real-device video: every call after the
+    // crash just repeats "Module has already been disposed".
+    const dead = {
+      unload: async () => {},
+      chat: {
+        completions: {
+          create: async () => { throw new Error('Module has already been disposed'); },
+        },
+      },
+    };
+    const client = new WebLLMClient({ createEngine: async () => dead });
+    await client.init();
+    let errCode = '';
+    try {
+      await client.chat({ messages: MESSAGES });
+    } catch (err) {
+      errCode = err && err.code;
+    }
+    check('"disposed" is also treated as engine loss', errCode === 'webllm-engine-lost', errCode);
+    check('disposed engine forgotten too', client.engine === null);
+  }
+
+  console.log('\n[11] a plain error keeps the engine for the next call');
+  {
+    let unloadCalls = 0;
+    const flaky = {
+      unload: async () => { unloadCalls += 1; },
+      chat: {
+        completions: {
+          create: async () => { throw new Error('transient wobble'); },
+        },
+      },
+    };
+    const client = makeClient(flaky);
+    let errMessage = '';
+    try {
+      await client.chat({ messages: MESSAGES });
+    } catch (err) {
+      errMessage = err && err.message;
+    }
+    check('plain error passes through unchanged', errMessage === 'transient wobble', errMessage);
+    check('engine is kept after a plain error', client.engine === flaky);
+    check('unload never runs for a plain error', unloadCalls === 0);
   }
 
   console.log(`\n${passed} passed, ${failed} failed.`);

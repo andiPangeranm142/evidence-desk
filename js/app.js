@@ -590,6 +590,22 @@ function renderAuditBox(text) {
 // Verify + audit flows.
 // ---------------------------------------------------------------------------
 
+// After the on-device engine dies (out of memory), the page must forget
+// it completely: the next tap reloads the model from cache instead of
+// calling a disposed module again. BYOK runs never hit this path.
+function resetWebllmAfterEngineLoss(err) {
+  if (!err) return;
+  // The engine wraps the client error, so the code is lost by the time it
+  // reaches this page; match the distinctive message as well as the code.
+  const msg = err.message || '';
+  if (err.code !== 'webllm-engine-lost' && !msg.includes('ran out of memory on this phone')) return;
+  state.webllm = null;
+  state.webllmReady = false;
+  setMode('byok');
+  updateModelStatus();
+  updateWebllmStatus();
+}
+
 async function runVerify() {
   if (state.running) return;
   const claim = $('claim-input').value.trim();
@@ -630,6 +646,7 @@ async function runVerify() {
     status.className = 'activity-status';
     for (const label of state.activityItems.keys()) setItemFailed(label, 'Stopped.');
     showNotice(`Verification failed: ${err.message || err}`);
+    resetWebllmAfterEngineLoss(err);
   } finally {
     state.running = false;
     $('verify-btn').disabled = false;
@@ -678,6 +695,7 @@ async function runAudit() {
     status.className = 'activity-status';
     state.auditText = `The citation audit could not run: ${err.message || err}`;
     renderVerdict();
+    resetWebllmAfterEngineLoss(err);
   } finally {
     state.running = false;
     if (btn) btn.disabled = false;

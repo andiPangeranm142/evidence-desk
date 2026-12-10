@@ -185,6 +185,30 @@ async function readChatStream(res, onToken) {
 const WEBLLM_CDN = 'https://esm.run/@mlc-ai/web-llm@0.2.79';
 export const WEBLLM_MODEL = 'Qwen2.5-1.5B-Instruct-q4f16_1-MLC';
 
+// The model's packaged config asks for a 32,768-token context window, and
+// WebLLM sizes the KV cache for the whole window up front. For this model
+// that is roughly 1.8 GB of KV cache on top of the 829 MB weights, which
+// kills the WASM module on an iPhone the moment the first agent call
+// starts ("Program terminated with exit(1)", then "Module has already
+// been disposed" on every later call). A 4,096-token window needs about
+// 229 MB of KV cache instead, and still fits the desk's longest agent
+// prompt (system instructions plus tool results). Same model, same
+// cached weights, no new download.
+export const WEBLLM_CHAT_OPTS = { context_window_size: 4096 };
+// One agent reply never needs more than this; bounding decode also bounds
+// how far the KV cache grows during a call.
+export const WEBLLM_MAX_TOKENS = 1024;
+
+// A dead on-device engine (WASM crash, device lost) cannot serve another
+// call: the next attempt just repeats "Module has already been disposed".
+// When chat() sees one of these fatal errors it unloads and forgets the
+// engine, so the next attempt reloads from cache instead of failing
+// forever. AbortError is never treated as fatal: it is the visitor
+// cancelling, and the engine is still alive.
+const WEBLLM_FATAL_ERROR = /disposed|exit\(1\)|program terminated|device lost/i;
+const WEBLLM_ENGINE_LOST_MESSAGE =
+  'The on-device engine ran out of memory on this phone and stopped. Tap "Try without a key" again to reload the model from cache, or use a BYOK router instead.';
+
 // ---------------------------------------------------------------------------
 // Manual function calling for WebLLM.
 //
@@ -317,11 +341,15 @@ export function parseManualToolCalls(text, toolNames) {
 }
 
 export class WebLLMClient {
-  constructor({ model = WEBLLM_MODEL, onProgress } = {}) {
+  constructor({ model = WEBLLM_MODEL, onProgress, createEngine } = {}) {
     this.model = model;
     this.onProgress = typeof onProgress === 'function' ? onProgress : () => {};
     this.engine = null;
     this.initPromise = null;
+    // Test seam: offline tests inject a fake engine factory and assert the
+    // chat options it receives. Production always passes null and loads
+    // the real engine from the CDN.
+    this._createEngine = typeof createEngine === 'function' ? createEngine : null;
   }
 
   static isSupported() {
@@ -335,7 +363,9 @@ export class WebLLMClient {
   async init() {
     if (this.engine) return this.engine;
     if (this.initPromise) return this.initPromise;
-    if (!WebLLMClient.isSupported()) {
+    // The WebGPU check applies to the real engine only; offline tests
+    // inject a fake engine factory and skip the browser capability check.
+    if (!this._createEngine && !WebLLMClient.isSupported()) {
       throw new EngineError(
         'On-device inference needs WebGPU, which this browser does not expose. Use a BYOK router instead.',
         'webllm-unsupported',
@@ -343,27 +373,52 @@ export class WebLLMClient {
     }
     this.initPromise = (async () => {
       try {
-        let mod;
-        try {
-          mod = await import(/* webpackIgnore: true */ WEBLLM_CDN);
-        } catch (err) {
-          throw new EngineError(
-            `Could not load the on-device engine from the CDN. Check your connection and try again. (${err.message || err})`,
-            'webllm-load-failed',
-          );
+        let engine;
+        if (this._createEngine) {
+          engine = await this._createEngine(this.model, {
+            initProgressCallback: (report) => this.onProgress(report),
+          }, WEBLLM_CHAT_OPTS);
+        } else {
+          let mod;
+          try {
+            mod = await import(/* webpackIgnore: true */ WEBLLM_CDN);
+          } catch (err) {
+            throw new EngineError(
+              `Could not load the on-device engine from the CDN. Check your connection and try again. (${err.message || err})`,
+              'webllm-load-failed',
+            );
+          }
+          engine = await mod.CreateMLCEngine(this.model, {
+            initProgressCallback: (report) => this.onProgress(report),
+          }, WEBLLM_CHAT_OPTS);
         }
-        const engine = await mod.CreateMLCEngine(this.model, {
-          initProgressCallback: (report) => this.onProgress(report),
-        });
         this.engine = engine;
         return engine;
       } catch (err) {
         // Let a later retry start a fresh load instead of replaying this failure.
         this.initPromise = null;
+        if (err instanceof EngineError) throw err;
+        if (err && typeof err.message === 'string' && WEBLLM_FATAL_ERROR.test(err.message)) {
+          throw new EngineError(WEBLLM_ENGINE_LOST_MESSAGE, 'webllm-engine-lost');
+        }
         throw err;
       }
     })();
     return this.initPromise;
+  }
+
+  /** Forget a dead engine so the next call reloads from cache. */
+  async resetAfterEngineLoss() {
+    const engine = this.engine;
+    this.engine = null;
+    this.initPromise = null;
+    if (engine && typeof engine.unload === 'function') {
+      try {
+        await engine.unload();
+      } catch {
+        // The module is already dead; there is nothing left to release.
+      }
+    }
   }
 
   async chat({ messages, tools, signal, onToken }) {
@@ -379,37 +434,48 @@ export class WebLLMClient {
     // text reply is parsed back into tool calls below.
     const hasTools = Array.isArray(tools) && tools.length > 0;
     const requestMessages = hasTools ? buildManualToolPrompt(messages, tools) : messages;
-    const stream = await engine.chat.completions.create({
-      messages: requestMessages,
-      stream: true,
-      temperature: 0.2,
-    });
     let content = '';
     const toolCalls = new Map();
-    for await (const chunk of stream) {
-      if (signal && signal.aborted) {
-        const err = new Error('Aborted');
-        err.name = 'AbortError';
-        throw err;
-      }
-      const delta = chunk && chunk.choices && chunk.choices[0] && chunk.choices[0].delta;
-      if (!delta) continue;
-      if (typeof delta.content === 'string' && delta.content) {
-        content += delta.content;
-        if (onToken) onToken(delta.content);
-      }
-      if (Array.isArray(delta.tool_calls)) {
-        for (const tc of delta.tool_calls) {
-          const idx = tc.index ?? 0;
-          const prev = toolCalls.get(idx) || { id: '', name: '', arguments: '' };
-          if (tc.id) prev.id = tc.id;
-          if (tc.function) {
-            if (tc.function.name) prev.name += tc.function.name;
-            if (tc.function.arguments) prev.arguments += tc.function.arguments;
+    try {
+      const stream = await engine.chat.completions.create({
+        messages: requestMessages,
+        stream: true,
+        temperature: 0.2,
+        max_tokens: WEBLLM_MAX_TOKENS,
+      });
+      for await (const chunk of stream) {
+        if (signal && signal.aborted) {
+          const err = new Error('Aborted');
+          err.name = 'AbortError';
+          throw err;
+        }
+        const delta = chunk && chunk.choices && chunk.choices[0] && chunk.choices[0].delta;
+        if (!delta) continue;
+        if (typeof delta.content === 'string' && delta.content) {
+          content += delta.content;
+          if (onToken) onToken(delta.content);
+        }
+        if (Array.isArray(delta.tool_calls)) {
+          for (const tc of delta.tool_calls) {
+            const idx = tc.index ?? 0;
+            const prev = toolCalls.get(idx) || { id: '', name: '', arguments: '' };
+            if (tc.id) prev.id = tc.id;
+            if (tc.function) {
+              if (tc.function.name) prev.name += tc.function.name;
+              if (tc.function.arguments) prev.arguments += tc.function.arguments;
+            }
+            toolCalls.set(idx, prev);
           }
-          toolCalls.set(idx, prev);
         }
       }
+    } catch (err) {
+      // A visitor cancel is not an engine failure: keep the engine.
+      if (err && err.name === 'AbortError') throw err;
+      if (err && typeof err.message === 'string' && WEBLLM_FATAL_ERROR.test(err.message)) {
+        await this.resetAfterEngineLoss();
+        throw new EngineError(WEBLLM_ENGINE_LOST_MESSAGE, 'webllm-engine-lost');
+      }
+      throw err;
     }
     const calls = [...toolCalls.values()]
       .filter((tc) => tc.name)
