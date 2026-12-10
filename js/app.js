@@ -688,8 +688,37 @@ async function runAudit() {
 // One-click on-device trial.
 // ---------------------------------------------------------------------------
 
+// Chrome on iPhone runs out of memory loading the about 1 GB on-device
+// model, so the tab closes. The trial and the Load button refuse to start
+// a load there and point the visitor at Safari instead. Pure function of
+// the UA string so node tests can use it: when no UA is passed it reads
+// navigator, and it stays false when navigator is undefined (node).
+export function isChromeOnIOS(ua) {
+  const value = typeof ua === 'string'
+    ? ua
+    : (typeof navigator !== 'undefined' && typeof navigator.userAgent === 'string' ? navigator.userAgent : '');
+  return value.includes('CriOS');
+}
+
+const CHROME_IOS_NOTICE = 'Chrome on iPhone runs out of memory loading the 1 GB on-device model, so the tab closes. Open this page in Safari on your iPhone and tap "Try without a key" there.';
+
+// The settings drawer opens at the top (BYOK section) while the on-device
+// status and progress live at the bottom; the trial scrolls the drawer to
+// them so the visitor sees the load progress without scrolling by hand.
+// The plain "Model settings" button keeps opening at the top.
+function scrollToWebllmSection() {
+  const heading = $('webllm-heading');
+  if (heading) heading.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
 async function runWebllmTrial() {
   if (state.running) return;
+  if (isChromeOnIOS()) {
+    showNotice(CHROME_IOS_NOTICE);
+    openSettings();
+    scrollToWebllmSection();
+    return;
+  }
   if (!WebLLMClient.isSupported()) {
     showNotice('This browser does not expose WebGPU, so the on-device model is unavailable here. Add a router and key in Model settings instead.');
     openSettings();
@@ -703,6 +732,7 @@ async function runWebllmTrial() {
       // The drawer shows the download progress while the model loads.
       tryBtn.textContent = 'Loading on-device model…';
       openSettings();
+      scrollToWebllmSection();
       const loaded = await initWebllm();
       if (!loaded) return; // initWebllm already showed the honest error in the drawer
       closeSettings();
@@ -772,6 +802,12 @@ function closeSettings() {
 function updateWebllmStatus() {
   const status = $('webllm-status');
   const initBtn = $('webllm-init');
+  if (isChromeOnIOS()) {
+    status.textContent = CHROME_IOS_NOTICE;
+    status.className = 'profile-status';
+    initBtn.disabled = true;
+    return;
+  }
   if (!WebLLMClient.isSupported()) {
     status.textContent = 'This browser does not expose WebGPU, so the on-device model is unavailable here. Use a BYOK router instead.';
     status.className = 'profile-status';
@@ -795,6 +831,11 @@ async function initWebllm() {
   const status = $('webllm-status');
   const progress = $('webllm-progress');
   const initBtn = $('webllm-init');
+  if (isChromeOnIOS()) {
+    status.textContent = CHROME_IOS_NOTICE;
+    status.className = 'profile-status';
+    return false;
+  }
   initBtn.disabled = true;
   progress.hidden = false;
   progress.value = 0;
@@ -1002,21 +1043,27 @@ async function boot() {
   });
 }
 
-boot().catch((err) => {
-  showNotice(`This site failed to start: ${err.message || err}`);
-});
+// Browser-only boot: skipped when app.js is imported by the node tests,
+// so the pure helpers above (isChromeOnIOS) stay importable offline.
+if (typeof document !== 'undefined') {
+  boot().catch((err) => {
+    showNotice(`This site failed to start: ${err.message || err}`);
+  });
+}
 
 // Test hook for offline QA (tests/verdict-visual.cjs): renders a fixture
 // verdict in the card without a model call, and exposes the verdict
 // extractor so the fixture script can check the missing-confidence path.
 // It has no effect on normal use.
-window.__edTest = {
-  renderFixture(verdict, claim) {
-    state.verdict = verdict;
-    state.claim = claim || 'Fixture claim';
-    state.verdictRaw = '';
-    state.auditText = '';
-    renderVerdict();
-  },
-  extract: extractVerdictJson,
-};
+if (typeof window !== 'undefined') {
+  window.__edTest = {
+    renderFixture(verdict, claim) {
+      state.verdict = verdict;
+      state.claim = claim || 'Fixture claim';
+      state.verdictRaw = '';
+      state.auditText = '';
+      renderVerdict();
+    },
+    extract: extractVerdictJson,
+  };
+}
