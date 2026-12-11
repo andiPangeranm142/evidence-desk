@@ -1,0 +1,16 @@
+<!doctype html>
+<!--
+  Action bridge for Evidence Desk. Other agent sites load this page in a
+  hidden frame before they run this site's network, so the network's
+  read-only snapshot actions work for callers too. It shares only public
+  news snapshot reads. Do not block framing for this folder.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="robots" content="noindex">
+    <title>Evidence Desk action bridge</title>
+    <script type="module" src="./bridge.js"></script>
+  </head>
+  <body></body>
+</html>

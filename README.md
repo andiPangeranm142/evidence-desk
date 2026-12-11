@@ -46,6 +46,7 @@ visitor approves it on a consent card.
 | LLM configuration (BYOK) | Model settings drawer: router base URL, model, key (localStorage, origin-scoped, deletable); presets for OpenRouter (`:free` models) and Mozilla Otari |
 | On-device inference (experimental) | WebLLM toggle in Model settings: a small Qwen model in the browser via WebGPU, no key needed |
 | Grounded capability | Site actions in [`js/site-actions.js`](./js/site-actions.js) read the same-origin news snapshot |
+| Cross-site action bridge | [`bridge/action-bridge.html`](./bridge/action-bridge.html) shares the two read-only snapshot actions with calling agent sites, so this network runs for callers too |
 
 The site is static and served with `Access-Control-Allow-Origin: *` (GitHub
 Pages), so other agentic websites can fetch its manifest and network and call
@@ -81,7 +82,7 @@ without spending anything), then verify a claim.
 ## Conformance self-check (community tool)
 
 Any builder can check their own site against the conformance rules this desk
-learned while reaching AgentCheck CONFORMING 28/0/1: paste a network JSON, or
+learned while reaching AgentCheck CONFORMING 30/0/0: paste a network JSON, or
 enter a site URL, in the **Conformance self-check for builders** section of
 the [live site](https://andipangeranm142.github.io/evidence-desk/#self-check).
 The checker ([`js/self-check.js`](./js/self-check.js)) runs entirely in the

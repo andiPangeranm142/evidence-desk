@@ -710,7 +710,7 @@ export async function checkSite(input, fetchImpl = globalThis.fetch) {
 
 async function checkBridge(fetchImpl, actions, siteBase, sameOrigin) {
   if (actions.version !== 1) return finding('bridge.ok', 'should', 'warn', 'Action bridge loads for callers', `actions.version is ${JSON.stringify(actions.version)}; the reference runtime needs 1.`);
-  if (!actions.bridge) return finding('bridge.ok', 'should', 'warn', 'Action bridge loads for callers', 'The manifest declares actions but no actions.bridge, so callers wait 10 seconds and then fail. Cross-site action transport is an extension, not required for MVP conformance; this site keeps its actions local by design.');
+  if (!actions.bridge) return finding('bridge.ok', 'should', 'warn', 'Action bridge loads for callers', 'The manifest declares actions but no actions.bridge, so callers wait 10 seconds and then fail. Publish a bridge page that shares the actions callers may use, or shares none.');
   const url = resolveUrl(siteBase, actions.bridge);
   if (originOf(url) !== originOf(siteBase)) return finding('bridge.ok', 'should', 'warn', 'Action bridge loads for callers', 'actions.bridge is on another origin; callers refuse it.');
   const page = await fetchText(fetchImpl, url);

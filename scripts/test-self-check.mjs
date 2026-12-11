@@ -251,6 +251,8 @@ async function main() {
     ['https://example.com/agent-manifest.json', JSON.stringify(manifest)],
     ['https://example.com/evidence_desk.network.json', networkText],
     ['https://example.com/links.json', JSON.stringify(links)],
+    ['https://example.com/bridge/action-bridge.html', await readFile(join(ROOT, 'bridge/action-bridge.html'), 'utf8')],
+    ['https://example.com/bridge/agent-manifest.json', await readFile(join(ROOT, 'bridge/agent-manifest.json'), 'utf8')],
   ]);
   const mockFetch = async (url) => {
     const body = files.get(String(url));
@@ -261,7 +263,7 @@ async function main() {
   check('mock site: manifest found', siteReport.manifestUrl === 'https://example.com/agent-manifest.json');
   check('mock site: one network checked', siteReport.networks.length === 1 && siteReport.networks[0].name === 'evidence_desk');
   check('mock site: no MUST failures', siteReport.summary.fail === 0, `fail=${siteReport.summary.fail}: ${allFindings(siteReport).filter((f) => f.status === 'fail').map((f) => f.id).join(',')}`);
-  check('mock site: bridge warning present (our known deferred tip)', allFindings(siteReport).some((f) => f.id === 'bridge.ok' && f.status === 'warn'));
+  check('mock site: action bridge passes', allFindings(siteReport).some((f) => f.id === 'bridge.ok' && f.status === 'pass'));
   check('mock site: links.json valid', allFindings(siteReport).some((f) => f.id === 'links.valid' && f.status === 'pass'));
 
   const throwingFetch = async () => { throw new Error('Failed to fetch'); };

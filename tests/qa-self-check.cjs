@@ -173,7 +173,7 @@ function startLocalServer() {
       pill: (r.querySelector('.check-pill') || {}).textContent || '',
       title: (r.querySelector('.check-title') || {}).textContent || '',
     })));
-    check('own site check reports the known bridge note', ownRows.some((r) => r.pill === 'WARN' && /bridge/.test(r.title)));
+    check('own site bridge loads (framing cannot be confirmed same-origin)', ownRows.some((r) => r.pill === 'CANNOT CHECK' && /bridge/i.test(r.title)));
     check('own site check passed the manifest', ownRows.some((r) => r.pill === 'PASS' && /agent-manifest/.test(r.title)));
 
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
