@@ -13,7 +13,7 @@
 import { AgentEngine, EngineError } from './engine.js';
 import { OpenAICompatibleClient, WebLLMClient, WEBLLM_MODEL } from './llm.js';
 import { createSiteActions } from './site-actions.js';
-import { pickSampleClaim } from './sample-claim.js';
+import { exampleClaims, exploreClaim, groundVerdict, evidenceStrength } from './coverage.js';
 
 const PROFILE_KEY = 'evidence-desk:llm-profile';
 const MODE_KEY = 'evidence-desk:llm-mode';
@@ -40,7 +40,7 @@ const AGENT_BLURBS = {
   cross_checker: 'Comparing sources',
   verdict_writer: 'Writing the verdict',
   citation_mirror: 'Auditing citation behaviour (peer)',
-  spot_checker: 'Running the six-trial spot check (peer)',
+  spot_checker: 'Running the citation spot check (peer)',
   answer_engine: 'Answering a spot-check trial (peer)',
 };
 
@@ -54,7 +54,10 @@ const state = {
   engine: null,
   webllm: null,
   webllmReady: false,
-  snapshotItems: [], // headlines from the current coverage snapshot, for the trial picker
+  snapshot: null, // the full coverage snapshot, loaded once at boot
+  snapshotItems: [],
+  examples: [], // example claims derived from today's snapshot
+  toolItems: [], // snapshot items the agents actually retrieved this run
   sessionConsents: new Set(),
   running: false,
   claim: '',
@@ -116,6 +119,18 @@ function isDirectLink(href) {
   } catch {
     return 0;
   }
+}
+
+function fmtDate(value) {
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return String(value || 'date unknown');
+  return d.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+}
+
+function fmtDay(value) {
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return String(value || 'date unknown');
+  return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
 }
 
 // ---------------------------------------------------------------------------
@@ -205,6 +220,16 @@ function buildLlmClient() {
       ? { 'HTTP-Referer': 'https://andipangeranm142.github.io/evidence-desk/', 'X-Title': 'Evidence Desk' }
       : {},
   });
+}
+
+// True when a verification can actually run: a loaded on-device model,
+// or a saved BYOK profile with a key. The page asks this before offering
+// an agent run, so a visitor without a key meets the evidence explorer
+// first instead of a settings wall.
+function hasModel() {
+  if (getMode() === 'webllm') return state.webllmReady;
+  const profile = loadProfile();
+  return Boolean(profile && profile.baseUrl && profile.model && profile.apiKey);
 }
 
 // ---------------------------------------------------------------------------
@@ -328,6 +353,19 @@ function handleEngineEvent(ev) {
     case 'tool_result': {
       const snippet = String(ev.result || '').replace(/\s+/g, ' ').slice(0, 220);
       appendTranscript(`[tool result] ${ev.name}: ${snippet}\n`);
+      // Keep the items the agents really retrieved. Grounding checks
+      // citations against the snapshot plus these, so a snapshot rebuilt
+      // mid-session cannot orphan an honest citation.
+      try {
+        const parsed = JSON.parse(ev.result);
+        if (parsed && Array.isArray(parsed.results)) {
+          for (const r of parsed.results) {
+            if (r && r.link && r.title) {
+              state.toolItems.push({ ...r, cluster_id: r.story_id || null });
+            }
+          }
+        }
+      } catch { /* not every tool result is snapshot JSON */ }
       break;
     }
     case 'peer_manifest_fetch':
@@ -371,8 +409,8 @@ function extractVerdictJson(text) {
       if (parsed && VERDICTS.includes(parsed.verdict) && typeof parsed.summary === 'string') {
         return {
           verdict: parsed.verdict,
-          // Missing confidence stays null: the card shows no meter rather
-          // than a made-up 0%.
+          // The model's own confidence, kept only to show it labelled
+          // uncalibrated. Missing stays null, never a made-up 0%.
           confidence: typeof parsed.confidence === 'number' ? Math.min(1, Math.max(0, parsed.confidence)) : null,
           summary: parsed.summary,
           evidence: Array.isArray(parsed.evidence) ? parsed.evidence : [],
@@ -388,16 +426,20 @@ function extractVerdictJson(text) {
 function verdictToMarkdown() {
   const v = state.verdict;
   if (!v) return '';
-  const confPart = typeof v.confidence === 'number' ? ` (${Math.round(v.confidence * 100)}% confidence)` : '';
+  const strength = v.strength || evidenceStrength(v.evidence);
   const lines = [
-    `# Verdict: ${v.verdict}${confPart}`,
+    `# Verdict: ${v.verdict}`,
     '',
     `Claim: ${state.claim}`,
     '',
-    v.summary,
-    '',
-    '## Evidence',
+    `Evidence strength (computed by code from the surviving sources): ${strength.score}/100. ${strength.reasons.join('; ')}.`,
   ];
+  if (typeof v.modelConfidence === 'number') {
+    lines.push('', `Model's own uncalibrated confidence: ${Math.round(v.modelConfidence * 100)}%.`);
+  }
+  if (v.snapshotGeneratedAt) lines.push('', `Coverage snapshot: ${v.snapshotGeneratedAt}`);
+  for (const note of v.groundingNotes || []) lines.push('', `Grounding check: ${note}`);
+  lines.push('', v.summary, '', '## Evidence');
   if (v.evidence.length === 0) lines.push('', 'No sources found in recent coverage.');
   for (const e of v.evidence) {
     lines.push('', `- [${e.title || 'Untitled'}](${e.link || ''}), ${e.source || ''}, ${e.published || ''} (${e.supports || 'context'}). ${e.note || ''}`);
@@ -486,20 +528,45 @@ function renderVerdict() {
   head.appendChild(claimP);
   box.appendChild(head);
 
-  // Confidence meter: shown only when the verdict JSON carries a number.
-  // The bar width uses the raw value (never rounded up); the label shows
-  // the same number rounded to a whole percent. The fill colour follows
-  // the verdict, reusing the badge palette.
-  if (typeof v.confidence === 'number') {
+  // Evidence strength, computed by code from the sources that survived
+  // the grounding check (js/coverage.js). The model's own confidence is
+  // shown underneath, labelled for what it is. With no surviving sources
+  // there is no meter to draw, and the card says that instead.
+  const strength = v.strength || evidenceStrength(v.evidence);
+  if (strength.sources > 0) {
     const conf = el('div', `confidence confidence-${v.verdict}`);
     const confLabel = el('div', 'confidence-label');
-    confLabel.append(el('span', null, 'Confidence'), el('span', null, `${Math.round(v.confidence * 100)}%`));
+    confLabel.append(el('span', null, 'Evidence strength, computed by code'), el('span', null, `${strength.score}/100`));
     const bar = el('div', 'confidence-bar');
+    bar.setAttribute('role', 'img');
+    bar.setAttribute('aria-label', `Evidence strength ${strength.score} of 100: ${strength.reasons.join('; ')}`);
     const fill = el('div', 'confidence-fill');
-    fill.style.width = `${v.confidence * 100}%`;
+    fill.style.width = `${strength.score}%`;
     bar.appendChild(fill);
     conf.append(confLabel, bar);
+    conf.appendChild(el('p', 'strength-reasons', `${strength.reasons.join(' · ')}. A transparent heuristic about the evidence base, not a probability that the verdict is right.`));
     box.appendChild(conf);
+  }
+  const metaBits = [];
+  if (v.snapshotGeneratedAt) metaBits.push(`Coverage snapshot of ${fmtDate(v.snapshotGeneratedAt)}`);
+  if (typeof v.modelConfidence === 'number') {
+    metaBits.push(`model's own uncalibrated confidence ${Math.round(v.modelConfidence * 100)}%`);
+  }
+  if (metaBits.length) box.appendChild(el('p', 'verdict-meta', metaBits.join(' · ')));
+  for (const note of v.groundingNotes || []) {
+    box.appendChild(el('p', 'grounding-note', note));
+  }
+  if ((v.droppedCitations || []).length) {
+    const details = el('details', 'dropped-citations');
+    details.appendChild(el('summary', null, `Removed citations (${v.droppedCitations.length})`));
+    const list = el('ul');
+    for (const d of v.droppedCitations) {
+      list.appendChild(el('li', null, d.link ? `${d.title} (${d.link})` : d.title));
+    }
+    details.appendChild(list);
+    details.appendChild(el('p', 'fineprint',
+      'These came from the model and match no item in the coverage snapshot, by link or by headline. They are listed as plain text, not links, because the desk cannot vouch for them.'));
+    box.appendChild(details);
   }
 
   box.appendChild(el('p', 'verdict-summary', v.summary));
@@ -527,7 +594,7 @@ function renderVerdict() {
       const tag = el('span', `evidence-tag tag-${['supports', 'refutes'].includes(e.supports) ? e.supports : 'context'}`, e.supports || 'context');
       title.appendChild(tag);
       li.appendChild(title);
-      li.appendChild(el('div', 'evidence-meta', `${e.source || 'Unknown source'} · ${e.published || 'date unknown'}`));
+      li.appendChild(el('div', 'evidence-meta', `${e.source || 'Unknown source'} · ${e.published ? fmtDate(e.published) : 'date unknown'}`));
       if (e.note) li.appendChild(el('div', 'evidence-note', e.note));
       list.appendChild(li);
     }
@@ -587,6 +654,164 @@ function renderAuditBox(text) {
 }
 
 // ---------------------------------------------------------------------------
+// Evidence explorer: the no-key first experience.
+//
+// Deterministic and instant. It runs the same snapshot search code the
+// agents' tool uses (js/coverage.js), shows the detected stories with
+// every outlet in them, and says plainly what code cannot tell: whether
+// a source supports or refutes the claim is the agents' reading job, so
+// this panel is labelled evidence, never a verdict.
+// ---------------------------------------------------------------------------
+
+function sourceLine(item) {
+  const li = el('li');
+  const title = el('span', 'evidence-title');
+  const href = safeLink(item.link || '');
+  if (href) {
+    const a = el('a', null, item.title || 'Untitled');
+    a.href = href;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    title.appendChild(a);
+  } else {
+    title.textContent = item.title || 'Untitled';
+  }
+  li.appendChild(title);
+  li.appendChild(el('div', 'evidence-meta',
+    `${item.source || 'Unknown source'} · ${item.published ? fmtDate(item.published) : 'date unknown'}${item.category ? ` · ${item.category}` : ''}`));
+  if (item.snippet) li.appendChild(el('div', 'evidence-note', item.snippet));
+  return li;
+}
+
+function renderExplore(result) {
+  const section = $('explore');
+  const host = $('explore-card');
+  host.replaceChildren();
+  section.hidden = false;
+  const box = el('div', 'verdict-card explore-card');
+
+  const head = el('div', 'verdict-head');
+  head.appendChild(el('span', 'explore-badge', 'Evidence, not a verdict'));
+  const claimP = el('p', 'verdict-claim');
+  claimP.append('Claim: ');
+  claimP.appendChild(el('strong', null, result.claim));
+  head.appendChild(claimP);
+  box.appendChild(head);
+
+  const body = el('div', 'verdict-body');
+  const snapLine = result.snapshotGeneratedAt
+    ? `Coverage snapshot of ${fmtDate(result.snapshotGeneratedAt)} · ${result.totalInSnapshot} headlines. No key was used and no model ran; this is the same search code the agents' snapshot tool uses, run on your claim as written.`
+    : 'No key was used and no model ran.';
+  body.appendChild(el('p', 'verdict-meta explore-meta', snapLine));
+
+  if (result.hits.length === 0) {
+    body.appendChild(el('h3', null, 'Nothing in today’s coverage matches this claim'));
+    body.appendChild(el('p', 'verdict-note',
+      `The search that the agents use found no matching headline among ${result.totalInSnapshot} in the snapshot. Run the agents and the honest verdict from this snapshot would be unverifiable. That is not proof the claim is false: the snapshot holds recent headlines and snippets, at most ten days old, and plenty of true things are never in it. What the desk will not do is invent a source to fill the gap.`));
+  } else {
+    const c = result.coverage;
+    const stats = el('div', 'coverage-stats');
+    const stat = (value, label) => {
+      const d = el('div', 'coverage-stat');
+      d.appendChild(el('strong', null, String(value)));
+      d.appendChild(el('span', null, label));
+      return d;
+    };
+    stats.append(
+      stat(c.items, c.items === 1 ? 'matching item' : 'matching items'),
+      stat(c.outlets, c.outlets === 1 ? 'independent outlet' : 'independent outlets'),
+      stat(c.stories, c.stories === 1 ? 'detected story' : 'detected stories'),
+      stat(c.widestStoryOutlets || 1, 'outlets on the widest story'),
+    );
+    body.appendChild(stats);
+    if (c.newest) {
+      body.appendChild(el('p', 'verdict-note', `Newest matching coverage: ${fmtDate(c.newest)}. Stories are detected by headline matching across outlets, so a running story can occasionally gather two angles into one group. Read the headlines, not just the counts.`));
+    }
+
+    for (const story of result.stories) {
+      const h = el('h3', 'story-title');
+      h.append(story.title);
+      h.appendChild(el('span', 'story-outlets', `${story.outlets} outlet${story.outlets === 1 ? '' : 's'}`));
+      body.appendChild(h);
+      const list = el('ol', 'evidence-list');
+      for (const member of story.members.slice(0, 6)) list.appendChild(sourceLine(member));
+      body.appendChild(list);
+      if (story.members.length > 6) {
+        // Every outlet is still here, one tap away, without turning the
+        // panel into a wall when a story has eleven of them.
+        const more = el('details', 'more-sources');
+        more.appendChild(el('summary', null, `Show the other ${story.members.length - 6} items on this story`));
+        const rest = el('ol', 'evidence-list');
+        rest.start = 7;
+        for (const member of story.members.slice(6)) rest.appendChild(sourceLine(member));
+        more.appendChild(rest);
+        body.appendChild(more);
+      }
+    }
+    if (result.loose.length) {
+      body.appendChild(el('h3', null, result.stories.length ? 'Also matching, single-outlet' : 'Matching coverage'));
+      const list = el('ol', 'evidence-list');
+      for (const item of result.loose) list.appendChild(sourceLine(item));
+      body.appendChild(list);
+    }
+
+    body.appendChild(el('h3', null, 'What the agents would check'));
+    const checks = el('ul', 'agent-checks');
+    const check = (agent, text) => {
+      const li = el('li');
+      li.appendChild(el('span', 'step-agent', agent));
+      li.append(` ${text}`);
+      checks.appendChild(li);
+    };
+    check('source_finder', 'searches this snapshot again with its own shorter queries, from different angles of the claim, and keeps only items the tool really returned.');
+    check('cross_checker', c.outlets >= 2
+      ? `compares the ${c.outlets} independent outlets above: where they agree, where they conflict, and whether any of them is repeating the same wire report. Code cannot tell support from refutation; that reading is the model's job.`
+      : 'has only one outlet to work with here, so independence is the weak point it must name.');
+    check('verdict_writer', 'writes supported, refuted, mixed or unverifiable, with what would change the verdict. Code then checks every citation against this snapshot, removes any that do not match a real item, and downgrades a verdict whose evidence does not survive.');
+    check('limits', 'headlines and snippets only, never the full article, and nothing older than ten days. A claim that needs primary documents or older reporting should come back unverifiable from this snapshot.');
+    body.appendChild(checks);
+  }
+  box.appendChild(body);
+
+  const actions = el('div', 'verdict-actions');
+  if (hasModel()) {
+    const runBtn = el('button', 'btn btn-primary', 'Run the agents on this claim');
+    runBtn.type = 'button';
+    runBtn.id = 'explore-run-btn';
+    runBtn.addEventListener('click', runVerify);
+    actions.appendChild(runBtn);
+  } else {
+    const keyBtn = el('button', 'btn btn-primary', 'Add a model key to run the agents');
+    keyBtn.type = 'button';
+    keyBtn.id = 'explore-key-btn';
+    keyBtn.addEventListener('click', openSettings);
+    actions.appendChild(keyBtn);
+    actions.appendChild(el('p', 'fineprint',
+      'A free OpenRouter key works, and models ending in :free cost nothing. The key stays in this browser. Or use the on-device model from the claim card above; it downloads about 1 GB and is experimental.'));
+  }
+  box.appendChild(actions);
+  host.appendChild(box);
+  section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+async function runExplore() {
+  const claim = $('claim-input').value.trim();
+  if (!claim) {
+    showNotice('Enter a claim first, or pick one of today’s stories below the box.');
+    $('claim-input').focus();
+    return;
+  }
+  hideNotice();
+  if (!state.snapshot) await loadSnapshotBadge();
+  if (!state.snapshot) {
+    showNotice('The coverage snapshot could not be loaded, so there is no evidence to explore right now.');
+    return;
+  }
+  state.claim = claim;
+  renderExplore(exploreClaim(state.snapshot, claim));
+}
+
+// ---------------------------------------------------------------------------
 // Verify + audit flows.
 // ---------------------------------------------------------------------------
 
@@ -627,6 +852,7 @@ async function runVerify() {
   state.verdict = null;
   state.verdictRaw = '';
   state.auditText = '';
+  state.toolItems = [];
   hideNotice();
   $('verify-btn').disabled = true;
   $('verdict').hidden = true;
@@ -637,8 +863,22 @@ async function runVerify() {
       networkName: state.manifest.networks[0].name,
       input: { claim },
     });
-    state.verdict = extractVerdictJson(state.verdictRaw) || extractVerdictJson(text);
+    const parsed = extractVerdictJson(state.verdictRaw) || extractVerdictJson(text);
     if (!state.verdictRaw) state.verdictRaw = text;
+    if (parsed) {
+      if (!state.snapshot) await loadSnapshotBadge();
+      // Grounding is enforced here, in code, before anything is drawn:
+      // citations must match the snapshot (or an item the agents really
+      // retrieved this run), unmatched ones are removed and reported,
+      // and the strength meter is computed from what survived.
+      const pool = [...new Map(
+        [...state.snapshotItems, ...state.toolItems].map((i) => [i.link, i]),
+      ).values()];
+      state.verdict = groundVerdict(parsed, {
+        items: pool,
+        snapshotGeneratedAt: (state.snapshot && state.snapshot.generated_at) || '',
+      });
+    }
     renderVerdict();
   } catch (err) {
     const status = $('activity-status');
@@ -759,12 +999,11 @@ async function runWebllmTrial() {
     // on-device, so switch the mode explicitly.
     setMode('webllm');
     updateModelStatus();
-    const chips = [...document.querySelectorAll('#example-chips .chip')]
-      .map((c) => c.dataset.claim)
-      .filter(Boolean);
-    const claim = pickSampleClaim(chips, state.snapshotItems) || chips[0];
+    if (!state.snapshot) await loadSnapshotBadge();
+    const covered = state.examples.find((e) => e.kind === 'covered');
+    const claim = $('claim-input').value.trim() || (covered && covered.claim);
     if (!claim) {
-      showNotice('No sample claim is available. Enter a claim above instead.');
+      showNotice('No covered story is available from today’s snapshot. Enter a claim above instead.');
       return;
     }
     $('claim-input').value = claim;
@@ -806,7 +1045,10 @@ function applyPreset(name) {
   $('api-key').focus();
 }
 
+let lastFocused = null;
+
 function openSettings() {
+  lastFocused = document.activeElement;
   fillSettingsFromProfile();
   updateWebllmStatus();
   $('settings-drawer').hidden = false;
@@ -815,6 +1057,27 @@ function openSettings() {
 
 function closeSettings() {
   $('settings-drawer').hidden = true;
+  if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+}
+
+// Keep Tab inside whichever modal is open. Both modals declare
+// aria-modal, so focus escaping to the page behind them would be a lie.
+function trapTab(ev) {
+  const open = ['consent-modal', 'settings-drawer'].map($).find((m) => m && !m.hidden);
+  if (!open) return;
+  const focusable = [...open.querySelectorAll(
+    'button:not([disabled]), input:not([disabled]), textarea:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])',
+  )].filter((n) => n.offsetParent !== null);
+  if (focusable.length === 0) return;
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  if (ev.shiftKey && document.activeElement === first) {
+    ev.preventDefault();
+    last.focus();
+  } else if (!ev.shiftKey && document.activeElement === last) {
+    ev.preventDefault();
+    first.focus();
+  }
 }
 
 function updateWebllmStatus() {
@@ -895,21 +1158,60 @@ async function loadSnapshotBadge() {
     const res = await fetch('./data/news-snapshot.json', { headers: { Accept: 'application/json' } });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const snap = await res.json();
+    state.snapshot = snap;
     state.snapshotItems = Array.isArray(snap.items) ? snap.items : [];
-    const date = new Date(snap.generated_at);
-    const when = Number.isNaN(date.getTime())
-      ? snap.generated_at
-      : date.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
-    const cats = snap.categories ? Object.keys(snap.categories).join(', ') : '';
+    const quality = snap.quality || {};
+    const outlets = quality.outlets
+      || new Set(state.snapshotItems.map((i) => i.source).filter(Boolean)).size;
+    const stories = quality.stories_multi_outlet
+      ?? (snap.clusters || []).filter((c) => (c.outlets || []).length >= 2).length;
     badge.innerHTML = '';
     badge.append(
       'Coverage snapshot: ',
       el('strong', null, `${snap.items.length} headlines`),
-      ` · refreshed ${when} · ${cats}`,
+      ` · ${outlets} outlets · ${stories} stories covered by 2+ outlets · refreshed ${fmtDate(snap.generated_at)}`,
     );
+    renderExamples();
     renderTicker(snap.items || []);
   } catch {
-    badge.textContent = 'Coverage snapshot unavailable. The agents will say so rather than invent sources.';
+    badge.textContent = 'Coverage snapshot unavailable. The desk will say so rather than invent sources.';
+    const host = $('example-chips');
+    if (host) host.replaceChildren(el('p', 'fineprint', 'Today’s stories could not be loaded. You can still type a claim above.'));
+  }
+}
+
+// Example claims rebuilt from the snapshot on every load: real stories
+// covered by more than one outlet today, plus one claim that is
+// deliberately outside the coverage. A static example list goes stale
+// within a day and teaches visitors that the desk finds nothing; this
+// list cannot offer a story the snapshot does not hold.
+function renderExamples() {
+  const host = $('example-chips');
+  if (!host || !state.snapshot) return;
+  state.examples = exampleClaims(state.snapshot, { max: 4 });
+  host.replaceChildren();
+  if (state.examples.length === 0) {
+    host.appendChild(el('p', 'fineprint',
+      'No story in the current snapshot is covered by more than one outlet, so there is no honest example to offer. Type a claim above instead.'));
+    return;
+  }
+  for (const example of state.examples) {
+    const btn = el('button', `example-card${example.kind === 'outside' ? ' example-outside' : ''}`);
+    btn.type = 'button';
+    btn.dataset.claim = example.claim;
+    btn.dataset.kind = example.kind;
+    btn.appendChild(el('span', 'example-headline', example.kind === 'outside' ? example.claim : example.label));
+    btn.appendChild(el('span', 'example-meta', example.kind === 'outside'
+      ? 'Outside today’s coverage, on purpose · watch the desk refuse to invent a source'
+      : `${example.outlets} outlets covering this story${example.category ? ` · ${example.category}` : ''}`));
+    btn.addEventListener('click', () => {
+      $('claim-input').value = example.claim;
+      // Evidence first, always. With a key saved the panel offers the
+      // agent run in one click; without one it is a real result instead
+      // of a settings wall.
+      runExplore();
+    });
+    host.appendChild(btn);
   }
 }
 
@@ -969,15 +1271,24 @@ async function boot() {
   updateWebllmStatus();
   loadSnapshotBadge();
 
-  $('verify-btn').addEventListener('click', runVerify);
-  $('claim-input').addEventListener('keydown', (ev) => {
-    if ((ev.metaKey || ev.ctrlKey) && ev.key === 'Enter') runVerify();
-  });
-  document.querySelectorAll('.chip').forEach((chip) => {
-    chip.addEventListener('click', () => {
-      $('claim-input').value = chip.dataset.claim;
+  $('explore-btn').addEventListener('click', runExplore);
+  $('verify-btn').addEventListener('click', async () => {
+    if (hasModel()) {
       runVerify();
-    });
+      return;
+    }
+    // No key yet: show the real evidence first, with the key step offered
+    // on the panel, instead of opening settings over an empty page.
+    await runExplore();
+    if (!$('explore').hidden) {
+      showNotice('No model is configured yet, so here is the evidence itself. Add a free key from the panel below to run the agents on it.', 'info');
+    }
+  });
+  $('claim-input').addEventListener('keydown', (ev) => {
+    if ((ev.metaKey || ev.ctrlKey) && ev.key === 'Enter') {
+      if (hasModel()) runVerify();
+      else runExplore();
+    }
   });
 
   $('settings-btn').addEventListener('click', openSettings);
@@ -1055,6 +1366,7 @@ async function boot() {
     if (ev.target === $('consent-modal')) closeConsent(false);
   });
   document.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Tab') { trapTab(ev); return; }
     if (ev.key !== 'Escape') return;
     if (!$('consent-modal').hidden) closeConsent(false);
     else if (!$('settings-drawer').hidden) closeSettings();
@@ -1083,5 +1395,9 @@ if (typeof window !== 'undefined') {
       renderVerdict();
     },
     extract: extractVerdictJson,
+    ground: groundVerdict,
+    explore: () => runExplore(),
+    snapshot: () => state.snapshot,
+    examples: () => state.examples,
   };
 }

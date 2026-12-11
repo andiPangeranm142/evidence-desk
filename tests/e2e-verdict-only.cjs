@@ -1,9 +1,9 @@
 // Verdict-only live check for the deployed Evidence Desk site.
 //
 // Run: E2E_CLAIM='<claim>' E2E_TAG=case2 node tests/e2e-verdict-only.cjs
-// Requires: Playwright + Chromium (shared install under
-// ~/workspace/codegeist/video-recorder/node_modules) and an OpenRouter key
-// in ~/workspace/cortensor/.env (OPENROUTER_API_KEY).
+// Requires: Playwright + Chromium (npm install && npx playwright
+// install chromium, or PLAYWRIGHT_PATH; see tests/playwright.cjs) and an OpenRouter key
+// in OPENROUTER_API_KEY, or in a file named by E2E_ENV_FILE.
 //
 // Verdict leg only: fills the claim, runs the desk, records the verdict,
 // summary, confidence, and evidence exactly as rendered. No peer audit,
@@ -11,10 +11,10 @@
 // free daily quota is exhausted (HTTP 429) the script exits 3 immediately
 // instead of polling for hours.
 //
-// Key handling: the key is read from the .env file inside this process only
+// Key handling: the key is read from the environment inside this process only
 // and typed into the site's settings drawer. It is never logged and never
 // written to the repo.
-const { chromium } = require('/home/hatch/workspace/codegeist/video-recorder/node_modules/playwright');
+const { chromium } = require('./playwright.cjs');
 const { execFileSync } = require('child_process');
 const fs = require('fs');
 const net = require('net');
@@ -32,10 +32,13 @@ const stamp = () => new Date().toISOString().slice(11, 19);
 const log = (...a) => console.log(`[${stamp()}]`, ...a);
 
 function readKey() {
-  const env = fs.readFileSync('/home/hatch/workspace/cortensor/.env', 'utf8');
-  const m = env.match(/^OPENROUTER_API_KEY=(.+)$/m);
-  if (!m) throw new Error('OPENROUTER_API_KEY not found in cortensor .env');
-  return m[1].trim();
+  if (process.env.OPENROUTER_API_KEY) return process.env.OPENROUTER_API_KEY.trim();
+  if (process.env.E2E_ENV_FILE) {
+    const env = fs.readFileSync(process.env.E2E_ENV_FILE, 'utf8');
+    const m = env.match(/^OPENROUTER_API_KEY=(.+)$/m);
+    if (m) return m[1].trim();
+  }
+  throw new Error('Set OPENROUTER_API_KEY, or E2E_ENV_FILE to a file containing it.');
 }
 
 // One tiny probe call. Returns true when free calls work.

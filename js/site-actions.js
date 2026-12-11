@@ -3,32 +3,17 @@
  * the site and registered with the browser runtime).
  *
  * Both actions are reads over the same-origin news snapshot
- * (data/news-snapshot.json), refreshed every 6 hours by a GitHub Action
- * from public news RSS feeds. Nothing leaves the browser except the fetch
- * of that same-origin file.
+ * (data/news-snapshot.json), rebuilt on a six-hour schedule by a GitHub
+ * Action from public news RSS feeds (scheduled runs can start late, so
+ * the snapshot carries its own generated_at and the page shows it).
+ * Nothing leaves the browser except the fetch of that same-origin file.
+ *
+ * Search itself lives in js/coverage.js, shared with the page's no-key
+ * evidence explorer and the offline tests, so what a visitor sees
+ * without a key is exactly what the agents search with one.
  */
 
-const STOPWORDS = new Set([
-  'a', 'an', 'the', 'and', 'or', 'of', 'to', 'in', 'on', 'for', 'with',
-  'is', 'are', 'was', 'were', 'has', 'have', 'had', 'did', 'do', 'does',
-  'this', 'that', 'these', 'those', 'it', 'its', 'at', 'by', 'from', 'as',
-  'new', 'after', 'before', 'over', 'under', 'about', 'into', 'than',
-]);
-
-function tokenize(text) {
-  return String(text || '')
-    .toLowerCase()
-    .split(/[^a-z0-9]+/)
-    .filter((t) => t.length > 2 && !STOPWORDS.has(t));
-}
-
-function hostOf(link) {
-  try {
-    return new URL(link).hostname.replace(/^www\./, '');
-  } catch {
-    return '';
-  }
-}
+import { hostOf, searchItems } from './coverage.js';
 
 /**
  * Build the site-action catalog.
@@ -61,8 +46,9 @@ export function createSiteActions({ snapshotUrl }) {
       name: 'search_news_snapshot',
       description:
         'Search the site\'s recent news coverage snapshot for items matching a short keyword query. ' +
-        'Returns matching headlines with source, published date, and link. Use several different ' +
-        'queries to cover different angles of a claim.',
+        'Returns matching headlines with source, published date, link, and the detected story each item ' +
+        'belongs to when several outlets covered the same event. Use several different queries to cover ' +
+        'different angles of a claim. An empty result means the snapshot holds no matching coverage.',
       parameters: {
         type: 'object',
         properties: {
@@ -82,30 +68,21 @@ export function createSiteActions({ snapshotUrl }) {
       effect: 'read',
       async handler({ query, limit = 8 }) {
         const snapshot = await loadSnapshot();
-        const tokens = tokenize(query);
-        const scored = snapshot.items.map((item) => {
-          const titleTokens = new Set(tokenize(item.title));
-          const snippetTokens = new Set(tokenize(item.snippet || ''));
-          let score = 0;
-          for (const t of tokens) {
-            if (titleTokens.has(t)) score += 3;
-            else if (snippetTokens.has(t)) score += 1;
-          }
-          if (item.category && tokens.includes(item.category)) score += 1;
-          return { item, score };
-        });
-        const results = scored
-          .filter((s) => s.score > 0)
-          .sort((a, b) => b.score - a.score || String(b.item.published).localeCompare(String(a.item.published)))
-          .slice(0, Math.min(limit, 12))
-          .map((s) => ({
-            title: s.item.title,
-            source: s.item.source || hostOf(s.item.link),
-            published: s.item.published,
-            category: s.item.category,
-            link: s.item.link,
-            snippet: (s.item.snippet || '').slice(0, 220),
-          }));
+        const clusters = new Map((snapshot.clusters || []).map((c) => [c.id, c]));
+        const results = searchItems(snapshot.items, query, { limit: Math.min(limit, 12) })
+          .map(({ item }) => {
+            const story = item.cluster_id ? clusters.get(item.cluster_id) : null;
+            return {
+              title: item.title,
+              source: item.source || hostOf(item.link),
+              published: item.published,
+              category: item.category,
+              link: item.link,
+              snippet: (item.snippet || '').slice(0, 240),
+              story_id: item.cluster_id || null,
+              story_outlets: story ? story.outlets.length : 1,
+            };
+          });
         return {
           ok: true,
           query,
@@ -119,18 +96,23 @@ export function createSiteActions({ snapshotUrl }) {
     {
       name: 'get_snapshot_info',
       description:
-        'Describe the news snapshot: when it was generated, how many items it holds, and which categories it covers.',
+        'Describe the news snapshot: when it was generated, how many items and outlets it holds, which categories it covers, and how many stories were covered by more than one outlet.',
       parameters: { type: 'object', properties: {} },
       effect: 'read',
       async handler() {
         const snapshot = await loadSnapshot();
+        const quality = snapshot.quality || {};
         return {
           ok: true,
           generated_at: snapshot.generated_at,
           total_items: snapshot.items.length,
+          outlets: quality.outlets
+            || new Set(snapshot.items.map((i) => i.source || hostOf(i.link)).filter(Boolean)).size,
           categories: snapshot.categories || {},
+          stories_covered_by_2plus_outlets: quality.stories_multi_outlet
+            ?? (snapshot.clusters || []).filter((c) => (c.outlets || []).length >= 2).length,
           sources: snapshot.sources || [],
-          note: 'The snapshot holds recent headlines only (title, source, date, link, snippet). It is refreshed every 6 hours from public news RSS feeds.',
+          note: 'The snapshot holds recent headlines only (title, source, date, link, snippet), at most ten days old, rebuilt on a six-hour schedule from public news RSS feeds. Scheduled runs can start late; generated_at is the honest freshness.',
         };
       },
     },

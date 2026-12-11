@@ -30,36 +30,36 @@
   <section class="hero">
     <p class="eyebrow">An open agentic website &middot; multi-agent verification, in your browser</p>
     <h1>Verify a claim against recent news.</h1>
-    <p class="lede">Paste a claim, or a paragraph from an article, and a small network of agents
-      finds the sources, cross-checks them, and writes a sourced verdict with a confidence score.
-      The agents run in <em>your</em> browser on <em>your</em> model key. This site never sees your key
-      and never pays for inference.</p>
+    <p class="lede">Paste a claim and see what today&rsquo;s coverage actually holds for it, outlet by
+      outlet, with no key and no sign-up. Add your own model key and a small network of agents
+      cross-checks those sources and writes a sourced verdict, in <em>your</em> browser. This site
+      never sees your key and never pays for inference.</p>
     <p id="snapshot-badge" class="snapshot-badge" role="status">Loading coverage snapshot&hellip;</p>
-  </section>
-
-  <section class="ticker" id="coverage-ticker" aria-label="Latest headlines in the coverage snapshot" hidden>
-    <p class="ticker-label">Latest in the coverage snapshot</p>
-    <div id="ticker-strip" class="ticker-strip" role="list"></div>
   </section>
 
   <section class="card claim-card" aria-label="Verify a claim">
     <label class="field-label" for="claim-input">Claim or pasted article text</label>
     <textarea id="claim-input" rows="3" maxlength="4000"
-      placeholder="e.g. A central bank raised interest rates this week."></textarea>
-    <div class="chip-row" id="example-chips" aria-label="Try an example claim">
-      <span class="chip-label">Try one:</span>
-      <button type="button" class="chip" data-claim="A major earthquake struck Indonesia this week.">Earthquake in Indonesia</button>
-      <button type="button" class="chip" data-claim="A central bank raised interest rates this week.">Central bank rates</button>
-      <button type="button" class="chip" data-claim="Scientists announced a breakthrough in fusion energy.">Fusion breakthrough</button>
-      <button type="button" class="chip" data-claim="A new COVID variant is spreading rapidly.">New COVID variant</button>
-    </div>
+      placeholder="Paste a claim you saw today, or pick a story below."></textarea>
     <div class="claim-actions">
-      <button id="verify-btn" class="btn btn-primary" type="button">Verify this claim</button>
-      <button id="webllm-try-btn" class="btn btn-secondary" type="button">Try without a key: on-device model</button>
-      <p class="fineprint">Agents cite only the recent-coverage snapshot or text you paste.
-        If a claim is not in the coverage, the verdict says so. It never invents a source.</p>
+      <button id="explore-btn" class="btn btn-primary" type="button">Explore the evidence, no key</button>
+      <button id="verify-btn" class="btn btn-secondary" type="button">Verify with your model</button>
+      <button id="webllm-try-btn" class="btn btn-ghost" type="button">On-device model instead</button>
+    </div>
+    <p class="fineprint claim-fineprint">Every citation in a verdict is checked in code against the
+      coverage snapshot before the card is drawn. Citations that do not match a real item are removed
+      and reported on the card, and a verdict whose evidence does not survive is downgraded.</p>
+    <div class="example-block">
+      <p class="chip-label" id="example-label">Stories in today&rsquo;s coverage, covered by more than one outlet:</p>
+      <div class="example-list" id="example-chips" role="group" aria-labelledby="example-label">
+        <p class="fineprint" id="example-loading">Reading today&rsquo;s snapshot&hellip;</p>
+      </div>
     </div>
     <p id="notice" class="notice" role="alert" hidden></p>
+  </section>
+
+  <section id="explore" class="explore-section" aria-label="Evidence explorer" hidden>
+    <div id="explore-card"></div>
   </section>
 
   <section id="activity" class="card activity-card" aria-label="Agent activity" hidden>
@@ -70,12 +70,17 @@
     <ol id="activity-list" class="activity-list"></ol>
     <details class="transcript">
       <summary>Live transcript</summary>
-      <pre id="live-transcript" class="live-transcript" aria-live="polite"></pre>
+      <pre id="live-transcript" class="live-transcript"></pre>
     </details>
   </section>
 
   <section id="verdict" class="verdict-section" aria-label="Verdict" hidden>
     <div id="verdict-card"></div>
+  </section>
+
+  <section class="ticker" id="coverage-ticker" aria-label="Latest headlines in the coverage snapshot" hidden>
+    <p class="ticker-label">Latest in the coverage snapshot</p>
+    <div id="ticker-strip" class="ticker-strip" role="list"></div>
   </section>
 
   <section class="how">
@@ -87,7 +92,7 @@
       </li>
       <li>
         <span class="step-agent">source_finder</span>
-        <p>Searches the site&rsquo;s recent-coverage snapshot (headlines refreshed every 6 hours from public news RSS) and returns matching sources with links and dates.</p>
+        <p>Searches the site&rsquo;s recent-coverage snapshot (several hundred headlines from dozens of outlets, rebuilt on a six-hour schedule from public news RSS; scheduled runs can start late, so the page always shows the snapshot&rsquo;s own date) and returns matching sources with links, dates, and the story each one belongs to.</p>
       </li>
       <li>
         <span class="step-agent">cross_checker</span>
@@ -95,13 +100,14 @@
       </li>
       <li>
         <span class="step-agent">verdict_writer</span>
-        <p>Writes the verdict as structured data: supported, refuted, mixed, or unverifiable, with evidence, a confidence score, and what would change the verdict.</p>
+        <p>Writes the verdict as structured data: supported, refuted, mixed, or unverifiable, with evidence and what would change the verdict. Code then checks every citation against the snapshot, removes any that do not match a real item, downgrades a verdict whose evidence does not survive, and computes the evidence-strength meter from the surviving outlets. The model&rsquo;s own confidence is shown separately and labelled uncalibrated.</p>
       </li>
     </ol>
     <p class="how-note">After a verdict, you can ask for a <strong>citation audit</strong>: this site calls the
       <a href="https://citation-mirror.vercel.app/" target="_blank" rel="noopener">Citation Mirror</a>
-      peer network, which runs a six-trial spot check on the model that wrote the brief, in your browser,
-      on your key, and only after you approve it on a consent card.</p>
+      peer network, which spot-checks the citation behaviour of the model that wrote the brief, in your
+      browser, on your key, and only after you approve it on a consent card. A spot check is indicative
+      only; the calibrated test runs on the Citation Mirror page.</p>
   </section>
 
   <section class="cases" id="case-studies" aria-label="Case studies">
@@ -170,7 +176,7 @@
       </ol>
     </article>
 
-    <p class="fineprint">Confidence is shown only where the verdict run reported it.</p>
+    <p class="fineprint">These runs are from December 6 and 8, 2026, kept as they ran. Confidence on these cards is the model&rsquo;s own number, shown only where the run reported it; verdicts run on this page now carry a code-computed evidence-strength meter instead, with citations checked against the snapshot before the card is drawn. All three claims here were chosen from coverage that existed that day, and all three came back supported. The explorer above is the fastest way to see the desk say it has nothing: pick the example that is outside today&rsquo;s coverage.</p>
   </section>
 
   <section class="for-agents">

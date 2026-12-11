@@ -26,7 +26,7 @@ import {
   validateNetwork,
 } from '../js/engine.js';
 import { createSiteActions } from '../js/site-actions.js';
-import { pickSampleClaim } from '../js/sample-claim.js';
+import { tokenize } from '../js/coverage.js';
 import { isChromeOnIOS } from '../js/app.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -163,7 +163,12 @@ async function main() {
   check('manifest allow-lists Citation Mirror', (manifest.allowed_peers || []).includes('https://citation-mirror.vercel.app'));
   check('links.json maps citation_mirror to its live URL', links.networks?.evidence_desk?.citation_mirror === 'https://citation-mirror.vercel.app/citation_mirror');
   check('network has 4 agents', network.tools?.length === 4);
-  check('snapshot has items in 5 categories', snapshot.items?.length >= 40 && Object.keys(snapshot.categories || {}).length === 5);
+  check('snapshot is a real corpus, not a handful of headlines',
+    snapshot.items?.length >= 150 && Object.keys(snapshot.categories || {}).length >= 5,
+    `${snapshot.items?.length} items, ${Object.keys(snapshot.categories || {}).length} categories`);
+  check('snapshot dates are normalised ISO 8601',
+    snapshot.items.every((i) => /^\d{4}-\d{2}-\d{2}T/.test(i.published || '')));
+  check('snapshot carries detected stories', Array.isArray(snapshot.clusters));
 
   console.log('\n[2] peer URL splitting');
   const split = splitPeerUrl('https://citation-mirror.vercel.app/citation_mirror');
@@ -212,11 +217,7 @@ async function main() {
   // refresh, so a fixed keyword can silently stop matching (the old
   // 'climate talks' query failed on 25 Nov 2026 when no headline contained
   // those words). A word from the first headline always matches.
-  const STOPWORDS = new Set(['with', 'were', 'have', 'this', 'that', 'these', 'those', 'from', 'after', 'before', 'over', 'under', 'about', 'into', 'than']);
-  const queryWord = (snapshot.items[0]?.title || '')
-    .toLowerCase()
-    .split(/[^a-z0-9]+/)
-    .find((w) => w.length > 3 && !STOPWORDS.has(w)) || snapshot.items[0]?.category || 'news';
+  const queryWord = tokenize(snapshot.items[0]?.title || '')[0] || 'news';
   const searchResult = await search.handler({ query: queryWord, limit: 5 });
   check('search_news_snapshot returns matching items', searchResult.ok && searchResult.returned > 0 && searchResult.results[0].link);
   const emptyResult = await search.handler({ query: 'zzzqqqxkcd' });
@@ -318,30 +319,7 @@ async function main() {
   check('unreachable MCP server does not break the run', mcpOut.text.includes('unavailable'));
   check('MCP failure reported as an event', mcpEvents.some((e) => e.type === 'mcp_error'));
 
-  console.log('\n[10] Sample-claim picker (on-device trial)');
-  const chips = [
-    'A major earthquake struck Indonesia this week.',
-    'A central bank raised interest rates this week.',
-    'Scientists announced a breakthrough in fusion energy.',
-    'A new COVID variant is spreading rapidly.',
-  ];
-  const items = [
-    { title: 'Nuclear fusion breakthrough could help unlock the power of the Sun on Earth' },
-    { title: 'Brazilian scientists discover world’s largest tropical marine forest' },
-    { title: 'YouTube to pay $415 million to air the Oscars in a multiyear deal' },
-  ];
-  check('picks the claim the snapshot covers (fusion)', pickSampleClaim(chips, items) === chips[2]);
-  check('first claim wins when nothing matches',
-    pickSampleClaim(chips, [{ title: 'Local football club wins the cup' }]) === chips[0]);
-  check('first claim when the snapshot is empty', pickSampleClaim(chips, []) === chips[0]);
-  check('first claim when the snapshot is missing', pickSampleClaim(chips, null) === chips[0]);
-  check('null when there are no claims', pickSampleClaim([], items) === null);
-  check('items without a title are ignored',
-    pickSampleClaim(chips, [{ link: 'https://example.com/' }, { title: 'COVID variant spreads in winter' }]) === chips[3]);
-  check('matching ignores case',
-    pickSampleClaim(chips, [{ title: 'FUSION energy milestone reached' }]) === chips[2]);
-
-  console.log('\n[11] Chrome-on-iOS guard (on-device trial)');
+  console.log('\n[10] Chrome-on-iOS guard (on-device trial)');
   const CHROME_IOS_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/120.0.6099.119 Mobile/15E148 Safari/604.1';
   const SAFARI_IOS_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
   const DESKTOP_CHROME_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';

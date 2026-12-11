@@ -1,0 +1,223 @@
+// No-key explorer QA against the local build (no model, no quota).
+//
+// Serves the repo on loopback and drives the real page at 390px (iPhone)
+// and 1280px (desktop): examples derived from today's snapshot, the
+// evidence explorer with and without coverage, the verify button's
+// behaviour without a key, a grounding card with an invented citation,
+// the settings focus trap, overflow and console errors. Screenshots go
+// to QA_OUT (default /tmp/evidence-desk-qa).
+//
+// Run: node tests/qa-explore.cjs
+// Requires: Playwright + Chromium (see tests/playwright.cjs). When an
+// https_proxy is set, external requests (fonts) go through a loopback
+// forwarder on port 3130, reusing one that is already listening.
+
+const { chromium } = require('./playwright.cjs');
+const { createServer } = require('node:http');
+const { readFile, mkdir } = require('node:fs/promises');
+const net = require('net');
+const dns = require('dns').promises;
+const path = require('node:path');
+
+const ROOT = path.resolve(__dirname, '..');
+const OUT = process.env.QA_OUT || '/tmp/evidence-desk-qa';
+const MIME = { '.json': 'application/json', '.js': 'text/javascript', '.html': 'text/html', '.css': 'text/css' };
+
+async function startForwarder(localPort = 3130) {
+  const raw = process.env.https_proxy || process.env.HTTPS_PROXY || '';
+  if (!raw) return null;
+  const u = new URL(raw);
+  const target = await dns.lookup(u.hostname, { family: 6 });
+  const server = net.createServer((client) => {
+    const upstream = net.connect({ host: target.address, port: Number(u.port) || 3128 });
+    client.pipe(upstream);
+    upstream.pipe(client);
+    const onErr = () => { client.destroy(); upstream.destroy(); };
+    client.on('error', onErr);
+    upstream.on('error', onErr);
+  });
+  return new Promise((resolve) => {
+    server.once('error', () => resolve(null)); // already listening: reuse it
+    server.listen(localPort, '127.0.0.1', () => resolve(server));
+  });
+}
+
+function startLocalServer() {
+  const server = createServer(async (req, res) => {
+    try {
+      const urlPath = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname);
+      const rel = urlPath === '/' ? 'index.html' : urlPath.replace(/^\//, '');
+      const file = path.join(ROOT, rel);
+      if (!file.startsWith(ROOT)) throw new Error('outside root');
+      const body = await readFile(file);
+      res.writeHead(200, { 'Content-Type': MIME[file.slice(file.lastIndexOf('.'))] || 'application/octet-stream' });
+      res.end(body);
+    } catch {
+      res.writeHead(404, { 'Content-Type': 'text/plain' });
+      res.end('not found');
+    }
+  });
+  return new Promise((resolve) => server.listen(0, '127.0.0.1', () => resolve(server)));
+}
+
+let failed = 0;
+const check = (name, cond, detail = '') => {
+  console.log(`  ${cond ? 'ok' : 'FAIL'} - ${name}${detail ? ` (${detail})` : ''}`);
+  if (!cond) failed += 1;
+};
+
+async function runViewport(browser, site, { name, width, height }) {
+  console.log(`\n[${name} ${width}x${height}]`);
+  const page = await browser.newPage({ viewport: { width, height } });
+  const errors = [];
+  let fontNoise = 0;
+  page.on('console', (m) => {
+    if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errors.push(`console: ${m.text()}`);
+  });
+  page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
+  page.on('requestfailed', (r) => {
+    if (/fonts\.(googleapis|gstatic)\.com/.test(r.url())) { fontNoise += 1; return; }
+    errors.push(`requestfailed: ${r.url()}`);
+  });
+  await page.goto(site, { waitUntil: 'domcontentloaded', timeout: 30000 });
+  await page.waitForSelector('.example-card', { timeout: 20000 });
+
+  const badge = await page.locator('#snapshot-badge').textContent();
+  console.log(`  badge: ${badge.trim()}`);
+  check('badge states headlines, outlets and stories', /headlines/.test(badge) && /outlets/.test(badge) && /2\+ outlets/.test(badge));
+
+  const examples = await page.evaluate(() => [...document.querySelectorAll('.example-card')].map((b) => ({
+    kind: b.dataset.kind, claim: b.dataset.claim, meta: b.querySelector('.example-meta').textContent,
+    height: b.getBoundingClientRect().height,
+  })));
+  console.log(`  examples: ${examples.map((e) => `[${e.kind}] ${e.claim.slice(0, 60)}`).join(' | ')}`);
+  check('at least three covered examples from today\u2019s snapshot',
+    examples.filter((e) => e.kind === 'covered').length >= 3);
+  check('one deliberately out-of-coverage example', examples.some((e) => e.kind === 'outside'));
+  check('example touch targets at least 44px', examples.every((e) => e.height >= 44),
+    examples.map((e) => Math.round(e.height)).join(','));
+
+  const exploreBox = await page.locator('#explore-btn').boundingBox();
+  check('no-key button reachable in the first screen',
+    exploreBox && exploreBox.y + exploreBox.height <= height + 4,
+    `button ends at ${exploreBox ? Math.round(exploreBox.y + exploreBox.height) : '?'}px of ${height}`);
+  await page.screenshot({ path: path.join(OUT, `${name}-first-screen.png`) });
+
+  // First click a visitor makes: a covered story, no key anywhere.
+  await page.locator('.example-card[data-kind="covered"]').first().click();
+  await page.waitForSelector('#explore .coverage-stats', { timeout: 10000 });
+  const explored = await page.evaluate(() => ({
+    badge: document.querySelector('.explore-badge')?.textContent,
+    stats: [...document.querySelectorAll('.coverage-stat strong')].map((n) => Number(n.textContent)),
+    stories: document.querySelectorAll('#explore .story-title').length,
+    links: [...document.querySelectorAll('#explore .evidence-list a')].map((a) => a.href),
+    drawerOpen: !document.querySelector('#settings-drawer').hidden,
+    keyCta: !!document.querySelector('#explore-key-btn'),
+    checks: document.querySelectorAll('#explore .agent-checks li').length,
+    text: document.querySelector('#explore').textContent,
+  }));
+  check('explorer labelled evidence, not a verdict', /Evidence, not a verdict/.test(explored.badge || ''));
+  check('explorer shows 2+ independent outlets', explored.stats[1] >= 2, `stats ${explored.stats.join('/')}`);
+  check('explorer shows detected stories with real links',
+    explored.stories >= 1 && explored.links.length >= 2 && explored.links.every((l) => /^https?:\/\//.test(l)));
+  check('no settings wall on the first click', !explored.drawerOpen && explored.keyCta);
+  check('what the agents would check is spelled out', explored.checks === 4);
+  await page.locator('#explore-card').screenshot({ path: path.join(OUT, `${name}-explore-covered.png`) });
+
+  // The honest empty case.
+  await page.locator('.example-card[data-kind="outside"]').click();
+  await page.waitForFunction(() => /Nothing in today/.test(document.querySelector('#explore').textContent), null, { timeout: 10000 });
+  const outsideText = await page.locator('#explore').textContent();
+  check('outside coverage says unverifiable, not false',
+    /unverifiable/.test(outsideText) && /not proof the claim is false/.test(outsideText));
+  await page.locator('#explore-card').screenshot({ path: path.join(OUT, `${name}-explore-outside.png`) });
+
+  // Typed claim, then the verify button without a key.
+  await page.fill('#claim-input', examples.find((e) => e.kind === 'covered').claim);
+  await page.locator('#verify-btn').click();
+  await page.waitForSelector('#explore .coverage-stats', { timeout: 10000 });
+  const verifyNoKey = await page.evaluate(() => ({
+    drawerOpen: !document.querySelector('#settings-drawer').hidden,
+    notice: document.querySelector('#notice').textContent,
+  }));
+  check('verify without a key shows evidence first, not settings',
+    !verifyNoKey.drawerOpen && /No model is configured/.test(verifyNoKey.notice));
+
+  // Grounding card: one real citation from the live snapshot, one invented.
+  const grounding = await page.evaluate(() => {
+    const snap = window.__edTest.snapshot();
+    const real = snap.items[0];
+    const real2 = snap.items.find((i) => i.source !== real.source);
+    const verdict = window.__edTest.ground({
+      verdict: 'supported', confidence: 0.97,
+      summary: 'Fixture summary for the grounding card.',
+      evidence: [
+        { title: real.title, link: real.link, supports: 'supports', note: 'Real item.' },
+        { title: real2.title, link: real2.link, supports: 'supports', note: 'Real item.' },
+        { title: 'Officials confirm everything in a joint statement', link: 'https://apnews.example/joint', supports: 'supports', note: 'Invented.' },
+      ],
+      what_would_change_verdict: '', limitations: '',
+    }, { items: snap.items, snapshotGeneratedAt: snap.generated_at });
+    window.__edTest.renderFixture(verdict, 'Grounding fixture claim.');
+    return {
+      kept: verdict.evidence.length, dropped: verdict.droppedCitations.length,
+      card: document.querySelector('#verdict-card').textContent,
+      inventedLinked: [...document.querySelectorAll('#verdict-card a')].some((a) => a.href.includes('apnews.example')),
+    };
+  });
+  check('invented citation removed on the card', grounding.kept === 2 && grounding.dropped === 1);
+  check('card reports the removal and the snapshot date',
+    /removed before this card was drawn/.test(grounding.card) && /Coverage snapshot of/.test(grounding.card));
+  check('strength is code-computed, model confidence labelled',
+    /Evidence strength, computed by code/.test(grounding.card) && /uncalibrated confidence 97%/.test(grounding.card));
+  check('invented citation is never a link', !grounding.inventedLinked);
+  await page.locator('#verdict-card').screenshot({ path: path.join(OUT, `${name}-grounding-card.png`) });
+
+  // Focus trap: Tab from the last control in the drawer wraps inside it.
+  await page.locator('#settings-btn').click();
+  await page.waitForSelector('#settings-drawer:not([hidden])');
+  const trapped = await page.evaluate(() => {
+    const drawer = document.querySelector('#settings-drawer');
+    const focusable = [...drawer.querySelectorAll('button:not([disabled]), input:not([disabled]), a[href]')]
+      .filter((n) => n.offsetParent !== null);
+    focusable[focusable.length - 1].focus();
+    return focusable.length;
+  });
+  await page.keyboard.press('Tab');
+  const stillInside = await page.evaluate(() => document.querySelector('#settings-drawer').contains(document.activeElement));
+  check('focus stays inside the settings drawer', stillInside, `${trapped} focusable controls`);
+  await page.keyboard.press('Escape');
+  check('escape closes the drawer', await page.evaluate(() => document.querySelector('#settings-drawer').hidden));
+
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  check('no horizontal overflow', overflow <= 0, `${overflow}px`);
+  check('no console or page errors', errors.length === 0, errors.join(' | '));
+  if (fontNoise) console.log(`  (filtered ${fontNoise} Google Fonts load failure(s))`);
+  await page.close();
+}
+
+(async () => {
+  await mkdir(OUT, { recursive: true });
+  const forwarder = await startForwarder();
+  const local = await startLocalServer();
+  const site = `http://127.0.0.1:${local.address().port}/`;
+  console.log(`local build: ${site}  screenshots: ${OUT}`);
+  const launch = { headless: true };
+  if (process.env.https_proxy || process.env.HTTPS_PROXY) {
+    launch.proxy = { server: 'http://127.0.0.1:3130', bypass: '127.0.0.1,localhost' };
+  }
+  const browser = await chromium.launch(launch);
+  try {
+    await runViewport(browser, site, { name: 'mobile-390', width: 390, height: 844 });
+    await runViewport(browser, site, { name: 'desktop-1280', width: 1280, height: 900 });
+  } finally {
+    await browser.close();
+    local.close();
+    if (forwarder) forwarder.close();
+  }
+  if (failed) { console.log(`\n${failed} QA check(s) failed.`); process.exit(1); }
+  console.log('\nALL EXPLORE QA CHECKS PASSED');
+})().catch((err) => {
+  console.error('QA FAILED:', err.message);
+  process.exit(1);
+});

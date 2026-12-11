@@ -1,9 +1,12 @@
 name: Refresh news snapshot
 
-# Rebuilds data/news-snapshot.json from public news RSS feeds every 6 hours
-# so the agents always verify against recent coverage. The script only
-# overwrites the snapshot when it collects at least one item, so a failed
-# run keeps the previous snapshot in place.
+# Rebuilds data/news-snapshot.json from public news RSS feeds on a
+# six-hour schedule (scheduled runs can start late; the snapshot carries
+# its own generated_at and the page shows it). The builder refuses a
+# degraded or collapsed collection and keeps the previous snapshot, but
+# one thin category is a recorded warning, not a veto, and a week-old
+# snapshot never blocks a smaller honest run. See the header of
+# scripts/build-news-snapshot.mjs for the exact guard.
 
 on:
   schedule:

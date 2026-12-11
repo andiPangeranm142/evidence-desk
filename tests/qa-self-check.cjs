@@ -11,11 +11,11 @@
 // Run against a local loopback server serving the repo root (pre-push):
 //   LOCAL=1 node tests/qa-self-check.cjs
 //
-// Requires: Playwright + Chromium (shared install under
-// ~/workspace/codegeist/video-recorder/node_modules). Uses the same
+// Requires: Playwright + Chromium (npm install && npx playwright
+// install chromium, or PLAYWRIGHT_PATH; see tests/playwright.cjs). Uses the same
 // localhost egress forwarder as tests/qa-viewport.cjs.
 
-const { chromium } = require('/home/hatch/workspace/codegeist/video-recorder/node_modules/playwright');
+const { chromium } = require('./playwright.cjs');
 const { createServer } = require('node:http');
 const { readFile } = require('node:fs/promises');
 const net = require('net');

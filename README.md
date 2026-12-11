@@ -1,10 +1,12 @@
 # Evidence Desk
 
 An **open agentic website** that verifies a claim against recent news coverage.
-Paste a claim, or a paragraph from an article, and a small network of agents
-finds the sources, cross-checks them, and writes a sourced verdict with a
-confidence score. Everything runs in the visitor's browser, on the visitor's
-own model key.
+Paste a claim and see what today's coverage actually holds for it, outlet by
+outlet, with no key and no sign-up. Add your own model key and a small network
+of agents cross-checks those sources and writes a sourced verdict whose
+citations are checked in code against the coverage snapshot before the card is
+drawn. Everything runs in the visitor's browser, on the visitor's own model
+key.
 
 Live site: **https://andipangeranm142.github.io/evidence-desk/**
 
@@ -24,15 +26,39 @@ The agent network (`evidence_desk.network.json`, front agent
 | `cross_checker` | Compares sources: agreement, conflict, independence, gaps |
 | `verdict_writer` | Writes the verdict as structured JSON: `supported` / `refuted` / `mixed` / `unverifiable`, with evidence, confidence, what would change the verdict, and limitations |
 
-Grounding rule, enforced by the agents' instructions: agents cite **only** the
-recent-coverage snapshot or text the visitor pasted. If a claim is not in the
-coverage, the verdict says so. It never invents a source.
+Grounding is enforced in code, not just in the prompts
+([`js/coverage.js`](./js/coverage.js), `groundVerdict`). Every citation in a
+model verdict must match a real snapshot item, by normalised link or by a
+near-identical headline on the same outlet. Citations that match nothing are
+removed and listed on the card as plain text. A verdict whose evidence does
+not survive is downgraded to unverifiable, and so is a "supported" or
+"refuted" backed by fewer than two independent outlets, which is the
+network's own rule applied by code. The evidence-strength meter is computed
+from the surviving outlets, their freshness and their agreement; the model's
+own confidence is shown separately and labelled uncalibrated. The card always
+states the snapshot date. A model can still misread a real source, and the
+card links every source so a reader can check. What it cannot do is show a
+citation that does not exist.
+
+**No key needed for the first experience.** "Explore the evidence" runs the
+same snapshot search code the agents' tool uses, deterministically, and shows
+the detected stories with every outlet in them, the coverage counts, and what
+the agents would check. It is labelled evidence, not a verdict, because code
+cannot tell support from refutation. The example claims on the page are
+rebuilt from the snapshot on every load: real stories covered by more than
+one outlet today, plus one claim that is deliberately outside the coverage.
+The static `sample_queries` in the manifest and network files are format
+examples for other runtimes; a static claim goes stale within a day, which is
+exactly why the page does not use them.
 
 After a verdict, the visitor can request a **citation audit**: the coordinator
 calls the [Citation Mirror](https://citation-mirror.vercel.app/) peer network,
-which runs a six-trial spot check on the model that wrote the brief. The peer
-network runs in the visitor's browser on the visitor's key, and only after the
-visitor approves it on a consent card.
+which spot-checks the citation behaviour of the model that wrote the brief.
+The peer network runs in the visitor's browser on the visitor's key, and only
+after the visitor approves it on a consent card. A spot check is indicative
+only, and the audit box says so; the calibrated test runs on the Citation
+Mirror page, and the spec's peer rules mean the numbers this site can show
+from a cross-site call are limited. We do not claim a calibrated peer score.
 
 ## Spec conformance (MVP Profile 0.3)
 
@@ -42,10 +68,10 @@ visitor approves it on a consent card.
 | Resolved `.network.json` (Neuro SAN HOCON data model in JSON) | [`evidence_desk.network.json`](./evidence_desk.network.json): fully resolved, no includes or substitutions |
 | Peer link map | [`links.json`](./links.json): maps `citation_mirror` to its public URL |
 | Browser runtime | [`js/engine.js`](./js/engine.js): an original runtime written from the spec: network validation, agent loop with streaming, local delegation, site actions, peer loading (§3.2), minimal MCP, execution bounds, consent, fail-closed errors |
-| User/agent interface | [`index.html`](./index.html) + [`js/app.js`](./js/app.js): claim input, one-tap examples, live agent activity, structured verdict card |
+| User/agent interface | [`index.html`](./index.html) + [`js/app.js`](./js/app.js): claim input, no-key evidence explorer, examples derived from today's snapshot, live agent activity, structured verdict card with code-checked citations |
 | LLM configuration (BYOK) | Model settings drawer: router base URL, model, key (localStorage, origin-scoped, deletable); presets for OpenRouter (`:free` models) and Mozilla Otari |
 | On-device inference (experimental) | WebLLM toggle in Model settings: a small Qwen model in the browser via WebGPU, no key needed |
-| Grounded capability | Site actions in [`js/site-actions.js`](./js/site-actions.js) read the same-origin news snapshot |
+| Grounded capability | Site actions in [`js/site-actions.js`](./js/site-actions.js) read the same-origin news snapshot; [`js/coverage.js`](./js/coverage.js) holds the shared clustering, search and grounding enforcement |
 | Cross-site action bridge | [`bridge/action-bridge.html`](./bridge/action-bridge.html) shares the two read-only snapshot actions with calling agent sites, so this network runs for callers too |
 
 The site is static and served with `Access-Control-Allow-Origin: *` (GitHub
@@ -54,20 +80,57 @@ it. Peer URL: `https://andipangeranm142.github.io/evidence-desk/evidence_desk`
 
 ## News snapshot
 
-`data/news-snapshot.json` holds recent headlines (title, source, date, link,
-snippet) in five categories: world, technology, business, health, science.
-It is rebuilt every 6 hours by
-[`.github/workflows/news-snapshot.yml`](.github/workflows/news-snapshot.yml)
-from public news RSS feeds: Bing News RSS first, then direct publisher feeds
-(BBC, The Guardian, Al Jazeera, The Verge, Engadget, Ars Technica, CNBC,
-MarketWatch, ScienceDaily, Phys.org, NASA), with Google News RSS only as a
-last resort, because its links are obfuscated redirects that do not reliably
-reach the publisher. The builder is
-[`scripts/build-news-snapshot.mjs`](scripts/build-news-snapshot.mjs).
-The script only overwrites the snapshot when the collection clears a
-quality bar (at least 30 items, 3 non-empty categories, 5 items published
-within 72 hours), so a degraded run (a feed outage, or stale evergreen
-results) keeps the previous good snapshot instead of replacing it.
+`data/news-snapshot.json` is a corpus designed for overlap, because
+cross-checking independent outlets is only possible when the same story is in
+the snapshot more than once. A dozen "latest" headlines per category almost
+never contains the same event twice; this builder collects several hundred.
+
+- **Sources.** Direct publisher feeds first, many outlets per category,
+  including a top-stories category where every outlet covers the same news
+  day (BBC, The Guardian, Al Jazeera, NYT, NPR, DW, Sky News, ABC, CBS, The
+  Independent, Japan Times, Straits Times, CNA, Time, The Hill, Axios, LA
+  Times, ABC Australia, CBC, RNZ, The Irish Times, Washington Post, The
+  Verge, Engadget, Ars Technica, TechCrunch, Wired, MIT Technology Review,
+  ZDNet, CNET, CNBC, FT, Fortune, Investing.com, STAT, KFF Health News, CDC,
+  ScienceDaily, New Scientist, Scientific American, Phys.org, NASA). Bing
+  News RSS is merged in per category and never replaces the direct feeds. A
+  category still below its floor keeps its still-recent items from the
+  previous snapshot, with their real dates. Google News RSS is the last
+  resort for a category below its floor after all of that, because its links
+  are obfuscated redirects that do not reliably reach the publisher.
+- **Shape.** Six categories (top, world, technology, business, health,
+  science), dates normalised to ISO 8601, nothing older than ten days,
+  duplicates removed by normalised link and by outlet plus headline, and a
+  `quality` block recording outlets, feed failures, carry-over and warnings.
+  A failed feed is named in the snapshot, never silently counted.
+- **Stories.** Headlines about the same event are clustered at build time
+  with corpus-weighted vocabulary and average-linkage merging; live blogs
+  and roundups never cluster, because they mention everything. This is
+  headline matching, not understanding: same-story coverage whose headlines
+  share almost no words stays unclustered, and a running story can gather
+  two angles into one group. The page says so where it shows the counts.
+- **Schedule and guard.** Rebuilt on a six-hour schedule by
+  [`.github/workflows/news-snapshot.yml`](.github/workflows/news-snapshot.yml).
+  Scheduled runs can start late, so the snapshot carries its own
+  `generated_at` and the page always shows it; do not read "six-hour
+  schedule" as a freshness promise. The builder refuses a degraded or
+  collapsed collection and keeps the previous snapshot, but one thin
+  category is a recorded warning rather than a veto, and a week-old snapshot
+  never blocks a smaller honest run. The exact bar is in the header of
+  [`scripts/build-news-snapshot.mjs`](./scripts/build-news-snapshot.mjs).
+
+Measured on the snapshot of 11 Dec 2026, 19:22 UTC, by
+[`scripts/eval-coverage.mjs`](./scripts/eval-coverage.mjs) (run it again for
+today's numbers; these will move): 716 items from 42 outlets, 64 stories
+covered by 2+ outlets, 29.1% of items inside a multi-outlet story, widest
+story 11 outlets. Cross-outlet retrieval put another outlet on the same story
+in the top 8 for 208 of 208 headline queries, which is an upper bound rather
+than an independent semantic score, because clustering and search share a
+tokeniser. Six of eight deliberately out-of-coverage claims returned nothing;
+the two that returned noise are printed by the script. Grounding handled
+10 of 10 test citations as expected, including five fabricated ones. Verdict
+accuracy is not measured anywhere in this repo: that needs labelled claims
+and model runs, and no number here should be read as it.
 
 ## Run locally
 
@@ -76,8 +139,10 @@ python3 -m http.server 8000
 # open http://127.0.0.1:8000/
 ```
 
-Add a model in **Model settings** (an OpenRouter key with a `:free` model works
-without spending anything), then verify a claim.
+The evidence explorer and today's example stories work immediately, with no
+key. To run the agents, add a model in **Model settings** (an OpenRouter key
+with a `:free` model works without spending anything). Rebuilding the corpus
+needs network access to the feeds: `npm run snapshot`.
 
 ## Conformance self-check (community tool)
 
@@ -103,18 +168,38 @@ step: [docs/build-your-own-desk.md](./docs/build-your-own-desk.md).
 ## Tests
 
 ```sh
-node --check js/engine.js js/llm.js js/site-actions.js js/app.js js/self-check.js js/self-check-ui.js
-node scripts/test-engine.mjs   # offline: validation, mock-LLM run, peer protocol
-node scripts/test-self-check.mjs  # offline: self-check rules, pass + each failing rule
-node tests/verdict-visual.cjs  # Playwright: verdict meter + agreement vs fixture verdicts, offline
+npm test          # offline, no key, no internet: runtime, coverage and
+                  # grounding, self-check rules, on-device tool parsing, bridge
+npm run eval      # measured corpus, retrieval and grounding numbers for the
+                  # current snapshot, with the method and its limits printed
 ```
 
-The offline tests use a scripted mock LLM and a local fixture peer site, so
-they run without any API key. The live end-to-end test
-([`tests/e2e-live.cjs`](tests/e2e-live.cjs), Playwright + a real model +
-the real Citation Mirror peer call) needs an OpenRouter key in
-`~/workspace/cortensor/.env` on the dev machine; it polls for the free
-daily quota and verifies an in-coverage claim plus the full peer audit.
+The offline tests use a scripted mock LLM, a local fixture peer site, fixture
+corpora and the real committed snapshot. They include the invented-citation
+cases: fabricated links, a real headline on the wrong outlet, an
+all-invented verdict downgraded to unverifiable, and a one-outlet "supported"
+downgraded by the two-outlet rule.
+
+Browser tests need Playwright once:
+
+```sh
+npm install && npx playwright install chromium
+node tests/verdict-visual.cjs   # strength meter and agreement vs fixtures, offline
+node tests/qa-explore.cjs       # no-key explorer, dynamic examples, mobile and desktop
+```
+
+An existing Playwright install elsewhere works too:
+`PLAYWRIGHT_PATH=/path/to/node_modules/playwright node tests/verdict-visual.cjs`
+(see [`tests/playwright.cjs`](./tests/playwright.cjs)).
+
+The live end-to-end tests ([`tests/e2e-live.cjs`](./tests/e2e-live.cjs),
+[`tests/e2e-verdict-only.cjs`](./tests/e2e-verdict-only.cjs)) drive the
+deployed site with a real model and need `OPENROUTER_API_KEY` in the
+environment, or `E2E_ENV_FILE` pointing at a file that contains it. They spend
+real model quota, so they are not part of `npm test`. Honest status: verdict
+runs against the live site are recorded in the case studies on the page; the
+peer citation audit has run through the consent flow, but no calibrated peer
+numbers are claimed, for the spec reason given above.
 
 ## License
 

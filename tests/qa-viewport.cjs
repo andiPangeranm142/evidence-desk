@@ -7,11 +7,11 @@
 // page (not a redirect wall or blank page).
 //
 // Run: node tests/qa-viewport.cjs
-// Requires: Playwright + Chromium (shared install under
-// ~/workspace/codegeist/video-recorder/node_modules). Uses the same
+// Requires: Playwright + Chromium (npm install && npx playwright
+// install chromium, or PLAYWRIGHT_PATH; see tests/playwright.cjs). Uses the same
 // localhost egress forwarder as tests/e2e-live.cjs.
 
-const { chromium } = require('/home/hatch/workspace/codegeist/video-recorder/node_modules/playwright');
+const { chromium } = require('./playwright.cjs');
 const net = require('net');
 const dns = require('dns').promises;
 

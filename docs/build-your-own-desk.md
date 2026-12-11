@@ -45,22 +45,36 @@ cd my-desk
 
 ### 3. Point the snapshot at your coverage
 
-- **`scripts/build-news-snapshot.mjs`** : edit `CATEGORIES` (the five
-  `{ key, query }` pairs) to the topics your desk covers, and `MAX_PER_CATEGORY`
-  (12) if you want more or fewer headlines per topic. The script fetches in
-  three tiers: Bing News RSS first, then direct publisher feeds
-  (`DIRECT_FEEDS`: BBC, The Guardian, Al Jazeera, The Verge, Engadget, Ars
-  Technica, CNBC, MarketWatch, ScienceDaily, Phys.org, NASA. Add or swap
-  feeds there; the parser handles RSS 2.0 `<item>` and Atom `<entry>` items),
-  and Google News RSS only as a last resort, because its links are
-  obfuscated redirects that do not reliably reach the publisher.
-- **Quality bar**: the script only overwrites the live snapshot when the
-  collection clears it: at least 30 items (`MIN_TOTAL_ITEMS`), 3 non-empty
-  categories (`MIN_NONEMPTY_CATEGORIES`), 5 items published within 72 hours
-  (`MIN_RECENT_ITEMS`). Keep it: it is what stops a degraded feed run from
-  replacing good coverage with stale headlines.
+- **`scripts/build-news-snapshot.mjs`** : edit `CATEGORIES` to the topics
+  your desk covers. Each category carries its own direct publisher feeds, a
+  per-feed cap, a category cap and a floor. Verify every feed you list with
+  a real fetch first, and let the snapshot's `quality` block name the ones
+  that fail. The tiers are direct feeds, Bing News RSS merged in, carry-over
+  of still-recent items for a category below its floor, and Google News RSS
+  only as a last resort, because its links are obfuscated redirects that do
+  not reliably reach the publisher. The parser handles RSS 2.0 `<item>` and
+  Atom `<entry>` items.
+- **Design for overlap**: a dozen "latest" headlines per category almost
+  never contains the same story twice, so cross-checking has nothing to work
+  with. Collect several hundred headlines from many outlets, add a
+  top-stories category where every outlet covers the same news day, and
+  cluster same-story coverage at build time (`js/coverage.js`). Derive the
+  page's example claims from those clusters on every load; a static example
+  list goes stale within a day.
+- **Quality guard**: the builder refuses a degraded or collapsed collection
+  and keeps the previous snapshot, but one thin category is a recorded
+  warning with carry-over, not a veto, and a week-old snapshot never blocks
+  a smaller honest run. Keep that shape: a guard that can freeze the
+  snapshot forever is its own outage. The exact bar is in the header of
+  `scripts/build-news-snapshot.mjs`.
+- **Grounding in code**: do not stop at telling the model not to invent
+  sources. Check every citation against your snapshot before drawing the
+  card, remove and report what matches nothing, downgrade a verdict whose
+  evidence does not survive, and compute any strength meter from the
+  surviving outlets instead of printing the model's confidence.
 - **Schedule**: `.github/workflows/news-snapshot.yml` runs on
-  `0 */6 * * *` (every 6 hours) and commits only when the snapshot changed.
+  `0 */6 * * *`, a six-hour schedule that can start late, and commits only
+  when the snapshot changed. Show the snapshot's own date on the page.
 
 ### 4. Deploy
 

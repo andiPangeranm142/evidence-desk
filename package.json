@@ -1,1 +1,17 @@
-{"description":"Evidence Desk: an open agentic website that verifies claims against recent news coverage.","license":"MIT","name":"evidence-desk","private":true,"scripts":{"snapshot":"node scripts/build-news-snapshot.mjs","test":"node scripts/test-engine.mjs && node scripts/test-self-check.mjs && node scripts/test-webllm-manual-tools.mjs && node scripts/test-bridge.mjs","test:self-check":"node scripts/test-self-check.mjs"},"type":"module","version":"1.0.0"}
+{
+  "description": "Evidence Desk: an open agentic website that verifies claims against recent news coverage.",
+  "license": "MIT",
+  "name": "evidence-desk",
+  "private": true,
+  "scripts": {
+    "snapshot": "node scripts/build-news-snapshot.mjs",
+    "test": "node scripts/test-engine.mjs && node scripts/test-coverage.mjs && node scripts/test-self-check.mjs && node scripts/test-webllm-manual-tools.mjs && node scripts/test-bridge.mjs",
+    "test:self-check": "node scripts/test-self-check.mjs",
+    "eval": "node scripts/eval-coverage.mjs"
+  },
+  "type": "module",
+  "version": "1.0.0",
+  "devDependencies": {
+    "playwright": "^1.65.1"
+  }
+}

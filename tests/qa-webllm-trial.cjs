@@ -18,12 +18,12 @@
 // No OpenRouter calls are made anywhere in this script.
 //
 // Run: node tests/qa-webllm-trial.cjs
-// Requires: Playwright + Chromium (shared install under
-// ~/workspace/codegeist/video-recorder/node_modules). Uses the same
+// Requires: Playwright + Chromium (npm install && npx playwright
+// install chromium, or PLAYWRIGHT_PATH; see tests/playwright.cjs). Uses the same
 // localhost egress forwarder as tests/qa-viewport.cjs (port 3130, or
 // QA_PORT, falling back to 3131 when busy).
 
-const { chromium } = require('/home/hatch/workspace/codegeist/video-recorder/node_modules/playwright');
+const { chromium } = require('./playwright.cjs');
 const net = require('net');
 const dns = require('dns').promises;
 

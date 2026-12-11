@@ -2,14 +2,16 @@
 //
 // Serves the repo on localhost, renders the verdict card with scripted
 // fixture verdicts through the window.__edTest hook in js/app.js, and
-// asserts the confidence meter and the source-agreement visual match the
-// fixture data exactly.
+// asserts the code-computed evidence-strength meter and the
+// source-agreement visual match the fixture data exactly. The meter is
+// a function of the surviving sources (js/coverage.js), so the last
+// fixture proves a different model confidence cannot move it.
 //
 // Run: node tests/verdict-visual.cjs
-// Requires: Playwright + Chromium (shared install under
-// ~/workspace/codegeist/video-recorder/node_modules).
+// Requires: Playwright + Chromium (npm install && npx playwright
+// install chromium, or PLAYWRIGHT_PATH; see tests/playwright.cjs).
 
-const { chromium } = require('/home/hatch/workspace/codegeist/video-recorder/node_modules/playwright');
+const { chromium } = require('./playwright.cjs');
 const { spawn } = require('node:child_process');
 const path = require('node:path');
 
@@ -23,7 +25,7 @@ function ev(title, source, supports) {
 
 const FIXTURES = [
   {
-    name: 'supported 0.85, 2 supports',
+    name: 'supported, 2 outlets supporting (strength 67)',
     claim: 'Fixture claim one.',
     verdict: {
       verdict: 'supported', confidence: 0.85, summary: 'Fixture summary.',
@@ -31,12 +33,12 @@ const FIXTURES = [
       what_would_change_verdict: '', limitations: '',
     },
     expect: {
-      meter: { exists: true, width: '85%', label: '85%', fillClass: 'confidence-supported', fillBg: 'rgb(27, 122, 77)' },
+      meter: { exists: true, width: '67%', label: '67/100', fillClass: 'confidence-supported', fillBg: 'rgb(27, 122, 77)' },
       agreement: { segments: [{ key: 'supports', width: '100%' }], legend: '2 supports 0 refutes 0 context', empty: false },
     },
   },
   {
-    name: 'refuted 0.7, 1 refutes + 1 supports',
+    name: 'refuted, sources disagree (strength 50)',
     claim: 'Fixture claim two.',
     verdict: {
       verdict: 'refuted', confidence: 0.7, summary: 'Fixture summary.',
@@ -44,12 +46,12 @@ const FIXTURES = [
       what_would_change_verdict: '', limitations: '',
     },
     expect: {
-      meter: { exists: true, width: '70%', label: '70%', fillClass: 'confidence-refuted', fillBg: 'rgb(179, 38, 30)' },
+      meter: { exists: true, width: '50%', label: '50/100', fillClass: 'confidence-refuted', fillBg: 'rgb(179, 38, 30)' },
       agreement: { segments: [{ key: 'supports', width: '50%' }, { key: 'refutes', width: '50%' }], legend: '1 supports 1 refutes 0 context', empty: false },
     },
   },
   {
-    name: 'mixed 0.6, 1 of each',
+    name: 'mixed, 3 outlets, 1 of each (strength 65)',
     claim: 'Fixture claim three.',
     verdict: {
       verdict: 'mixed', confidence: 0.6, summary: 'Fixture summary.',
@@ -57,7 +59,7 @@ const FIXTURES = [
       what_would_change_verdict: '', limitations: '',
     },
     expect: {
-      meter: { exists: true, width: '60%', label: '60%', fillClass: 'confidence-mixed', fillBg: 'rgb(180, 83, 9)' },
+      meter: { exists: true, width: '65%', label: '65/100', fillClass: 'confidence-mixed', fillBg: 'rgb(180, 83, 9)' },
       agreement: {
         segments: [
           { key: 'supports', width: `${(1 / 3) * 100}%` },
@@ -81,15 +83,15 @@ const FIXTURES = [
     },
   },
   {
-    name: 'supported 0.854: width uses the raw number, label rounds',
+    name: 'supported, model confidence 0.99 cannot move the meter (still 67)',
     claim: 'Fixture claim five.',
     verdict: {
-      verdict: 'supported', confidence: 0.854, summary: 'Fixture summary.',
+      verdict: 'supported', confidence: 0.99, modelConfidence: 0.99, summary: 'Fixture summary.',
       evidence: [ev('Source A', 'Outlet A', 'supports'), ev('Source B', 'Outlet B', 'supports')],
       what_would_change_verdict: '', limitations: '',
     },
     expect: {
-      meter: { exists: true, width: '85.4%', label: '85%', fillClass: 'confidence-supported', fillBg: 'rgb(27, 122, 77)' },
+      meter: { exists: true, width: '67%', label: '67/100', fillClass: 'confidence-supported', fillBg: 'rgb(27, 122, 77)' },
       agreement: { segments: [{ key: 'supports', width: '100%' }], legend: '2 supports 0 refutes 0 context', empty: false },
     },
   },
@@ -185,13 +187,13 @@ async function readCard(page) {
         console.log(`FAIL ${fx.name}`);
         failures.push(...f.map((x) => `  ${x}`));
       }
-      if (fx.name.startsWith('supported 0.85,')) {
+      if (fx.name.startsWith('supported, 2 outlets')) {
         await page.locator('#verdict-card').screenshot({ path: '/tmp/ed-verdict-visual.png' });
       }
     }
 
     // Extractor path: a verdict JSON with no confidence field must come
-    // back as null (no meter), never as a default 0.
+    // back as null, never as a default 0 the card could dress up.
     const extracted = await page.evaluate(() => {
       const missing = window.__edTest.extract('```json\n{"verdict": "unverifiable", "summary": "s", "evidence": []}\n```');
       const present = window.__edTest.extract('```json\n{"verdict": "supported", "confidence": 0.854, "summary": "s", "evidence": []}\n```');
