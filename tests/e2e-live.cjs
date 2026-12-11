@@ -168,11 +168,11 @@ async function waitForVisible(page, selector, timeoutMs, label) {
     const verifyStart = Date.now();
     await waitForVisible(page, '#verdict:not([hidden]) .verdict-badge', 420000, 'verdict badge');
     log('verdict rendered in', Math.round((Date.now() - verifyStart) / 1000), 's');
-    const verdict = (await page.locator('.verdict-badge').textContent()).trim();
-    const summary = (await page.locator('.verdict-summary').textContent()).trim();
-    const evidenceCount = await page.locator('.evidence-list li').count();
-    const evidenceLinks = await page.locator('.evidence-list li a').evaluateAll((as) => as.map((a) => a.href));
-    const evidenceMeta = await page.locator('.evidence-list .evidence-meta').allInnerTexts();
+    const verdict = (await page.locator('#verdict .verdict-badge').textContent()).trim();
+    const summary = (await page.locator('#verdict .verdict-summary').textContent()).trim();
+    const evidenceCount = await page.locator('#verdict .evidence-list li').count();
+    const evidenceLinks = await page.locator('#verdict .evidence-list li a').evaluateAll((as) => as.map((a) => a.href));
+    const evidenceMeta = await page.locator('#verdict .evidence-list .evidence-meta').allInnerTexts();
     log('verdict:', JSON.stringify(verdict));
     log('summary:', JSON.stringify(summary.slice(0, 300)));
     log('evidence items:', evidenceCount, '| links:', JSON.stringify(evidenceLinks));
