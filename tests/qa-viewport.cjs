@@ -54,7 +54,7 @@ async function startForwarder(localPort = 3130) {
     })));
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     const webllmBtn = await page.locator('#webllm-try-btn').isVisible();
-    const chips = await page.locator('#example-chips .chip').count();
+    const chips = await page.locator('#example-chips .example-card').count();
     console.log(JSON.stringify({ width, tickerCount: ticker.length, ticker, overflowPx: overflow, webllmBtn, chips }, null, 1));
     await page.screenshot({ path: `/tmp/ed-qa-${width}.png`, fullPage: true });
     if (width === 390) {
