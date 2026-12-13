@@ -15,7 +15,7 @@
  * Exit code 0 when every check passes.
  */
 
-import { WebLLMClient, parseManualToolCalls, WEBLLM_CHAT_OPTS, WEBLLM_MAX_TOKENS } from '../js/llm.js';
+import { WebLLMClient, parseManualToolCalls, WEBLLM_CHAT_OPTS, WEBLLM_MAX_TOKENS, WEBLLM_PROMPT_CHAR_BUDGET } from '../js/llm.js';
 
 let passed = 0;
 let failed = 0;
@@ -324,6 +324,68 @@ async function main() {
     check('plain error passes through unchanged', errMessage === 'transient wobble', errMessage);
     check('engine is kept after a plain error', client.engine === flaky);
     check('unload never runs for a plain error', unloadCalls === 0);
+  }
+
+  console.log('\n[12] multi-turn tool history is rewritten for Qwen and budgeted');
+  {
+    const capture = {};
+    const history = [
+      { role: 'system', content: 'Coordinator instructions.' },
+      { role: 'user', content: 'Check this claim.' },
+      { role: 'assistant', content: '', tool_calls: [{ id: 'c1', type: 'function', function: { name: 'source_finder', arguments: '{"claim":"x"}' } }] },
+      { role: 'tool', tool_call_id: 'c1', content: 'OLD '.repeat(2500) },
+      { role: 'assistant', content: '', tool_calls: [{ id: 'c2', type: 'function', function: { name: 'source_finder', arguments: '{"claim":"y"}' } }] },
+      { role: 'tool', tool_call_id: 'c2', content: 'LATEST RESULT '.repeat(300) },
+    ];
+    const client = makeClient(fakeEngine(['Done.'], capture));
+    await client.chat({ messages: history, tools: TOOLS });
+    const sent = capture.request.messages;
+    const total = sent.reduce((n, m) => n + String(m.content || '').length, 0);
+    check('no role tool reaches WebLLM', sent.every((m) => m.role !== 'tool'));
+    check('no tool_calls key reaches WebLLM', sent.every((m) => !('tool_calls' in m)));
+    check('assistant call becomes Qwen tool_call text', sent.some((m) => String(m.content).includes('<tool_call>') && String(m.content).includes('source_finder')));
+    check('tool result becomes tool_response text', sent.some((m) => String(m.content).includes('<tool_response>')));
+    check('prompt fits the character budget', total <= WEBLLM_PROMPT_CHAR_BUDGET, String(total));
+    check('latest tool result is preserved', sent.some((m) => String(m.content).includes('LATEST RESULT')));
+    check('max_tokens shrinks for a large prompt', capture.request.max_tokens < WEBLLM_MAX_TOKENS, String(capture.request.max_tokens));
+    check('caller history not mutated', history[3].role === 'tool' && history[2].tool_calls.length === 1);
+  }
+
+  console.log('\n[13] abort interrupts generation and context errors are honest');
+  {
+    let interrupted = 0;
+    const engine = {
+      interruptGenerate: async () => { interrupted += 1; },
+      chat: { completions: { create: async () => (async function* () {
+        yield { choices: [{ delta: { content: 'first' } }] };
+        yield { choices: [{ delta: { content: 'second' } }] };
+      })() } },
+    };
+    const controller = new AbortController();
+    const client = makeClient(engine);
+    let errName = '';
+    try {
+      await client.chat({ messages: MESSAGES, tools: TOOLS, signal: controller.signal, onToken: () => controller.abort() });
+    } catch (err) { errName = err.name; }
+    check('mid-stream abort throws AbortError', errName === 'AbortError');
+    check('mid-stream abort interrupts generation', interrupted === 1);
+    check('abort keeps the engine', client.engine === engine);
+  }
+  {
+    const engine = { chat: { completions: { create: async () => { throw new Error('ContextWindowSizeExceededError: Prompt tokens exceed context window'); } } } };
+    const client = makeClient(engine);
+    let caught = null;
+    try { await client.chat({ messages: MESSAGES, tools: TOOLS }); } catch (err) { caught = err; }
+    check('context overflow gets a stable code', caught && caught.code === 'webllm-context-exceeded');
+    check('context overflow message carries prompt size', caught && /characters/.test(caught.message), caught && caught.message);
+  }
+  {
+    const engine = { unload: async () => {}, chat: { completions: { create: async () => { throw new Error('Out of memory: allocation failed'); } } } };
+    const client = makeClient(engine);
+    let caught = null;
+    try { await client.chat({ messages: MESSAGES, tools: TOOLS }); } catch (err) { caught = err; }
+    check('out of memory is treated as engine loss', caught && caught.code === 'webllm-engine-lost');
+    check('engine loss message carries prompt size', caught && /characters/.test(caught.message), caught && caught.message);
   }
 
   console.log(`\n${passed} passed, ${failed} failed.`);

@@ -28,7 +28,7 @@ import {
 import { createSiteActions } from '../js/site-actions.js';
 import { BRIDGE_CONNECT_TIMEOUT_MS } from '../js/bridge-client.js';
 import { tokenize } from '../js/coverage.js';
-import { isChromeOnIOS, validateRouterUrl, webllmKeyWarning } from '../js/app.js';
+import { isChromeOnIOS, validateRouterUrl, webllmKeyWarning, engineLimitsForMode } from '../js/app.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -391,6 +391,11 @@ async function main() {
   check('desktop Chrome UA is not Chrome on iOS', !isChromeOnIOS(DESKTOP_CHROME_UA));
   check('empty UA is not Chrome on iOS', !isChromeOnIOS(''));
   check('undefined UA is not Chrome on iOS', !isChromeOnIOS(undefined));
+  check('Firefox on iOS is guarded too', isChromeOnIOS('Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 FxiOS/120.0 Mobile/15E148 Safari/605.1.15'));
+  check('Edge on iOS is guarded too', isChromeOnIOS('Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 EdgiOS/120.0 Mobile/15E148 Safari/605.1.15'));
+  check('Opera on iOS is guarded too', isChromeOnIOS('Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 OPiOS/120.0 Mobile/15E148 Safari/605.1.15'));
+  check('on-device limits allow a slower local model', engineLimitsForMode('webllm').llmTimeoutMs >= 300000 && engineLimitsForMode('webllm').runTimeoutMs >= 1200000);
+  check('BYOK limits stay unchanged', Object.keys(engineLimitsForMode('byok')).length === 0);
 
   console.log('\n[11] router and on-device key safety');
   check('https router accepted', validateRouterUrl('https://openrouter.ai/api/v1').ok);

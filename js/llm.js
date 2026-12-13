@@ -191,13 +191,18 @@ export const WEBLLM_MODEL = 'Qwen2.5-1.5B-Instruct-q4f16_1-MLC';
 // kills the WASM module on an iPhone the moment the first agent call
 // starts ("Program terminated with exit(1)", then "Module has already
 // been disposed" on every later call). A 4,096-token window needs about
-// 229 MB of KV cache instead, and still fits the desk's longest agent
-// prompt (system instructions plus tool results). Same model, same
+// 229 MB of KV cache instead. Multi-step histories are compacted below
+// before each call so this smaller window is respected. Same model, same
 // cached weights, no new download.
 export const WEBLLM_CHAT_OPTS = { context_window_size: 4096 };
 // One agent reply never needs more than this; bounding decode also bounds
 // how far the KV cache grows during a call.
 export const WEBLLM_MAX_TOKENS = 1024;
+// Conservative character budget for the whole prompt. Tool results and
+// sub-agent replies can each be thousands of characters, and URLs or JSON
+// tokenise less efficiently than plain prose. Keeping the prompt near
+// 8,400 characters leaves room inside the 4,096-token window for a reply.
+export const WEBLLM_PROMPT_CHAR_BUDGET = 8400;
 
 // A dead on-device engine (WASM crash, device lost) cannot serve another
 // call: the next attempt just repeats "Module has already been disposed".
@@ -205,9 +210,10 @@ export const WEBLLM_MAX_TOKENS = 1024;
 // engine, so the next attempt reloads from cache instead of failing
 // forever. AbortError is never treated as fatal: it is the visitor
 // cancelling, and the engine is still alive.
-const WEBLLM_FATAL_ERROR = /disposed|exit\(1\)|program terminated|device lost/i;
+const WEBLLM_FATAL_ERROR = /disposed|exit\(1\)|program terminated|device lost|out of memory|allocation failed/i;
+const WEBLLM_CONTEXT_ERROR = /context window|prompt tokens exceed|ContextWindowSizeExceeded/i;
 const WEBLLM_ENGINE_LOST_MESSAGE =
-  'The on-device engine ran out of memory on this phone and stopped. Tap "Try without a key" again to reload the model from cache, or use a BYOK router instead.';
+  'The on-device engine ran out of memory on this device and stopped. Tap "Try without a key" again to reload the model from cache, or use a BYOK router instead.';
 
 // ---------------------------------------------------------------------------
 // Manual function calling for WebLLM.
@@ -221,6 +227,87 @@ const WEBLLM_ENGINE_LOST_MESSAGE =
 // are already cached on visitors' devices, and a model change would force
 // a new multi-GB download.
 // ---------------------------------------------------------------------------
+
+
+function messageChars(messages) {
+  return messages.reduce((n, m) => n + String((m && m.content) || '').length, 0);
+}
+
+/**
+ * Rewrite OpenAI-style tool history into the text forms Qwen was trained
+ * on. WebLLM's chat template is not proven to render role "tool" or
+ * assistant tool_calls for this model, so neither reaches the engine.
+ */
+function normalizeWebllmHistory(messages) {
+  return (Array.isArray(messages) ? messages : []).map((m) => {
+    if (!m || typeof m !== 'object') return { role: 'user', content: String(m || '') };
+    if (m.role === 'tool') {
+      return { role: 'user', content: `<tool_response>\n${String(m.content || '')}\n</tool_response>` };
+    }
+    if (m.role === 'assistant' && Array.isArray(m.tool_calls) && m.tool_calls.length) {
+      const blocks = m.tool_calls.map((tc) => {
+        const fn = (tc && tc.function) || {};
+        let args = fn.arguments;
+        if (typeof args === 'string') {
+          try { args = JSON.parse(args); } catch { args = {}; }
+        }
+        return `<tool_call>\n${JSON.stringify({ name: fn.name || tc.name || 'tool', arguments: args || {} })}\n</tool_call>`;
+      });
+      const prose = typeof m.content === 'string' && m.content.trim() ? `${m.content.trim()}\n` : '';
+      return { role: 'assistant', content: prose + blocks.join('\n') };
+    }
+    return { role: m.role || 'user', content: typeof m.content === 'string' ? m.content : JSON.stringify(m.content || '') };
+  });
+}
+
+/**
+ * Compact a copy of the request to the prompt budget. Oldest tool
+ * responses shrink first, then older long messages. The system prompt and
+ * the latest result keep priority because they carry the current task.
+ */
+function compactWebllmMessages(messages) {
+  const copy = messages.map((m) => ({ ...m }));
+  const trimTo = (idx, target) => {
+    const text = String(copy[idx].content || '');
+    if (text.length <= target) return;
+    const marker = '\n[older on-device context trimmed to fit the model window]\n';
+    const keep = Math.max(0, target - marker.length);
+    const head = Math.ceil(keep * 0.65);
+    const tail = Math.max(0, keep - head);
+    copy[idx] = { ...copy[idx], content: text.slice(0, head) + marker + (tail ? text.slice(-tail) : '') };
+  };
+  let guard = 0;
+  while (messageChars(copy) > WEBLLM_PROMPT_CHAR_BUDGET && guard < 100) {
+    guard += 1;
+    const excess = messageChars(copy) - WEBLLM_PROMPT_CHAR_BUDGET;
+    const toolIdx = copy.findIndex((m, i) => i < copy.length - 1
+      && String(m.content || '').includes('<tool_response>')
+      && String(m.content || '').length > 600);
+    if (toolIdx >= 0) {
+      trimTo(toolIdx, Math.max(600, String(copy[toolIdx].content).length - excess));
+      continue;
+    }
+    const longIdx = copy.findIndex((m, i) => i > 0 && i < copy.length - 1 && String(m.content || '').length > 800);
+    if (longIdx >= 0) {
+      trimTo(longIdx, Math.max(800, String(copy[longIdx].content).length - excess));
+      continue;
+    }
+    const lastIdx = copy.length - 1;
+    if (lastIdx > 0 && String(copy[lastIdx].content || '').length > 1200) {
+      trimTo(lastIdx, Math.max(1200, String(copy[lastIdx].content).length - excess));
+      continue;
+    }
+    break;
+  }
+  return copy;
+}
+
+function webllmMaxTokens(promptChars) {
+  // Roughly two and a half characters per token is deliberately conservative for
+  // JSON, URLs, and names. Reserve a small safety margin as well.
+  const estimatedPromptTokens = Math.ceil(promptChars / 2.5);
+  return Math.min(WEBLLM_MAX_TOKENS, Math.max(256, WEBLLM_CHAT_OPTS.context_window_size - estimatedPromptTokens - 64));
+}
 
 /**
  * Append the tool schemas and a call format to the system prompt, in the
@@ -433,7 +520,10 @@ export class WebLLMClient {
     // into the system prompt instead (see buildManualToolPrompt), and the
     // text reply is parsed back into tool calls below.
     const hasTools = Array.isArray(tools) && tools.length > 0;
-    const requestMessages = hasTools ? buildManualToolPrompt(messages, tools) : messages;
+    const normalized = normalizeWebllmHistory(messages);
+    const withTools = hasTools ? buildManualToolPrompt(normalized, tools) : normalized;
+    const requestMessages = compactWebllmMessages(withTools);
+    const promptChars = messageChars(requestMessages);
     let content = '';
     const toolCalls = new Map();
     try {
@@ -441,10 +531,13 @@ export class WebLLMClient {
         messages: requestMessages,
         stream: true,
         temperature: 0.2,
-        max_tokens: WEBLLM_MAX_TOKENS,
+        max_tokens: webllmMaxTokens(promptChars),
       });
       for await (const chunk of stream) {
         if (signal && signal.aborted) {
+          if (typeof engine.interruptGenerate === 'function') {
+            try { await engine.interruptGenerate(); } catch { /* generation may already have stopped */ }
+          }
           const err = new Error('Aborted');
           err.name = 'AbortError';
           throw err;
@@ -471,9 +564,18 @@ export class WebLLMClient {
     } catch (err) {
       // A visitor cancel is not an engine failure: keep the engine.
       if (err && err.name === 'AbortError') throw err;
+      if (err && typeof err.message === 'string' && WEBLLM_CONTEXT_ERROR.test(err.message)) {
+        throw new EngineError(
+          `The on-device prompt was too large for the model window (${promptChars} characters after compaction). Try a shorter claim, or use a BYOK router instead.`,
+          'webllm-context-exceeded',
+        );
+      }
       if (err && typeof err.message === 'string' && WEBLLM_FATAL_ERROR.test(err.message)) {
         await this.resetAfterEngineLoss();
-        throw new EngineError(WEBLLM_ENGINE_LOST_MESSAGE, 'webllm-engine-lost');
+        throw new EngineError(
+          `${WEBLLM_ENGINE_LOST_MESSAGE} The prompt was ${promptChars} characters.`,
+          'webllm-engine-lost',
+        );
       }
       throw err;
     }

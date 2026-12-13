@@ -293,10 +293,20 @@ function closeConsent(decision) {
 // Engine + activity timeline.
 // ---------------------------------------------------------------------------
 
+export function engineLimitsForMode(mode) {
+  // A 1.5B model on a phone prefills large prompts far more slowly than a
+  // hosted model. Give only the on-device path longer bounds; BYOK keeps
+  // the engine defaults.
+  return mode === 'webllm'
+    ? { llmTimeoutMs: 300000, runTimeoutMs: 1200000 }
+    : {};
+}
+
 function makeEngine() {
   const llm = buildLlmClient();
   return new AgentEngine({
     llm,
+    limits: engineLimitsForMode(getMode()),
     siteActions: state.siteActions,
     links: state.links,
     manifest: state.manifest,
@@ -976,19 +986,20 @@ async function runAudit() {
 // One-click on-device trial.
 // ---------------------------------------------------------------------------
 
-// Chrome on iPhone runs out of memory loading the about 1 GB on-device
-// model, so the tab closes. The trial and the Load button refuse to start
-// a load there and point the visitor at Safari instead. Pure function of
+// Third-party browsers on iPhone share the same constrained web view and
+// can run out of memory loading the about 1 GB on-device model, so the tab
+// closes. The trial and the Load button refuse to start a load there and
+// point the visitor at Safari instead. Pure function of
 // the UA string so node tests can use it: when no UA is passed it reads
 // navigator, and it stays false when navigator is undefined (node).
 export function isChromeOnIOS(ua) {
   const value = typeof ua === 'string'
     ? ua
     : (typeof navigator !== 'undefined' && typeof navigator.userAgent === 'string' ? navigator.userAgent : '');
-  return value.includes('CriOS');
+  return /CriOS|FxiOS|EdgiOS|OPiOS/.test(value);
 }
 
-const CHROME_IOS_NOTICE = 'Chrome on iPhone runs out of memory loading the 1 GB on-device model, so the tab closes. Open this page in Safari on your iPhone and tap "Try without a key" there.';
+const CHROME_IOS_NOTICE = 'This browser on iPhone can run out of memory loading the 1 GB on-device model, so the tab closes. Open this page in Safari on your iPhone and tap "Try without a key" there.';
 
 // The settings drawer opens at the top (BYOK section) while the on-device
 // status and progress live at the bottom; the trial scrolls the drawer to
