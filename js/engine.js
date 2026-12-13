@@ -1,5 +1,5 @@
 /**
- * Evidence Desk — original browser runtime for the Open Agentic Web,
+ * Evidence Desk - original browser runtime for the Open Agentic Web,
  * MVP Profile 0.3 (Cognizant AI Lab, 18 November 2026).
  *
  * Written from scratch from the published specification. No dependencies,

@@ -59,11 +59,10 @@ async function startForwarder(localPort = 3130) {
     client.on('error', onErr);
     upstream.on('error', onErr);
   });
-  await new Promise((resolve, reject) => {
-    server.listen(localPort, '127.0.0.1', resolve);
-    server.on('error', reject);
+  return new Promise((resolve) => {
+    server.once('error', () => resolve(null)); // already listening: reuse it
+    server.listen(localPort, '127.0.0.1', () => resolve(server));
   });
-  return server;
 }
 
 function startLocalServer() {
@@ -106,7 +105,7 @@ function startLocalServer() {
   const notes = [];
   let failed = 0;
   const check = (name, cond, detail = '') => {
-    console.log(`  ${cond ? 'ok' : 'FAIL'} — ${name}${detail ? ` (${detail})` : ''}`);
+    console.log(`  ${cond ? 'ok' : 'FAIL'} - ${name}${detail ? ` (${detail})` : ''}`);
     if (!cond) failed += 1;
   };
 
@@ -187,7 +186,7 @@ function startLocalServer() {
   if (errors.length) failed += errors.length;
   console.log(failed ? `\nSELF-CHECK QA FAILED (${failed} failures)` : '\nSELF-CHECK QA PASSED');
   await browser.close();
-  forwarder.close();
+  if (forwarder) forwarder.close();
   if (localServer) localServer.close();
   process.exit(failed ? 1 : 0);
 })().catch((err) => {

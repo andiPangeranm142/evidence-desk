@@ -1,5 +1,5 @@
 /**
- * Evidence Desk — page application.
+ * Evidence Desk - page application.
  *
  * Wires the original browser runtime (js/engine.js) to the page: BYOK model
  * settings, the verification flow, the agent activity timeline, the
@@ -70,7 +70,7 @@ const state = {
 };
 
 // ---------------------------------------------------------------------------
-// Small DOM helpers (textContent only — agent output is never injected as HTML).
+// Small DOM helpers (textContent only - agent output is never injected as HTML).
 // ---------------------------------------------------------------------------
 
 function el(tag, className, text) {
@@ -1267,7 +1267,7 @@ function renderExamples() {
 }
 
 // Newest headlines from the snapshot, as a scrollable strip. Titles come
-// from RSS feeds, so they are added with textContent only — never as HTML.
+// from RSS feeds, so they are added with textContent only - never as HTML.
 function renderTicker(items) {
   const section = $('coverage-ticker');
   const strip = $('ticker-strip');

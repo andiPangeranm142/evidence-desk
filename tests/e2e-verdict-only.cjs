@@ -53,12 +53,12 @@ function probeQuota(key) {
     ], { encoding: 'utf8', timeout: 70000 });
     const d = JSON.parse(out);
     if (d.error) {
-      log('probe: limited —', String(d.error.message || d.error.code || '').slice(0, 120));
+      log('probe: limited: ', String(d.error.message || d.error.code || '').slice(0, 120));
       return false;
     }
     return true;
   } catch (err) {
-    log('probe: request failed —', String(err.message || err).slice(0, 120));
+    log('probe: request failed: ', String(err.message || err).slice(0, 120));
     return false;
   } finally {
     try { fs.unlinkSync(cfg); } catch { /* already gone */ }
@@ -106,12 +106,12 @@ async function waitForVisible(page, selector, timeoutMs, label) {
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const key = readKey();
-  log('verdict-only — claim:', JSON.stringify(CLAIM), '| model:', MODEL, '| tag:', TAG);
+  log('verdict-only - claim:', JSON.stringify(CLAIM), '| model:', MODEL, '| tag:', TAG);
   if (!probeQuota(key)) {
-    log('quota exhausted — stopping, no retries');
+    log('quota exhausted - stopping, no retries');
     process.exit(3);
   }
-  log('quota available — proceeding');
+  log('quota available - proceeding');
   const forwarder = await startForwarder();
   const browser = await chromium.launch({ headless: true, proxy: { server: `http://127.0.0.1:${PORT}` } });
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, ignoreHTTPSErrors: true });

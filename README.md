@@ -121,15 +121,15 @@ never contains the same event twice; this builder collects several hundred.
   never blocks a smaller honest run. The exact bar is in the header of
   [`scripts/build-news-snapshot.mjs`](./scripts/build-news-snapshot.mjs).
 
-Measured on the snapshot of 11 Dec 2026, 19:22 UTC, by
+Measured on the snapshot of 13 Dec 2026, 10:55 UTC, by
 [`scripts/eval-coverage.mjs`](./scripts/eval-coverage.mjs) (run it again for
-today's numbers; these will move): 716 items from 42 outlets, 64 stories
-covered by 2+ outlets, 29.1% of items inside a multi-outlet story, widest
+today's numbers; these will move): 699 items from 41 outlets, 71 stories
+covered by 2+ outlets, 27.2% of items inside a multi-outlet story, widest
 story 11 outlets. Cross-outlet retrieval put another outlet on the same story
-in the top 8 for 208 of 208 headline queries, which is an upper bound rather
+in the top 8 for 190 of 190 headline queries, which is an upper bound rather
 than an independent semantic score, because clustering and search share a
-tokeniser. Six of eight deliberately out-of-coverage claims returned nothing;
-the two that returned noise are printed by the script. Grounding handled
+tokeniser. Seven of eight deliberately out-of-coverage claims returned
+nothing; the one that returned noise is printed by the script. Grounding handled
 10 of 10 test citations as expected, including five fabricated ones. Verdict
 accuracy is not measured anywhere in this repo: that needs labelled claims
 and model runs, and no number here should be read as it.

@@ -29,11 +29,10 @@ async function startForwarder(localPort = 3130) {
     client.on('error', onErr);
     upstream.on('error', onErr);
   });
-  await new Promise((resolve, reject) => {
-    server.listen(localPort, '127.0.0.1', resolve);
-    server.on('error', reject);
+  return new Promise((resolve) => {
+    server.once('error', () => resolve(null)); // already listening: reuse it
+    server.listen(localPort, '127.0.0.1', () => resolve(server));
   });
-  return server;
 }
 
 (async () => {
@@ -70,7 +69,7 @@ async function startForwarder(localPort = 3130) {
   }
   console.log('ERRORS:', errors.length ? `\n${errors.join('\n')}` : 'none');
   await browser.close();
-  forwarder.close();
+  if (forwarder) forwarder.close();
 })().catch((err) => {
   console.error('QA FAILED:', err.message);
   process.exit(1);

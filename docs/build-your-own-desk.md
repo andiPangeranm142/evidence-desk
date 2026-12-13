@@ -10,12 +10,14 @@ and deploy your own desk.
 | Piece | File |
 |---|---|
 | Browser runtime (MVP Profile 0.3) | `js/engine.js`: network validation, agent loop with streaming, local delegation, site actions, peer loading, read-only peer bridge actions, minimal MCP, execution bounds, consent, fail-closed errors |
-| Page application | `js/app.js` + `index.html` + `css/styles.css`: claim input, one-tap examples, live agent activity, structured verdict card |
+| Page application | `js/app.js` + `index.html` + `css/styles.css`: claim input, no-key evidence explorer, examples derived from the current snapshot, live agent activity, structured verdict card |
 | Agent network | `evidence_desk.network.json`: fully resolved, front agent `front_desk_coordinator`, `max_steps: 16` |
 | Manifest | `agent-manifest.json`: networks, front agent, peer allow-list, LLM router metadata |
 | Peer link map | `links.json` |
 | News snapshot | `data/news-snapshot.json`, rebuilt by `scripts/build-news-snapshot.mjs` + `.github/workflows/news-snapshot.yml` |
-| Tests | `scripts/test-engine.mjs`: offline, mock LLM, fixture peer |
+| Tests | `npm test`: offline runtime, coverage and grounding, self-check, on-device tool parsing, and bridge tests |
+| Cross-site actions | `bridge/` shares read-only site actions with callers; `js/bridge-client.js` connects a peer bridge and offers only shared read actions |
+| Community self-check | `js/self-check.js` + `js/self-check-ui.js`: checks a pasted network or a site URL in the browser, labelled as a community tool rather than the official validator |
 
 ## Steps
 
@@ -35,8 +37,9 @@ cd my-desk
 - **`agent-manifest.json`** : change `brand`, the `networks` entry (name and
   `front_man`), the `linking.exports` URL, and `allowed_peers` (only origins
   listed there can be contacted, and only after the visitor approves).
-- **`index.html`** : title, hero copy, the four example chips
-  (`data-claim` attributes), and the footer links.
+- **`index.html`** : title, hero copy, case studies, self-check copy, and the
+  footer links. Example claims are derived from the current snapshot by
+  `js/coverage.js`; do not replace them with static claims that go stale.
 - **`links.json`** : point `citation_mirror` at your own peer, or remove the
   peer entry if your desk stands alone.
 - **`js/site-actions.js`** : the grounded capability. By default it searches
@@ -99,18 +102,26 @@ key in **Model settings**; the key lives only in their browser
 (`localStorage`, origin-scoped, deletable) and is sent only to the router
 they selected. The on-device WebLLM option in Model settings needs no key at
 all, but tool calling on the small 1.5B model is less reliable. Present it
-as a way to try the desk, not for careful verification.
+as a way to try the desk, not for careful verification. The engine library
+loads from a CDN into the page, so warn visitors with a saved BYOK key before
+that code loads and let them delete the key first.
 
 ### 6. Verify before you publish
 
 ```sh
-node --check js/engine.js js/llm.js js/site-actions.js js/app.js
-node scripts/test-engine.mjs   # offline: validation, mock-LLM run, peer protocol
+npm test          # offline: runtime, coverage, self-check, on-device, bridge
+npm run eval      # measured corpus, retrieval and grounding for this snapshot
+node tests/qa-explore.cjs       # no-key explorer, mobile and desktop
+node tests/qa-self-check.cjs    # community self-check in a real browser
+node tests/qa-bridge-client.cjs # bridge client against a real bridge
 ```
 
-Then open the live site and verify one claim end to end, on desktop and on
-a phone-width viewport, with a fresh browser profile (no saved key). That
-is the first run a judge will see.
+Then open the live site and verify the no-key explorer first, then one claim
+end to end with a model, on desktop and on a phone-width viewport, with a
+fresh browser profile (no saved key). That is the first run a judge will see.
+Check every public surface against the same facts before calling it done:
+site copy, README, guide, manifest, network, gallery, video, submission text,
+links, and the numbers each one states.
 
 ## License
 

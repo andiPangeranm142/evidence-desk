@@ -8,7 +8,7 @@
 // Phase 0 polls the free-model quota (tiny probe call every 10 min, max ~4h)
 // so the script can be launched before the daily reset and run itself when
 // calls work again. Phase 1 verifies an IN-COVERAGE claim (UN climate talks
-// — 2 sources in the snapshot) and checks the evidence list renders with
+// - 2 sources in the snapshot) and checks the evidence list renders with
 // real links. Phase 2 runs the full Citation Mirror peer audit through the
 // consent modal.
 //
@@ -53,12 +53,12 @@ function probeQuota(key) {
     ], { encoding: 'utf8', timeout: 70000 });
     const d = JSON.parse(out);
     if (d.error) {
-      log('probe: still limited —', String(d.error.message || d.error.code || '').slice(0, 100));
+      log('probe: still limited: ', String(d.error.message || d.error.code || '').slice(0, 100));
       return false;
     }
     return true;
   } catch (err) {
-    log('probe: request failed —', String(err.message || err).slice(0, 120));
+    log('probe: request failed: ', String(err.message || err).slice(0, 120));
     return false;
   } finally {
     try { fs.unlinkSync(cfg); } catch { /* already gone */ }
@@ -69,11 +69,11 @@ async function waitForQuota(key) {
   const deadline = Date.now() + 4 * 3600 * 1000;
   for (;;) {
     if (probeQuota(key)) {
-      log('quota available — proceeding');
+      log('quota available - proceeding');
       return true;
     }
     if (Date.now() > deadline) {
-      log('quota did not reset within 4h — giving up');
+      log('quota did not reset within 4h - giving up');
       return false;
     }
     log('waiting 10 min before next probe…');
@@ -93,11 +93,10 @@ async function startForwarder(localPort = 3130) {
     client.on('error', onErr);
     upstream.on('error', onErr);
   });
-  await new Promise((resolve, reject) => {
-    server.listen(localPort, '127.0.0.1', resolve);
-    server.on('error', reject);
+  return new Promise((resolve) => {
+    server.once('error', () => resolve(null)); // already listening: reuse it
+    server.listen(localPort, '127.0.0.1', () => resolve(server));
   });
-  return server;
 }
 
 async function waitForVisible(page, selector, timeoutMs, label) {
@@ -120,7 +119,7 @@ async function waitForVisible(page, selector, timeoutMs, label) {
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const key = readKey();
-  log('live e2e — claim:', JSON.stringify(CLAIM), '| model:', MODEL);
+  log('live e2e - claim:', JSON.stringify(CLAIM), '| model:', MODEL);
   const quotaOk = await waitForQuota(key);
   if (!quotaOk) process.exit(3);
   const forwarder = await startForwarder();
@@ -209,7 +208,7 @@ async function waitForVisible(page, selector, timeoutMs, label) {
     try { await page.screenshot({ path: `${OUT}/part2-error.png`, fullPage: true }); } catch { /* ignore */ }
   } finally {
     await browser.close();
-    forwarder.close();
+    if (forwarder) forwarder.close();
   }
   if (failures.length) {
     log('LIVE E2E FAILURES:', JSON.stringify(failures, null, 2));

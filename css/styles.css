@@ -1,4 +1,4 @@
-/* Evidence Desk — editorial newsroom design. Paper, ink, deep green. */
+/* Evidence Desk - editorial newsroom design. Paper, ink, deep green. */
 
 :root {
   --paper: #faf7f1;
@@ -145,7 +145,7 @@ code {
 }
 .snapshot-badge strong { color: var(--ink); font-weight: 600; }
 
-/* Coverage ticker — newest snapshot headlines */
+/* Coverage ticker - newest snapshot headlines */
 .ticker { margin: 2px 0 4px; }
 .ticker-label {
   margin: 0 0 8px;
