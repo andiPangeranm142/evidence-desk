@@ -57,8 +57,10 @@ which spot-checks the citation behaviour of the model that wrote the brief.
 The peer network runs in the visitor's browser on the visitor's key, and only
 after the visitor approves it on a consent card. A spot check is indicative
 only, and the audit box says so; the calibrated test runs on the Citation
-Mirror page, and the spec's peer rules mean the numbers this site can show
-from a cross-site call are limited. We do not claim a calibrated peer score.
+Mirror page. The runtime connects the peer's action bridge after consent and
+offers its agents only the read actions the peer shares with this caller, so
+trial and scoring reads run on the peer origin. We still do not claim a
+calibrated peer score.
 
 ## Spec conformance (MVP Profile 0.3)
 
@@ -67,12 +69,12 @@ from a cross-site call are limited. We do not claim a calibrated peer score.
 | Public `agent-manifest.json` | [`agent-manifest.json`](./agent-manifest.json): network, front agent, peer allow-list, LLM router metadata |
 | Resolved `.network.json` (Neuro SAN HOCON data model in JSON) | [`evidence_desk.network.json`](./evidence_desk.network.json): fully resolved, no includes or substitutions |
 | Peer link map | [`links.json`](./links.json): maps `citation_mirror` to its public URL |
-| Browser runtime | [`js/engine.js`](./js/engine.js): an original runtime written from the spec: network validation, agent loop with streaming, local delegation, site actions, peer loading (§3.2), minimal MCP, execution bounds, consent, fail-closed errors |
+| Browser runtime | [`js/engine.js`](./js/engine.js): an original runtime written from the spec: network validation, agent loop with streaming, local delegation, site actions, peer loading (§3.2), read-only peer bridge actions, minimal MCP, execution bounds, consent, fail-closed errors |
 | User/agent interface | [`index.html`](./index.html) + [`js/app.js`](./js/app.js): claim input, no-key evidence explorer, examples derived from today's snapshot, live agent activity, structured verdict card with code-checked citations |
 | LLM configuration (BYOK) | Model settings drawer: router base URL, model, key (localStorage, origin-scoped, deletable); presets for OpenRouter (`:free` models) and Mozilla Otari |
 | On-device inference (experimental) | WebLLM toggle in Model settings: a small Qwen model in the browser via WebGPU, no key needed |
 | Grounded capability | Site actions in [`js/site-actions.js`](./js/site-actions.js) read the same-origin news snapshot; [`js/coverage.js`](./js/coverage.js) holds the shared clustering, search and grounding enforcement |
-| Cross-site action bridge | [`bridge/action-bridge.html`](./bridge/action-bridge.html) shares the two read-only snapshot actions with calling agent sites, so this network runs for callers too |
+| Cross-site action bridge | [`bridge/action-bridge.html`](./bridge/action-bridge.html) shares the two read-only snapshot actions with calling agent sites; [`js/bridge-client.js`](./js/bridge-client.js) connects a peer's bridge and offers only its shared read actions |
 
 The site is static and served with `Access-Control-Allow-Origin: *` (GitHub
 Pages), so other agentic websites can fetch its manifest and network and call
@@ -187,6 +189,7 @@ Browser tests need Playwright once:
 npm install && npx playwright install chromium
 node tests/verdict-visual.cjs   # strength meter and agreement vs fixtures, offline
 node tests/qa-explore.cjs       # no-key explorer, dynamic examples, mobile and desktop
+node tests/qa-bridge-client.cjs # bridge client against a real bridge, cross-origin
 ```
 
 An existing Playwright install elsewhere works too:
@@ -200,7 +203,9 @@ environment, or `E2E_ENV_FILE` pointing at a file that contains it. They spend
 real model quota, so they are not part of `npm test`. Honest status: verdict
 runs against the live site are recorded in the case studies on the page; the
 peer citation audit has run through the consent flow, but no calibrated peer
-numbers are claimed, for the spec reason given above.
+numbers are claimed. The bridge client is covered offline and against a real
+local bridge; a peer score still needs a real model run that returns valid
+trial answers.
 
 ## License
 

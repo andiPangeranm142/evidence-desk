@@ -59,6 +59,7 @@ const state = {
   examples: [], // example claims derived from today's snapshot
   toolItems: [], // snapshot items the agents actually retrieved this run
   sessionConsents: new Set(),
+  webllmKeyWarningAcknowledged: false,
   running: false,
   claim: '',
   verdict: null, // parsed verdict JSON
@@ -136,6 +137,35 @@ function fmtDay(value) {
 // ---------------------------------------------------------------------------
 // Model profile (BYOK) + mode.
 // ---------------------------------------------------------------------------
+
+// A remote router must use HTTPS, because the visitor's key travels in the
+// Authorization header. Plain HTTP stays available only for a router on
+// the visitor's own machine.
+export function validateRouterUrl(value) {
+  let url;
+  try {
+    url = new URL(String(value || '').trim());
+  } catch {
+    return { ok: false, error: 'Enter a valid router base URL (for example https://openrouter.ai/api/v1).' };
+  }
+  const loopback = url.hostname === 'localhost' || url.hostname === '127.0.0.1' || url.hostname === '[::1]';
+  if (url.protocol === 'https:' || (url.protocol === 'http:' && loopback)) {
+    return { ok: true, url: url.href.replace(/\/+$/, '') };
+  }
+  return {
+    ok: false,
+    error: 'Use an HTTPS router URL so your key is encrypted in transit. Plain HTTP is accepted only for localhost.',
+  };
+}
+
+// The on-device engine is loaded from a CDN and then runs in this page.
+// Code in this page can read this origin's localStorage, so a visitor with
+// a saved BYOK key gets one explicit warning before that code loads. They
+// can delete the key first, or load the model anyway with eyes open.
+export function webllmKeyWarning(profile, acknowledged) {
+  if (!profile || !profile.apiKey || acknowledged) return null;
+  return 'Before the on-device engine loads: it is library code from a CDN running in this page, and code in this page can read the API key saved in this browser. Delete the saved key first if that matters to you, or tap Load on-device model again to continue.';
+}
 
 function loadProfile() {
   try {
@@ -1117,6 +1147,16 @@ async function initWebllm() {
     status.className = 'profile-status';
     return false;
   }
+  const keyWarning = webllmKeyWarning(loadProfile(), state.webllmKeyWarningAcknowledged);
+  if (keyWarning) {
+    state.webllmKeyWarningAcknowledged = true;
+    status.textContent = keyWarning;
+    status.className = 'profile-status error';
+    showNotice(keyWarning);
+    openSettings();
+    scrollToWebllmSection();
+    return false;
+  }
   initBtn.disabled = true;
   progress.hidden = false;
   progress.value = 0;
@@ -1309,11 +1349,9 @@ async function boot() {
     const model = $('model-name').value.trim();
     const apiKey = $('api-key').value.trim();
     const status = $('profile-status');
-    try {
-      const u = new URL(baseUrl);
-      if (u.protocol !== 'https:' && u.protocol !== 'http:') throw new Error('bad protocol');
-    } catch {
-      status.textContent = 'Enter a valid router base URL (for example https://openrouter.ai/api/v1).';
+    const routerCheck = validateRouterUrl(baseUrl);
+    if (!routerCheck.ok) {
+      status.textContent = routerCheck.error;
       status.className = 'profile-status error';
       return;
     }

@@ -27,7 +27,7 @@ import {
 } from '../js/engine.js';
 import { createSiteActions } from '../js/site-actions.js';
 import { tokenize } from '../js/coverage.js';
-import { isChromeOnIOS } from '../js/app.js';
+import { isChromeOnIOS, validateRouterUrl, webllmKeyWarning } from '../js/app.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -105,12 +105,13 @@ class MockLlm {
     if (system.includes('find news sources for a claim')) return 'source_finder';
     if (system.includes('compare the sources found')) return 'cross_checker';
     if (system.includes('final verdict for a claim')) return 'verdict_writer';
+    if (system.includes('bridge fixture peer agent')) return 'bridge_peer';
     if (system.includes('fixture peer agent')) return 'echo_peer';
     if (system.includes('MCP test agent')) return 'mcp_agent';
     return 'unknown';
   }
 
-  async chat({ messages, onToken }) {
+  async chat({ messages, tools, onToken }) {
     this.callCount += 1;
     const agent = this.identify(messages);
     this.calls[agent] = (this.calls[agent] || 0) + 1;
@@ -136,6 +137,14 @@ class MockLlm {
     }
     if (agent === 'cross_checker') return text('AGREEMENT: sources agree.\nCONFLICT: NONE.\nINDEPENDENCE: 2 outlets.\nGAPS: none.');
     if (agent === 'verdict_writer') return text(`\`\`\`json\n${VERDICT_JSON}\n\`\`\``);
+    if (agent === 'bridge_peer') {
+      this.bridgeToolNames = (tools || []).map((t) => t.function.name);
+      this.bridgeSystem = (messages.find((m) => m.role === 'system') || {}).content || '';
+      const toolMsg = [...messages].reverse().find((m) => m.role === 'tool');
+      if (toolMsg) return text(`BRIDGE RESULT: ${toolMsg.content}`);
+      if (this.bridgeToolNames.includes('website_lookup_trial')) return tool('website_lookup_trial', { trial: 1 });
+      return text('BRIDGE ACTION UNAVAILABLE');
+    }
     if (agent === 'echo_peer') {
       const user = messages.find((m) => m.role === 'user') || {};
       return text(`FIXTURE PEER OK. Request was: ${user.content || ''}`);
@@ -297,6 +306,58 @@ async function main() {
   }
   check('origin outside the allow-list refused', notAllowedCode === 'peer-origin-not-allowed', notAllowedCode);
 
+
+  console.log('\n[9b] peer bridge actions');
+  const bridgeCalls = [];
+  let bridgeClosed = false;
+  const bridgeMock = new MockLlm();
+  const bridgeEngine = new AgentEngine({
+    llm: bridgeMock,
+    siteActions,
+    links,
+    manifest: testManifest,
+    onConsent: async () => true,
+    bridgeClientFactory: async ({ bridgeUrl, origin }) => {
+      bridgeCalls.push({ kind: 'connect', bridgeUrl, origin });
+      return {
+        catalog: [
+          { name: 'lookup_trial', description: 'Read one trial.', effect: 'read', availability: 'bridge', inputSchema: { type: 'object', properties: { trial: { type: 'integer', minimum: 1, maximum: 6 } }, required: ['trial'], additionalProperties: false } },
+          { name: 'write_thing', description: 'Write.', effect: 'write', availability: 'bridge', inputSchema: { type: 'object', properties: {} } },
+          { name: 'unlisted', description: 'Not in agentTools.', effect: 'read', availability: 'bridge', inputSchema: { type: 'object', properties: {} } },
+        ],
+        execute: async (name, args) => { bridgeCalls.push({ kind: 'execute', name, args }); return { trial: args.trial, pages: ['S2', 'S5'] }; },
+        close: () => { bridgeClosed = true; },
+      };
+    },
+  });
+  const bridgeCtx = { peerCache: new Map(), mcpCache: new Map(), llmCalls: 0, startedAt: Date.now(), trace: [] };
+  const bridgePeer = await bridgeEngine.loadPeerNetwork(`${base}/tests/fixtures/peer-bridge/bridge_peer`, bridgeCtx);
+  const bridgeOut = await bridgeEngine.invokeAgent('bridge_peer', { request: 'Trial 1' }, bridgeCtx, {
+    def: bridgePeer.def, networkName: bridgePeer.networkName, origin: bridgePeer.origin,
+    depth: 1, peerActions: bridgePeer.peerActions,
+  });
+  check('peer bridge read action is offered as website_*', bridgeMock.bridgeToolNames.includes('website_lookup_trial'), bridgeMock.bridgeToolNames.join(','));
+  check('peer bridge write action is not offered', !bridgeMock.bridgeToolNames.includes('website_write_thing'));
+  check('catalog action outside agentTools is not offered', !bridgeMock.bridgeToolNames.includes('website_unlisted'));
+  check('peer bridge action executes on peer catalog', bridgeCalls.some((c) => c.kind === 'execute' && c.name === 'lookup_trial' && c.args.trial === 1));
+  check('peer bridge result reaches the agent', bridgeOut.includes('S2') && bridgeOut.includes('S5'), bridgeOut);
+  if (typeof bridgeEngine.closeRunContext === 'function') bridgeEngine.closeRunContext(bridgeCtx);
+  check('peer bridge client closes with the run', bridgeClosed);
+
+  const failingBridgeMock = new MockLlm();
+  const failingBridgeEngine = new AgentEngine({
+    llm: failingBridgeMock, siteActions, links, manifest: testManifest, onConsent: async () => true,
+    bridgeClientFactory: async () => { throw new Error('bridge did not answer'); },
+  });
+  const failingCtx = { peerCache: new Map(), mcpCache: new Map(), llmCalls: 0, startedAt: Date.now(), trace: [] };
+  const failingPeer = await failingBridgeEngine.loadPeerNetwork(`${base}/tests/fixtures/peer-bridge/bridge_peer`, failingCtx);
+  const failingOut = await failingBridgeEngine.invokeAgent('bridge_peer', { request: 'Trial 1' }, failingCtx, {
+    def: failingPeer.def, networkName: failingPeer.networkName, origin: failingPeer.origin,
+    depth: 1, peerActions: failingPeer.peerActions,
+  });
+  check('bridge failure does not invent a tool', failingOut === 'BRIDGE ACTION UNAVAILABLE' && !failingBridgeMock.bridgeToolNames.includes('website_lookup_trial'));
+  check('bridge failure is named to the agent', /website_lookup_trial.*not available/i.test(failingBridgeMock.bridgeSystem), failingBridgeMock.bridgeSystem);
+
   console.log('\n[9] MCP fail-closed');
   const mcpEvents = [];
   const mcpNetwork = {
@@ -328,6 +389,14 @@ async function main() {
   check('desktop Chrome UA is not Chrome on iOS', !isChromeOnIOS(DESKTOP_CHROME_UA));
   check('empty UA is not Chrome on iOS', !isChromeOnIOS(''));
   check('undefined UA is not Chrome on iOS', !isChromeOnIOS(undefined));
+
+  console.log('\n[11] router and on-device key safety');
+  check('https router accepted', validateRouterUrl('https://openrouter.ai/api/v1').ok);
+  check('localhost http router accepted', validateRouterUrl('http://localhost:11434/v1').ok);
+  check('remote http router refused', !validateRouterUrl('http://example.com/v1').ok);
+  check('stored key warns before CDN model code loads', /CDN/.test(webllmKeyWarning({ apiKey: 'saved' }, false) || ''));
+  check('no stored key means no CDN key warning', webllmKeyWarning({}, false) === null);
+  check('acknowledged CDN key warning does not repeat', webllmKeyWarning({ apiKey: 'saved' }, true) === null);
 
   server.close();
   console.log(`\n${passed} passed, ${failed} failed.`);

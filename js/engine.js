@@ -12,7 +12,8 @@
  *  - runs the network's front agent in the browser with an OpenAI-compatible
  *    LLM client (BYOK) or any client implementing the same chat() interface
  *  - dispatches local agent delegation, registered site actions
- *    (website_* tools), peer-network calls by URL, and minimal MCP calls
+ *    (website_* tools), peer-network calls by URL, read-only peer actions
+ *    through the peer's action bridge, and minimal MCP calls
  *  - enforces execution bounds, peer allow-lists, and visitor consent
  *    before any contact with a third-party origin, and fails closed with
  *    clear errors whenever a call cannot be safely validated or authorised
@@ -23,6 +24,8 @@
  *  - it never executes publisher-supplied code; networks are data only
  *  - it never retries a write whose outcome is unknown
  */
+
+import { connectBridge, normalizeBridgeCatalog } from './bridge-client.js';
 
 /** Error type for every fail-closed runtime failure. `code` is stable. */
 export class EngineError extends Error {
@@ -443,6 +446,7 @@ export class AgentEngine {
    * @param {function} opts.onEvent - ({type, ...}) => void
    * @param {function} opts.onConsent - async ({kind, origin, purpose, detail}) => boolean
    * @param {object} opts.limits - execution bounds (see DEFAULT_LIMITS)
+ * @param {function} opts.bridgeClientFactory - peer bridge connector (tests)
    */
   constructor(opts = {}) {
     if (!opts.llm || typeof opts.llm.chat !== 'function') {
@@ -455,6 +459,9 @@ export class AgentEngine {
     this.onEvent = typeof opts.onEvent === 'function' ? opts.onEvent : () => {};
     this.onConsent = typeof opts.onConsent === 'function' ? opts.onConsent : async () => false;
     this.limits = { ...DEFAULT_LIMITS, ...(opts.limits || {}) };
+    this.bridgeClientFactory = typeof opts.bridgeClientFactory === 'function'
+      ? opts.bridgeClientFactory
+      : connectBridge;
   }
 
   emit(type, detail = {}) {
@@ -507,7 +514,7 @@ export class AgentEngine {
     const approved = await this.onConsent({
       kind: 'peer',
       origin,
-      purpose: `Load the "${networkName}" agent network from ${origin} and run it in this browser, on your model. The peer site never receives your API key.`,
+      purpose: `Load the "${networkName}" agent network from ${origin} and run it in this browser, on your model. Its shared read-only site actions may run on ${origin} through its action bridge. The peer site never receives your API key.`,
       detail: { peerUrl, networkName },
     });
     if (!approved) {
@@ -549,9 +556,50 @@ export class AgentEngine {
       );
     }
     for (const w of check.warnings || []) this.emit('peer_warning', { peerUrl, warning: w });
-    const loaded = { def, frontMan: entry.front_man, networkName, siteBase, origin };
+    const peerActions = await this.loadPeerActions(manifest, siteBase, origin, networkName);
+    const loaded = { def, frontMan: entry.front_man, networkName, siteBase, origin, peerActions };
     ctx.peerCache.set(peerUrl, loaded);
     return loaded;
+  }
+
+  /**
+   * Connect the peer's action bridge after consent. A peer agent gets only
+   * read actions that the peer manifest names in actions.agentTools and
+   * that the bridge catalog shares with this caller. Writes are refused:
+   * this runtime has no peer write-window flow, so offering one would be a
+   * promise it cannot keep. Bridge failure never blocks the peer network;
+   * agents are told which website_* actions are unavailable instead of
+   * being left to invent a tool call.
+   */
+  async loadPeerActions(manifest, siteBase, origin, networkName) {
+    const actions = manifest && manifest.actions;
+    const agentTools = actions && Array.isArray(actions.agentTools)
+      ? actions.agentTools.filter((name) => typeof name === 'string' && name)
+      : [];
+    if (!actions || actions.version !== 1 || !actions.bridge || agentTools.length === 0) {
+      return { client: null, catalog: [], agentTools, error: null };
+    }
+    try {
+      const bridgeUrl = new URL(actions.bridge, siteBase).href;
+      const client = await this.bridgeClientFactory({ bridgeUrl, origin, agentTools });
+      const catalog = normalizeBridgeCatalog(client && client.catalog, agentTools);
+      this.emit('peer_bridge', { networkName, origin, actions: catalog.map((a) => a.name) });
+      return { client, catalog, agentTools, error: null };
+    } catch (err) {
+      const error = err && err.message ? err.message : String(err);
+      this.emit('peer_bridge_error', { networkName, origin, error });
+      return { client: null, catalog: [], agentTools, error };
+    }
+  }
+
+  closeRunContext(ctx) {
+    if (!ctx || !(ctx.peerCache instanceof Map)) return;
+    for (const peer of ctx.peerCache.values()) {
+      const client = peer && peer.peerActions && peer.peerActions.client;
+      if (client && typeof client.close === 'function') {
+        try { client.close(); } catch { /* closing must not fail a run */ }
+      }
+    }
   }
 
   /**
@@ -584,9 +632,13 @@ export class AgentEngine {
     }
     this.emit('run_start', { networkName, frontMan });
     const scope = { def, networkName, origin: 'local', depth: 0 };
-    const text = await this.invokeAgent(frontMan, opts.input || {}, ctx, scope);
-    this.emit('run_end', { networkName, frontMan, llmCalls: ctx.llmCalls, elapsedMs: Date.now() - startedAt });
-    return { text, trace: ctx.trace };
+    try {
+      const text = await this.invokeAgent(frontMan, opts.input || {}, ctx, scope);
+      this.emit('run_end', { networkName, frontMan, llmCalls: ctx.llmCalls, elapsedMs: Date.now() - startedAt });
+      return { text, trace: ctx.trace };
+    } finally {
+      this.closeRunContext(ctx);
+    }
   }
 
   // -- Agent invocation -------------------------------------------------------
@@ -716,6 +768,40 @@ export class AgentEngine {
           },
         });
         dispatch.set(fnName, { kind: 'site-action', name: action.name });
+      }
+    }
+    if (scope.origin !== 'local') {
+      const mentioned = new Set();
+      for (const match of String(agent.instructions || '').matchAll(/website_([A-Za-z0-9_]+)/g)) {
+        mentioned.add(match[1]);
+      }
+      const catalog = new Map(
+        ((scope.peerActions && scope.peerActions.catalog) || []).map((action) => [action.name, action]),
+      );
+      for (const name of mentioned) {
+        const action = catalog.get(name);
+        if (!action || !scope.peerActions || !scope.peerActions.client) {
+          unavailableNotes.push(
+            `Site action "website_${name}" is not available in this browser; do not call it or invent its result.`,
+          );
+          continue;
+        }
+        const fnName = claimName(`website_${action.name}`);
+        schemas.push({
+          type: 'function',
+          function: {
+            name: fnName,
+            description: action.description,
+            parameters: action.inputSchema || { type: 'object', properties: {} },
+          },
+        });
+        dispatch.set(fnName, {
+          kind: 'peer-action',
+          name: action.name,
+          inputSchema: action.inputSchema,
+          client: scope.peerActions.client,
+          origin: scope.origin,
+        });
       }
     }
     return { schemas, dispatch, unavailableNotes };
@@ -911,7 +997,20 @@ export class AgentEngine {
           networkName: peer.networkName,
           origin: peer.origin,
           depth: scope.depth + 1,
+          peerActions: peer.peerActions,
         });
+      } else if (entry.kind === 'peer-action') {
+        if (entry.inputSchema) {
+          const check = validateArgs(args, entry.inputSchema);
+          if (!check.ok) {
+            throw new EngineError(
+              `Invalid arguments for peer action "${entry.name}": ${check.errors.join('; ')}`,
+              'invalid-arguments',
+            );
+          }
+        }
+        const raw = await entry.client.execute(entry.name, args);
+        outcome = typeof raw === 'string' ? raw : JSON.stringify(raw);
       } else if (entry.kind === 'site-action') {
         const action = this.siteActions.get(entry.name);
         if (!action) {

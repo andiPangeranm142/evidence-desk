@@ -9,7 +9,7 @@ and deploy your own desk.
 
 | Piece | File |
 |---|---|
-| Browser runtime (MVP Profile 0.3) | `js/engine.js`: network validation, agent loop with streaming, local delegation, site actions, peer loading, minimal MCP, execution bounds, consent, fail-closed errors |
+| Browser runtime (MVP Profile 0.3) | `js/engine.js`: network validation, agent loop with streaming, local delegation, site actions, peer loading, read-only peer bridge actions, minimal MCP, execution bounds, consent, fail-closed errors |
 | Page application | `js/app.js` + `index.html` + `css/styles.css`: claim input, one-tap examples, live agent activity, structured verdict card |
 | Agent network | `evidence_desk.network.json`: fully resolved, front agent `front_desk_coordinator`, `max_steps: 16` |
 | Manifest | `agent-manifest.json`: networks, front agent, peer allow-list, LLM router metadata |

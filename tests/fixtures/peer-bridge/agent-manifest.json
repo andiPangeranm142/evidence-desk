@@ -1,0 +1,1 @@
+{"brand":"Bridge Fixture Peer","networks":[{"description":"Peer with bridge actions.","front_man":"bridge_peer","hocon":"./bridge_peer.network.json","name":"bridge_peer"}],"actions":{"version":1,"bridge":"./bridge/action-bridge.html","agentTools":["lookup_trial","write_thing"]}}
