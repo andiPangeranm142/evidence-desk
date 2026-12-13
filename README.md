@@ -202,10 +202,10 @@ deployed site with a real model and need `OPENROUTER_API_KEY` in the
 environment, or `E2E_ENV_FILE` pointing at a file that contains it. They spend
 real model quota, so they are not part of `npm test`. Honest status: verdict
 runs against the live site are recorded in the case studies on the page; the
-peer citation audit has run through the consent flow, but no calibrated peer
-numbers are claimed. The bridge client is covered offline and against a real
-local bridge; a peer score still needs a real model run that returns valid
-trial answers.
+peer citation audit returned 6 of 6 valid spot-check answers on the default
+free model on 13 December 2026, with first-slot share 50 percent, own
+developer page cited 33.3 percent, and Wikipedia lead cited 66.7 percent.
+Those six trials are indicative only, not a calibrated peer score.
 
 ## License
 
