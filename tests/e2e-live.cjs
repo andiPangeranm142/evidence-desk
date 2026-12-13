@@ -200,7 +200,7 @@ async function waitForVisible(page, selector, timeoutMs, label) {
     log('audit text:', JSON.stringify(auditText.slice(0, 800)));
     log('audit activity:', JSON.stringify(activityItems.map((s) => s.replace(/\s+/g, ' ').slice(0, 100))));
     if (/could not run/i.test(auditText)) failures.push('audit box reports the audit could not run');
-    if (!/spot check/i.test(auditText)) failures.push('audit text does not mention a spot check');
+    if (!/Valid answers:\s*[1-6]\s*\/\s*6/i.test(auditText)) failures.push('audit box does not report at least one valid spot-check answer');
     const peerRan = activityItems.some((s) => s.includes('citation_mirror/spot_checker'));
     if (!peerRan) failures.push('spot_checker did not appear in the activity log');
     await page.screenshot({ path: `${OUT}/part2-audit.png`, fullPage: true });
