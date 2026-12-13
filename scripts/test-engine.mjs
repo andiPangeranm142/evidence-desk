@@ -26,6 +26,7 @@ import {
   validateNetwork,
 } from '../js/engine.js';
 import { createSiteActions } from '../js/site-actions.js';
+import { BRIDGE_CONNECT_TIMEOUT_MS } from '../js/bridge-client.js';
 import { tokenize } from '../js/coverage.js';
 import { isChromeOnIOS, validateRouterUrl, webllmKeyWarning } from '../js/app.js';
 
@@ -343,6 +344,7 @@ async function main() {
   check('peer bridge result reaches the agent', bridgeOut.includes('S2') && bridgeOut.includes('S5'), bridgeOut);
   if (typeof bridgeEngine.closeRunContext === 'function') bridgeEngine.closeRunContext(bridgeCtx);
   check('peer bridge client closes with the run', bridgeClosed);
+  check('bridge connect timeout allows a slow peer runtime to load', BRIDGE_CONNECT_TIMEOUT_MS >= 30000);
 
   const failingBridgeMock = new MockLlm();
   const failingBridgeEngine = new AgentEngine({

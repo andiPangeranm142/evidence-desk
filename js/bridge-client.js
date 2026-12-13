@@ -17,6 +17,10 @@
  */
 
 const PROTOCOL = 'nsdeploy-actions-v1';
+// A peer bridge may load a full runtime module graph before it announces
+// readiness. Ten seconds is too tight on a slow connection; thirty is still
+// a hard bound and keeps a dead bridge from hanging the run.
+export const BRIDGE_CONNECT_TIMEOUT_MS = 30000;
 
 function isLoopback(hostname) {
   return hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '[::1]';
@@ -52,7 +56,7 @@ export async function connectBridge({
   bridgeUrl,
   origin,
   agentTools = [],
-  timeoutMs = 10000,
+  timeoutMs = BRIDGE_CONNECT_TIMEOUT_MS,
   executeTimeoutMs = 30000,
   documentRef = typeof document !== 'undefined' ? document : null,
   windowRef = typeof window !== 'undefined' ? window : null,
