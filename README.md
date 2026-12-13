@@ -147,8 +147,9 @@ needs network access to the feeds: `npm run snapshot`.
 ## Conformance self-check (community tool)
 
 Any builder can check their own site against the conformance rules this desk
-learned while reaching AgentCheck CONFORMING 30/0/0: paste a network JSON, or
-enter a site URL, in the **Conformance self-check for builders** section of
+learned while reaching AgentCheck CONFORMING with 0 failed and 0 tips: paste a
+network JSON, or enter a site URL, in the **Conformance self-check for
+builders** section of
 the [live site](https://andipangeranm142.github.io/evidence-desk/#self-check).
 The checker ([`js/self-check.js`](./js/self-check.js)) runs entirely in the
 browser: manifest and CORS, network parsing, tool-reference rules (agents,
