@@ -5,7 +5,7 @@
 // verifiable:
 //   A. No WebGPU (simulated: navigator.gpu removed before load, because
 //      headless Chromium on an https page DOES expose a SwiftShader
-//      navigator.gpu): clicking "Try without a key" shows the honest
+//      navigator.gpu): clicking "On-device model instead" shows the honest
 //      no-WebGPU notice, opens the settings drawer, and starts no run.
 //      No console errors, no layout break.
 //   B. WebGPU present (mocked) + the WebLLM CDN aborted: the load attempt
@@ -28,7 +28,7 @@ const net = require('net');
 const dns = require('dns').promises;
 
 const SITE = 'https://andipangeranm142.github.io/evidence-desk/';
-const TRY_LABEL = 'Try without a key: on-device model';
+const TRY_LABEL = 'On-device model instead';
 
 function startForwarder(localPort) {
   const raw = process.env.https_proxy || process.env.HTTPS_PROXY || '';

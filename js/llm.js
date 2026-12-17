@@ -213,7 +213,7 @@ export const WEBLLM_PROMPT_CHAR_BUDGET = 8400;
 const WEBLLM_FATAL_ERROR = /disposed|exit\(1\)|program terminated|device lost|out of memory|allocation failed/i;
 const WEBLLM_CONTEXT_ERROR = /context window|prompt tokens exceed|ContextWindowSizeExceeded/i;
 const WEBLLM_ENGINE_LOST_MESSAGE =
-  'The on-device engine ran out of memory on this device and stopped. Tap "Try without a key" again to reload the model from cache, or use a BYOK router instead.';
+  'The on-device engine ran out of memory on this device and stopped. Tap "On-device model instead" again to reload the model from cache, or use a BYOK router instead.';
 
 // ---------------------------------------------------------------------------
 // Manual function calling for WebLLM.

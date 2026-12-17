@@ -999,7 +999,7 @@ export function isChromeOnIOS(ua) {
   return /CriOS|FxiOS|EdgiOS|OPiOS/.test(value);
 }
 
-const CHROME_IOS_NOTICE = 'This browser on iPhone can run out of memory loading the 1 GB on-device model, so the tab closes. Open this page in Safari on your iPhone and tap "Try without a key" there.';
+const CHROME_IOS_NOTICE = 'This browser on iPhone can run out of memory loading the 1 GB on-device model, so the tab closes. Open this page in Safari on your iPhone and tap "On-device model instead" there.';
 
 // The settings drawer opens at the top (BYOK section) while the on-device
 // status and progress live at the bottom; the trial scrolls the drawer to
