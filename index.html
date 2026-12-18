@@ -39,11 +39,11 @@
 
   <section class="card claim-card" aria-label="Verify a claim">
     <label class="field-label" for="claim-input">Claim or pasted article text</label>
-    <textarea id="claim-input" rows="3" maxlength="4000"
+    <textarea id="claim-input" data-agent-check="input" rows="3" maxlength="4000"
       placeholder="Paste a claim you saw today, or pick a story below."></textarea>
     <div class="claim-actions">
       <button id="explore-btn" class="btn btn-primary" type="button">Explore the evidence, no key</button>
-      <button id="verify-btn" class="btn btn-secondary" type="button">Verify with your model</button>
+      <button id="verify-btn" data-agent-check="send" class="btn btn-secondary" type="button">Verify with your model</button>
       <button id="webllm-try-btn" class="btn btn-ghost" type="button">On-device model instead</button>
     </div>
     <p class="fineprint claim-fineprint">Every citation in a verdict is checked in code against the
@@ -258,12 +258,12 @@
     <input id="model-name" type="text" autocomplete="off" spellcheck="false"
       placeholder="nvidia/nemotron-3-ultra-550b-a55b:free">
     <label class="field-label" for="api-key">API key <span class="field-hint">(stored only in this browser)</span></label>
-    <input id="api-key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-or-…">
+    <input id="api-key" data-agent-check="key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-or-…">
     <p class="field-help">No key yet? <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">OpenRouter keys</a>
       are free to create, and models ending in <code>:free</code> cost nothing.
       Otari: <a href="https://otari.ai" target="_blank" rel="noopener">otari.ai</a>.</p>
     <div class="drawer-actions">
-      <button id="save-profile" class="btn btn-primary" type="button">Save and use this model</button>
+      <button id="save-profile" data-agent-check="key-save" class="btn btn-primary" type="button">Save and use this model</button>
       <button id="clear-profile" class="btn btn-ghost" type="button">Delete saved key</button>
     </div>
     <p id="profile-status" class="profile-status" role="status"></p>
