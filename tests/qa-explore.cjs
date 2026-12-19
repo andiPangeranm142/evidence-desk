@@ -114,6 +114,9 @@ async function runViewport(browser, site, { name, width, height }) {
     drawerOpen: !document.querySelector('#settings-drawer').hidden,
     keyCta: !!document.querySelector('#explore-key-btn'),
     checks: document.querySelectorAll('#explore .agent-checks li').length,
+    subclaims: document.querySelectorAll('#explore .subclaim-card').length,
+    graphRows: document.querySelectorAll('#explore .graph-evidence-row').length,
+    graphText: document.querySelector('#explore .evidence-graph')?.textContent || '',
     text: document.querySelector('#explore').textContent,
   }));
   check('explorer labelled evidence, not a verdict', /Evidence, not a verdict/.test(explored.badge || ''));
@@ -122,6 +125,15 @@ async function runViewport(browser, site, { name, width, height }) {
     explored.stories >= 1 && explored.links.length >= 2 && explored.links.every((l) => /^https?:\/\//.test(l)));
   check('no settings wall on the first click', !explored.drawerOpen && explored.keyCta);
   check('what the agents would check is spelled out', explored.checks === 4);
+  check('no-key graph decomposes claim with real spans', explored.subclaims >= 1 && explored.graphRows >= 2 && /independent domains/.test(explored.graphText));
+  await page.locator('#explore .stance-filter[data-stance-filter="supporting"]').click();
+  const filtered = await page.evaluate(() => ({
+    pressed: document.querySelector('#explore .stance-filter[data-stance-filter="supporting"]').getAttribute('aria-pressed'),
+    visibleStances: [...document.querySelectorAll('#explore .graph-evidence-row:not([hidden])')].map((r) => r.dataset.stance),
+    status: document.querySelector('#explore .graph-filter-status').textContent,
+  }));
+  check('stance filter is keyboard-ready and filters rows', filtered.pressed === 'true' && filtered.visibleStances.every((x) => x === 'supporting') && /shown/.test(filtered.status));
+  await page.locator('#explore .stance-filter[data-stance-filter="all"]').click();
   await page.locator('#explore-card').screenshot({ path: path.join(OUT, `${name}-explore-covered.png`) });
 
   // The honest empty case.
@@ -172,6 +184,51 @@ async function runViewport(browser, site, { name, width, height }) {
     /Evidence strength, computed by code/.test(grounding.card) && /uncalibrated confidence 97%/.test(grounding.card));
   check('invented citation is never a link', !grounding.inventedLinked);
   await page.locator('#verdict-card').screenshot({ path: path.join(OUT, `${name}-grounding-card.png`) });
+
+
+  // Open benchmark and citation firewall, both without a key.
+  await page.locator('#benchmark-run').click();
+  await page.waitForFunction(() => /Benchmark complete/.test(document.querySelector('#benchmark-status').textContent), null, { timeout: 30000 });
+  const benchmarkText = await page.locator('#benchmark-results').textContent();
+  check('benchmark shows labelled measures and limit',
+    /Lexical stance signal/.test(benchmarkText) && /Citation firewall/.test(benchmarkText)
+    && /does not measure model verdict accuracy/.test(benchmarkText));
+  await page.locator('#benchmark-results').screenshot({ path: path.join(OUT, `${name}-benchmark.png`) });
+  await page.locator('#firewall-example').click();
+  await page.locator('#firewall-run').click();
+  await page.waitForFunction(() => /Decision:/.test(document.querySelector('#firewall-status').textContent), null, { timeout: 10000 });
+  const firewallText = await page.locator('#firewall-results').textContent();
+  check('firewall accepts real and rejects fabricated citation',
+    /Accepted:/.test(firewallText) && /Rejected:/.test(firewallText) && /does not prove/.test(firewallText));
+  await page.locator('#citation-firewall').screenshot({ path: path.join(OUT, `${name}-firewall.png`) });
+
+  // Consent preflight shows exact claim/data; denying leaves an honest not-run brief.
+  await page.locator('#audit-btn').click();
+  await page.waitForSelector('#consent-modal:not([hidden])');
+  const consent = await page.evaluate(() => ({
+    claim: document.querySelector('#consent-claim').textContent,
+    data: document.querySelector('#consent-data').textContent,
+    sequence: document.querySelector('#consent-sequence').textContent,
+    sessionHidden: document.querySelector('#consent-session').hidden,
+    focused: document.activeElement.id,
+  }));
+  check('consent shows exact claim, data, and evidence chain',
+    consent.claim === 'Grounding fixture claim.' && consent.data.includes('coordinator_input')
+    && /Evidence Desk verdict/.test(consent.sequence) && /Citation Mirror/.test(consent.sequence)
+    && /Final brief/.test(consent.sequence) && consent.sessionHidden);
+  check('consent focus starts on heading, not approval', consent.focused === 'consent-title');
+  await page.screenshot({ path: path.join(OUT, `${name}-consent.png`) });
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => document.querySelector('#consent-modal').hidden);
+  const denied = await page.evaluate(() => ({
+    status: window.__edTest.auditStatus(),
+    card: document.querySelector('#audit-status-box').textContent,
+    markdown: window.__edTest.markdown(),
+    focused: document.activeElement.id,
+  }));
+  check('declined audit is explicit in card and copied brief',
+    denied.status === 'declined' && /did not run/.test(denied.card) && /did not run/.test(denied.markdown));
+  check('focus returns to audit button after denial', denied.focused === 'audit-btn');
 
   // Focus trap: Tab from the last control in the drawer wraps inside it.
   await page.locator('#settings-btn').click();

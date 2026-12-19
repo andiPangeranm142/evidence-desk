@@ -10,12 +10,13 @@ and deploy your own desk.
 | Piece | File |
 |---|---|
 | Browser runtime (MVP Profile 0.3) | `js/engine.js`: network validation, agent loop with streaming, local delegation, site actions, peer loading, read-only peer bridge actions, minimal MCP, execution bounds, consent, fail-closed errors |
-| Page application | `js/app.js` + `index.html` + `css/styles.css`: claim input, no-key evidence explorer, examples derived from the current snapshot, live agent activity, structured verdict card |
+| Page application | `js/app.js` + `index.html` + `css/styles.css`: claim input, no-key decomposition and independence graph, benchmark and citation firewall tools, examples derived from the current snapshot, live agent activity, structured verdict card |
+| Evidence tools | `js/evidence-lab.js` + `data/evidence-benchmark.json`: deterministic decomposition, lexical stance signals, independence graph, citation firewall, open benchmark |
 | Agent network | `evidence_desk.network.json`: fully resolved, front agent `front_desk_coordinator`, `max_steps: 16` |
 | Manifest | `agent-manifest.json`: networks, front agent, peer allow-list, LLM router metadata |
 | Peer link map | `links.json` |
 | News snapshot | `data/news-snapshot.json`, rebuilt by `scripts/build-news-snapshot.mjs` + `.github/workflows/news-snapshot.yml` |
-| Tests | `npm test`: offline runtime, coverage and grounding, self-check, on-device tool parsing, and bridge tests |
+| Tests | `npm test`: offline runtime, coverage and grounding, evidence tools, self-check, on-device tool parsing, and bridge tests |
 | Cross-site actions | `bridge/` shares read-only site actions with callers; `js/bridge-client.js` connects a peer bridge and offers only shared read actions |
 | Community self-check | `js/self-check.js` + `js/self-check-ui.js`: checks a pasted network or a site URL in the browser, labelled as a community tool rather than the official validator |
 
@@ -111,6 +112,7 @@ that code loads and let them delete the key first.
 ```sh
 npm test          # offline: runtime, coverage, self-check, on-device, bridge
 npm run eval      # measured corpus, retrieval and grounding for this snapshot
+npm run benchmark # labelled evidence tools benchmark for this snapshot
 node tests/qa-explore.cjs       # no-key explorer, mobile and desktop
 node tests/qa-self-check.cjs    # community self-check in a real browser
 node tests/qa-bridge-client.cjs # bridge client against a real bridge
@@ -122,6 +124,44 @@ fresh browser profile (no saved key). That is the first run a judge will see.
 Check every public surface against the same facts before calling it done:
 site copy, README, guide, manifest, network, gallery, video, submission text,
 links, and the numbers each one states.
+
+
+## Citation firewall
+
+Other agentic websites can call the read-only `validate_citations` bridge
+action, or import the browser module directly:
+
+```js
+import { validateCitations } from 'https://andipangeranm142.github.io/evidence-desk/js/evidence-lab.js';
+
+const snapshot = await fetch('https://andipangeranm142.github.io/evidence-desk/data/news-snapshot.json')
+  .then((response) => response.json());
+const result = validateCitations([
+  {
+    title: 'Luigi Mangione sentenced to 35 years in UnitedHealthcare CEO killing',
+    link: 'https://www.cbsnews.com/news/luigi-mangione-sentencing-federal-trial-unitedhealthcare-brian-thompson-murder/',
+    supports: 'supports',
+  },
+  {
+    title: 'Officials confirm the announcement in a joint statement',
+    link: 'https://apnews.example/article/joint-statement-123',
+    supports: 'supports',
+  },
+], snapshot);
+```
+
+Measured against the snapshot of 18 Dec 2026, 21:27 UTC, that payload returns
+`decision: "review"`, one accepted citation canonicalised to `cbsnews.com`, and
+one rejected citation with the reason `no snapshot item matches this link or
+headline on the cited domain`. A supported or refuted claim needs accepted
+citations from at least two independent domains in that stance. The firewall
+proves citation existence in this snapshot, not claim truth.
+
+The companion `analyze_claim_evidence` action returns subclaims, real evidence
+spans, lexical stance signals, and item/domain/story graph edges for a claim.
+Run `npm run benchmark` to reproduce the labelled stance and decomposition
+cases plus current-snapshot firewall, retrieval, and refusal measures. The
+benchmark does not measure model verdict accuracy.
 
 ## License
 

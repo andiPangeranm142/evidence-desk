@@ -14,6 +14,7 @@ import { AgentEngine, EngineError } from './engine.js';
 import { OpenAICompatibleClient, WebLLMClient, WEBLLM_MODEL } from './llm.js';
 import { createSiteActions } from './site-actions.js';
 import { exampleClaims, exploreClaim, groundVerdict, evidenceStrength } from './coverage.js';
+import { buildEvidenceGraph, runEvidenceBenchmark, validateCitations } from './evidence-lab.js';
 
 const PROFILE_KEY = 'evidence-desk:llm-profile';
 const MODE_KEY = 'evidence-desk:llm-mode';
@@ -65,6 +66,10 @@ const state = {
   verdict: null, // parsed verdict JSON
   verdictRaw: '',
   auditText: '',
+  auditStatus: 'not-run',
+  auditPeerRan: false,
+  pendingPeerApproval: null,
+  benchmarkLabels: null,
   activityItems: new Map(), // label -> <li>
   transcriptLength: 0,
 };
@@ -267,16 +272,43 @@ function hasModel() {
 // ---------------------------------------------------------------------------
 
 let consentResolve = null;
+let consentReturnFocus = null;
 
-function askConsent({ kind, origin, purpose }) {
-  if (state.sessionConsents.has(origin)) return Promise.resolve(true);
+function askConsent({ kind, origin, purpose, detail, claim = '', data = '', sequence = [], allowSession = true }) {
+  const pending = state.pendingPeerApproval;
+  if (kind === 'peer' && pending && pending.origin === origin) {
+    state.pendingPeerApproval = null;
+    if (!detail?.request || detail.request === pending.request) return Promise.resolve(true);
+    claim = state.claim;
+    data = detail.request;
+    purpose = 'The coordinator composed a peer request that differs from the approved wording. Review the exact request before it runs.';
+    sequence = [
+      'Evidence Desk verdict is already written and will not change.',
+      'Citation Mirror spot check runs in your browser on your model only if you allow this exact request.',
+      'Final brief appends the audit result to the unchanged verdict.',
+    ];
+    allowSession = false;
+  } else if (allowSession && state.sessionConsents.has(origin)) {
+    return Promise.resolve(true);
+  }
+  if (consentResolve) closeConsent(false);
   return new Promise((resolve) => {
     consentResolve = resolve;
+    consentReturnFocus = document.activeElement;
     $('consent-origin').textContent = origin;
     $('consent-purpose').textContent = purpose;
+    $('consent-claim-wrap').hidden = !claim;
+    $('consent-claim').textContent = claim;
+    $('consent-data-wrap').hidden = !data;
+    $('consent-data').textContent = data;
+    const sequenceList = $('consent-sequence');
+    sequenceList.replaceChildren();
+    for (const step of sequence) sequenceList.appendChild(el('li', null, step));
+    $('consent-sequence-wrap').hidden = sequence.length === 0;
+    $('consent-session').hidden = !allowSession;
     const modal = $('consent-modal');
     modal.hidden = false;
-    $('consent-once').focus();
+    $('consent-title').focus();
   });
 }
 
@@ -287,6 +319,10 @@ function closeConsent(decision) {
     consentResolve = null;
     resolve(decision);
   }
+  const target = consentReturnFocus && document.contains(consentReturnFocus)
+    ? consentReturnFocus : $('audit-btn');
+  consentReturnFocus = null;
+  if (target && typeof target.focus === 'function') target.focus();
 }
 
 // ---------------------------------------------------------------------------
@@ -310,7 +346,7 @@ function makeEngine() {
     siteActions: state.siteActions,
     links: state.links,
     manifest: state.manifest,
-    onConsent: async ({ origin, purpose }) => askConsent({ origin, purpose }),
+    onConsent: async (request) => askConsent(request),
     onEvent: handleEngineEvent,
   });
 }
@@ -378,6 +414,7 @@ function handleEngineEvent(ev) {
         state.verdictRaw = ev.output || '';
       }
       if (ev.agent === 'citation_mirror') {
+        state.auditPeerRan = true;
         state.auditText = ev.output || '';
       }
       appendTranscript(`\n--- ${label} finished ---\n`);
@@ -463,6 +500,20 @@ function extractVerdictJson(text) {
   return null;
 }
 
+function auditStatusText() {
+  if (state.auditStatus === 'done' && state.auditText) return state.auditText;
+  if (state.auditStatus === 'declined') {
+    return 'Citation audit did not run: contact with Citation Mirror was declined. This final brief is the Evidence Desk verdict only.';
+  }
+  if (state.auditStatus === 'failed') {
+    return state.auditText || 'Citation audit failed before a peer result was returned. This final brief is the Evidence Desk verdict only.';
+  }
+  if (state.auditStatus === 'running') {
+    return 'Citation audit is running. The Evidence Desk verdict above will not change; the peer result will be appended to the final brief.';
+  }
+  return 'Citation audit not run yet. This final brief is the Evidence Desk verdict only.';
+}
+
 function verdictToMarkdown() {
   const v = state.verdict;
   if (!v) return '';
@@ -486,7 +537,7 @@ function verdictToMarkdown() {
   }
   lines.push('', `## What would change this verdict`, '', v.what_would_change_verdict || 'Not stated.');
   lines.push('', '## Limitations', '', v.limitations || 'Not stated.');
-  if (state.auditText) lines.push('', '## Citation audit (Citation Mirror peer)', '', state.auditText);
+  lines.push('', '## Citation audit (Citation Mirror peer)', '', auditStatusText());
   lines.push('', 'Verified by Evidence Desk (https://andipangeranm142.github.io/evidence-desk/)');
   return lines.join('\n');
 }
@@ -650,8 +701,9 @@ function renderVerdict() {
   }
   box.appendChild(body);
 
+  box.appendChild(renderAuditBox());
   const actions = el('div', 'verdict-actions');
-  const auditBtn = el('button', 'btn btn-secondary', 'Audit this brief’s citations');
+  const auditBtn = el('button', 'btn btn-secondary', state.auditStatus === 'done' ? 'Run citation audit again' : 'Run citation audit');
   auditBtn.type = 'button';
   auditBtn.id = 'audit-btn';
   auditBtn.addEventListener('click', runAudit);
@@ -675,21 +727,36 @@ function renderVerdict() {
   actions.append(auditBtn, copyBtn, againBtn);
   box.appendChild(actions);
 
-  if (state.auditText) box.appendChild(renderAuditBox(state.auditText));
   card.appendChild(box);
   section.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-function renderAuditBox(text) {
+function renderAuditBox() {
   const box = el('div', 'audit-box');
-  box.appendChild(el('h3', null, 'Citation audit: Citation Mirror peer network'));
-  for (const para of String(text).split(/\n\s*\n/).filter((p) => p.trim())) {
-    const p = el('p');
-    p.innerHTML = liteMarkdown(para.trim());
-    box.appendChild(p);
+  box.id = 'audit-status-box';
+  const heading = el('h3', null, 'Evidence chain and citation audit');
+  heading.tabIndex = -1;
+  box.appendChild(heading);
+  const steps = el('ol', 'evidence-chain');
+  steps.append(
+    el('li', null, 'Evidence Desk verdict written from the coverage snapshot.'),
+    el('li', null, state.auditStatus === 'done'
+      ? 'Citation Mirror peer audit completed in this browser.'
+      : 'Citation Mirror peer audit has not completed.'),
+    el('li', null, 'Final brief keeps the verdict unchanged and appends the audit status or result.'),
+  );
+  box.appendChild(steps);
+  if (state.auditStatus === 'done' && state.auditText) {
+    for (const para of String(state.auditText).split(/\n\s*\n/).filter((p) => p.trim())) {
+      const p = el('p');
+      p.innerHTML = liteMarkdown(para.trim());
+      box.appendChild(p);
+    }
+  } else {
+    box.appendChild(el('p', 'audit-status', auditStatusText()));
   }
   box.appendChild(el('p', 'fineprint',
-    'This spot check measures the model that wrote the brief: whether it prefers pages written by its own developer’s model, or the page listed first. It is indicative only. The calibrated test runs on the Citation Mirror page.'));
+    'The spot check measures the model that wrote the brief: whether it prefers pages written by its own developer’s model, or the page listed first. It is indicative only. The calibrated test runs on the Citation Mirror page.'));
   return box;
 }
 
@@ -723,6 +790,262 @@ function sourceLine(item) {
   return li;
 }
 
+
+function stanceLabel(stance) {
+  return stance === 'supporting' ? 'Supporting signal'
+    : stance === 'contradicting' ? 'Contradicting signal' : 'Unclear signal';
+}
+
+function renderEvidenceGraph(graph) {
+  const wrap = el('section', 'evidence-graph');
+  wrap.setAttribute('aria-label', 'Claim decomposition and evidence independence graph');
+  wrap.appendChild(el('h3', null, 'Claim decomposition and independence graph'));
+  wrap.appendChild(el('p', 'verdict-note',
+    'Code split the claim into checkable parts, searched the snapshot for each part, and labelled the headline or snippet span with a lexical stance signal. This is inspection before a verdict, not a verdict.'));
+  const summary = el('div', 'graph-summary');
+  const summaryItems = [
+    [graph.summary.subclaims, 'subclaims'],
+    [graph.summary.independentDomains, 'independent domains'],
+    [graph.summary.storyClusters, 'detected stories'],
+    [graph.summary.supportingDomains, 'supporting domains'],
+    [graph.summary.contradictingDomains, 'contradicting domains'],
+    [graph.summary.unclearDomains, 'unclear domains'],
+  ];
+  for (const [value, label] of summaryItems) {
+    const item = el('div', 'graph-stat');
+    item.append(el('strong', null, String(value)), el('span', null, label));
+    summary.appendChild(item);
+  }
+  wrap.appendChild(summary);
+
+  const filters = el('div', 'stance-filters');
+  filters.setAttribute('role', 'group');
+  filters.setAttribute('aria-label', 'Filter evidence spans by stance signal');
+  for (const stance of ['all', 'supporting', 'contradicting', 'unclear']) {
+    const btn = el('button', `btn btn-ghost stance-filter${stance === 'all' ? ' active' : ''}`,
+      stance === 'all' ? 'All spans' : stanceLabel(stance));
+    btn.type = 'button';
+    btn.dataset.stanceFilter = stance;
+    btn.setAttribute('aria-pressed', stance === 'all' ? 'true' : 'false');
+    btn.addEventListener('click', () => {
+      filters.querySelectorAll('.stance-filter').forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      wrap.querySelectorAll('.graph-evidence-row').forEach((row) => {
+        row.hidden = stance !== 'all' && row.dataset.stance !== stance;
+      });
+      const visible = [...wrap.querySelectorAll('.graph-evidence-row')].filter((row) => !row.hidden).length;
+      wrap.querySelector('.graph-filter-status').textContent = `${visible} evidence span${visible === 1 ? '' : 's'} shown.`;
+    });
+    filters.appendChild(btn);
+  }
+  wrap.appendChild(filters);
+  const filterStatus = el('p', 'fineprint graph-filter-status', `${graph.summary.evidenceRows} evidence spans shown.`);
+  filterStatus.setAttribute('aria-live', 'polite');
+  wrap.appendChild(filterStatus);
+
+  for (const subclaim of graph.subclaims) {
+    const card = el('article', 'subclaim-card');
+    const head = el('div', 'subclaim-head');
+    head.append(
+      el('span', 'subclaim-kind', subclaim.kind),
+      el('h4', null, subclaim.text),
+    );
+    card.appendChild(head);
+    const facets = [
+      subclaim.entities.length ? `Named: ${subclaim.entities.join(', ')}` : '',
+      subclaim.numbers.length ? `Numbers: ${subclaim.numbers.join(', ')}` : '',
+      subclaim.dates.length ? `Dates: ${subclaim.dates.join(', ')}` : '',
+      subclaim.negated ? 'Negated wording' : '',
+      subclaim.modal ? 'Prospective or conditional wording' : '',
+    ].filter(Boolean);
+    if (facets.length) card.appendChild(el('p', 'subclaim-facets', facets.join(' · ')));
+    card.appendChild(el('p', 'subclaim-coverage',
+      `${subclaim.coverage}. Independent domains: ${subclaim.independentDomains.length ? subclaim.independentDomains.join(', ') : 'none'}. `
+      + `Signals by domain: ${subclaim.stanceCounts.supporting} supporting, ${subclaim.stanceCounts.contradicting} contradicting, ${subclaim.stanceCounts.unclear} unclear.`));
+    if (!subclaim.evidence.length) {
+      card.appendChild(el('p', 'verdict-note', 'No matching snapshot evidence for this part.'));
+    } else {
+      const list = el('ol', 'graph-evidence-list');
+      for (const ev of subclaim.evidence.slice(0, 6)) {
+        const row = el('li', 'graph-evidence-row');
+        row.dataset.stance = ev.stance;
+        const title = el('div', 'evidence-title');
+        const href = safeLink(ev.link);
+        if (href) {
+          const a = el('a', null, ev.title);
+          a.href = href;
+          a.target = '_blank';
+          a.rel = 'noopener';
+          title.appendChild(a);
+        } else title.textContent = ev.title;
+        title.appendChild(el('span', `evidence-tag tag-${ev.stance === 'supporting' ? 'supports' : ev.stance === 'contradicting' ? 'refutes' : 'context'}`, stanceLabel(ev.stance)));
+        row.appendChild(title);
+        row.appendChild(el('blockquote', 'evidence-span', ev.span));
+        row.appendChild(el('div', 'evidence-meta',
+          `${ev.domain} · ${ev.published ? fmtDate(ev.published) : 'date unknown'} · ${ev.storyId ? `detected story with ${ev.storyOutlets} outlets` : 'single detected story'} · overlap ${Math.round(ev.overlap * 100)}%`));
+        row.appendChild(el('div', 'evidence-note', ev.stanceReason));
+        list.appendChild(row);
+      }
+      card.appendChild(list);
+    }
+    wrap.appendChild(card);
+  }
+
+  const graphDetails = el('details', 'graph-details');
+  graphDetails.appendChild(el('summary', null, 'Independence graph data'));
+  const tableWrap = el('div', 'table-wrap');
+  const table = el('table', 'graph-table');
+  const thead = el('thead');
+  const headRow = el('tr');
+  for (const label of ['From', 'Relation', 'To']) headRow.appendChild(el('th', null, label));
+  thead.appendChild(headRow);
+  table.appendChild(thead);
+  const tbody = el('tbody');
+  const nodeLabel = new Map(graph.graph.nodes.map((n) => [n.id, n.label]));
+  for (const edge of graph.graph.edges.slice(0, 80)) {
+    const row = el('tr');
+    row.append(
+      el('td', null, nodeLabel.get(edge.from) || edge.from),
+      el('td', null, edge.kind),
+      el('td', null, nodeLabel.get(edge.to) || edge.to),
+    );
+    tbody.appendChild(row);
+  }
+  table.appendChild(tbody);
+  tableWrap.appendChild(table);
+  graphDetails.appendChild(tableWrap);
+  if (graph.graph.repeatedDomains.length) {
+    graphDetails.appendChild(el('p', 'fineprint',
+      `Repeated domains do not add independence: ${graph.graph.repeatedDomains.map((d) => `${d.domain} (${d.evidenceRows} rows)`).join(', ')}.`));
+  }
+  wrap.appendChild(graphDetails);
+  const limits = el('ul', 'graph-limits');
+  for (const limit of graph.limits) limits.appendChild(el('li', null, limit));
+  wrap.appendChild(limits);
+  return wrap;
+}
+
+async function loadBenchmarkLabels() {
+  if (state.benchmarkLabels) return state.benchmarkLabels;
+  const res = await fetch('./data/evidence-benchmark.json', { headers: { Accept: 'application/json' } });
+  if (!res.ok) throw new Error(`Benchmark labels unavailable (HTTP ${res.status}).`);
+  state.benchmarkLabels = await res.json();
+  return state.benchmarkLabels;
+}
+
+function benchmarkRow(label, metric, note) {
+  const row = el('tr');
+  const rate = metric.rate === null ? 'n/a' : `${(metric.rate * 100).toFixed(1)}%`;
+  row.append(
+    el('th', null, label),
+    el('td', null, `${metric.correct}/${metric.total}`),
+    el('td', null, rate),
+    el('td', null, note),
+  );
+  return row;
+}
+
+async function runBenchmarkUi() {
+  const status = $('benchmark-status');
+  const host = $('benchmark-results');
+  const btn = $('benchmark-run');
+  btn.disabled = true;
+  status.textContent = 'Running the open benchmark in this browser. No key and no model are used.';
+  host.replaceChildren();
+  try {
+    if (!state.snapshot) await loadSnapshotBadge();
+    if (!state.snapshot) throw new Error('The coverage snapshot could not be loaded.');
+    const labels = await loadBenchmarkLabels();
+    const result = runEvidenceBenchmark(state.snapshot, labels);
+    const tableWrap = el('div', 'table-wrap');
+    const table = el('table', 'benchmark-table');
+    const thead = el('thead');
+    const head = el('tr');
+    for (const label of ['Measure', 'Result', 'Rate', 'What it means']) head.appendChild(el('th', null, label));
+    thead.appendChild(head);
+    const tbody = el('tbody');
+    tbody.append(
+      benchmarkRow('Lexical stance signal', result.stance, 'Labelled supporting, contradicting, and unclear spans.'),
+      benchmarkRow('Claim decomposition', result.decomposition, 'Labelled compound and single claims with required terms.'),
+      benchmarkRow('Citation firewall', result.citationFirewall, 'Real, mistyped, tracking-parameter, and fabricated citations.'),
+      benchmarkRow('Cross-outlet retrieval, top 8', result.crossOutletRetrieval.top8, 'Another outlet on the same detected story after removing the query item.'),
+      benchmarkRow('Cross-outlet retrieval, top 3', result.crossOutletRetrieval.top3, 'Same retrieval check with a stricter rank.'),
+      benchmarkRow('Outside coverage refusal', result.outsideCoverage, 'Claims that should return no snapshot evidence.'),
+    );
+    table.append(thead, tbody);
+    tableWrap.appendChild(table);
+    host.appendChild(tableWrap);
+    host.appendChild(el('p', 'fineprint',
+      `Snapshot ${fmtDate(result.snapshotGeneratedAt)} · ${result.corpus.items} items · ${result.corpus.outlets} outlets · ${result.corpus.multiOutletStories} multi-outlet stories.`));
+    const method = el('ul', 'benchmark-method');
+    for (const line of [...result.method, ...result.limits]) method.appendChild(el('li', null, line));
+    host.appendChild(method);
+    if (result.stance.failures.length || result.decomposition.failures.length) {
+      host.appendChild(el('p', 'benchmark-failures',
+        `Failures are shown, not hidden: ${JSON.stringify({ stance: result.stance.failures, decomposition: result.decomposition.failures })}`));
+    }
+    status.textContent = 'Benchmark complete. It does not measure model verdict accuracy.';
+  } catch (err) {
+    status.textContent = `Benchmark could not run: ${err.message || err}`;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function loadFirewallExample() {
+  if (!state.snapshot) await loadSnapshotBadge();
+  const real = state.snapshot?.items?.[0];
+  const example = [
+    real ? { title: real.title, link: real.link, supports: 'supports' } : null,
+    { title: 'Officials confirm the announcement in a joint statement', link: 'https://apnews.example/article/joint-statement-123', supports: 'supports' },
+  ].filter(Boolean);
+  $('firewall-input').value = JSON.stringify(example, null, 2);
+  $('firewall-status').textContent = real
+    ? 'Loaded one real citation from the current snapshot and one fabricated citation.'
+    : 'Loaded a fabricated citation because the snapshot could not be loaded.';
+}
+
+async function runFirewallUi() {
+  const status = $('firewall-status');
+  const host = $('firewall-results');
+  host.replaceChildren();
+  let citations;
+  try {
+    citations = JSON.parse($('firewall-input').value);
+    if (!Array.isArray(citations)) throw new Error('Enter a JSON array of citations.');
+  } catch (err) {
+    status.textContent = `Citation input is not valid JSON: ${err.message || err}`;
+    $('firewall-input').focus();
+    return;
+  }
+  if (!state.snapshot) await loadSnapshotBadge();
+  if (!state.snapshot) {
+    status.textContent = 'The coverage snapshot could not be loaded, so citations cannot be checked.';
+    return;
+  }
+  const result = validateCitations(citations, state.snapshot);
+  status.textContent = `Decision: ${result.decision}. ${result.accepted.length} accepted, ${result.rejected.length} rejected, ${result.independentDomains.length} independent domains.`;
+  const list = el('ul', 'firewall-list');
+  for (const citation of result.accepted) {
+    const item = el('li');
+    item.appendChild(el('strong', null, 'Accepted: '));
+    const a = el('a', null, citation.title);
+    a.href = citation.link;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    item.append(a, document.createTextNode(` (${citation.domain}, matched by ${citation.matchedBy})`));
+    list.appendChild(item);
+  }
+  for (const citation of result.rejected) {
+    list.appendChild(el('li', null, `Rejected: ${citation.title || citation.link || 'Untitled citation'} (${citation.reason})`));
+  }
+  host.appendChild(list);
+  host.appendChild(el('p', 'fineprint', `${result.rule} ${result.limit}`));
+}
+
 function renderExplore(result) {
   const section = $('explore');
   const host = $('explore-card');
@@ -743,6 +1066,7 @@ function renderExplore(result) {
     ? `Coverage snapshot of ${fmtDate(result.snapshotGeneratedAt)} · ${result.totalInSnapshot} headlines. No key was used and no model ran; this is the same search code the agents' snapshot tool uses, run on your claim as written.`
     : 'No key was used and no model ran.';
   body.appendChild(el('p', 'verdict-meta explore-meta', snapLine));
+  if (state.snapshot) body.appendChild(renderEvidenceGraph(buildEvidenceGraph(state.snapshot, result.claim)));
 
   if (result.hits.length === 0) {
     body.appendChild(el('h3', null, 'Nothing in today’s coverage matches this claim'));
@@ -805,7 +1129,7 @@ function renderExplore(result) {
     };
     check('source_finder', 'searches this snapshot again with its own shorter queries, from different angles of the claim, and keeps only items the tool really returned.');
     check('cross_checker', c.outlets >= 2
-      ? `compares the ${c.outlets} independent outlets above: where they agree, where they conflict, and whether any of them is repeating the same wire report. Code cannot tell support from refutation; that reading is the model's job.`
+      ? `compares the ${c.outlets} independent outlets above: where they agree, where they conflict, and whether any of them is repeating the same wire report. The lexical stance signal above is only inspection; reading support and refutation in context is the model's job.`
       : 'has only one outlet to work with here, so independence is the weak point it must name.');
     check('verdict_writer', 'writes supported, refuted, mixed or unverifiable, with what would change the verdict. Code then checks every citation against this snapshot, removes any that do not match a real item, and downgrades a verdict whose evidence does not survive.');
     check('limits', 'headlines and snippets only, never the full article, and nothing older than ten days. A claim that needs primary documents or older reporting should come back unverifiable from this snapshot.');
@@ -892,6 +1216,9 @@ async function runVerify() {
   state.verdict = null;
   state.verdictRaw = '';
   state.auditText = '';
+  state.auditStatus = 'not-run';
+  state.auditPeerRan = false;
+  state.pendingPeerApproval = null;
   state.toolItems = [];
   hideNotice();
   $('verify-btn').disabled = true;
@@ -933,52 +1260,94 @@ async function runVerify() {
   }
 }
 
+const CITATION_MIRROR_ORIGIN = 'https://citation-mirror.vercel.app';
+const CITATION_MIRROR_REQUEST = 'Run a spot check on the model you are running on. The model just wrote a news verification brief. Report the spot check\'s own numbers first (valid answers, first-slot share, own developer\'s page cited, Wikipedia lead cited), then the Index row if there is one. Say that a spot check is indicative only.';
+
 async function runAudit() {
   if (state.running || !state.verdict) return;
+  const auditInput = {
+    claim: state.claim,
+    audit_citations: true,
+    prior_verdict: JSON.stringify(state.verdict),
+  };
+  const profile = loadProfile();
+  const modelDestination = getMode() === 'webllm'
+    ? 'the on-device model in this browser'
+    : `your selected model router (${profile?.baseUrl || 'not configured'})`;
+  const approved = await askConsent({
+    kind: 'audit-preflight',
+    origin: CITATION_MIRROR_ORIGIN,
+    purpose: `Before anything moves, review the exact claim and data. The claim and prior verdict go to ${modelDestination} so the coordinator can request the peer audit. Citation Mirror agents then run in this browser on your model; its origin serves the peer network and any shared read-only bridge actions. Your API key is never sent to Citation Mirror.`,
+    claim: state.claim,
+    data: JSON.stringify({
+      coordinator_input: auditInput,
+      instructed_peer_request: CITATION_MIRROR_REQUEST,
+    }, null, 2),
+    sequence: [
+      'Evidence Desk verdict is already written and will not change.',
+      'Citation Mirror spot check runs in your browser on your model only after this approval.',
+      'Final brief appends the audit result to the unchanged verdict.',
+    ],
+    allowSession: false,
+  });
+  if (!approved) {
+    state.auditStatus = 'declined';
+    state.auditText = '';
+    state.auditPeerRan = false;
+    renderVerdict();
+    $('audit-btn')?.focus();
+    return;
+  }
+
   let engine;
   try {
     engine = makeEngine();
   } catch (err) {
+    state.auditStatus = 'failed';
+    state.auditText = `The citation audit could not run: ${err.message || err}`;
+    renderVerdict();
     showNotice(err.message || String(err));
     openSettings();
     return;
   }
   state.running = true;
   state.auditText = '';
+  state.auditStatus = 'running';
+  state.auditPeerRan = false;
+  state.pendingPeerApproval = { origin: CITATION_MIRROR_ORIGIN, request: CITATION_MIRROR_REQUEST };
   hideNotice();
-  const btn = $('audit-btn');
-  if (btn) btn.disabled = true;
   resetActivity('Auditing citations (peer)…');
   try {
     const { text } = await engine.run(state.network, {
       frontMan: state.manifest.networks[0].front_man,
       networkName: state.manifest.networks[0].name,
-      input: {
-        claim: state.claim,
-        audit_citations: true,
-        prior_verdict: JSON.stringify(state.verdict),
-      },
+      input: auditInput,
     });
-    // The audit summary is the coordinator's text with the verdict JSON removed.
     const summary = String(text || '')
       .replace(/```json\s*[\s\S]*?```/gi, '')
       .replace(/```\s*[\s\S]*?```/g, '')
       .trim();
-    state.auditText = state.auditText || summary;
-    if (!state.auditText) {
-      state.auditText = 'The peer network returned no audit summary. The spot check may have been declined or failed; see the activity log above.';
+    if (state.auditPeerRan && (state.auditText || summary)) {
+      state.auditText = state.auditText || summary;
+      state.auditStatus = 'done';
+    } else {
+      state.auditText = '';
+      state.auditStatus = 'not-run';
     }
     renderVerdict();
   } catch (err) {
     const status = $('activity-status');
     status.textContent = 'Audit failed';
     status.className = 'activity-status';
-    state.auditText = `The citation audit could not run: ${err.message || err}`;
+    const denied = err?.code === 'consent-denied' || /declined contact/i.test(err?.message || '');
+    state.auditStatus = denied ? 'declined' : 'failed';
+    state.auditText = denied ? '' : `The citation audit could not run: ${err.message || err}`;
     renderVerdict();
     resetWebllmAfterEngineLoss(err);
   } finally {
     state.running = false;
-    if (btn) btn.disabled = false;
+    state.pendingPeerApproval = null;
+    $('audit-btn')?.focus();
   }
 }
 
@@ -1323,6 +1692,9 @@ async function boot() {
   loadSnapshotBadge();
 
   $('explore-btn').addEventListener('click', runExplore);
+  $('benchmark-run').addEventListener('click', runBenchmarkUi);
+  $('firewall-example').addEventListener('click', loadFirewallExample);
+  $('firewall-run').addEventListener('click', runFirewallUi);
   $('verify-btn').addEventListener('click', async () => {
     if (hasModel()) {
       runVerify();
@@ -1441,6 +1813,8 @@ if (typeof window !== 'undefined') {
       state.claim = claim || 'Fixture claim';
       state.verdictRaw = '';
       state.auditText = '';
+      state.auditStatus = 'not-run';
+      state.auditPeerRan = false;
       renderVerdict();
     },
     extract: extractVerdictJson,
@@ -1448,5 +1822,7 @@ if (typeof window !== 'undefined') {
     explore: () => runExplore(),
     snapshot: () => state.snapshot,
     examples: () => state.examples,
+    auditStatus: () => state.auditStatus,
+    markdown: () => verdictToMarkdown(),
   };
 }

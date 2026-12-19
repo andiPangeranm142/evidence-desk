@@ -30,8 +30,7 @@
   <section class="hero">
     <p class="eyebrow">An open agentic website &middot; multi-agent verification, in your browser</p>
     <h1>Verify a claim against recent news.</h1>
-    <p class="lede">Paste a claim and see what today&rsquo;s coverage actually holds for it, outlet by
-      outlet, with no key and no sign-up. Add your own model key and a small network of agents
+    <p class="lede">Paste a claim and see it split into checkable parts, with evidence spans and outlet independence mapped from today&rsquo;s coverage, with no key and no sign-up. Add your own model key and a small network of agents
       cross-checks those sources and writes a sourced verdict, in <em>your</em> browser. This site
       never sees your key and never pays for inference.</p>
     <p id="snapshot-badge" class="snapshot-badge" role="status">Loading coverage snapshot&hellip;</p>
@@ -46,8 +45,7 @@
       <button id="verify-btn" data-agent-check="send" class="btn btn-secondary" type="button">Verify with your model</button>
       <button id="webllm-try-btn" class="btn btn-ghost" type="button">On-device model instead</button>
     </div>
-    <p class="fineprint claim-fineprint">Every citation in a verdict is checked in code against the
-      coverage snapshot before the card is drawn. Citations that do not match a real item are removed
+    <p class="fineprint claim-fineprint">The no-key panel decomposes the claim and maps supporting, contradicting, and unclear evidence signals by independent domain. Every citation in a verdict is checked in code against the coverage snapshot before the card is drawn. Citations that do not match a real item are removed
       and reported on the card, and a verdict whose evidence does not survive is downgraded.</p>
     <div class="example-block">
       <p class="chip-label" id="example-label">Stories in today&rsquo;s coverage, covered by more than one outlet:</p>
@@ -103,12 +101,39 @@
         <p>Writes the verdict as structured data: supported, refuted, mixed, or unverifiable, with evidence and what would change the verdict. Code then checks every citation against the snapshot, removes any that do not match a real item, downgrades a verdict whose evidence does not survive, and computes the evidence-strength meter from the surviving outlets. The model&rsquo;s own confidence is shown separately and labelled uncalibrated.</p>
       </li>
     </ol>
-    <p class="how-note">After a verdict, you can ask for a <strong>citation audit</strong>: this site calls the
+    <p class="how-note">The evidence chain is explicit: Evidence Desk writes the verdict, then you may approve a <strong>citation audit</strong> with the exact claim and data shown first. This site calls the
       <a href="https://citation-mirror.vercel.app/" target="_blank" rel="noopener">Citation Mirror</a>
-      peer network, which spot-checks the citation behaviour of the model that wrote the brief, in your
-      browser, on your key, and only after you approve it on a consent card. A completed run on
+      peer network, which spot-checks the citation behaviour of the model that wrote the brief, in your browser, on your key. The final brief keeps the verdict unchanged and appends the audit result, or states plainly that the audit did not run. A completed run on
       13 December 2026 returned 6 valid answers out of 6. A spot check is indicative only, not a
       calibrated peer score; the calibrated test runs on the Citation Mirror page.</p>
+  </section>
+
+
+  <section class="evidence-tools" id="evidence-tools" aria-label="Open evidence benchmark and citation firewall">
+    <h2>Open evidence benchmark and citation firewall</h2>
+    <p class="cases-intro">These tools run in your browser with no key and no model. The benchmark publishes its labelled cases, method, failures, and limits. It measures decomposition, lexical stance signals, citation grounding, retrieval, and outside-coverage refusal. It does not measure model verdict accuracy.</p>
+    <div class="card tool-card">
+      <h3>Run the benchmark on the current snapshot</h3>
+      <p>Labels live in <a href="./data/evidence-benchmark.json">data/evidence-benchmark.json</a>. The same code runs from the repository with <code>npm run benchmark</code>.</p>
+      <div class="claim-actions">
+        <button id="benchmark-run" class="btn btn-primary" type="button">Run open benchmark, no key</button>
+      </div>
+      <p id="benchmark-status" class="profile-status" role="status">Not run yet in this page session.</p>
+      <div id="benchmark-results" aria-live="polite"></div>
+    </div>
+    <div class="card tool-card" id="citation-firewall">
+      <h3>Citation firewall for other agentic websites</h3>
+      <p>Send proposed citations to the read-only <code>validate_citations</code> site action or bridge action. The firewall returns canonical accepted citations, explains every rejection, and counts independent domains by stance. It proves a citation exists in this snapshot, not that the cited claim is true.</p>
+      <label class="field-label" for="firewall-input">Citations as a JSON array</label>
+      <textarea id="firewall-input" rows="7" spellcheck="false" placeholder="[{&quot;title&quot;:&quot;Headline&quot;,&quot;link&quot;:&quot;https://publisher.example/story&quot;,&quot;supports&quot;:&quot;supports&quot;}]"></textarea>
+      <div class="claim-actions">
+        <button id="firewall-example" class="btn btn-secondary" type="button">Load real and fabricated example</button>
+        <button id="firewall-run" class="btn btn-primary" type="button">Check citations, no key</button>
+      </div>
+      <p id="firewall-status" class="profile-status" role="status">No citations checked yet in this page session.</p>
+      <div id="firewall-results" aria-live="polite"></div>
+      <p class="fineprint">Browser module: <a href="./js/evidence-lab.js">js/evidence-lab.js</a>. Integration details and a payload example are in the <a href="https://github.com/andiPangeranm142/evidence-desk/blob/main/docs/build-your-own-desk.md#citation-firewall" target="_blank" rel="noopener">builder guide</a>.</p>
+    </div>
   </section>
 
   <section class="cases" id="case-studies" aria-label="Case studies">
@@ -194,6 +219,8 @@
       <div><dt>Network definition</dt><dd><a href="./evidence_desk.network.json">evidence_desk.network.json</a></dd></div>
       <div><dt>Peer links</dt><dd><a href="./links.json">links.json</a></dd></div>
       <div><dt>Runtime</dt><dd><a href="./js/engine.js">js/engine.js</a>: an original browser runtime for MVP Profile 0.3</dd></div>
+      <div><dt>Evidence tools</dt><dd><a href="./js/evidence-lab.js">js/evidence-lab.js</a>: decomposition, independence graph, benchmark, citation firewall</dd></div>
+      <div><dt>Benchmark labels</dt><dd><a href="./data/evidence-benchmark.json">data/evidence-benchmark.json</a></dd></div>
       <div><dt>Coverage snapshot</dt><dd><a href="./data/news-snapshot.json">data/news-snapshot.json</a></dd></div>
     </dl>
   </section>
@@ -285,12 +312,23 @@
 
 <!-- Consent modal -->
 <div id="consent-modal" class="drawer-overlay" hidden>
-  <div class="drawer consent-card" role="alertdialog" aria-modal="true" aria-labelledby="consent-title">
-    <h2 id="consent-title">Approve a third-party contact?</h2>
+  <div class="drawer consent-card" role="alertdialog" aria-modal="true" aria-labelledby="consent-title" aria-describedby="consent-purpose consent-claim consent-sequence">
+    <h2 id="consent-title" tabindex="-1">Approve a third-party contact?</h2>
     <p><strong>Destination:</strong> <code id="consent-origin"></code></p>
     <p id="consent-purpose"></p>
-    <p class="fineprint">Your API key is never sent to this origin. Only the request text goes to the peer
-      network, which runs in your browser on your model.</p>
+    <div id="consent-claim-wrap" hidden>
+      <h3>Exact claim</h3>
+      <blockquote id="consent-claim" class="consent-claim"></blockquote>
+    </div>
+    <div id="consent-sequence-wrap" hidden>
+      <h3>Evidence chain</h3>
+      <ol id="consent-sequence" class="evidence-chain"></ol>
+    </div>
+    <details id="consent-data-wrap" hidden>
+      <summary>Exact data that will be sent</summary>
+      <pre id="consent-data" class="consent-data" tabindex="0"></pre>
+    </details>
+    <p class="fineprint">Your API key is never sent to the peer origin. Peer agents run in this browser on your model; the peer origin serves its network and any shared read-only bridge actions.</p>
     <div class="drawer-actions">
       <button id="consent-once" class="btn btn-primary" type="button">Allow once</button>
       <button id="consent-session" class="btn btn-secondary" type="button">Allow for this session</button>

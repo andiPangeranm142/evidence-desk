@@ -59,10 +59,17 @@ const check = (name, cond, detail = '') => {
       const client = await connectBridge({
         bridgeUrl: `${peerOrigin}/bridge/action-bridge.html`,
         origin: peerOrigin,
-        agentTools: ['get_snapshot_info', 'search_news_snapshot'],
+        agentTools: ['get_snapshot_info', 'search_news_snapshot', 'analyze_claim_evidence', 'validate_citations'],
       });
       const catalog = client.catalog.map((a) => a.name).sort();
       const info = await client.execute('get_snapshot_info', {});
+      const analyzed = await client.execute('analyze_claim_evidence', { claim: 'Oil prices rose after the supply announcement.' });
+      const snapshot = await fetch('/data/news-snapshot.json').then((r) => r.json());
+      const real = snapshot.items[0];
+      const firewall = await client.execute('validate_citations', { citations: [
+        { title: real.title, link: real.link, supports: 'supports' },
+        { title: 'Officials confirm everything', link: 'https://apnews.example/joint', supports: 'supports' },
+      ] });
       let refused = '';
       try {
         await client.execute('not_shared', {});
@@ -70,10 +77,12 @@ const check = (name, cond, detail = '') => {
         refused = err.message;
       }
       client.close();
-      return { catalog, info, refused, framesLeft: document.querySelectorAll('iframe').length };
+      return { catalog, info, analyzed, firewall, refused, framesLeft: document.querySelectorAll('iframe').length };
     }, { peerOrigin });
-    check('catalog shares the two read actions', JSON.stringify(result.catalog) === JSON.stringify(['get_snapshot_info', 'search_news_snapshot']), result.catalog.join(','));
+    check('catalog shares the four read actions', JSON.stringify(result.catalog) === JSON.stringify(['analyze_claim_evidence', 'get_snapshot_info', 'search_news_snapshot', 'validate_citations']), result.catalog.join(','));
     check('execute returns real snapshot info', result.info && result.info.ok && result.info.total_items > 150, JSON.stringify(result.info).slice(0, 160));
+    check('bridge analyze returns decomposition', result.analyzed && result.analyzed.ok && result.analyzed.summary.subclaims >= 1);
+    check('bridge firewall accepts real and rejects fabricated', result.firewall.accepted.length === 1 && result.firewall.rejected.length === 1);
     check('unshared action refused client-side', /not shared/.test(result.refused), result.refused);
     check('bridge frame removed on close', result.framesLeft === 0);
     check('no page errors', errors.length === 0, errors.join(' | '));

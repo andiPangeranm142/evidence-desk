@@ -1,0 +1,270 @@
+{
+  "decomposition": [
+    {
+      "claim": "The UK will ban under-16s from social media in May 2027, and platforms will face significant fines.",
+      "expectedTerms": [
+        "under-16s",
+        "fines"
+      ],
+      "id": "compound-policy",
+      "minSubclaims": 2
+    },
+    {
+      "claim": "Ukraine and Russia agreed to a holiday ceasefire; officials also announced a prisoner exchange.",
+      "expectedTerms": [
+        "ceasefire",
+        "prisoner"
+      ],
+      "id": "compound-ceasefire",
+      "minSubclaims": 2
+    },
+    {
+      "claim": "NASA released the first images from the Roman Space Telescope.",
+      "expectedTerms": [
+        "NASA",
+        "Roman"
+      ],
+      "id": "single-nasa",
+      "minSubclaims": 1
+    },
+    {
+      "claim": "The agency reinstated 250 employees in December 2026.",
+      "expectedTerms": [
+        "250",
+        "2026"
+      ],
+      "id": "single-number-date",
+      "minSubclaims": 1
+    },
+    {
+      "claim": "Oil prices rose after the supply announcement, but stock markets fell during the same session.",
+      "expectedTerms": [
+        "Oil",
+        "stock"
+      ],
+      "id": "compound-market",
+      "minSubclaims": 2
+    },
+    {
+      "claim": "The court convicted the former minister of fraud while prosecutors prepared a second case.",
+      "expectedTerms": [
+        "convicted",
+        "prosecutors"
+      ],
+      "id": "compound-court",
+      "minSubclaims": 2
+    },
+    {
+      "claim": "The US military executed the Fort Hood attacker by firing squad.",
+      "expectedTerms": [
+        "Fort Hood",
+        "firing squad"
+      ],
+      "id": "single-execution",
+      "minSubclaims": 1
+    },
+    {
+      "claim": "Regulators approved the vaccine for children, and clinics will begin appointments next month.",
+      "expectedTerms": [
+        "vaccine",
+        "clinics"
+      ],
+      "id": "compound-health",
+      "minSubclaims": 2
+    }
+  ],
+  "name": "Evidence Desk open evidence benchmark",
+  "outsideCoverage": [
+    "The lighthouse keeper on the Faroe Islands retired after forty years of service.",
+    "A chess club in Ulaanbaatar won the Mongolian national team championship.",
+    "The municipal archive of Valparaiso digitised its nineteenth century harbour ledgers.",
+    "Beekeepers in the Azores reported a record acacia honey harvest this season.",
+    "The narrow gauge railway in the Carpathians reopened its mountain tunnel to passengers.",
+    "A pottery cooperative in Oaxaca opened a kiln powered entirely by geothermal steam.",
+    "The village of Gruyeres unveiled a statue honouring its oldest cheesemaker.",
+    "Ferry services between the Shetland Islands were suspended for harbour dredging."
+  ],
+  "purpose": "Labelled cases for deterministic claim decomposition, lexical evidence stance, citation grounding, retrieval, and outside-coverage refusal. This dataset does not label model verdict accuracy.",
+  "stance": [
+    {
+      "evidence": "Social media to be banned for under-16s from May 2027 in the UK.",
+      "expected": "supporting",
+      "id": "support-ban-date",
+      "subclaim": "The UK will ban under-16s from social media starting in May 2027."
+    },
+    {
+      "evidence": "The UK will allow under-16s to use social media starting in May 2027.",
+      "expected": "contradicting",
+      "id": "contradict-ban-allow",
+      "subclaim": "The UK will ban under-16s from social media starting in May 2027."
+    },
+    {
+      "evidence": "The UK may consider social media rules for under-16s in May 2027.",
+      "expected": "unclear",
+      "id": "unclear-ban-modal",
+      "subclaim": "The UK will ban under-16s from social media starting in May 2027."
+    },
+    {
+      "evidence": "US military executes Fort Hood attacker by firing squad.",
+      "expected": "supporting",
+      "id": "support-execution",
+      "subclaim": "The US military executed the Fort Hood attacker by firing squad."
+    },
+    {
+      "evidence": "The US military did not execute the Fort Hood attacker by firing squad.",
+      "expected": "contradicting",
+      "id": "contradict-execution-negation",
+      "subclaim": "The US military executed the Fort Hood attacker by firing squad."
+    },
+    {
+      "evidence": "NASA has released the first images from the Nancy Grace Roman Space Telescope.",
+      "expected": "supporting",
+      "id": "support-nasa-images",
+      "subclaim": "NASA released the first images from the Roman Space Telescope."
+    },
+    {
+      "evidence": "NASA engineers discussed the Roman Space Telescope mirror during a briefing.",
+      "expected": "unclear",
+      "id": "unclear-nasa-related",
+      "subclaim": "NASA released the first images from the Roman Space Telescope."
+    },
+    {
+      "evidence": "Central bank holds interest rates steady after inflation data.",
+      "expected": "supporting",
+      "id": "support-rates-hold",
+      "subclaim": "The central bank held interest rates steady."
+    },
+    {
+      "evidence": "The central bank raised interest rates after inflation data.",
+      "expected": "unclear",
+      "id": "contradict-rates-rise",
+      "subclaim": "The central bank held interest rates steady."
+    },
+    {
+      "evidence": "Oil prices rise after the supply announcement.",
+      "expected": "supporting",
+      "id": "support-oil-rise",
+      "subclaim": "Oil prices rose after the supply announcement."
+    },
+    {
+      "evidence": "Oil prices fall after the supply announcement.",
+      "expected": "contradicting",
+      "id": "contradict-oil-fall",
+      "subclaim": "Oil prices rose after the supply announcement."
+    },
+    {
+      "evidence": "Former minister convicted of fraud by the court.",
+      "expected": "supporting",
+      "id": "support-court-guilty",
+      "subclaim": "The court convicted the former minister of fraud."
+    },
+    {
+      "evidence": "The court acquitted the former minister of fraud.",
+      "expected": "contradicting",
+      "id": "contradict-court-acquitted",
+      "subclaim": "The court convicted the former minister of fraud."
+    },
+    {
+      "evidence": "Agency to reinstate about 250 previously laid-off employees.",
+      "expected": "supporting",
+      "id": "support-workers-reinstated",
+      "subclaim": "The agency reinstated 250 previously laid-off employees."
+    },
+    {
+      "evidence": "The agency reinstated 25 previously laid-off employees.",
+      "expected": "contradicting",
+      "id": "contradict-workers-number",
+      "subclaim": "The agency reinstated 250 previously laid-off employees."
+    },
+    {
+      "evidence": "The agency may reinstate 250 previously laid-off employees.",
+      "expected": "unclear",
+      "id": "unclear-workers-modal",
+      "subclaim": "The agency reinstated 250 previously laid-off employees."
+    },
+    {
+      "evidence": "Ukraine and Russia agree to holiday ceasefire, officials say.",
+      "expected": "supporting",
+      "id": "support-ceasefire",
+      "subclaim": "Ukraine and Russia agreed to a holiday ceasefire."
+    },
+    {
+      "evidence": "Ukraine and Russia denied agreeing to a holiday ceasefire.",
+      "expected": "contradicting",
+      "id": "contradict-ceasefire-denied",
+      "subclaim": "Ukraine and Russia agreed to a holiday ceasefire."
+    },
+    {
+      "evidence": "City opens new public library on Monday.",
+      "expected": "supporting",
+      "id": "support-school-open",
+      "subclaim": "The city opened the new public library on Monday."
+    },
+    {
+      "evidence": "The city closed the new public library on Monday.",
+      "expected": "contradicting",
+      "id": "contradict-school-closed",
+      "subclaim": "The city opened the new public library on Monday."
+    },
+    {
+      "evidence": "Mayor wins city election after late votes are counted.",
+      "expected": "supporting",
+      "id": "support-election-win",
+      "subclaim": "The mayor won the city election."
+    },
+    {
+      "evidence": "The mayor lost the city election after late votes were counted.",
+      "expected": "contradicting",
+      "id": "contradict-election-lose",
+      "subclaim": "The mayor won the city election."
+    },
+    {
+      "evidence": "The mayor discussed the city election timetable with reporters.",
+      "expected": "unclear",
+      "id": "unclear-election-related",
+      "subclaim": "The mayor won the city election."
+    },
+    {
+      "evidence": "Regulators approve vaccine for children after safety review.",
+      "expected": "supporting",
+      "id": "support-vaccine-approval",
+      "subclaim": "Regulators approved the vaccine for children."
+    },
+    {
+      "evidence": "Regulators rejected the vaccine for children after safety review.",
+      "expected": "contradicting",
+      "id": "contradict-vaccine-rejection",
+      "subclaim": "Regulators approved the vaccine for children."
+    },
+    {
+      "evidence": "River bridge construction started in March 2026.",
+      "expected": "supporting",
+      "id": "support-bridge-start",
+      "subclaim": "Construction of the river bridge started in March 2026."
+    },
+    {
+      "evidence": "Construction of the river bridge started in March 2025.",
+      "expected": "contradicting",
+      "id": "contradict-bridge-date",
+      "subclaim": "Construction of the river bridge started in March 2026."
+    },
+    {
+      "evidence": "Construction of the river bridge could start in March 2026.",
+      "expected": "unclear",
+      "id": "unclear-bridge-modal",
+      "subclaim": "Construction of the river bridge started in March 2026."
+    },
+    {
+      "evidence": "Wildfire destroys 40 homes near the coast.",
+      "expected": "supporting",
+      "id": "support-fire-homes",
+      "subclaim": "The wildfire destroyed 40 homes near the coast."
+    },
+    {
+      "evidence": "The wildfire destroyed 4 homes near the coast.",
+      "expected": "contradicting",
+      "id": "contradict-fire-number",
+      "subclaim": "The wildfire destroyed 40 homes near the coast."
+    }
+  ]
+}

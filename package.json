@@ -5,9 +5,10 @@
   "private": true,
   "scripts": {
     "snapshot": "node scripts/build-news-snapshot.mjs",
-    "test": "node scripts/test-engine.mjs && node scripts/test-coverage.mjs && node scripts/test-self-check.mjs && node scripts/test-webllm-manual-tools.mjs && node scripts/test-bridge.mjs",
+    "test": "node scripts/test-engine.mjs && node scripts/test-coverage.mjs && node scripts/test-evidence-lab.mjs && node scripts/test-self-check.mjs && node scripts/test-webllm-manual-tools.mjs && node scripts/test-bridge.mjs",
     "test:self-check": "node scripts/test-self-check.mjs",
-    "eval": "node scripts/eval-coverage.mjs"
+    "eval": "node scripts/eval-coverage.mjs",
+    "benchmark": "node scripts/benchmark-evidence.mjs"
   },
   "type": "module",
   "version": "1.0.0",

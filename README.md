@@ -1,8 +1,9 @@
 # Evidence Desk
 
 An **open agentic website** that verifies a claim against recent news coverage.
-Paste a claim and see what today's coverage actually holds for it, outlet by
-outlet, with no key and no sign-up. Add your own model key and a small network
+Paste a claim and see it split into checkable parts, with real evidence spans
+and outlet independence mapped from today's coverage, with no key and no
+sign-up. Add your own model key and a small network
 of agents cross-checks those sources and writes a sourced verdict whose
 citations are checked in code against the coverage snapshot before the card is
 drawn. Everything runs in the visitor's browser, on the visitor's own model
@@ -22,7 +23,7 @@ The agent network (`evidence_desk.network.json`, front agent
 | Agent | Job |
 |---|---|
 | `front_desk_coordinator` | Runs the verification: source finding → cross-check → verdict |
-| `source_finder` | Searches the site's recent-coverage snapshot via the `website_search_news_snapshot` site action |
+| `source_finder` | Decomposes the claim and maps evidence independence via `website_analyze_claim_evidence`, then searches the snapshot via `website_search_news_snapshot` |
 | `cross_checker` | Compares sources: agreement, conflict, independence, gaps |
 | `verdict_writer` | Writes the verdict as structured JSON: `supported` / `refuted` / `mixed` / `unverifiable`, with evidence, confidence, what would change the verdict, and limitations |
 
@@ -41,21 +42,28 @@ card links every source so a reader can check. What it cannot do is show a
 citation that does not exist.
 
 **No key needed for the first experience.** "Explore the evidence" runs the
-same snapshot search code the agents' tool uses, deterministically, and shows
-the detected stories with every outlet in them, the coverage counts, and what
-the agents would check. It is labelled evidence, not a verdict, because code
-cannot tell support from refutation. The example claims on the page are
+same deterministic evidence code the agents can call. It decomposes the claim
+into clauses, named actors, numbers, and dates; shows the real headline or
+snippet span for each part; labels supporting, contradicting, or unclear
+lexical stance signals; and maps item, domain, and detected-story independence
+so repeated rows from one domain do not masquerade as independent confirmation.
+The stance signal is inspection, not a verdict: it reads short spans, not full
+articles, and the panel says so. The example claims on the page are
 rebuilt from the snapshot on every load: real stories covered by more than
 one outlet today, plus one claim that is deliberately outside the coverage.
 The static `sample_queries` in the manifest and network files are format
 examples for other runtimes; a static claim goes stale within a day, which is
 exactly why the page does not use them.
 
-After a verdict, the visitor can request a **citation audit**: the coordinator
-calls the [Citation Mirror](https://citation-mirror.vercel.app/) peer network,
-which spot-checks the citation behaviour of the model that wrote the brief.
-The peer network runs in the visitor's browser on the visitor's key, and only
-after the visitor approves it on a consent card. A spot check is indicative
+The evidence chain is explicit. Evidence Desk writes the verdict first. The
+visitor may then request a **citation audit**: before anything moves, a consent
+card shows the exact claim, the coordinator input, the instructed peer request,
+and the destinations. After approval, the coordinator calls the
+[Citation Mirror](https://citation-mirror.vercel.app/) peer network, which
+spot-checks the citation behaviour of the model that wrote the brief in the
+visitor's browser on the visitor's key. The final brief keeps the verdict
+unchanged and appends the audit result, or states plainly that the audit did
+not run, was declined, or failed. A spot check is indicative
 only, and the audit box says so; the calibrated test runs on the Citation
 Mirror page. The runtime connects the peer's action bridge after consent and
 offers its agents only the read actions the peer shares with this caller, so
@@ -74,11 +82,46 @@ calibrated peer score.
 | LLM configuration (BYOK) | Model settings drawer: router base URL, model, key (localStorage, origin-scoped, deletable); presets for OpenRouter (`:free` models) and Mozilla Otari |
 | On-device inference (experimental) | WebLLM toggle in Model settings: a small Qwen model in the browser via WebGPU, no key needed |
 | Grounded capability | Site actions in [`js/site-actions.js`](./js/site-actions.js) read the same-origin news snapshot; [`js/coverage.js`](./js/coverage.js) holds the shared clustering, search and grounding enforcement |
-| Cross-site action bridge | [`bridge/action-bridge.html`](./bridge/action-bridge.html) shares the two read-only snapshot actions with calling agent sites; [`js/bridge-client.js`](./js/bridge-client.js) connects a peer's bridge and offers only its shared read actions |
+| Cross-site action bridge | [`bridge/action-bridge.html`](./bridge/action-bridge.html) shares the four read-only snapshot and evidence actions with calling agent sites; [`js/bridge-client.js`](./js/bridge-client.js) connects a peer's bridge and offers only its shared read actions |
 
 The site is static and served with `Access-Control-Allow-Origin: *` (GitHub
 Pages), so other agentic websites can fetch its manifest and network and call
 it. Peer URL: `https://andipangeranm142.github.io/evidence-desk/evidence_desk`
+
+
+## Open evidence benchmark and citation firewall
+
+The page and repository expose the same deterministic evidence tools with no
+key and no model:
+
+- `analyze_claim_evidence` decomposes a claim and returns evidence spans,
+  stance signals, and the independence graph.
+- `validate_citations` is a citation firewall for other agentic websites. It
+  accepts proposed citations, returns canonical accepted citations, explains
+  every rejection, and counts independent domains by stance. It proves a
+  citation exists in this snapshot, not that the cited claim is true.
+- Both actions are read-only site actions and bridge actions. The browser
+  module is [`js/evidence-lab.js`](./js/evidence-lab.js), so another site can
+  also import `buildEvidenceGraph`, `validateCitations`, and
+  `runEvidenceBenchmark` directly.
+
+Run the open benchmark on the current snapshot:
+
+```sh
+npm run benchmark
+```
+
+Labels are public in
+[`data/evidence-benchmark.json`](./data/evidence-benchmark.json): 30 stance
+cases, 8 decomposition cases, and 8 outside-coverage claims. Firewall and
+retrieval cases are built from the snapshot being measured. On the snapshot of
+18 Dec 2026, 21:27 UTC, the measured result was stance 30/30, decomposition
+8/8, citation firewall 10/10, cross-outlet retrieval 194/194 in the top 8 and
+193/194 in the top 3, and outside-coverage refusal 8/8. Those numbers move
+with the snapshot. The benchmark does not measure model verdict accuracy;
+clustering and search share a tokeniser, so retrieval is an upper bound, and
+stance labels test a lexical signal over short spans rather than full-article
+reasoning.
 
 ## News snapshot
 
@@ -130,9 +173,8 @@ in the top 8 for 190 of 190 headline queries, which is an upper bound rather
 than an independent semantic score, because clustering and search share a
 tokeniser. Seven of eight deliberately out-of-coverage claims returned
 nothing; the one that returned noise is printed by the script. Grounding handled
-10 of 10 test citations as expected, including five fabricated ones. Verdict
-accuracy is not measured anywhere in this repo: that needs labelled claims
-and model runs, and no number here should be read as it.
+10 of 10 test citations as expected, including five fabricated ones. Verdict accuracy is not measured anywhere in this repo: that needs labelled
+claims and model runs, and no benchmark number here should be read as it.
 
 ## Run locally
 
@@ -175,6 +217,7 @@ npm test          # offline, no key, no internet: runtime, coverage and
                   # grounding, self-check rules, on-device tool parsing, bridge
 npm run eval      # measured corpus, retrieval and grounding numbers for the
                   # current snapshot, with the method and its limits printed
+npm run benchmark # labelled decomposition, stance, firewall, retrieval, refusal
 ```
 
 The offline tests use a scripted mock LLM, a local fixture peer site, fixture

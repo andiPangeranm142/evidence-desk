@@ -2,7 +2,7 @@
  * Site actions for Evidence Desk (spec section 1.2: capabilities owned by
  * the site and registered with the browser runtime).
  *
- * Both actions are reads over the same-origin news snapshot
+ * All actions are reads over the same-origin news snapshot
  * (data/news-snapshot.json), rebuilt on a six-hour schedule by a GitHub
  * Action from public news RSS feeds (scheduled runs can start late, so
  * the snapshot carries its own generated_at and the page shows it).
@@ -14,6 +14,7 @@
  */
 
 import { hostOf, searchItems } from './coverage.js';
+import { buildEvidenceGraph, validateCitations } from './evidence-lab.js';
 
 /**
  * Build the site-action catalog.
@@ -114,6 +115,53 @@ export function createSiteActions({ snapshotUrl }) {
           sources: snapshot.sources || [],
           note: 'The snapshot holds recent headlines only (title, source, date, link, snippet), at most ten days old, rebuilt on a six-hour schedule from public news RSS feeds. Scheduled runs can start late; generated_at is the honest freshness.',
         };
+      },
+    },
+
+    {
+      name: 'analyze_claim_evidence',
+      description:
+        'Break a claim into checkable subclaims and return real snapshot evidence spans, lexical stance signals, and the domain and story independence graph. This is evidence inspection, not a verdict.',
+      parameters: {
+        type: 'object',
+        properties: {
+          claim: { type: 'string', description: 'The claim to decompose and inspect.' },
+        },
+        required: ['claim'],
+      },
+      effect: 'read',
+      async handler({ claim }) {
+        const snapshot = await loadSnapshot();
+        return { ok: true, ...buildEvidenceGraph(snapshot, String(claim || '').slice(0, 4000)) };
+      },
+    },
+    {
+      name: 'validate_citations',
+      description:
+        'Citation firewall for other agentic websites: check proposed citations against this desk public news snapshot, return canonical accepted citations, explain rejected citations, and count independent domains by stance. It proves citation existence in the snapshot, not claim truth.',
+      parameters: {
+        type: 'object',
+        properties: {
+          citations: {
+            type: 'array',
+            maxItems: 50,
+            items: {
+              type: 'object',
+              properties: {
+                title: { type: 'string' },
+                link: { type: 'string' },
+                supports: { type: 'string', enum: ['supports', 'refutes', 'context'] },
+              },
+              additionalProperties: false,
+            },
+          },
+        },
+        required: ['citations'],
+      },
+      effect: 'read',
+      async handler({ citations }) {
+        const snapshot = await loadSnapshot();
+        return validateCitations(citations, snapshot);
       },
     },
   ];

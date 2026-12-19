@@ -1,7 +1,7 @@
 /**
  * Actions Evidence Desk shares with other agent sites through its bridge.
  *
- * Both actions are the same read-only snapshot reads the site's own page
+ * All actions are the same read-only snapshot and evidence tools the site's own page
  * uses (js/site-actions.js), with the same names and inputs, so the
  * network's instructions fit local and cross-site calls alike. The data is
  * the public news snapshot, so any caller origin may use them. Nothing

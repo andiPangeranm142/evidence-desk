@@ -4,7 +4,7 @@
  *
  * No network: fetch is stubbed with a fixture snapshot. Checks that the
  * manifest points at a real bridge page, the bridge manifest names a real
- * module, and the shared actions are the two read-only snapshot reads with
+ * module, and the shared actions are the read-only snapshot and evidence tools with
  * bridge availability.
  *
  * Run: node scripts/test-bridge.mjs
@@ -63,7 +63,7 @@ globalThis.fetch = async () => ({
 const { registerActions } = await import('../bridge/bridge-actions.js');
 const registered = [];
 registerActions({ register: (definition) => registered.push(definition) });
-check('two actions shared', registered.length === 2, `got ${registered.length}`);
+check('four actions shared', registered.length === 4, `got ${registered.length}`);
 check(
   'shared names match the manifest agentTools',
   JSON.stringify(registered.map((a) => a.name).sort()) ===
@@ -78,6 +78,15 @@ const result = await search.execute({ query: 'central bank rates', limit: 5 });
 check('search returns the fixture item', result.returned === 1 && result.results[0].link === 'https://example.com/rates');
 const info = registered.find((a) => a.name === 'get_snapshot_info');
 const infoResult = await info.execute({});
+const analyze = registered.find((a) => a.name === 'analyze_claim_evidence');
+const analyzed = await analyze.execute({ claim: 'Central bank holds rates steady' });
+check('bridge analyze returns decomposition', analyzed.ok && analyzed.summary.subclaims >= 1);
+const validate = registered.find((a) => a.name === 'validate_citations');
+const validated = await validate.execute({ citations: [
+  { title: 'Central bank holds rates steady', link: 'https://example.com/rates', supports: 'supports' },
+  { title: 'Invented central bank story', link: 'https://example.com/invented', supports: 'supports' },
+] });
+check('bridge firewall accepts real and rejects invented', validated.accepted.length === 1 && validated.rejected.length === 1);
 check('snapshot info returns counts', infoResult.total_items === 1 && infoResult.generated_at === '2026-12-11T00:00:00Z');
 
 console.log(`\n${passed} passed, ${failed} failed.`);

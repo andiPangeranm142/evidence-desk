@@ -494,7 +494,7 @@ export class AgentEngine {
    * protocol: consent, manifest fetch, exact name match, definition fetch.
    * Results are cached per run in ctx.peerCache.
    */
-  async loadPeerNetwork(peerUrl, ctx) {
+  async loadPeerNetwork(peerUrl, ctx, request = '') {
     if (ctx.peerCache.has(peerUrl)) return ctx.peerCache.get(peerUrl);
     const { siteBase, networkName, origin } = splitPeerUrl(peerUrl);
     const parsed = new URL(peerUrl);
@@ -515,7 +515,7 @@ export class AgentEngine {
       kind: 'peer',
       origin,
       purpose: `Load the "${networkName}" agent network from ${origin} and run it in this browser, on your model. Its shared read-only site actions may run on ${origin} through its action bridge. The peer site never receives your API key.`,
-      detail: { peerUrl, networkName },
+      detail: { peerUrl, networkName, request },
     });
     if (!approved) {
       throw new EngineError(
@@ -991,7 +991,7 @@ export class AgentEngine {
         if (!check.ok) {
           throw new EngineError(`Invalid arguments for peer "${entry.networkName}": ${check.errors.join('; ')}`, 'invalid-arguments');
         }
-        const peer = await this.loadPeerNetwork(entry.url, ctx);
+        const peer = await this.loadPeerNetwork(entry.url, ctx, args.request);
         outcome = await this.invokeAgent(peer.frontMan, { request: args.request }, ctx, {
           def: peer.def,
           networkName: peer.networkName,

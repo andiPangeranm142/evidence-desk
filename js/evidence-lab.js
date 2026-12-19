@@ -1,0 +1,512 @@
+/**
+ * Deterministic evidence tools shared by the page, site actions, bridge,
+ * benchmark script, and offline tests.
+ *
+ * The stance labels in this module are lexical signals over a headline or
+ * snippet. They help a reader inspect agreement and conflict before a model
+ * runs, but they are not a verdict and they do not read the full article.
+ */
+
+import { hostOf, matchCitation, searchItems, stem, tokenize } from './coverage.js';
+
+const NEGATION = /\b(no|not|never|none|neither|nor|without|denies|denied|deny|refuses|refused|fails|failed)\b|n't\b/i;
+const MODAL = /\b(?:may|might|could|would)\b|\b(?:plans?|planned|proposes?|proposed|considering|expected|likely|aims?|seeks?)\b/i;
+const ACTION_FAMILIES = [
+  ['ban', 'banned'], ['allow', 'allowed'], ['approve', 'approved', 'approves'],
+  ['reject', 'rejected', 'rejects'], ['release', 'released', 'relea', 'releases'],
+  ['publish', 'published'], ['execute', 'executed', 'executes'], ['sentence', 'sentenced'],
+  ['convict', 'convicted'], ['acquit', 'acquitted'], ['hold', 'holds', 'held'],
+  ['raise', 'raised', 'raises'], ['cut', 'cuts'], ['increase', 'increased', 'increases'],
+  ['decrease', 'decreased', 'decreases'], ['rise', 'rises', 'rose'], ['fall', 'falls', 'fell'],
+  ['win', 'wins', 'won'], ['lose', 'loses', 'lost'], ['open', 'opened', 'opens'],
+  ['close', 'closed', 'closes'], ['start', 'started', 'starts'], ['end', 'ended', 'ends'],
+  ['agree', 'agreed', 'agrees'], ['announce', 'announced', 'announces'],
+  ['confirm', 'confirmed', 'confirms'], ['deny', 'denied', 'denies'],
+  ['reinstate', 'reinstated', 'reinstates'], ['dismiss', 'dismissed'],
+  ['destroy', 'destroyed', 'destroys'], ['support', 'supported', 'supports'],
+  ['oppose', 'opposed', 'opposes'], ['hire', 'hired'], ['fire', 'fired'],
+  ['expand', 'expanded'], ['shrink', 'shrank'], ['launch', 'launched'],
+  ['cancel', 'cancelled', 'canceled'], ['delay', 'delayed'], ['sign', 'signed'],
+  ['pass', 'passed'], ['fail', 'failed'],
+];
+function actionFamiliesIn(text) {
+  const tokens = new Set(tokenize(text));
+  return ACTION_FAMILIES
+    .map((family, index) => family.some((term) => tokens.has(stem(term))) ? index : -1)
+    .filter((index) => index >= 0);
+}
+const ANTONYMS = [
+  ['rise', 'fall'], ['rises', 'falls'], ['rose', 'fell'], ['rose', 'fall'], ['rise', 'fell'], ['increase', 'decrease'],
+  ['increases', 'decreases'], ['approve', 'reject'], ['approved', 'rejected'],
+  ['allow', 'ban'], ['allowed', 'banned'], ['win', 'lose'], ['won', 'lost'],
+  ['guilty', 'innocent'], ['convicted', 'acquitted'], ['alive', 'dead'],
+  ['open', 'close'], ['opened', 'closed'], ['start', 'end'], ['started', 'ended'],
+  ['support', 'oppose'], ['supports', 'opposes'], ['confirm', 'deny'],
+  ['confirmed', 'denied'], ['hire', 'fire'], ['hired', 'fired'],
+  ['reinstate', 'dismiss'], ['reinstated', 'dismissed'], ['expand', 'shrink'],
+  ['higher', 'lower'], ['more', 'less'], ['before', 'after'],
+];
+
+function cleanText(text) {
+  return String(text || '').replace(/\s+/g, ' ').trim();
+}
+
+function numbersOf(text) {
+  return [...new Set((String(text || '').match(/\b\d+(?:[.,]\d+)?%?\b/g) || [])
+    .map((n) => n.replace(/,/g, '')))];
+}
+
+function datesOf(text) {
+  const months = 'January|February|March|April|May|June|July|August|September|October|November|December';
+  const found = String(text || '').match(new RegExp(`\\b(?:${months})\\s+\\d{4}\\b|\\b\\d{4}-\\d{2}-\\d{2}\\b|\\b(?:19|20)\\d{2}\\b`, 'gi')) || [];
+  return [...new Set(found.map(cleanText))];
+}
+
+function displayEntities(text) {
+  const words = cleanText(text).split(/[^A-Za-zÀ-ÿ0-9'-]+/).filter(Boolean);
+  const capitalised = words.filter((w) => /^[A-ZÀ-Þ]/.test(w)).length;
+  const titleCase = words.length && capitalised / words.length > 0.6;
+  const out = [];
+  words.forEach((word, index) => {
+    const acronym = /^[A-Z]{2,}$/.test(word);
+    const innerCap = /[a-z][A-Z]/.test(word);
+    const proper = !titleCase && index > 0 && /^[A-ZÀ-Þ][a-zà-ÿ]{2,}$/.test(word);
+    if ((acronym || innerCap || proper) && !out.includes(word)) out.push(word);
+  });
+  return out;
+}
+
+function clauseParts(text) {
+  return cleanText(text)
+    .replace(/[“”]/g, '"')
+    .split(/(?<=[.!?])\s+/)
+    .flatMap((sentence) => sentence.split(/\s*;\s*|\s+but\s+|\s+while\s+|\s+although\s+/i))
+    .flatMap((part) => {
+      // Split a long coordinated clause only when both sides carry enough
+      // content to be checked on their own. Short noun phrases stay intact.
+      const pieces = part.split(/,\s+and\s+|\s+and\s+(?=[A-Z][a-z]+\s+(?:will|has|have|was|were|is|are|said|announced|approved|rejected|banned|allowed)\b)/);
+      return pieces.length > 1 && pieces.every((p) => tokenize(p).length >= 3) ? pieces : [part];
+    })
+    .map((part) => part.replace(/^["']|["'.!?]+$/g, '').trim())
+    .filter((part) => tokenize(part).length >= 3);
+}
+
+/**
+ * Break a claim into checkable parts without a model. Compound claims split
+ * at clause boundaries. A single statement still exposes its named actors,
+ * numbers, and dates as separate checks, so a judge can see which detail the
+ * coverage does or does not carry.
+ */
+export function decomposeClaim(claim) {
+  const original = cleanText(claim).slice(0, 4000);
+  if (!original) return { claim: '', subclaims: [], facets: { entities: [], numbers: [], dates: [], negated: false, modal: false } };
+  const clauses = [...new Set(clauseParts(original))].slice(0, 6);
+  const entities = displayEntities(original).slice(0, 8);
+  const numbers = numbersOf(original);
+  const dates = datesOf(original);
+  const subclaims = clauses.map((text, index) => ({
+    id: `subclaim-${index + 1}`,
+    kind: clauses.length > 1 ? 'clause' : 'statement',
+    text,
+    entities: displayEntities(text).slice(0, 6),
+    numbers: numbersOf(text),
+    dates: datesOf(text),
+    negated: NEGATION.test(text),
+    modal: MODAL.test(text),
+  }));
+
+  return {
+    claim: original,
+    subclaims: subclaims.slice(0, 6),
+    facets: { entities, numbers, dates, negated: NEGATION.test(original), modal: MODAL.test(original) },
+    method: 'Deterministic clause, entity, number, and date extraction. No model ran.',
+  };
+}
+
+function overlapRatio(claim, evidence) {
+  const claimTokens = [...new Set(tokenize(claim))];
+  if (!claimTokens.length) return { ratio: 0, matched: [], claimTokens };
+  const evidenceTokens = new Set(tokenize(evidence));
+  const matched = claimTokens.filter((t) => evidenceTokens.has(t));
+  return { ratio: matched.length / claimTokens.length, matched, claimTokens };
+}
+
+function antonymConflict(claim, evidence) {
+  const c = ` ${cleanText(claim).toLowerCase()} `;
+  const e = ` ${cleanText(evidence).toLowerCase()} `;
+  return ANTONYMS.some(([a, b]) =>
+    (new RegExp(`\\b${a}\\b`).test(c) && new RegExp(`\\b${b}\\b`).test(e))
+    || (new RegExp(`\\b${b}\\b`).test(c) && new RegExp(`\\b${a}\\b`).test(e)));
+}
+
+/**
+ * Classify one evidence span against one subclaim. The output names the
+ * reason and confidence band so the interface never presents this lexical
+ * signal as a fact-check verdict.
+ */
+export function classifyEvidenceSpan(subclaim, span) {
+  const claimText = typeof subclaim === 'string' ? subclaim : subclaim?.text || '';
+  const evidenceText = cleanText(span);
+  const { ratio, matched } = overlapRatio(claimText, evidenceText);
+  const claimNegated = NEGATION.test(claimText);
+  const evidenceNegated = NEGATION.test(evidenceText);
+  const claimNumbers = numbersOf(claimText);
+  const evidenceNumbers = numbersOf(evidenceText);
+  const numberConflict = claimNumbers.length > 0 && evidenceNumbers.length > 0
+    && !claimNumbers.some((n) => evidenceNumbers.includes(n));
+
+  let stance = 'unclear';
+  let reason = 'The span shares too little specific wording with the subclaim.';
+  if (ratio >= 0.3 && claimNegated !== evidenceNegated) {
+    stance = 'contradicting';
+    reason = 'The span covers the same subject but reverses its negation.';
+  } else if (ratio >= 0.3 && antonymConflict(claimText, evidenceText)) {
+    stance = 'contradicting';
+    reason = 'The span covers the same subject with an opposing action or direction.';
+  } else if (ratio >= 0.45 && numberConflict) {
+    stance = 'contradicting';
+    reason = 'The span covers the same subject but gives a different number or date.';
+  } else if (ratio >= 0.45 && MODAL.test(evidenceText) && !MODAL.test(claimText)) {
+    stance = 'unclear';
+    reason = 'The span is prospective or conditional, while the subclaim is stated as settled.';
+  } else if (ratio >= 0.45 && actionFamiliesIn(claimText).length
+    && !actionFamiliesIn(claimText).some((family) => actionFamiliesIn(evidenceText).includes(family))) {
+    stance = 'unclear';
+    reason = 'The span names the same subject but does not carry the claimed action.';
+  } else if (ratio >= 0.45) {
+    stance = 'supporting';
+    reason = 'The span carries the same specific actors, action, or details.';
+  } else if (ratio >= 0.3) {
+    reason = 'The span is related, but the overlap is not specific enough to call support.';
+  }
+
+  return {
+    stance,
+    reason,
+    overlap: Number(ratio.toFixed(3)),
+    matchedTerms: matched,
+    span: evidenceText,
+    signal: 'lexical stance signal, not a verdict',
+  };
+}
+
+function bestSpan(item, subclaimText) {
+  const candidates = [item.title, item.snippet]
+    .filter(Boolean)
+    .flatMap((text) => cleanText(text).split(/(?<=[.!?])\s+/))
+    .map(cleanText)
+    .filter(Boolean);
+  let best = null;
+  for (const span of candidates) {
+    const classified = classifyEvidenceSpan(subclaimText, span);
+    if (!best || classified.overlap > best.overlap) best = classified;
+  }
+  return best || classifyEvidenceSpan(subclaimText, item.title || '');
+}
+
+function independenceKey(item) {
+  return hostOf(item.link) || cleanText(item.source).toLowerCase() || 'unknown';
+}
+
+/**
+ * Build the no-key evidence graph for a claim: subclaims, real snapshot
+ * spans, stance signals, and the outlet/domain/story structure that decides
+ * whether apparently many sources are actually independent.
+ */
+export function buildEvidenceGraph(snapshot, claim, { perSubclaim = 8 } = {}) {
+  const items = snapshot?.items || [];
+  const decomposition = decomposeClaim(claim);
+  const clusterById = new Map((snapshot?.clusters || []).map((c) => [c.id, c]));
+  const nodeMap = new Map();
+  const edges = [];
+  const addNode = (node) => {
+    if (!nodeMap.has(node.id)) nodeMap.set(node.id, node);
+    return nodeMap.get(node.id);
+  };
+  const addEdge = (from, to, kind) => {
+    const key = `${from}|${to}|${kind}`;
+    if (!edges.some((e) => e.key === key)) edges.push({ key, from, to, kind });
+  };
+
+  const subclaims = decomposition.subclaims.map((subclaim) => {
+    const query = subclaim.kind === 'statement' || subclaim.kind === 'clause'
+      ? subclaim.text
+      : `${decomposition.claim} ${subclaim.entities.join(' ')} ${subclaim.numbers.join(' ')} ${subclaim.dates.join(' ')}`;
+    const hits = searchItems(items, query, { limit: perSubclaim });
+    const evidence = hits.map(({ item, score, matched }) => {
+      const domain = independenceKey(item);
+      const outlet = item.source || domain;
+      const storyId = item.cluster_id || null;
+      const span = bestSpan(item, subclaim.text);
+      const itemNode = addNode({
+        id: `item:${item.link}`, kind: 'item', label: item.title, domain, outlet,
+        storyId, link: item.link, published: item.published || '',
+      });
+      addNode({ id: `domain:${domain}`, kind: 'domain', label: domain });
+      addEdge(itemNode.id, `domain:${domain}`, 'published by');
+      if (storyId) {
+        const story = clusterById.get(storyId);
+        addNode({
+          id: `story:${storyId}`, kind: 'story', label: story?.title || storyId,
+          outlets: story?.outlets?.length || 1,
+        });
+        addEdge(itemNode.id, `story:${storyId}`, 'same detected story');
+        addEdge(`domain:${domain}`, `story:${storyId}`, 'covers');
+      }
+      return {
+        title: item.title,
+        link: item.link,
+        source: outlet,
+        domain,
+        published: item.published || '',
+        category: item.category || '',
+        storyId,
+        storyOutlets: storyId ? (clusterById.get(storyId)?.outlets?.length || 1) : 1,
+        searchScore: Number(score.toFixed(3)),
+        matchedTerms: matched,
+        span: span.span,
+        stance: span.stance,
+        stanceReason: span.reason,
+        overlap: span.overlap,
+      };
+    });
+
+    const byDomain = new Map();
+    for (const ev of evidence) {
+      const current = byDomain.get(ev.domain);
+      if (!current || ev.overlap > current.overlap) byDomain.set(ev.domain, ev);
+    }
+    const independent = [...byDomain.values()];
+    const stanceCounts = { supporting: 0, contradicting: 0, unclear: 0 };
+    for (const ev of independent) stanceCounts[ev.stance] += 1;
+    return {
+      ...subclaim,
+      evidence,
+      independentDomains: independent.map((e) => e.domain),
+      stanceCounts,
+      coverage: evidence.length === 0
+        ? 'no matching snapshot evidence'
+        : independent.length >= 2 ? 'covered by independent domains' : 'single-domain coverage',
+    };
+  });
+
+  const allEvidence = subclaims.flatMap((s) => s.evidence);
+  const domains = [...new Set(allEvidence.map((e) => e.domain))];
+  const stories = [...new Set(allEvidence.map((e) => e.storyId).filter(Boolean))];
+  const domainCounts = new Map();
+  for (const ev of allEvidence) domainCounts.set(ev.domain, (domainCounts.get(ev.domain) || 0) + 1);
+
+  return {
+    claim: decomposition.claim,
+    decomposition,
+    subclaims,
+    graph: {
+      nodes: [...nodeMap.values()],
+      edges: edges.map(({ key, ...edge }) => edge),
+      independentDomains: domains,
+      storyClusters: stories,
+      repeatedDomains: [...domainCounts.entries()]
+        .filter(([, count]) => count > 1)
+        .map(([domain, count]) => ({ domain, evidenceRows: count })),
+    },
+    summary: {
+      subclaims: subclaims.length,
+      evidenceRows: allEvidence.length,
+      independentDomains: domains.length,
+      storyClusters: stories.length,
+      supportingDomains: new Set(allEvidence.filter((e) => e.stance === 'supporting').map((e) => e.domain)).size,
+      contradictingDomains: new Set(allEvidence.filter((e) => e.stance === 'contradicting').map((e) => e.domain)).size,
+      unclearDomains: new Set(allEvidence.filter((e) => e.stance === 'unclear').map((e) => e.domain)).size,
+    },
+    limits: [
+      'Stance is a lexical signal over headlines and snippets, not a verdict.',
+      'Domain independence does not prove editorial independence or rule out shared wire copy.',
+      'The snapshot holds recent headlines and snippets, not full articles or primary documents.',
+    ],
+  };
+}
+
+/**
+ * Citation firewall for other agentic websites. It accepts citations a model
+ * or another site proposes, checks each one against this desk's public
+ * snapshot, returns canonical accepted citations, and explains every refusal.
+ * It never upgrades a citation into a truth claim.
+ */
+export function validateCitations(citations, snapshot, { maxCitations = 50 } = {}) {
+  const items = snapshot?.items || [];
+  const input = Array.isArray(citations) ? citations.slice(0, maxCitations) : [];
+  const accepted = [];
+  const rejected = [];
+  const seen = new Set();
+
+  input.forEach((citation, index) => {
+    const title = cleanText(citation?.title).slice(0, 300);
+    const link = cleanText(citation?.link).slice(0, 500);
+    const stance = ['supports', 'refutes', 'context'].includes(citation?.supports)
+      ? citation.supports : 'context';
+    if (!title && !link) {
+      rejected.push({ index, title, link, reason: 'missing title and link' });
+      return;
+    }
+    const match = matchCitation({ title, link }, items);
+    if (!match) {
+      const citedHost = hostOf(link);
+      rejected.push({
+        index, title, link,
+        reason: citedHost
+          ? 'no snapshot item matches this link or headline on the cited domain'
+          : 'no snapshot item matches this headline',
+      });
+      return;
+    }
+    if (seen.has(match.item.link)) {
+      rejected.push({ index, title, link, reason: 'duplicate of an accepted citation' });
+      return;
+    }
+    seen.add(match.item.link);
+    accepted.push({
+      index,
+      title: match.item.title,
+      link: match.item.link,
+      source: match.item.source || hostOf(match.item.link),
+      domain: independenceKey(match.item),
+      published: match.item.published || '',
+      category: match.item.category || '',
+      storyId: match.item.cluster_id || null,
+      supports: stance,
+      matchedBy: match.how,
+    });
+  });
+
+  const independentDomains = [...new Set(accepted.map((c) => c.domain))];
+  const stanceDomains = (stance) => new Set(
+    accepted.filter((c) => c.supports === stance).map((c) => c.domain),
+  ).size;
+  const decision = accepted.length === 0
+    ? 'block'
+    : rejected.length > 0 || independentDomains.length < 2 ? 'review' : 'pass';
+
+  return {
+    ok: decision !== 'block',
+    decision,
+    snapshotGeneratedAt: snapshot?.generated_at || '',
+    submitted: input.length,
+    accepted,
+    rejected,
+    independentDomains,
+    stanceDomains: {
+      supports: stanceDomains('supports'),
+      refutes: stanceDomains('refutes'),
+      context: stanceDomains('context'),
+    },
+    rule: 'A supported or refuted claim needs accepted citations from at least two independent domains in that stance.',
+    limit: 'The firewall proves a citation exists in this snapshot. It does not prove the cited claim is true.',
+  };
+}
+
+function metric(correct, total) {
+  return { correct, total, rate: total ? Number((correct / total).toFixed(4)) : null };
+}
+
+/**
+ * Open benchmark over labelled stance and decomposition cases plus live
+ * snapshot retrieval and citation-firewall cases. It deliberately does not
+ * report verdict accuracy: no model verdict is run here.
+ */
+export function runEvidenceBenchmark(snapshot, labels) {
+  const items = snapshot?.items || [];
+  const stanceCases = labels?.stance || [];
+  const stanceFailures = [];
+  let stanceCorrect = 0;
+  for (const testCase of stanceCases) {
+    const got = classifyEvidenceSpan(testCase.subclaim, testCase.evidence).stance;
+    if (got === testCase.expected) stanceCorrect += 1;
+    else stanceFailures.push({ id: testCase.id, expected: testCase.expected, got });
+  }
+
+  const decompositionCases = labels?.decomposition || [];
+  const decompositionFailures = [];
+  let decompositionCorrect = 0;
+  for (const testCase of decompositionCases) {
+    const result = decomposeClaim(testCase.claim);
+    const text = result.subclaims.map((s) => s.text.toLowerCase()).join(' | ');
+    const termsFound = (testCase.expectedTerms || []).filter((term) => text.includes(term.toLowerCase()));
+    const ok = result.subclaims.length >= testCase.minSubclaims
+      && termsFound.length === (testCase.expectedTerms || []).length;
+    if (ok) decompositionCorrect += 1;
+    else decompositionFailures.push({
+      id: testCase.id, subclaims: result.subclaims.length,
+      expectedTerms: testCase.expectedTerms || [], termsFound,
+    });
+  }
+
+  const real = items.slice(0, 6);
+  const firewallCases = [
+    ...real.slice(0, 3).map((item) => ({ title: item.title, link: item.link, supports: 'supports', expect: 'accept' })),
+    ...(real[3] ? [{ title: real[3].title, link: `${real[3].link}${real[3].link.includes('?') ? '&' : '?'}utm_source=benchmark`, supports: 'supports', expect: 'accept' }] : []),
+    ...(real[4] ? [{ title: real[4].title, link: real[4].link.replace(/.$/, 'x'), supports: 'supports', expect: 'accept' }] : []),
+    { title: 'Officials confirm the announcement in a joint statement', link: 'https://apnews.example/article/joint-statement-123', supports: 'supports', expect: 'reject' },
+    { title: 'Markets and leaders react to the historic agreement', link: 'https://reuters.example/world/reaction-456', supports: 'supports', expect: 'reject' },
+    ...(real[5] ? [{ title: real[5].title, link: 'https://somewhere-else.example/copied', supports: 'supports', expect: 'reject' }] : []),
+    { title: 'Exclusive internal documents reveal the full timeline', link: 'https://investigations.example/exclusive-timeline', supports: 'supports', expect: 'reject' },
+    { title: '', link: '', supports: 'supports', expect: 'reject' },
+  ];
+  const firewall = validateCitations(firewallCases, snapshot);
+  const acceptedIndexes = new Set(firewall.accepted.map((c) => c.index));
+  const firewallCorrect = firewallCases.filter((c, index) =>
+    acceptedIndexes.has(index) === (c.expect === 'accept')).length;
+
+  const clusters = snapshot?.clusters || [];
+  const multi = clusters.filter((c) => (c.outlets || []).length >= 2);
+  let retrievalTrials = 0;
+  let retrievalTop8 = 0;
+  let retrievalTop3 = 0;
+  for (const cluster of multi) {
+    const members = items.filter((i) => i.cluster_id === cluster.id);
+    for (const member of members) {
+      retrievalTrials += 1;
+      const results = searchItems(items, member.title, { limit: 12 })
+        .map((h) => h.item)
+        .filter((i) => i.link !== member.link);
+      const sameStory = (i) => i.cluster_id === cluster.id && i.source !== member.source;
+      if (results.slice(0, 8).some(sameStory)) retrievalTop8 += 1;
+      if (results.slice(0, 3).some(sameStory)) retrievalTop3 += 1;
+    }
+  }
+
+  const outsideClaims = labels?.outsideCoverage || [];
+  const outsideEmpty = outsideClaims.filter((claim) => searchItems(items, claim).length === 0).length;
+
+  return {
+    snapshotGeneratedAt: snapshot?.generated_at || '',
+    corpus: {
+      items: items.length,
+      outlets: snapshot?.quality?.outlets
+        || new Set(items.map((i) => i.source || hostOf(i.link)).filter(Boolean)).size,
+      multiOutletStories: multi.length,
+    },
+    stance: { ...metric(stanceCorrect, stanceCases.length), failures: stanceFailures },
+    decomposition: {
+      ...metric(decompositionCorrect, decompositionCases.length),
+      failures: decompositionFailures,
+    },
+    citationFirewall: metric(firewallCorrect, firewallCases.length),
+    crossOutletRetrieval: {
+      trials: retrievalTrials,
+      top8: metric(retrievalTop8, retrievalTrials),
+      top3: metric(retrievalTop3, retrievalTrials),
+    },
+    outsideCoverage: metric(outsideEmpty, outsideClaims.length),
+    method: [
+      'Stance and decomposition use the labelled cases in data/evidence-benchmark.json.',
+      'Citation firewall cases mix real snapshot citations, tracking parameters, a mistyped link, and fabricated citations.',
+      'Cross-outlet retrieval removes the query item and checks whether another outlet on the same detected story appears in the top 8.',
+      'Outside-coverage claims should return no snapshot evidence.',
+    ],
+    limits: [
+      'This benchmark does not measure model verdict accuracy.',
+      'Clustering and search share a tokeniser, so retrieval is an upper bound.',
+      'Stance labels test a lexical signal over short spans, not full-article reasoning.',
+    ],
+  };
+}
