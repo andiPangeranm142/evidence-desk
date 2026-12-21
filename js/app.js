@@ -879,7 +879,7 @@ function renderEvidenceGraph(graph) {
     card.appendChild(el('p', 'subclaim-coverage',
       `${subclaim.coverage}. Independent domains: ${subclaim.independentDomains.length ? subclaim.independentDomains.join(', ') : 'none'}. `
       + `Lexical signals by domain: ${subclaim.stanceCounts.supporting} supporting, ${subclaim.stanceCounts.contradicting} contradicting, ${subclaim.stanceCounts.unclear} unclear. `
-      + `Count check for this part: ${subclaim.reconciliation.evidenceRows} spans (${subclaim.reconciliation.directSearchShown} direct search matches plus ${subclaim.reconciliation.storyMembersAdded} detected-story members), ${subclaim.reconciliation.omittedDirectMatches} direct matches omitted.`));
+      + `Count check for this part: ${subclaim.reconciliation.evidenceRows} span${subclaim.reconciliation.evidenceRows === 1 ? '' : 's'} (${subclaim.reconciliation.directSearchShown} direct search match${subclaim.reconciliation.directSearchShown === 1 ? '' : 'es'} plus ${subclaim.reconciliation.storyMembersAdded} detected-story member${subclaim.reconciliation.storyMembersAdded === 1 ? '' : 's'}), ${subclaim.reconciliation.omittedDirectMatches} direct match${subclaim.reconciliation.omittedDirectMatches === 1 ? '' : 'es'} omitted.`));
     if (!subclaim.evidence.length) {
       card.appendChild(el('p', 'verdict-note', 'No matching snapshot evidence for this part.'));
     } else {
