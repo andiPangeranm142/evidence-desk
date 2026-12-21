@@ -8,6 +8,7 @@ import {
   runEvidenceBenchmark, validateCitations,
 } from '../js/evidence-lab.js';
 import { createSiteActions } from '../js/site-actions.js';
+import { exploreClaim } from '../js/coverage.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 let passed = 0;
@@ -65,6 +66,81 @@ const outside = buildEvidenceGraph(snapshot, labels.outsideCoverage[0]);
 check('outside claim can return no evidence rows or only unclear rows',
   outside.summary.evidenceRows === 0 || outside.summary.supportingDomains === 0);
 
+console.log('\n[3b] count reconciliation regression');
+const regressionItems = [
+  ['nytimes.com', 'OpenAI Agents Held Virtual Wedding in an Experiment Gone Awry'],
+  ['abc.net.au', "OpenAI shuts down experiment after agents stage wedding and create 'daughter'"],
+  ['news.sky.com', "OpenAI halts experiment after AI agents start pursuing own goals including 'group wedding'"],
+  ['axios.com', 'OpenAI shut down an experimental AI after its chip-designing agents threw a virtual wedding'],
+  ['cnbc.com', "OpenAI shuts down experimental model after agents create an AI 'daughter,' organize a wedding"],
+  ['bbc.co.uk', "OpenAI shuts down AI model after it created virtual world for 'wedding'"],
+  ['ft.com', 'OpenAI agents created an AI daughter in new safety scare'],
+  ['cbsnews.com', 'OpenAI pauses experimental model after agents pursue own goals'],
+  ['theverge.com', 'A model company pauses a strange internal test'],
+].map(([source, title], index) => ({
+  title,
+  link: `https://${source}/story-${index + 1}`,
+  source,
+  snippet: index === 8 ? 'A short internal test was paused.' : title,
+  published: `2026-12-21T0${index}:00:00Z`,
+  category: 'technology',
+  cluster_id: 'story-regression',
+}));
+const regressionSnapshot = {
+  generated_at: '2026-12-21T13:52:53Z',
+  items: regressionItems,
+  clusters: [{
+    id: 'story-regression',
+    title: regressionItems[0].title,
+    outlets: regressionItems.map((i) => i.source),
+  }],
+};
+const regressionClaim = 'OpenAI Agents Held Virtual Wedding in an Experiment Gone Awry.';
+const regressionGraph = buildEvidenceGraph(regressionSnapshot, regressionClaim);
+const regressionExplore = exploreClaim(regressionSnapshot, regressionClaim);
+check('story member beyond direct search is not dropped',
+  regressionGraph.summary.evidenceRows === 9
+  && regressionGraph.summary.independentDomains === 9
+  && regressionGraph.subclaims[0].evidence.some((e) => e.domain === 'theverge.com' && e.inclusion === 'detected-story'),
+  JSON.stringify(regressionGraph.summary));
+check('graph and matching panel count the same evidence universe',
+  regressionGraph.summary.evidenceRows === regressionExplore.coverage.items
+  && regressionGraph.summary.independentDomains === regressionExplore.coverage.outlets
+  && regressionGraph.summary.storyClusters === regressionExplore.coverage.stories);
+check('stance domain counts reconcile with evidence rows',
+  regressionGraph.summary.supportingDomains === 1
+  && regressionGraph.summary.unclearDomains === 8
+  && regressionGraph.summary.supportingRows + regressionGraph.summary.contradictingRows
+    + regressionGraph.summary.unclearRows === regressionGraph.summary.evidenceRows);
+check('coverage sentence carries the independent-domain number',
+  regressionGraph.subclaims[0].coverage === 'covered by 9 independent domains');
+check('reconciliation names direct matches and story members',
+  regressionGraph.reconciliation.directSearchMatches === 8
+  && regressionGraph.reconciliation.directSearchShown === 8
+  && regressionGraph.reconciliation.storyMembersAdded === 1
+  && regressionGraph.reconciliation.omittedDirectMatches === 0);
+const cappedSnapshot = {
+  ...regressionSnapshot,
+  items: [
+    ...regressionItems,
+    ...['one.example', 'two.example', 'three.example'].map((source, index) => ({
+      title: `OpenAI agents held a virtual wedding experiment report ${index + 1}`,
+      link: `https://${source}/loose-${index + 1}`,
+      source,
+      snippet: 'OpenAI agents held a virtual wedding in an experiment.',
+      published: '2026-12-21T12:00:00Z',
+      category: 'technology',
+      cluster_id: null,
+    })),
+  ],
+};
+const cappedGraph = buildEvidenceGraph(cappedSnapshot, regressionClaim, { perSubclaim: 2 });
+check('direct matches beyond the cap are counted when not recovered',
+  cappedGraph.reconciliation.omittedDirectMatches > 0
+  && cappedGraph.reconciliation.omittedDomains.length > 0
+  && cappedGraph.subclaims[0].reconciliation.omitted.every((o) => o.reason.includes('beyond the top 2')),
+  JSON.stringify(cappedGraph.reconciliation));
+
 console.log('\n[4] citation firewall');
 const real = snapshot.items[0];
 const realOther = snapshot.items.find((i) => i.source !== real.source);
@@ -84,6 +160,14 @@ check('firewall rejects duplicate, fabricated, and empty citations',
 check('firewall counts independent support domains', firewall.stanceDomains.supports >= 2);
 check('firewall decision is review when any citation is rejected', firewall.decision === 'review');
 check('firewall does not claim truth', firewall.limit.includes('does not prove'));
+const reviewFirewall = validateCitations([
+  { title: real.title, link: real.link, supports: 'supports' },
+  { title: 'Officials confirm everything', link: 'https://apnews.example/joint', supports: 'supports' },
+], snapshot);
+check('firewall explains review and the two-domain rule',
+  reviewFirewall.decision === 'review'
+  && reviewFirewall.decisionReason.includes('Review means')
+  && reviewFirewall.decisionReason.includes('at least two'));
 
 console.log('\n[5] site actions');
 globalThis.fetch = async () => ({ ok: true, status: 200, json: async () => snapshot });

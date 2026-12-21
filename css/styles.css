@@ -248,7 +248,8 @@ textarea:focus, input:focus { border-color: var(--green-mid); box-shadow: 0 0 0 
 .notice.info { background: var(--green-soft); border-color: #cfe0d4; color: var(--green-deep); }
 
 /* Evidence explorer (no key) and grounding notes */
-.explore-section { margin: 18px 0; }
+.explore-section { margin: 18px 0; scroll-margin-top: 76px; }
+.verdict-head { scroll-margin-top: 76px; }
 .explore-badge {
   font-family: var(--font-serif);
   font-weight: 700;
@@ -697,7 +698,7 @@ textarea:focus, input:focus { border-color: var(--green-mid); box-shadow: 0 0 0 
 .graph-stat span { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
 .stance-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
 .stance-filter { min-height: 44px; padding: 8px 12px; font-size: 14px; }
-.stance-filter.active { background: var(--green); color: #fff; border-color: var(--green); }
+.stance-filter.active, .stance-filter.active:hover { background: var(--green-deep); color: #fff; border-color: var(--green-deep); box-shadow: inset 0 -3px 0 #f2c14e; font-weight: 700; }
 .graph-filter-status { margin-top: 6px; }
 .subclaim-card { border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin: 14px 0; background: #fffdf8; }
 .subclaim-head { display: flex; flex-direction: column; gap: 6px; }
@@ -750,3 +751,6 @@ textarea:focus, input:focus { border-color: var(--green-mid); box-shadow: 0 0 0 
   .benchmark-table th:nth-child(2), .benchmark-table td:nth-child(2) { width: 24%; }
   .benchmark-table th:nth-child(3), .benchmark-table td:nth-child(3) { width: 24%; }
 }
+
+.graph-reconciliation, .count-reconciliation { max-width: none; }
+.benchmark-caveat { border-left: 4px solid var(--amber); background: #fdf3e3; padding: 10px 12px; margin: 14px 0 0; }

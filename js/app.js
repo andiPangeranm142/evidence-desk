@@ -57,7 +57,7 @@ const state = {
   webllmReady: false,
   snapshot: null, // the full coverage snapshot, loaded once at boot
   snapshotItems: [],
-  examples: [], // example claims derived from today's snapshot
+  examples: [], // example claims derived from the current snapshot
   toolItems: [], // snapshot items the agents actually retrieved this run
   sessionConsents: new Set(),
   webllmKeyWarningAcknowledged: false,
@@ -792,8 +792,8 @@ function sourceLine(item) {
 
 
 function stanceLabel(stance) {
-  return stance === 'supporting' ? 'Supporting signal'
-    : stance === 'contradicting' ? 'Contradicting signal' : 'Unclear signal';
+  return stance === 'supporting' ? 'Supporting lexical signal'
+    : stance === 'contradicting' ? 'Contradicting lexical signal' : 'Unclear lexical signal';
 }
 
 function renderEvidenceGraph(graph) {
@@ -801,15 +801,15 @@ function renderEvidenceGraph(graph) {
   wrap.setAttribute('aria-label', 'Claim decomposition and evidence independence graph');
   wrap.appendChild(el('h3', null, 'Claim decomposition and independence graph'));
   wrap.appendChild(el('p', 'verdict-note',
-    'Code split the claim into checkable parts, searched the snapshot for each part, and labelled the headline or snippet span with a lexical stance signal. This is inspection before a verdict, not a verdict.'));
+    'Code split the claim into checkable parts, searched the snapshot for each part, added every other member of a detected story those matches touched, and labelled each headline or snippet span with a lexical stance signal. Unclear can still describe the same event in different words. This is inspection before a verdict, not a verdict.'));
   const summary = el('div', 'graph-summary');
   const summaryItems = [
     [graph.summary.subclaims, 'subclaims'],
     [graph.summary.independentDomains, 'independent domains'],
     [graph.summary.storyClusters, 'detected stories'],
-    [graph.summary.supportingDomains, 'supporting domains'],
-    [graph.summary.contradictingDomains, 'contradicting domains'],
-    [graph.summary.unclearDomains, 'unclear domains'],
+    [graph.summary.supportingDomains, 'supporting-signal domains'],
+    [graph.summary.contradictingDomains, 'contradicting-signal domains'],
+    [graph.summary.unclearDomains, 'unclear-signal domains'],
   ];
   for (const [value, label] of summaryItems) {
     const item = el('div', 'graph-stat');
@@ -817,6 +817,17 @@ function renderEvidenceGraph(graph) {
     summary.appendChild(item);
   }
   wrap.appendChild(summary);
+  const rec = graph.reconciliation;
+  if (rec) {
+    const omitted = rec.omittedDirectMatches
+      ? ` ${rec.omittedDirectMatches} direct match${rec.omittedDirectMatches === 1 ? '' : 'es'} beyond the per-part cap ${rec.omittedDirectMatches === 1 ? 'is' : 'are'} not shown (${rec.omittedDomains.join(', ')}); the graph data below names the rule.`
+      : ' No direct search match was omitted.';
+    wrap.appendChild(el('p', 'fineprint graph-reconciliation',
+      `Count check: ${rec.evidenceRows} evidence span${rec.evidenceRows === 1 ? '' : 's'} from ${rec.independentDomains} independent domain${rec.independentDomains === 1 ? '' : 's'}. `
+      + `Direct search returned ${rec.directSearchMatches} match${rec.directSearchMatches === 1 ? '' : 'es'} across the claim parts; ${rec.directSearchShown} are shown as direct matches and ${rec.storyMembersAdded} more ${rec.storyMembersAdded === 1 ? 'item was' : 'items were'} added because ${rec.storyMembersAdded === 1 ? 'it belongs' : 'they belong'} to a detected story already touched.`
+      + omitted
+      + ' A domain can appear in more than one signal count when its spans differ, so signal-domain counts need not add up to the domain total.'));
+  }
 
   const filters = el('div', 'stance-filters');
   filters.setAttribute('role', 'group');
@@ -836,13 +847,16 @@ function renderEvidenceGraph(graph) {
       wrap.querySelectorAll('.graph-evidence-row').forEach((row) => {
         row.hidden = stance !== 'all' && row.dataset.stance !== stance;
       });
-      const visible = [...wrap.querySelectorAll('.graph-evidence-row')].filter((row) => !row.hidden).length;
-      wrap.querySelector('.graph-filter-status').textContent = `${visible} evidence span${visible === 1 ? '' : 's'} shown.`;
+      const visibleRows = [...wrap.querySelectorAll('.graph-evidence-row')].filter((row) => !row.hidden);
+      const visibleDomains = new Set(visibleRows.map((row) => row.dataset.domain)).size;
+      wrap.querySelector('.graph-filter-status').textContent =
+        `Showing ${visibleRows.length} of ${graph.summary.evidenceRows} evidence spans, from ${visibleDomains} independent domain${visibleDomains === 1 ? '' : 's'}.`;
     });
     filters.appendChild(btn);
   }
   wrap.appendChild(filters);
-  const filterStatus = el('p', 'fineprint graph-filter-status', `${graph.summary.evidenceRows} evidence spans shown.`);
+  const filterStatus = el('p', 'fineprint graph-filter-status',
+    `Showing ${graph.summary.evidenceRows} of ${graph.summary.evidenceRows} evidence spans, from ${graph.summary.independentDomains} independent domain${graph.summary.independentDomains === 1 ? '' : 's'}.`);
   filterStatus.setAttribute('aria-live', 'polite');
   wrap.appendChild(filterStatus);
 
@@ -864,14 +878,16 @@ function renderEvidenceGraph(graph) {
     if (facets.length) card.appendChild(el('p', 'subclaim-facets', facets.join(' · ')));
     card.appendChild(el('p', 'subclaim-coverage',
       `${subclaim.coverage}. Independent domains: ${subclaim.independentDomains.length ? subclaim.independentDomains.join(', ') : 'none'}. `
-      + `Signals by domain: ${subclaim.stanceCounts.supporting} supporting, ${subclaim.stanceCounts.contradicting} contradicting, ${subclaim.stanceCounts.unclear} unclear.`));
+      + `Lexical signals by domain: ${subclaim.stanceCounts.supporting} supporting, ${subclaim.stanceCounts.contradicting} contradicting, ${subclaim.stanceCounts.unclear} unclear. `
+      + `Count check for this part: ${subclaim.reconciliation.evidenceRows} spans (${subclaim.reconciliation.directSearchShown} direct search matches plus ${subclaim.reconciliation.storyMembersAdded} detected-story members), ${subclaim.reconciliation.omittedDirectMatches} direct matches omitted.`));
     if (!subclaim.evidence.length) {
       card.appendChild(el('p', 'verdict-note', 'No matching snapshot evidence for this part.'));
     } else {
       const list = el('ol', 'graph-evidence-list');
-      for (const ev of subclaim.evidence.slice(0, 6)) {
+      for (const ev of subclaim.evidence) {
         const row = el('li', 'graph-evidence-row');
         row.dataset.stance = ev.stance;
+        row.dataset.domain = ev.domain;
         const title = el('div', 'evidence-title');
         const href = safeLink(ev.link);
         if (href) {
@@ -885,7 +901,7 @@ function renderEvidenceGraph(graph) {
         row.appendChild(title);
         row.appendChild(el('blockquote', 'evidence-span', ev.span));
         row.appendChild(el('div', 'evidence-meta',
-          `${ev.domain} · ${ev.published ? fmtDate(ev.published) : 'date unknown'} · ${ev.storyId ? `detected story with ${ev.storyOutlets} outlets` : 'single detected story'} · overlap ${Math.round(ev.overlap * 100)}%`));
+          `${ev.domain} · ${ev.published ? fmtDate(ev.published) : 'date unknown'} · ${ev.storyId ? `detected story with ${ev.storyOutlets} outlets` : 'single detected story'} · ${ev.inclusion === 'detected-story' ? 'added as a detected-story member, not a direct search match' : 'direct search match'} · wording overlap ${Math.round(ev.overlap * 100)}%`));
         row.appendChild(el('div', 'evidence-note', ev.stanceReason));
         list.appendChild(row);
       }
@@ -905,7 +921,7 @@ function renderEvidenceGraph(graph) {
   table.appendChild(thead);
   const tbody = el('tbody');
   const nodeLabel = new Map(graph.graph.nodes.map((n) => [n.id, n.label]));
-  for (const edge of graph.graph.edges.slice(0, 80)) {
+  for (const edge of graph.graph.edges) {
     const row = el('tr');
     row.append(
       el('td', null, nodeLabel.get(edge.from) || edge.from),
@@ -917,9 +933,14 @@ function renderEvidenceGraph(graph) {
   table.appendChild(tbody);
   tableWrap.appendChild(table);
   graphDetails.appendChild(tableWrap);
-  if (graph.graph.repeatedDomains.length) {
+  graphDetails.appendChild(el('p', 'fineprint',
+    graph.graph.repeatedDomains.length
+      ? `Repeated domains do not add independence: ${graph.graph.repeatedDomains.map((d) => `${d.domain} (${d.evidenceRows} rows)`).join(', ')}.`
+      : 'No domain repeats among the spans shown. That still does not prove separate reporting or rule out shared wire copy, so no syndicated or wire-copy label is invented.'));
+  const omitted = graph.subclaims.flatMap((subclaim) => subclaim.reconciliation.omitted || []);
+  if (omitted.length) {
     graphDetails.appendChild(el('p', 'fineprint',
-      `Repeated domains do not add independence: ${graph.graph.repeatedDomains.map((d) => `${d.domain} (${d.evidenceRows} rows)`).join(', ')}.`));
+      `Direct matches not shown: ${omitted.map((o) => `${o.domain} (${o.reason})`).join('; ')}.`));
   }
   wrap.appendChild(graphDetails);
   const limits = el('ul', 'graph-limits');
@@ -953,8 +974,11 @@ async function runBenchmarkUi() {
   const host = $('benchmark-results');
   const btn = $('benchmark-run');
   btn.disabled = true;
-  status.textContent = 'Running the open benchmark in this browser. No key and no model are used.';
+  const startedAt = new Date();
+  const startedMs = performance.now();
+  status.textContent = `Running the open benchmark in this browser, started ${startedAt.toLocaleTimeString()}. No key and no model are used.`;
   host.replaceChildren();
+  await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
   try {
     if (!state.snapshot) await loadSnapshotBadge();
     if (!state.snapshot) throw new Error('The coverage snapshot could not be loaded.');
@@ -977,9 +1001,11 @@ async function runBenchmarkUi() {
     );
     table.append(thead, tbody);
     tableWrap.appendChild(table);
+    host.appendChild(el('p', 'benchmark-caveat',
+      'Read 100% narrowly: it means every case in that labelled set passed in this run. It does not mean the desk is always right, and it does not measure model verdict accuracy.'));
     host.appendChild(tableWrap);
     host.appendChild(el('p', 'fineprint',
-      `Snapshot ${fmtDate(result.snapshotGeneratedAt)} · ${result.corpus.items} items · ${result.corpus.outlets} outlets · ${result.corpus.multiOutletStories} multi-outlet stories.`));
+      `Run in this page at ${startedAt.toLocaleString()} in ${Math.max(1, Math.round(performance.now() - startedMs))} ms. Snapshot ${fmtDate(result.snapshotGeneratedAt)} · ${result.corpus.items} items · ${result.corpus.outlets} outlets · ${result.corpus.multiOutletStories} multi-outlet stories.`));
     const method = el('ul', 'benchmark-method');
     for (const line of [...result.method, ...result.limits]) method.appendChild(el('li', null, line));
     host.appendChild(method);
@@ -987,7 +1013,7 @@ async function runBenchmarkUi() {
       host.appendChild(el('p', 'benchmark-failures',
         `Failures are shown, not hidden: ${JSON.stringify({ stance: result.stance.failures, decomposition: result.decomposition.failures })}`));
     }
-    status.textContent = 'Benchmark complete. It does not measure model verdict accuracy.';
+    status.textContent = `Benchmark complete at ${new Date().toLocaleTimeString()}. It does not measure model verdict accuracy.`;
   } catch (err) {
     status.textContent = `Benchmark could not run: ${err.message || err}`;
   } finally {
@@ -1027,7 +1053,7 @@ async function runFirewallUi() {
     return;
   }
   const result = validateCitations(citations, state.snapshot);
-  status.textContent = `Decision: ${result.decision}. ${result.accepted.length} accepted, ${result.rejected.length} rejected, ${result.independentDomains.length} independent domains.`;
+  status.textContent = `Decision: ${result.decision}. ${result.accepted.length} accepted, ${result.rejected.length} rejected, ${result.independentDomains.length} independent domain${result.independentDomains.length === 1 ? '' : 's'}. ${result.decisionReason}`;
   const list = el('ul', 'firewall-list');
   for (const citation of result.accepted) {
     const item = el('li');
@@ -1069,7 +1095,7 @@ function renderExplore(result) {
   if (state.snapshot) body.appendChild(renderEvidenceGraph(buildEvidenceGraph(state.snapshot, result.claim)));
 
   if (result.hits.length === 0) {
-    body.appendChild(el('h3', null, 'Nothing in today’s coverage matches this claim'));
+    body.appendChild(el('h3', null, 'Nothing in the current snapshot matches this claim'));
     body.appendChild(el('p', 'verdict-note',
       `The search that the agents use found no matching headline among ${result.totalInSnapshot} in the snapshot. Run the agents and the honest verdict from this snapshot would be unverifiable. That is not proof the claim is false: the snapshot holds recent headlines and snippets, at most ten days old, and plenty of true things are never in it. What the desk will not do is invent a source to fill the gap.`));
   } else {
@@ -1088,6 +1114,8 @@ function renderExplore(result) {
       stat(c.widestStoryOutlets || 1, 'outlets on the widest story'),
     );
     body.appendChild(stats);
+    body.appendChild(el('p', 'fineprint count-reconciliation',
+      `Count check: this panel counts ${c.items} unique matching item${c.items === 1 ? '' : 's'} from ${c.outlets} independent outlet${c.outlets === 1 ? '' : 's'} once for the whole claim, including every member of a detected story the search touched. The graph above counts one span per claim part, so a compound claim can repeat an item under different parts.`));
     if (c.newest) {
       body.appendChild(el('p', 'verdict-note', `Newest matching coverage: ${fmtDate(c.newest)}. Stories are detected by headline matching across outlets, so a running story can occasionally gather two angles into one group. Read the headlines, not just the counts.`));
     }
@@ -1105,8 +1133,9 @@ function renderExplore(result) {
         // panel into a wall when a story has eleven of them.
         const more = el('details', 'more-sources');
         more.appendChild(el('summary', null, `Show the other ${story.members.length - 6} items on this story`));
-        const rest = el('ol', 'evidence-list');
+        const rest = el('ol', 'evidence-list evidence-list-continued');
         rest.start = 7;
+        rest.style.counterReset = 'ev 6';
         for (const member of story.members.slice(6)) rest.appendChild(sourceLine(member));
         more.appendChild(rest);
         body.appendChild(more);
@@ -1155,13 +1184,13 @@ function renderExplore(result) {
   }
   box.appendChild(actions);
   host.appendChild(box);
-  section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  head.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 async function runExplore() {
   const claim = $('claim-input').value.trim();
   if (!claim) {
-    showNotice('Enter a claim first, or pick one of today’s stories below the box.');
+    showNotice('Enter a claim first, or pick one of the recent stories below the box.');
     $('claim-input').focus();
     return;
   }
@@ -1413,7 +1442,7 @@ async function runWebllmTrial() {
     const covered = state.examples.find((e) => e.kind === 'covered');
     const claim = $('claim-input').value.trim() || (covered && covered.claim);
     if (!claim) {
-      showNotice('No covered story is available from today’s snapshot. Enter a claim above instead.');
+      showNotice('No covered story is available from the current snapshot. Enter a claim above instead.');
       return;
     }
     $('claim-input').value = claim;
@@ -1596,12 +1625,12 @@ async function loadSnapshotBadge() {
   } catch {
     badge.textContent = 'Coverage snapshot unavailable. The desk will say so rather than invent sources.';
     const host = $('example-chips');
-    if (host) host.replaceChildren(el('p', 'fineprint', 'Today’s stories could not be loaded. You can still type a claim above.'));
+    if (host) host.replaceChildren(el('p', 'fineprint', 'Recent stories could not be loaded. You can still type a claim above.'));
   }
 }
 
 // Example claims rebuilt from the snapshot on every load: real stories
-// covered by more than one outlet today, plus one claim that is
+// covered by more than one outlet in the current snapshot, plus one claim that is
 // deliberately outside the coverage. A static example list goes stale
 // within a day and teaches visitors that the desk finds nothing; this
 // list cannot offer a story the snapshot does not hold.
@@ -1622,7 +1651,7 @@ function renderExamples() {
     btn.dataset.kind = example.kind;
     btn.appendChild(el('span', 'example-headline', example.kind === 'outside' ? example.claim : example.label));
     btn.appendChild(el('span', 'example-meta', example.kind === 'outside'
-      ? 'Outside today’s coverage, on purpose · watch the desk refuse to invent a source'
+      ? 'Outside the current snapshot, on purpose · watch the desk refuse to invent a source'
       : `${example.outlets} outlets covering this story${example.category ? ` · ${example.category}` : ''}`));
     btn.addEventListener('click', () => {
       $('claim-input').value = example.claim;

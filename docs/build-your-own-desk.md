@@ -158,7 +158,10 @@ citations from at least two independent domains in that stance. The firewall
 proves citation existence in this snapshot, not claim truth.
 
 The companion `analyze_claim_evidence` action returns subclaims, real evidence
-spans, lexical stance signals, and item/domain/story graph edges for a claim.
+spans, lexical stance signals, item/domain/story graph edges, and count
+reconciliation for a claim. Direct matches are capped at 12 per claim part;
+other members of a detected story already touched are added and labelled as
+story members, and any remaining omitted direct match is counted and named.
 Run `npm run benchmark` to reproduce the labelled stance and decomposition
 cases plus current-snapshot firewall, retrieval, and refusal measures. The
 benchmark does not measure model verdict accuracy.

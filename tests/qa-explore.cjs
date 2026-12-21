@@ -1,7 +1,7 @@
 // No-key explorer QA against the local build (no model, no quota).
 //
 // Serves the repo on loopback and drives the real page at 390px (iPhone)
-// and 1280px (desktop): examples derived from today's snapshot, the
+// and 1280px (desktop): examples derived from the current snapshot, the
 // evidence explorer with and without coverage, the verify button's
 // behaviour without a key, a grounding card with an invented citation,
 // the settings focus trap, overflow and console errors. Screenshots go
@@ -106,6 +106,11 @@ async function runViewport(browser, site, { name, width, height }) {
   // First click a visitor makes: a covered story, no key anywhere.
   await page.locator('.example-card[data-kind="covered"]').first().click();
   await page.waitForSelector('#explore .coverage-stats', { timeout: 10000 });
+  await page.waitForFunction(() => {
+    const badge = document.querySelector('.explore-badge')?.getBoundingClientRect();
+    const topbar = document.querySelector('.topbar')?.getBoundingClientRect();
+    return badge && topbar && badge.top >= topbar.bottom - 1 && badge.top < 260;
+  }, null, { timeout: 10000 });
   const explored = await page.evaluate(() => ({
     badge: document.querySelector('.explore-badge')?.textContent,
     stats: [...document.querySelectorAll('.coverage-stat strong')].map((n) => Number(n.textContent)),
@@ -116,6 +121,14 @@ async function runViewport(browser, site, { name, width, height }) {
     checks: document.querySelectorAll('#explore .agent-checks li').length,
     subclaims: document.querySelectorAll('#explore .subclaim-card').length,
     graphRows: document.querySelectorAll('#explore .graph-evidence-row').length,
+    graphDomains: new Set([...document.querySelectorAll('#explore .graph-evidence-row')].map((r) => r.dataset.domain)).size,
+    graphStatus: document.querySelector('#explore .graph-filter-status')?.textContent || '',
+    graphReconciliation: document.querySelector('#explore .graph-reconciliation')?.textContent || '',
+    coverageReconciliation: document.querySelector('#explore .count-reconciliation')?.textContent || '',
+    badgeTop: document.querySelector('.explore-badge')?.getBoundingClientRect().top,
+    topbarBottom: document.querySelector('.topbar')?.getBoundingClientRect().bottom,
+    activeFilterBg: getComputedStyle(document.querySelector('#explore .stance-filter.active')).backgroundColor,
+    activeFilterColor: getComputedStyle(document.querySelector('#explore .stance-filter.active')).color,
     graphText: document.querySelector('#explore .evidence-graph')?.textContent || '',
     text: document.querySelector('#explore').textContent,
   }));
@@ -126,19 +139,54 @@ async function runViewport(browser, site, { name, width, height }) {
   check('no settings wall on the first click', !explored.drawerOpen && explored.keyCta);
   check('what the agents would check is spelled out', explored.checks === 4);
   check('no-key graph decomposes claim with real spans', explored.subclaims >= 1 && explored.graphRows >= 2 && /independent domains/.test(explored.graphText));
+  check('graph status reconciles spans and domains',
+    explored.graphStatus.includes(`Showing ${explored.graphRows} of ${explored.graphRows} evidence spans`)
+    && explored.graphStatus.includes(`from ${explored.graphDomains} independent domain`)
+    && /Count check:/.test(explored.graphReconciliation)
+    && /direct search match/.test(explored.graphReconciliation)
+    && /Count check:/.test(explored.coverageReconciliation),
+    `${explored.graphStatus} | ${explored.graphReconciliation}`);
+  check('auto-scroll keeps evidence heading below sticky bar',
+    explored.badgeTop >= explored.topbarBottom - 1,
+    `badge top ${Math.round(explored.badgeTop)}, topbar bottom ${Math.round(explored.topbarBottom)}`);
+  check('active stance filter has dark background with white text',
+    explored.activeFilterBg === 'rgb(10, 44, 33)' && explored.activeFilterColor === 'rgb(255, 255, 255)',
+    `${explored.activeFilterBg} / ${explored.activeFilterColor}`);
   await page.locator('#explore .stance-filter[data-stance-filter="supporting"]').click();
   const filtered = await page.evaluate(() => ({
     pressed: document.querySelector('#explore .stance-filter[data-stance-filter="supporting"]').getAttribute('aria-pressed'),
     visibleStances: [...document.querySelectorAll('#explore .graph-evidence-row:not([hidden])')].map((r) => r.dataset.stance),
     status: document.querySelector('#explore .graph-filter-status').textContent,
   }));
-  check('stance filter is keyboard-ready and filters rows', filtered.pressed === 'true' && filtered.visibleStances.every((x) => x === 'supporting') && /shown/.test(filtered.status));
+  check('stance filter is keyboard-ready and filters rows', filtered.pressed === 'true' && filtered.visibleStances.every((x) => x === 'supporting') && /Showing/.test(filtered.status));
+  await page.locator('#explore .stance-filter[data-stance-filter="unclear"]').click();
+  const unclearFiltered = await page.evaluate(() => {
+    const rows = [...document.querySelectorAll('#explore .graph-evidence-row:not([hidden])')];
+    return {
+      rows: rows.length,
+      domains: new Set(rows.map((r) => r.dataset.domain)).size,
+      stances: rows.map((r) => r.dataset.stance),
+      status: document.querySelector('#explore .graph-filter-status').textContent,
+    };
+  });
+  check('unclear filter status matches visible spans and domains',
+    unclearFiltered.stances.every((x) => x === 'unclear')
+    && unclearFiltered.status.includes(`Showing ${unclearFiltered.rows} of`)
+    && unclearFiltered.status.includes(`from ${unclearFiltered.domains} independent domain`),
+    unclearFiltered.status);
   await page.locator('#explore .stance-filter[data-stance-filter="all"]').click();
+  const numbering = await page.evaluate(() => {
+    const continued = document.querySelector('#explore .evidence-list-continued');
+    return continued ? { start: continued.start, counterReset: continued.style.counterReset } : null;
+  });
+  check('continued evidence numbering does not restart',
+    !numbering || (numbering.start === 7 && numbering.counterReset === 'ev 6'),
+    JSON.stringify(numbering));
   await page.locator('#explore-card').screenshot({ path: path.join(OUT, `${name}-explore-covered.png`) });
 
   // The honest empty case.
   await page.locator('.example-card[data-kind="outside"]').click();
-  await page.waitForFunction(() => /Nothing in today/.test(document.querySelector('#explore').textContent), null, { timeout: 10000 });
+  await page.waitForFunction(() => /Nothing in the current snapshot/.test(document.querySelector('#explore').textContent), null, { timeout: 10000 });
   const outsideText = await page.locator('#explore').textContent();
   check('outside coverage says unverifiable, not false',
     /unverifiable/.test(outsideText) && /not proof the claim is false/.test(outsideText));
@@ -190,16 +238,26 @@ async function runViewport(browser, site, { name, width, height }) {
   await page.locator('#benchmark-run').click();
   await page.waitForFunction(() => /Benchmark complete/.test(document.querySelector('#benchmark-status').textContent), null, { timeout: 30000 });
   const benchmarkText = await page.locator('#benchmark-results').textContent();
+  const benchmarkStatus = await page.locator('#benchmark-status').textContent();
   check('benchmark shows labelled measures and limit',
     /Lexical stance signal/.test(benchmarkText) && /Citation firewall/.test(benchmarkText)
     && /does not measure model verdict accuracy/.test(benchmarkText));
+  check('benchmark shows run time and narrow 100 percent caveat',
+    /Run in this page at/.test(benchmarkText) && /Read 100% narrowly/.test(benchmarkText)
+    && /Benchmark complete at/.test(benchmarkStatus),
+    benchmarkStatus);
   await page.locator('#benchmark-results').screenshot({ path: path.join(OUT, `${name}-benchmark.png`) });
   await page.locator('#firewall-example').click();
   await page.locator('#firewall-run').click();
   await page.waitForFunction(() => /Decision:/.test(document.querySelector('#firewall-status').textContent), null, { timeout: 10000 });
   const firewallText = await page.locator('#firewall-results').textContent();
+  const firewallStatus = await page.locator('#firewall-status').textContent();
   check('firewall accepts real and rejects fabricated citation',
     /Accepted:/.test(firewallText) && /Rejected:/.test(firewallText) && /does not prove/.test(firewallText));
+  check('firewall explains review decision and two-domain rule',
+    /Decision: review/.test(firewallStatus) && /Review means/.test(firewallStatus)
+    && /at least two/.test(firewallStatus),
+    firewallStatus);
   await page.locator('#citation-firewall').screenshot({ path: path.join(OUT, `${name}-firewall.png`) });
 
   // Consent preflight shows exact claim/data; denying leaves an honest not-run brief.

@@ -30,7 +30,7 @@
   <section class="hero">
     <p class="eyebrow">An open agentic website &middot; multi-agent verification, in your browser</p>
     <h1>Verify a claim against recent news.</h1>
-    <p class="lede">Paste a claim and see it split into checkable parts, with evidence spans and outlet independence mapped from today&rsquo;s coverage, with no key and no sign-up. Add your own model key and a small network of agents
+    <p class="lede">Paste a claim and see it split into checkable parts, with evidence spans and outlet independence mapped from the current coverage snapshot, with no key and no sign-up. Add your own model key and a small network of agents
       cross-checks those sources and writes a sourced verdict, in <em>your</em> browser. This site
       never sees your key and never pays for inference.</p>
     <p id="snapshot-badge" class="snapshot-badge" role="status">Loading coverage snapshot&hellip;</p>
@@ -39,7 +39,7 @@
   <section class="card claim-card" aria-label="Verify a claim">
     <label class="field-label" for="claim-input">Claim or pasted article text</label>
     <textarea id="claim-input" data-agent-check="input" rows="3" maxlength="4000"
-      placeholder="Paste a claim you saw today, or pick a story below."></textarea>
+      placeholder="Paste a claim you saw online, or pick a recent story below."></textarea>
     <div class="claim-actions">
       <button id="explore-btn" class="btn btn-primary" type="button">Explore the evidence, no key</button>
       <button id="verify-btn" data-agent-check="send" class="btn btn-secondary" type="button">Verify with your model</button>
@@ -48,9 +48,9 @@
     <p class="fineprint claim-fineprint">The no-key panel decomposes the claim and maps supporting, contradicting, and unclear evidence signals by independent domain. Every citation in a verdict is checked in code against the coverage snapshot before the card is drawn. Citations that do not match a real item are removed
       and reported on the card, and a verdict whose evidence does not survive is downgraded.</p>
     <div class="example-block">
-      <p class="chip-label" id="example-label">Stories in today&rsquo;s coverage, covered by more than one outlet:</p>
+      <p class="chip-label" id="example-label">Stories in the current snapshot, covered by more than one outlet:</p>
       <div class="example-list" id="example-chips" role="group" aria-labelledby="example-label">
-        <p class="fineprint" id="example-loading">Reading today&rsquo;s snapshot&hellip;</p>
+        <p class="fineprint" id="example-loading">Reading the current snapshot&hellip;</p>
       </div>
     </div>
     <p id="notice" class="notice" role="alert" hidden></p>
@@ -202,7 +202,7 @@
       </ol>
     </article>
 
-    <p class="fineprint">These runs are from December 6 and 8, 2026, kept as they ran. Confidence on these cards is the model&rsquo;s own number, shown only where the run reported it; verdicts run on this page now carry a code-computed evidence-strength meter instead, with citations checked against the snapshot before the card is drawn. All three claims here were chosen from coverage that existed that day, and all three came back supported. The explorer above is the fastest way to see the desk say it has nothing: pick the example that is outside today&rsquo;s coverage.</p>
+    <p class="fineprint">These runs are from December 6 and 8, 2026, kept as they ran. Confidence on these cards is the model&rsquo;s own number, shown only where the run reported it; verdicts run on this page now carry a code-computed evidence-strength meter instead, with citations checked against the snapshot before the card is drawn. All three claims here were chosen from coverage that existed that day, and all three came back supported. The explorer above is the fastest way to see the desk say it has nothing: pick the example that is outside the current snapshot.</p>
   </section>
 
   <section class="for-agents">

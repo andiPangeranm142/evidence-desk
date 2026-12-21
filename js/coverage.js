@@ -12,7 +12,7 @@
  *   story more than once.
  * - Snapshot search with a relevance floor, so one common word in common
  *   no longer counts as a match.
- * - Example claims derived from the clusters that exist in today's
+ * - Example claims derived from the clusters that exist in the current
  *   snapshot, plus one deliberately out-of-coverage example.
  * - Grounding enforcement: every citation in a model verdict is checked
  *   against the snapshot in code. Citations that do not match a real
@@ -425,7 +425,7 @@ export function exploreClaim(snapshot, claim, { limit = 12 } = {}) {
 }
 
 // ---------------------------------------------------------------------------
-// Example claims from today's snapshot.
+// Example claims from the current snapshot.
 // ---------------------------------------------------------------------------
 
 // Candidates for the deliberately out-of-coverage example. One is used
@@ -441,7 +441,7 @@ const OUT_OF_COVERAGE_CANDIDATES = [
 ];
 
 /**
- * Example claims that today's snapshot can actually answer: each one is
+ * Example claims that the current snapshot can actually answer: each one is
  * the representative headline of a story covered by at least two
  * independent outlets, turned into a plain declarative claim. Nothing is
  * invented and nothing is stale, because the list is rebuilt from the
@@ -483,7 +483,7 @@ export function exampleClaims(snapshot, { max = 4 } = {}) {
   const outside = OUT_OF_COVERAGE_CANDIDATES
     .find((claim) => searchItems(items, claim, { limit: 4 }).length === 0);
   if (outside) {
-    picked.push({ kind: 'outside', clusterId: null, claim: outside, label: 'Outside today’s coverage, on purpose', outlets: 0, category: '' });
+    picked.push({ kind: 'outside', clusterId: null, claim: outside, label: 'Outside the current snapshot, on purpose', outlets: 0, category: '' });
   }
   return picked;
 }

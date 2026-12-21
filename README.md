@@ -2,7 +2,7 @@
 
 An **open agentic website** that verifies a claim against recent news coverage.
 Paste a claim and see it split into checkable parts, with real evidence spans
-and outlet independence mapped from today's coverage, with no key and no
+and outlet independence mapped from the current coverage snapshot, with no key and no
 sign-up. Add your own model key and a small network
 of agents cross-checks those sources and writes a sourced verdict whose
 citations are checked in code against the coverage snapshot before the card is
@@ -47,10 +47,15 @@ into clauses, named actors, numbers, and dates; shows the real headline or
 snippet span for each part; labels supporting, contradicting, or unclear
 lexical stance signals; and maps item, domain, and detected-story independence
 so repeated rows from one domain do not masquerade as independent confirmation.
+Direct search matches are capped at 12 per claim part, then every other member
+of a detected story those matches touched is added and labelled as a story
+member, so the graph and the matching-coverage panel count the same evidence
+universe. Any direct match beyond the cap that is not recovered through a
+detected story is counted and named in the graph reconciliation.
 The stance signal is inspection, not a verdict: it reads short spans, not full
 articles, and the panel says so. The example claims on the page are
 rebuilt from the snapshot on every load: real stories covered by more than
-one outlet today, plus one claim that is deliberately outside the coverage.
+one outlet in the current snapshot, plus one claim that is deliberately outside the coverage.
 The static `sample_queries` in the manifest and network files are format
 examples for other runtimes; a static claim goes stale within a day, which is
 exactly why the page does not use them.
@@ -78,7 +83,7 @@ calibrated peer score.
 | Resolved `.network.json` (Neuro SAN HOCON data model in JSON) | [`evidence_desk.network.json`](./evidence_desk.network.json): fully resolved, no includes or substitutions |
 | Peer link map | [`links.json`](./links.json): maps `citation_mirror` to its public URL |
 | Browser runtime | [`js/engine.js`](./js/engine.js): an original runtime written from the spec: network validation, agent loop with streaming, local delegation, site actions, peer loading (§3.2), read-only peer bridge actions, minimal MCP, execution bounds, consent, fail-closed errors |
-| User/agent interface | [`index.html`](./index.html) + [`js/app.js`](./js/app.js): claim input, no-key evidence explorer, examples derived from today's snapshot, live agent activity, structured verdict card with code-checked citations |
+| User/agent interface | [`index.html`](./index.html) + [`js/app.js`](./js/app.js): claim input, no-key evidence explorer, examples derived from the current snapshot, live agent activity, structured verdict card with code-checked citations |
 | LLM configuration (BYOK) | Model settings drawer: router base URL, model, key (localStorage, origin-scoped, deletable); presets for OpenRouter (`:free` models) and Mozilla Otari |
 | On-device inference (experimental) | WebLLM toggle in Model settings: a small Qwen model in the browser via WebGPU, no key needed |
 | Grounded capability | Site actions in [`js/site-actions.js`](./js/site-actions.js) read the same-origin news snapshot; [`js/coverage.js`](./js/coverage.js) holds the shared clustering, search and grounding enforcement |
@@ -95,10 +100,12 @@ The page and repository expose the same deterministic evidence tools with no
 key and no model:
 
 - `analyze_claim_evidence` decomposes a claim and returns evidence spans,
-  stance signals, and the independence graph.
+  stance signals, the independence graph, and count reconciliation for direct
+  matches, detected-story members, evidence rows, domains, and omissions.
 - `validate_citations` is a citation firewall for other agentic websites. It
   accepts proposed citations, returns canonical accepted citations, explains
-  every rejection, and counts independent domains by stance. It proves a
+  every rejection, explains the pass, review, or block decision in plain
+  language, and counts independent domains by stance. It proves a
   citation exists in this snapshot, not that the cited claim is true.
 - Both actions are read-only site actions and bridge actions. The browser
   module is [`js/evidence-lab.js`](./js/evidence-lab.js), so another site can
@@ -183,7 +190,7 @@ python3 -m http.server 8000
 # open http://127.0.0.1:8000/
 ```
 
-The evidence explorer and today's example stories work immediately, with no
+The evidence explorer and the current example stories work immediately, with no
 key. To run the agents, add a model in **Model settings** (an OpenRouter key
 with a `:free` model works without spending anything). Rebuilding the corpus
 needs network access to the feeds: `npm run snapshot`.

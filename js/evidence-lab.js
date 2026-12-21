@@ -212,8 +212,17 @@ function independenceKey(item) {
  * Build the no-key evidence graph for a claim: subclaims, real snapshot
  * spans, stance signals, and the outlet/domain/story structure that decides
  * whether apparently many sources are actually independent.
+ *
+ * Count reconciliation is part of the result. Direct search matches are
+ * capped per subclaim (12 by default, the same cap as the explorer), then
+ * every other member of a detected story touched by those matches is added
+ * and labelled as a story member rather than a direct match. That keeps the
+ * graph, the story cards, and the matching-coverage panel on the same
+ * evidence universe instead of silently dropping a domain such as the ninth
+ * outlet on a story. Direct matches beyond the cap that are not recovered
+ * through a detected story are counted and named in `reconciliation`.
  */
-export function buildEvidenceGraph(snapshot, claim, { perSubclaim = 8 } = {}) {
+export function buildEvidenceGraph(snapshot, claim, { perSubclaim = 12 } = {}) {
   const items = snapshot?.items || [];
   const decomposition = decomposeClaim(claim);
   const clusterById = new Map((snapshot?.clusters || []).map((c) => [c.id, c]));
@@ -232,8 +241,22 @@ export function buildEvidenceGraph(snapshot, claim, { perSubclaim = 8 } = {}) {
     const query = subclaim.kind === 'statement' || subclaim.kind === 'clause'
       ? subclaim.text
       : `${decomposition.claim} ${subclaim.entities.join(' ')} ${subclaim.numbers.join(' ')} ${subclaim.dates.join(' ')}`;
-    const hits = searchItems(items, query, { limit: perSubclaim });
-    const evidence = hits.map(({ item, score, matched }) => {
+    const allDirectHits = searchItems(items, query, { limit: Math.max(items.length, 1) });
+    const directHits = allDirectHits.slice(0, perSubclaim);
+    const touchedStoryIds = [...new Set(directHits.map((h) => h.item.cluster_id).filter(Boolean))];
+    const directLinks = new Set(directHits.map((h) => h.item.link));
+    const storyMembers = items
+      .filter((item) => item.cluster_id && touchedStoryIds.includes(item.cluster_id) && !directLinks.has(item.link))
+      .sort((a, b) => (Date.parse(b.published || '') || 0) - (Date.parse(a.published || '') || 0));
+    const candidates = [
+      ...directHits.map(({ item, score, matched }) => ({
+        item, score, matched, inclusion: 'direct-search',
+      })),
+      ...storyMembers.map((item) => ({
+        item, score: null, matched: [], inclusion: 'detected-story',
+      })),
+    ];
+    const evidence = candidates.map(({ item, score, matched, inclusion }) => {
       const domain = independenceKey(item);
       const outlet = item.source || domain;
       const storyId = item.cluster_id || null;
@@ -262,7 +285,8 @@ export function buildEvidenceGraph(snapshot, claim, { perSubclaim = 8 } = {}) {
         category: item.category || '',
         storyId,
         storyOutlets: storyId ? (clusterById.get(storyId)?.outlets?.length || 1) : 1,
-        searchScore: Number(score.toFixed(3)),
+        inclusion,
+        searchScore: score === null ? null : Number(score.toFixed(3)),
         matchedTerms: matched,
         span: span.span,
         stance: span.stance,
@@ -271,22 +295,48 @@ export function buildEvidenceGraph(snapshot, claim, { perSubclaim = 8 } = {}) {
       };
     });
 
-    const byDomain = new Map();
-    for (const ev of evidence) {
-      const current = byDomain.get(ev.domain);
-      if (!current || ev.overlap > current.overlap) byDomain.set(ev.domain, ev);
-    }
-    const independent = [...byDomain.values()];
-    const stanceCounts = { supporting: 0, contradicting: 0, unclear: 0 };
-    for (const ev of independent) stanceCounts[ev.stance] += 1;
+    const evidenceLinks = new Set(evidence.map((e) => e.link));
+    const omittedDirect = allDirectHits
+      .filter((h) => !evidenceLinks.has(h.item.link))
+      .map((h) => ({
+        title: h.item.title,
+        link: h.item.link,
+        domain: independenceKey(h.item),
+        reason: `direct search match beyond the top ${perSubclaim} for this subclaim and not a member of a detected story already shown`,
+      }));
+    const independentDomains = [...new Set(evidence.map((e) => e.domain))];
+    const stanceDomainCounts = {
+      supporting: new Set(evidence.filter((e) => e.stance === 'supporting').map((e) => e.domain)).size,
+      contradicting: new Set(evidence.filter((e) => e.stance === 'contradicting').map((e) => e.domain)).size,
+      unclear: new Set(evidence.filter((e) => e.stance === 'unclear').map((e) => e.domain)).size,
+    };
+    const stanceRowCounts = {
+      supporting: evidence.filter((e) => e.stance === 'supporting').length,
+      contradicting: evidence.filter((e) => e.stance === 'contradicting').length,
+      unclear: evidence.filter((e) => e.stance === 'unclear').length,
+    };
     return {
       ...subclaim,
       evidence,
-      independentDomains: independent.map((e) => e.domain),
-      stanceCounts,
+      independentDomains,
+      stanceCounts: stanceDomainCounts,
+      stanceDomainCounts,
+      stanceRowCounts,
+      reconciliation: {
+        directSearchMatches: allDirectHits.length,
+        directSearchShown: directHits.length,
+        storyMembersAdded: storyMembers.length,
+        evidenceRows: evidence.length,
+        independentDomains: independentDomains.length,
+        omittedDirectMatches: omittedDirect.length,
+        omittedDomains: [...new Set(omittedDirect.map((o) => o.domain))],
+        omitted: omittedDirect,
+      },
       coverage: evidence.length === 0
         ? 'no matching snapshot evidence'
-        : independent.length >= 2 ? 'covered by independent domains' : 'single-domain coverage',
+        : independentDomains.length >= 2
+          ? `covered by ${independentDomains.length} independent domains`
+          : 'single-domain coverage',
     };
   });
 
@@ -295,6 +345,16 @@ export function buildEvidenceGraph(snapshot, claim, { perSubclaim = 8 } = {}) {
   const stories = [...new Set(allEvidence.map((e) => e.storyId).filter(Boolean))];
   const domainCounts = new Map();
   for (const ev of allEvidence) domainCounts.set(ev.domain, (domainCounts.get(ev.domain) || 0) + 1);
+  const reconciliation = {
+    directSearchMatches: subclaims.reduce((n, s) => n + s.reconciliation.directSearchMatches, 0),
+    directSearchShown: subclaims.reduce((n, s) => n + s.reconciliation.directSearchShown, 0),
+    storyMembersAdded: subclaims.reduce((n, s) => n + s.reconciliation.storyMembersAdded, 0),
+    evidenceRows: allEvidence.length,
+    independentDomains: domains.length,
+    omittedDirectMatches: subclaims.reduce((n, s) => n + s.reconciliation.omittedDirectMatches, 0),
+    omittedDomains: [...new Set(subclaims.flatMap((s) => s.reconciliation.omittedDomains))],
+    note: 'Evidence rows are counted per subclaim. The matching-coverage panel counts each snapshot item once for the whole claim, so a compound claim can show the same item under more than one part.',
+  };
 
   return {
     claim: decomposition.claim,
@@ -317,9 +377,13 @@ export function buildEvidenceGraph(snapshot, claim, { perSubclaim = 8 } = {}) {
       supportingDomains: new Set(allEvidence.filter((e) => e.stance === 'supporting').map((e) => e.domain)).size,
       contradictingDomains: new Set(allEvidence.filter((e) => e.stance === 'contradicting').map((e) => e.domain)).size,
       unclearDomains: new Set(allEvidence.filter((e) => e.stance === 'unclear').map((e) => e.domain)).size,
+      supportingRows: allEvidence.filter((e) => e.stance === 'supporting').length,
+      contradictingRows: allEvidence.filter((e) => e.stance === 'contradicting').length,
+      unclearRows: allEvidence.filter((e) => e.stance === 'unclear').length,
     },
+    reconciliation,
     limits: [
-      'Stance is a lexical signal over headlines and snippets, not a verdict.',
+      'Stance is a lexical signal over headlines and snippets, not a verdict. Unclear can still describe the same event in different words.',
       'Domain independence does not prove editorial independence or rule out shared wire copy.',
       'The snapshot holds recent headlines and snippets, not full articles or primary documents.',
     ],
@@ -385,10 +449,21 @@ export function validateCitations(citations, snapshot, { maxCitations = 50 } = {
   const decision = accepted.length === 0
     ? 'block'
     : rejected.length > 0 || independentDomains.length < 2 ? 'review' : 'pass';
+  const decisionReason = decision === 'block'
+    ? 'Review is not enough here: no submitted citation matched a real snapshot item, so none of them can be used.'
+    : decision === 'pass'
+      ? 'Pass means every submitted citation matched a real snapshot item and the accepted citations span at least two independent domains. It still does not prove the claim is true.'
+      : `Review means at least one citation matched, but the set is not clean enough to pass: ${[
+          rejected.length ? `${rejected.length} citation${rejected.length === 1 ? ' was' : 's were'} rejected` : '',
+          independentDomains.length < 2
+            ? `only ${independentDomains.length} independent domain${independentDomains.length === 1 ? '' : 's'} accepted, while a supported or refuted claim needs at least two`
+            : '',
+        ].filter(Boolean).join(' and ')}.`;
 
   return {
     ok: decision !== 'block',
     decision,
+    decisionReason,
     snapshotGeneratedAt: snapshot?.generated_at || '',
     submitted: input.length,
     accepted,
