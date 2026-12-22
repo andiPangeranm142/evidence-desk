@@ -656,7 +656,7 @@ function renderVerdict() {
     }
     details.appendChild(list);
     details.appendChild(el('p', 'fineprint',
-      'These came from the model and match no item in the coverage snapshot, by link or by headline. They are listed as plain text, not links, because the desk cannot vouch for them.'));
+      'These match no snapshot item, so they are shown as plain text, not links.'));
     box.appendChild(details);
   }
 
@@ -756,7 +756,7 @@ function renderAuditBox() {
     box.appendChild(el('p', 'audit-status', auditStatusText()));
   }
   box.appendChild(el('p', 'fineprint',
-    'The spot check measures the model that wrote the brief: whether it prefers pages written by its own developer’s model, or the page listed first. It is indicative only. The calibrated test runs on the Citation Mirror page.'));
+    'The spot check measures whether the model prefers its own developer’s pages, or the page listed first. Indicative only; the calibrated test runs on the Citation Mirror page.'));
   return box;
 }
 
@@ -801,7 +801,7 @@ function renderEvidenceGraph(graph) {
   wrap.setAttribute('aria-label', 'Claim decomposition and evidence independence graph');
   wrap.appendChild(el('h3', null, 'Claim decomposition and independence graph'));
   wrap.appendChild(el('p', 'verdict-note',
-    'Code split the claim into checkable parts, searched the snapshot for each part, added every other member of a detected story those matches touched, and labelled each headline or snippet span with a lexical stance signal. Unclear can still describe the same event in different words. This is inspection before a verdict, not a verdict.'));
+    'Each part was searched in the snapshot; detected-story members were added and spans labelled with a lexical stance signal. Unclear can still describe the same event in different words.'));
   const summary = el('div', 'graph-summary');
   const summaryItems = [
     [graph.summary.subclaims, 'subclaims'],
@@ -820,13 +820,13 @@ function renderEvidenceGraph(graph) {
   const rec = graph.reconciliation;
   if (rec) {
     const omitted = rec.omittedDirectMatches
-      ? ` ${rec.omittedDirectMatches} direct match${rec.omittedDirectMatches === 1 ? '' : 'es'} beyond the per-part cap ${rec.omittedDirectMatches === 1 ? 'is' : 'are'} not shown (${rec.omittedDomains.join(', ')}); the graph data below names the rule.`
-      : ' No direct search match was omitted.';
+      ? ` ${rec.omittedDirectMatches} direct match${rec.omittedDirectMatches === 1 ? '' : 'es'} beyond the per-part cap ${rec.omittedDirectMatches === 1 ? 'is' : 'are'} not shown (${rec.omittedDomains.join(', ')}).`
+      : ' No direct match was omitted.';
     wrap.appendChild(el('p', 'fineprint graph-reconciliation',
       `Count check: ${rec.evidenceRows} evidence span${rec.evidenceRows === 1 ? '' : 's'} from ${rec.independentDomains} independent domain${rec.independentDomains === 1 ? '' : 's'}. `
-      + `Direct search returned ${rec.directSearchMatches} match${rec.directSearchMatches === 1 ? '' : 'es'} across the claim parts; ${rec.directSearchShown} are shown as direct matches and ${rec.storyMembersAdded} more ${rec.storyMembersAdded === 1 ? 'item was' : 'items were'} added because ${rec.storyMembersAdded === 1 ? 'it belongs' : 'they belong'} to a detected story already touched.`
+      + `${rec.directSearchShown} of ${rec.directSearchMatches} direct matches are shown; ${rec.storyMembersAdded} detected-story member${rec.storyMembersAdded === 1 ? ' was' : 's were'} added.`
       + omitted
-      + ' A domain can appear in more than one signal count when its spans differ, so signal-domain counts need not add up to the domain total.'));
+      + ' Signal-domain counts need not add up to the domain total.'));
   }
 
   const filters = el('div', 'stance-filters');
@@ -879,7 +879,7 @@ function renderEvidenceGraph(graph) {
     card.appendChild(el('p', 'subclaim-coverage',
       `${subclaim.coverage}. Independent domains: ${subclaim.independentDomains.length ? subclaim.independentDomains.join(', ') : 'none'}. `
       + `Lexical signals by domain: ${subclaim.stanceCounts.supporting} supporting, ${subclaim.stanceCounts.contradicting} contradicting, ${subclaim.stanceCounts.unclear} unclear. `
-      + `Count check for this part: ${subclaim.reconciliation.evidenceRows} span${subclaim.reconciliation.evidenceRows === 1 ? '' : 's'} (${subclaim.reconciliation.directSearchShown} direct search match${subclaim.reconciliation.directSearchShown === 1 ? '' : 'es'} plus ${subclaim.reconciliation.storyMembersAdded} detected-story member${subclaim.reconciliation.storyMembersAdded === 1 ? '' : 's'}), ${subclaim.reconciliation.omittedDirectMatches} direct match${subclaim.reconciliation.omittedDirectMatches === 1 ? '' : 'es'} omitted.`));
+      + `${subclaim.reconciliation.evidenceRows} span${subclaim.reconciliation.evidenceRows === 1 ? '' : 's'} (${subclaim.reconciliation.directSearchShown} direct, ${subclaim.reconciliation.storyMembersAdded} story member${subclaim.reconciliation.storyMembersAdded === 1 ? '' : 's'}, ${subclaim.reconciliation.omittedDirectMatches} omitted).`));
     if (!subclaim.evidence.length) {
       card.appendChild(el('p', 'verdict-note', 'No matching snapshot evidence for this part.'));
     } else {
@@ -936,7 +936,7 @@ function renderEvidenceGraph(graph) {
   graphDetails.appendChild(el('p', 'fineprint',
     graph.graph.repeatedDomains.length
       ? `Repeated domains do not add independence: ${graph.graph.repeatedDomains.map((d) => `${d.domain} (${d.evidenceRows} rows)`).join(', ')}.`
-      : 'No domain repeats among the spans shown. That still does not prove separate reporting or rule out shared wire copy, so no syndicated or wire-copy label is invented.'));
+      : 'No domain repeats. That does not prove separate reporting or rule out shared wire copy.'));
   const omitted = graph.subclaims.flatMap((subclaim) => subclaim.reconciliation.omitted || []);
   if (omitted.length) {
     graphDetails.appendChild(el('p', 'fineprint',
@@ -976,7 +976,7 @@ async function runBenchmarkUi() {
   btn.disabled = true;
   const startedAt = new Date();
   const startedMs = performance.now();
-  status.textContent = `Running the open benchmark in this browser, started ${startedAt.toLocaleTimeString()}. No key and no model are used.`;
+  status.textContent = `Running the open benchmark, started ${startedAt.toLocaleTimeString()}.`;
   host.replaceChildren();
   await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
   try {
@@ -1013,7 +1013,7 @@ async function runBenchmarkUi() {
       host.appendChild(el('p', 'benchmark-failures',
         `Failures are shown, not hidden: ${JSON.stringify({ stance: result.stance.failures, decomposition: result.decomposition.failures })}`));
     }
-    status.textContent = `Benchmark complete at ${new Date().toLocaleTimeString()}. It does not measure model verdict accuracy.`;
+    status.textContent = `Benchmark complete at ${new Date().toLocaleTimeString()}.`;
   } catch (err) {
     status.textContent = `Benchmark could not run: ${err.message || err}`;
   } finally {
@@ -1089,15 +1089,15 @@ function renderExplore(result) {
 
   const body = el('div', 'verdict-body');
   const snapLine = result.snapshotGeneratedAt
-    ? `Coverage snapshot of ${fmtDate(result.snapshotGeneratedAt)} · ${result.totalInSnapshot} headlines. No key was used and no model ran; this is the same search code the agents' snapshot tool uses, run on your claim as written.`
-    : 'No key was used and no model ran.';
-  body.appendChild(el('p', 'verdict-meta explore-meta', snapLine));
+    ? `Coverage snapshot of ${fmtDate(result.snapshotGeneratedAt)} · ${result.totalInSnapshot} headlines.`
+    : '';
+  if (snapLine) body.appendChild(el('p', 'verdict-meta explore-meta', snapLine));
   if (state.snapshot) body.appendChild(renderEvidenceGraph(buildEvidenceGraph(state.snapshot, result.claim)));
 
   if (result.hits.length === 0) {
     body.appendChild(el('h3', null, 'Nothing in the current snapshot matches this claim'));
     body.appendChild(el('p', 'verdict-note',
-      `The search that the agents use found no matching headline among ${result.totalInSnapshot} in the snapshot. Run the agents and the honest verdict from this snapshot would be unverifiable. That is not proof the claim is false: the snapshot holds recent headlines and snippets, at most ten days old, and plenty of true things are never in it. What the desk will not do is invent a source to fill the gap.`));
+      `No matching headline among ${result.totalInSnapshot} in the snapshot, so a verdict from it would be unverifiable. That is not proof the claim is false: the snapshot holds only recent headlines and snippets, at most ten days old.`));
   } else {
     const c = result.coverage;
     const stats = el('div', 'coverage-stats');
@@ -1115,9 +1115,9 @@ function renderExplore(result) {
     );
     body.appendChild(stats);
     body.appendChild(el('p', 'fineprint count-reconciliation',
-      `Count check: this panel counts ${c.items} unique matching item${c.items === 1 ? '' : 's'} from ${c.outlets} independent outlet${c.outlets === 1 ? '' : 's'} once for the whole claim, including every member of a detected story the search touched. The graph above counts one span per claim part, so a compound claim can repeat an item under different parts.`));
+      `Count check: ${c.items} unique item${c.items === 1 ? '' : 's'} from ${c.outlets} independent outlet${c.outlets === 1 ? '' : 's'} for the whole claim. The graph counts one span per claim part, so an item can repeat across parts.`));
     if (c.newest) {
-      body.appendChild(el('p', 'verdict-note', `Newest matching coverage: ${fmtDate(c.newest)}. Stories are detected by headline matching across outlets, so a running story can occasionally gather two angles into one group. Read the headlines, not just the counts.`));
+      body.appendChild(el('p', 'verdict-note', `Newest matching coverage: ${fmtDate(c.newest)}. Detected stories come from headline matching, so one group can occasionally mix two angles.`));
     }
 
     for (const story of result.stories) {
@@ -1156,11 +1156,11 @@ function renderExplore(result) {
       li.append(` ${text}`);
       checks.appendChild(li);
     };
-    check('source_finder', 'searches this snapshot again with its own shorter queries, from different angles of the claim, and keeps only items the tool really returned.');
+    check('source_finder', 'searches this snapshot again with shorter queries and keeps only items the tool returned.');
     check('cross_checker', c.outlets >= 2
-      ? `compares the ${c.outlets} independent outlets above: where they agree, where they conflict, and whether any of them is repeating the same wire report. The lexical stance signal above is only inspection; reading support and refutation in context is the model's job.`
+      ? `compares the ${c.outlets} independent outlets above for agreement, conflict, and repeated wire copy. Reading support in context is the model's job.`
       : 'has only one outlet to work with here, so independence is the weak point it must name.');
-    check('verdict_writer', 'writes supported, refuted, mixed or unverifiable, with what would change the verdict. Code then checks every citation against this snapshot, removes any that do not match a real item, and downgrades a verdict whose evidence does not survive.');
+    check('verdict_writer', 'writes supported, refuted, mixed or unverifiable, with what would change the verdict.');
     check('limits', 'headlines and snippets only, never the full article, and nothing older than ten days. A claim that needs primary documents or older reporting should come back unverifiable from this snapshot.');
     body.appendChild(checks);
   }
@@ -1180,7 +1180,7 @@ function renderExplore(result) {
     keyBtn.addEventListener('click', openSettings);
     actions.appendChild(keyBtn);
     actions.appendChild(el('p', 'fineprint',
-      'A free OpenRouter key works, and models ending in :free cost nothing. The key stays in this browser. Or use the on-device model from the claim card above; it downloads about 1 GB and is experimental.'));
+      'A free OpenRouter key works; :free models cost nothing. Or use the on-device model above (about 1 GB download, experimental).'));
   }
   box.appendChild(actions);
   host.appendChild(box);
