@@ -130,6 +130,10 @@ async function runViewport(browser, site, { name, width, height }) {
     activeFilterBg: getComputedStyle(document.querySelector('#explore .stance-filter.active')).backgroundColor,
     activeFilterColor: getComputedStyle(document.querySelector('#explore .stance-filter.active')).color,
     graphText: document.querySelector('#explore .evidence-graph')?.textContent || '',
+    briefText: document.querySelector('#explore .evidence-brief')?.textContent || '',
+    copyBrief: !!document.querySelector('#copy-evidence-brief-btn'),
+    pathGuide: document.querySelector('#explore .verdict-path-guide')?.textContent || '',
+    onDeviceCta: !!document.querySelector('#explore-ondevice-btn'),
     text: document.querySelector('#explore').textContent,
   }));
   check('explorer labelled evidence, not a verdict', /Evidence, not a verdict/.test(explored.badge || ''));
@@ -138,6 +142,12 @@ async function runViewport(browser, site, { name, width, height }) {
     explored.stories >= 1 && explored.links.length >= 2 && explored.links.every((l) => /^https?:\/\//.test(l)));
   check('no settings wall on the first click', !explored.drawerOpen && explored.keyCta);
   check('what the agents would check is spelled out', explored.checks === 4);
+  check('no-key brief is structured and copyable',
+    /No-key evidence brief/.test(explored.briefText) && /not a verdict/.test(explored.briefText)
+    && /Next check:/.test(explored.briefText) && explored.copyBrief);
+  check('verdict paths state cost, key handling, and on-device limits',
+    /costs nothing/.test(explored.pathGuide) && /stays in this browser/.test(explored.pathGuide)
+    && /about 1 GB/.test(explored.pathGuide) && explored.onDeviceCta);
   check('no-key graph decomposes claim with real spans', explored.subclaims >= 1 && explored.graphRows >= 2 && /independent domains/.test(explored.graphText));
   check('graph status reconciles spans and domains',
     explored.graphStatus.includes(`Showing ${explored.graphRows} of ${explored.graphRows} evidence spans`)

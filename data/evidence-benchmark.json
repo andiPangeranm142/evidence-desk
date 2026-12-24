@@ -84,187 +84,343 @@
     "The village of Gruyeres unveiled a statue honouring its oldest cheesemaker.",
     "Ferry services between the Shetland Islands were suspended for harbour dredging."
   ],
-  "purpose": "Labelled cases for deterministic claim decomposition, lexical evidence stance, citation grounding, retrieval, and outside-coverage refusal. This dataset does not label model verdict accuracy.",
+  "purpose": "Labelled core and hard cases for deterministic claim decomposition, lexical evidence stance, citation grounding, retrieval, and outside-coverage refusal. Hard stance cases include entity swaps, questions, prospective wording, approximate numbers, month changes, denial, and paraphrases that should stay unclear. This dataset does not label model verdict accuracy.",
   "stance": [
     {
       "evidence": "Social media to be banned for under-16s from May 2027 in the UK.",
       "expected": "supporting",
       "id": "support-ban-date",
-      "subclaim": "The UK will ban under-16s from social media starting in May 2027."
+      "subclaim": "The UK will ban under-16s from social media starting in May 2027.",
+      "category": "core"
     },
     {
       "evidence": "The UK will allow under-16s to use social media starting in May 2027.",
       "expected": "contradicting",
       "id": "contradict-ban-allow",
-      "subclaim": "The UK will ban under-16s from social media starting in May 2027."
+      "subclaim": "The UK will ban under-16s from social media starting in May 2027.",
+      "category": "core"
     },
     {
       "evidence": "The UK may consider social media rules for under-16s in May 2027.",
       "expected": "unclear",
       "id": "unclear-ban-modal",
-      "subclaim": "The UK will ban under-16s from social media starting in May 2027."
+      "subclaim": "The UK will ban under-16s from social media starting in May 2027.",
+      "category": "core"
     },
     {
       "evidence": "US military executes Fort Hood attacker by firing squad.",
       "expected": "supporting",
       "id": "support-execution",
-      "subclaim": "The US military executed the Fort Hood attacker by firing squad."
+      "subclaim": "The US military executed the Fort Hood attacker by firing squad.",
+      "category": "core"
     },
     {
       "evidence": "The US military did not execute the Fort Hood attacker by firing squad.",
       "expected": "contradicting",
       "id": "contradict-execution-negation",
-      "subclaim": "The US military executed the Fort Hood attacker by firing squad."
+      "subclaim": "The US military executed the Fort Hood attacker by firing squad.",
+      "category": "core"
     },
     {
       "evidence": "NASA has released the first images from the Nancy Grace Roman Space Telescope.",
       "expected": "supporting",
       "id": "support-nasa-images",
-      "subclaim": "NASA released the first images from the Roman Space Telescope."
+      "subclaim": "NASA released the first images from the Roman Space Telescope.",
+      "category": "core"
     },
     {
       "evidence": "NASA engineers discussed the Roman Space Telescope mirror during a briefing.",
       "expected": "unclear",
       "id": "unclear-nasa-related",
-      "subclaim": "NASA released the first images from the Roman Space Telescope."
+      "subclaim": "NASA released the first images from the Roman Space Telescope.",
+      "category": "core"
     },
     {
       "evidence": "Central bank holds interest rates steady after inflation data.",
       "expected": "supporting",
       "id": "support-rates-hold",
-      "subclaim": "The central bank held interest rates steady."
+      "subclaim": "The central bank held interest rates steady.",
+      "category": "core"
     },
     {
       "evidence": "The central bank raised interest rates after inflation data.",
       "expected": "unclear",
       "id": "contradict-rates-rise",
-      "subclaim": "The central bank held interest rates steady."
+      "subclaim": "The central bank held interest rates steady.",
+      "category": "core"
     },
     {
       "evidence": "Oil prices rise after the supply announcement.",
       "expected": "supporting",
       "id": "support-oil-rise",
-      "subclaim": "Oil prices rose after the supply announcement."
+      "subclaim": "Oil prices rose after the supply announcement.",
+      "category": "core"
     },
     {
       "evidence": "Oil prices fall after the supply announcement.",
       "expected": "contradicting",
       "id": "contradict-oil-fall",
-      "subclaim": "Oil prices rose after the supply announcement."
+      "subclaim": "Oil prices rose after the supply announcement.",
+      "category": "core"
     },
     {
       "evidence": "Former minister convicted of fraud by the court.",
       "expected": "supporting",
       "id": "support-court-guilty",
-      "subclaim": "The court convicted the former minister of fraud."
+      "subclaim": "The court convicted the former minister of fraud.",
+      "category": "core"
     },
     {
       "evidence": "The court acquitted the former minister of fraud.",
       "expected": "contradicting",
       "id": "contradict-court-acquitted",
-      "subclaim": "The court convicted the former minister of fraud."
+      "subclaim": "The court convicted the former minister of fraud.",
+      "category": "core"
     },
     {
       "evidence": "Agency to reinstate about 250 previously laid-off employees.",
       "expected": "supporting",
       "id": "support-workers-reinstated",
-      "subclaim": "The agency reinstated 250 previously laid-off employees."
+      "subclaim": "The agency reinstated 250 previously laid-off employees.",
+      "category": "core"
     },
     {
       "evidence": "The agency reinstated 25 previously laid-off employees.",
       "expected": "contradicting",
       "id": "contradict-workers-number",
-      "subclaim": "The agency reinstated 250 previously laid-off employees."
+      "subclaim": "The agency reinstated 250 previously laid-off employees.",
+      "category": "core"
     },
     {
       "evidence": "The agency may reinstate 250 previously laid-off employees.",
       "expected": "unclear",
       "id": "unclear-workers-modal",
-      "subclaim": "The agency reinstated 250 previously laid-off employees."
+      "subclaim": "The agency reinstated 250 previously laid-off employees.",
+      "category": "core"
     },
     {
       "evidence": "Ukraine and Russia agree to holiday ceasefire, officials say.",
       "expected": "supporting",
       "id": "support-ceasefire",
-      "subclaim": "Ukraine and Russia agreed to a holiday ceasefire."
+      "subclaim": "Ukraine and Russia agreed to a holiday ceasefire.",
+      "category": "core"
     },
     {
       "evidence": "Ukraine and Russia denied agreeing to a holiday ceasefire.",
       "expected": "contradicting",
       "id": "contradict-ceasefire-denied",
-      "subclaim": "Ukraine and Russia agreed to a holiday ceasefire."
+      "subclaim": "Ukraine and Russia agreed to a holiday ceasefire.",
+      "category": "core"
     },
     {
       "evidence": "City opens new public library on Monday.",
       "expected": "supporting",
       "id": "support-school-open",
-      "subclaim": "The city opened the new public library on Monday."
+      "subclaim": "The city opened the new public library on Monday.",
+      "category": "core"
     },
     {
       "evidence": "The city closed the new public library on Monday.",
       "expected": "contradicting",
       "id": "contradict-school-closed",
-      "subclaim": "The city opened the new public library on Monday."
+      "subclaim": "The city opened the new public library on Monday.",
+      "category": "core"
     },
     {
       "evidence": "Mayor wins city election after late votes are counted.",
       "expected": "supporting",
       "id": "support-election-win",
-      "subclaim": "The mayor won the city election."
+      "subclaim": "The mayor won the city election.",
+      "category": "core"
     },
     {
       "evidence": "The mayor lost the city election after late votes were counted.",
       "expected": "contradicting",
       "id": "contradict-election-lose",
-      "subclaim": "The mayor won the city election."
+      "subclaim": "The mayor won the city election.",
+      "category": "core"
     },
     {
       "evidence": "The mayor discussed the city election timetable with reporters.",
       "expected": "unclear",
       "id": "unclear-election-related",
-      "subclaim": "The mayor won the city election."
+      "subclaim": "The mayor won the city election.",
+      "category": "core"
     },
     {
       "evidence": "Regulators approve vaccine for children after safety review.",
       "expected": "supporting",
       "id": "support-vaccine-approval",
-      "subclaim": "Regulators approved the vaccine for children."
+      "subclaim": "Regulators approved the vaccine for children.",
+      "category": "core"
     },
     {
       "evidence": "Regulators rejected the vaccine for children after safety review.",
       "expected": "contradicting",
       "id": "contradict-vaccine-rejection",
-      "subclaim": "Regulators approved the vaccine for children."
+      "subclaim": "Regulators approved the vaccine for children.",
+      "category": "core"
     },
     {
       "evidence": "River bridge construction started in March 2026.",
       "expected": "supporting",
       "id": "support-bridge-start",
-      "subclaim": "Construction of the river bridge started in March 2026."
+      "subclaim": "Construction of the river bridge started in March 2026.",
+      "category": "core"
     },
     {
       "evidence": "Construction of the river bridge started in March 2025.",
       "expected": "contradicting",
       "id": "contradict-bridge-date",
-      "subclaim": "Construction of the river bridge started in March 2026."
+      "subclaim": "Construction of the river bridge started in March 2026.",
+      "category": "core"
     },
     {
       "evidence": "Construction of the river bridge could start in March 2026.",
       "expected": "unclear",
       "id": "unclear-bridge-modal",
-      "subclaim": "Construction of the river bridge started in March 2026."
+      "subclaim": "Construction of the river bridge started in March 2026.",
+      "category": "core"
     },
     {
       "evidence": "Wildfire destroys 40 homes near the coast.",
       "expected": "supporting",
       "id": "support-fire-homes",
-      "subclaim": "The wildfire destroyed 40 homes near the coast."
+      "subclaim": "The wildfire destroyed 40 homes near the coast.",
+      "category": "core"
     },
     {
       "evidence": "The wildfire destroyed 4 homes near the coast.",
       "expected": "contradicting",
       "id": "contradict-fire-number",
-      "subclaim": "The wildfire destroyed 40 homes near the coast."
+      "subclaim": "The wildfire destroyed 40 homes near the coast.",
+      "category": "core"
+    },
+    {
+      "id": "hard-entity-swap",
+      "category": "entity",
+      "subclaim": "NASA released the first images from the Roman Space Telescope.",
+      "evidence": "ESA released the first images from the Roman Space Telescope.",
+      "expected": "unclear"
+    },
+    {
+      "id": "hard-question",
+      "category": "question",
+      "subclaim": "The UK banned under-16s from social media.",
+      "evidence": "Will the UK ban under-16s from social media?",
+      "expected": "unclear"
+    },
+    {
+      "id": "hard-future-will",
+      "category": "prospective",
+      "subclaim": "NASA released the first images from the telescope.",
+      "evidence": "NASA will release the first images from the telescope tomorrow.",
+      "expected": "unclear"
+    },
+    {
+      "id": "hard-future-infinitive",
+      "category": "prospective",
+      "subclaim": "The city opened the new public library.",
+      "evidence": "City to open new public library next week.",
+      "expected": "unclear"
+    },
+    {
+      "id": "hard-approx-number",
+      "category": "numbers",
+      "subclaim": "The agency reinstated about 250 employees.",
+      "evidence": "The agency reinstated 248 employees.",
+      "expected": "supporting"
+    },
+    {
+      "id": "hard-approx-too-far",
+      "category": "numbers",
+      "subclaim": "The agency reinstated about 250 employees.",
+      "evidence": "The agency reinstated 180 employees.",
+      "expected": "contradicting"
+    },
+    {
+      "id": "hard-month-change",
+      "category": "dates",
+      "subclaim": "The river bridge opened in March 2026.",
+      "evidence": "The river bridge opened in April 2026.",
+      "expected": "contradicting"
+    },
+    {
+      "id": "hard-denial",
+      "category": "negation",
+      "subclaim": "The mayor resigned after the vote.",
+      "evidence": "The mayor denied reports that he resigned after the vote.",
+      "expected": "contradicting"
+    },
+    {
+      "id": "hard-paraphrase-unclear",
+      "category": "paraphrase",
+      "subclaim": "OpenAI shut down the experiment after agents held a wedding.",
+      "evidence": "The lab pulled the plug on the trial following a bizarre ceremony between bots.",
+      "expected": "unclear"
+    },
+    {
+      "id": "hard-same-event-different-words",
+      "category": "paraphrase",
+      "subclaim": "The central bank held interest rates steady.",
+      "evidence": "Borrowing costs were left unchanged by policymakers.",
+      "expected": "unclear"
+    },
+    {
+      "id": "hard-modal-claim-settled",
+      "category": "prospective",
+      "subclaim": "The UK may ban under-16s from social media.",
+      "evidence": "The UK banned under-16s from social media.",
+      "expected": "supporting"
+    },
+    {
+      "id": "hard-entity-present",
+      "category": "entity",
+      "subclaim": "ESA released the first images from the telescope.",
+      "evidence": "ESA has released the first images from the telescope.",
+      "expected": "supporting"
+    },
+    {
+      "id": "hard-number-unit",
+      "category": "numbers",
+      "subclaim": "Unemployment rose to 5 percent in June.",
+      "evidence": "Unemployment rose to 6 percent in June.",
+      "expected": "contradicting"
+    },
+    {
+      "id": "hard-date-same",
+      "category": "dates",
+      "subclaim": "The river bridge opened in March 2026.",
+      "evidence": "River bridge opened to traffic in March 2026.",
+      "expected": "supporting"
+    },
+    {
+      "id": "hard-negated-claim",
+      "category": "negation",
+      "subclaim": "The minister did not resign after the vote.",
+      "evidence": "The minister resigned after the vote.",
+      "expected": "contradicting"
+    },
+    {
+      "id": "hard-negated-both",
+      "category": "negation",
+      "subclaim": "The minister did not resign after the vote.",
+      "evidence": "The minister did not resign after the vote, officials confirmed.",
+      "expected": "supporting"
+    },
+    {
+      "id": "hard-antonym-direction",
+      "category": "action",
+      "subclaim": "Exports increased during the quarter.",
+      "evidence": "Exports decreased during the quarter.",
+      "expected": "contradicting"
+    },
+    {
+      "id": "hard-related-no-action",
+      "category": "action",
+      "subclaim": "Regulators approved the vaccine for children.",
+      "evidence": "Regulators discussed the vaccine for children during a hearing.",
+      "expected": "unclear"
     }
   ]
 }

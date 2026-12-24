@@ -272,6 +272,25 @@ function stripTags(text) {
   return decodeEntities(String(text || '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
 }
 
+// Feed descriptions and content fields often carry more than the old
+// 300-character cut, and cutting mid-word threw away the sentence that
+// could settle stance. Keep up to 600 characters of the publisher feed
+// text, trimmed at a sentence or word boundary. This is still a snippet,
+// never the full article.
+export function cleanSnippet(text, maxLength = 600) {
+  const clean = stripTags(text);
+  if (clean.length <= maxLength) return clean;
+  const cut = clean.slice(0, maxLength);
+  const sentenceEnd = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('! '), cut.lastIndexOf('? '));
+  if (sentenceEnd >= 300) return cut.slice(0, sentenceEnd + 1).trim();
+  const wordEnd = cut.lastIndexOf(' ');
+  return `${cut.slice(0, wordEnd > 300 ? wordEnd : maxLength).trim()}…`;
+}
+
+function richestSnippet(...values) {
+  return values.map((value) => stripTags(value)).sort((a, b) => b.length - a.length)[0] || '';
+}
+
 function parseItems(xmlText) {
   const items = [];
   // RSS 2.0 <item> entries (attributes allowed, RDF feeds carry them).
@@ -290,7 +309,7 @@ function parseItems(xmlText) {
       title,
       link,
       published: get('pubDate') || get('dc:date') || get('date'),
-      snippet: stripTags(get('description')).slice(0, 300),
+      snippet: cleanSnippet(richestSnippet(get('description'), get('content:encoded'), get('content'))),
     });
   }
   if (items.length) return items;
@@ -317,7 +336,7 @@ function parseItems(xmlText) {
       title,
       link,
       published: get('published') || get('updated'),
-      snippet: stripTags(get('summary') || get('content')).slice(0, 300),
+      snippet: cleanSnippet(richestSnippet(get('summary'), get('content'))),
     });
   }
   return items;
@@ -361,7 +380,7 @@ function normalise(raw, categoryKey, now, { maxAgeMs = MAX_AGE_MS } = {}) {
     title,
     link,
     published: new Date(time).toISOString(),
-    snippet: String(raw.snippet || '').slice(0, 300),
+    snippet: cleanSnippet(raw.snippet || ''),
     source: raw.source || hostOf(link),
     category: categoryKey,
   };

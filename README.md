@@ -45,7 +45,9 @@ citation that does not exist.
 same deterministic evidence code the agents can call. It decomposes the claim
 into clauses, named actors, numbers, and dates; shows the real headline or
 snippet span for each part; labels supporting, contradicting, or unclear
-lexical stance signals; and maps item, domain, and detected-story independence
+lexical stance signals; gives a structured no-key evidence brief part by part
+(state, reading, domain counts, missing named details, and the next check,
+copyable as Markdown); and maps item, domain, and detected-story independence
 so repeated rows from one domain do not masquerade as independent confirmation.
 Direct search matches are capped at 12 per claim part, then every other member
 of a detected story those matches touched is added and labelled as a story
@@ -53,7 +55,12 @@ member, so the graph and the matching-coverage panel count the same evidence
 universe. Any direct match beyond the cap that is not recovered through a
 detected story is counted and named in the graph reconciliation.
 The stance signal is inspection, not a verdict: it reads short spans, not full
-articles, and the panel says so. The example claims on the page are
+articles, and the panel says so. Entity swaps, questions, prospective wording,
+approximate numbers, and month changes are guarded explicitly, and an item
+whose headline and snippet carry opposite signals stays unclear with both
+spans shown instead of cherry-picking one sentence. Feed snippets keep up to
+600 characters of publisher feed text, trimmed at a sentence or word boundary;
+that is still a snippet, never the full article. The example claims on the page are
 rebuilt from the snapshot on every load: real stories covered by more than
 one outlet in the current snapshot, plus one claim that is deliberately outside the coverage.
 The static `sample_queries` in the manifest and network files are format
@@ -99,8 +106,9 @@ it. Peer URL: `https://andipangeranm142.github.io/evidence-desk/evidence_desk`
 The page and repository expose the same deterministic evidence tools with no
 key and no model:
 
-- `analyze_claim_evidence` decomposes a claim and returns evidence spans,
-  stance signals, the independence graph, and count reconciliation for direct
+- `analyze_claim_evidence` decomposes a claim and returns a structured no-key
+  evidence brief, evidence spans with their headline or snippet source, stance
+  signals, the independence graph, and count reconciliation for direct
   matches, detected-story members, evidence rows, domains, and omissions.
 - `validate_citations` is a citation firewall for other agentic websites. It
   accepts proposed citations, returns canonical accepted citations, explains
@@ -119,16 +127,17 @@ npm run benchmark
 ```
 
 Labels are public in
-[`data/evidence-benchmark.json`](./data/evidence-benchmark.json): 30 stance
-cases, 8 decomposition cases, and 8 outside-coverage claims. Firewall and
-retrieval cases are built from the snapshot being measured. On the snapshot of
-18 Dec 2026, 21:27 UTC, the measured result was stance 30/30, decomposition
-8/8, citation firewall 10/10, cross-outlet retrieval 194/194 in the top 8 and
-193/194 in the top 3, and outside-coverage refusal 8/8. Those numbers move
-with the snapshot. The benchmark does not measure model verdict accuracy;
-clustering and search share a tokeniser, so retrieval is an upper bound, and
-stance labels test a lexical signal over short spans rather than full-article
-reasoning.
+[`data/evidence-benchmark.json`](./data/evidence-benchmark.json): 48 stance
+cases (30 core plus 18 hard cases for entity swaps, questions, prospective
+wording, approximate numbers, month changes, denial, and paraphrases), 8
+decomposition cases, and 8 outside-coverage claims. Firewall and retrieval
+cases are built from the snapshot being measured. The page and the script show
+stance results by category and print every failure with its claim and evidence.
+Paraphrase cases pass by staying unclear, not by understanding the paraphrase.
+Those numbers move with the snapshot. The benchmark does not measure model
+verdict accuracy; clustering and search share a tokeniser, so retrieval is an
+upper bound, and stance labels test a lexical signal over short spans rather
+than full-article reasoning.
 
 ## News snapshot
 

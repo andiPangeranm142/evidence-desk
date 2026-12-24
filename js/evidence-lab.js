@@ -10,7 +10,9 @@
 import { hostOf, matchCitation, searchItems, stem, tokenize } from './coverage.js';
 
 const NEGATION = /\b(no|not|never|none|neither|nor|without|denies|denied|deny|refuses|refused|fails|failed)\b|n't\b/i;
-const MODAL = /\b(?:may|might|could|would)\b|\b(?:plans?|planned|proposes?|proposed|considering|expected|likely|aims?|seeks?)\b/i;
+const MODAL = /\b(?:may|might|could|would|will|shall)\b|\b(?:plans?|planned|proposes?|proposed|considering|expected|likely|aims?|seeks?|set to|due to|scheduled to)\b/i;
+const QUESTION = /\?\s*$|^\s*(?:will|would|could|should|can|is|are|was|were|has|have|did|does|do)\b/i;
+const APPROXIMATE = /\b(?:about|around|roughly|nearly|almost|approximately|approx\.?|some)\s+(?:\d[\d,.]*|one|two|three|four|five|six|seven|eight|nine|ten)\b/i;
 const ACTION_FAMILIES = [
   ['ban', 'banned'], ['allow', 'allowed'], ['approve', 'approved', 'approves'],
   ['reject', 'rejected', 'rejects'], ['release', 'released', 'relea', 'releases'],
@@ -37,7 +39,7 @@ function actionFamiliesIn(text) {
 }
 const ANTONYMS = [
   ['rise', 'fall'], ['rises', 'falls'], ['rose', 'fell'], ['rose', 'fall'], ['rise', 'fell'], ['increase', 'decrease'],
-  ['increases', 'decreases'], ['approve', 'reject'], ['approved', 'rejected'],
+  ['increases', 'decreases'], ['increased', 'decreased'], ['expanded', 'shrank'], ['rose', 'dropped'], ['grew', 'shrank'], ['approve', 'reject'], ['approved', 'rejected'],
   ['allow', 'ban'], ['allowed', 'banned'], ['win', 'lose'], ['won', 'lost'],
   ['guilty', 'innocent'], ['convicted', 'acquitted'], ['alive', 'dead'],
   ['open', 'close'], ['opened', 'closed'], ['start', 'end'], ['started', 'ended'],
@@ -60,6 +62,25 @@ function datesOf(text) {
   const months = 'January|February|March|April|May|June|July|August|September|October|November|December';
   const found = String(text || '').match(new RegExp(`\\b(?:${months})\\s+\\d{4}\\b|\\b\\d{4}-\\d{2}-\\d{2}\\b|\\b(?:19|20)\\d{2}\\b`, 'gi')) || [];
   return [...new Set(found.map(cleanText))];
+}
+
+function monthsOf(text) {
+  const months = ['january','february','march','april','may','june','july','august','september','october','november','december'];
+  const found = String(text || '').toLowerCase().match(new RegExp(`\\b(?:${months.join('|')})\\b`, 'g')) || [];
+  return [...new Set(found)];
+}
+
+function numericValues(text) {
+  return numbersOf(text).map((n) => Number(n.replace('%', ''))).filter(Number.isFinite);
+}
+
+function numbersCompatible(claimText, evidenceText) {
+  const claim = numericValues(claimText);
+  const evidence = numericValues(evidenceText);
+  if (!claim.length || !evidence.length) return true;
+  if (claim.some((n) => evidence.includes(n))) return true;
+  if (!(APPROXIMATE.test(claimText) || APPROXIMATE.test(evidenceText))) return false;
+  return claim.some((n) => evidence.some((m) => n > 0 && Math.abs(m - n) / n <= 0.1));
 }
 
 function displayEntities(text) {
@@ -153,25 +174,54 @@ export function classifyEvidenceSpan(subclaim, span) {
   const claimNumbers = numbersOf(claimText);
   const evidenceNumbers = numbersOf(evidenceText);
   const numberConflict = claimNumbers.length > 0 && evidenceNumbers.length > 0
-    && !claimNumbers.some((n) => evidenceNumbers.includes(n));
+    && !numbersCompatible(claimText, evidenceText);
+  const claimMonths = monthsOf(claimText);
+  const evidenceMonths = monthsOf(evidenceText);
+  const monthConflict = claimMonths.length > 0 && evidenceMonths.length > 0
+    && !claimMonths.some((m) => evidenceMonths.includes(m));
+  const claimEntities = displayEntities(claimText)
+    .filter((entity) => !monthsOf(entity).length);
+  const evidenceTokens = new Set(tokenize(evidenceText));
+  const evidenceWords = new Set(cleanText(evidenceText).toLowerCase().split(/[^a-z0-9]+/).filter(Boolean));
+  const missingEntities = claimEntities.filter((entity) =>
+    !tokenize(entity).some((token) => evidenceTokens.has(token))
+    && !evidenceWords.has(entity.toLowerCase()));
+  const evidenceEntities = displayEntities(evidenceText);
+  const missingAcronym = missingEntities.some((entity) => /^[A-Z]{2,}$/.test(entity));
+  const firstEntitySwapped = claimEntities.length > 0
+    && missingEntities.includes(claimEntities[0])
+    && evidenceEntities.length > 0
+    && !evidenceEntities.includes(claimEntities[0]);
+  const entityMismatch = ratio >= 0.3 && claimEntities.length > 0
+    && (missingEntities.length === claimEntities.length || missingAcronym || firstEntitySwapped);
+  const evidenceQuestion = QUESTION.test(evidenceText) && !QUESTION.test(claimText);
+  const evidenceProspective = MODAL.test(evidenceText)
+    || /\b(?:tomorrow|next week|next month|next year)\b/i.test(evidenceText)
+    || /^[A-Z][^.!?]{0,80}\bto\s+(?:ban|allow|approve|reject|release|publish|open|close|start|end|launch|cancel|delay|sign|raise|cut|increase|decrease)\b/.test(evidenceText);
+  const claimProspective = MODAL.test(claimText)
+    || /\b(?:tomorrow|next week|next month|next year)\b/i.test(claimText);
 
   let stance = 'unclear';
   let reason = 'The span shares too little specific wording with the subclaim.';
-  if (ratio >= 0.3 && claimNegated !== evidenceNegated) {
+  if (ratio >= 0.3 && evidenceQuestion) {
+    reason = 'The span asks whether this will happen; a question is not evidence that it did.';
+  } else if (ratio >= 0.3 && claimNegated !== evidenceNegated) {
     stance = 'contradicting';
     reason = 'The span covers the same subject but reverses its negation.';
   } else if (ratio >= 0.3 && antonymConflict(claimText, evidenceText)) {
     stance = 'contradicting';
     reason = 'The span covers the same subject with an opposing action or direction.';
-  } else if (ratio >= 0.45 && numberConflict) {
+  } else if (ratio >= 0.45 && (numberConflict || monthConflict)) {
     stance = 'contradicting';
-    reason = 'The span covers the same subject but gives a different number or date.';
-  } else if (ratio >= 0.45 && MODAL.test(evidenceText) && !MODAL.test(claimText)) {
-    stance = 'unclear';
+    reason = monthConflict && !numberConflict
+      ? 'The span covers the same subject but gives a different month.'
+      : 'The span covers the same subject but gives a different number or date.';
+  } else if (entityMismatch) {
+    reason = `The span does not carry the named actor or detail in the subclaim (${missingEntities.join(', ')}), so a similar action by someone else is not support.`;
+  } else if (ratio >= 0.45 && evidenceProspective && !claimProspective) {
     reason = 'The span is prospective or conditional, while the subclaim is stated as settled.';
   } else if (ratio >= 0.45 && actionFamiliesIn(claimText).length
     && !actionFamiliesIn(claimText).some((family) => actionFamiliesIn(evidenceText).includes(family))) {
-    stance = 'unclear';
     reason = 'The span names the same subject but does not carry the claimed action.';
   } else if (ratio >= 0.45) {
     stance = 'supporting';
@@ -187,21 +237,55 @@ export function classifyEvidenceSpan(subclaim, span) {
     matchedTerms: matched,
     span: evidenceText,
     signal: 'lexical stance signal, not a verdict',
+    facetChecks: {
+      entitiesInClaim: claimEntities,
+      entitiesMissingFromSpan: missingEntities,
+      numbersInClaim: claimNumbers,
+      numbersInSpan: evidenceNumbers,
+      numberConflict,
+      monthsInClaim: claimMonths,
+      monthsInSpan: evidenceMonths,
+      monthConflict,
+      question: evidenceQuestion,
+      prospective: evidenceProspective && !claimProspective,
+    },
   };
 }
 
 function bestSpan(item, subclaimText) {
-  const candidates = [item.title, item.snippet]
-    .filter(Boolean)
-    .flatMap((text) => cleanText(text).split(/(?<=[.!?])\s+/))
-    .map(cleanText)
-    .filter(Boolean);
-  let best = null;
-  for (const span of candidates) {
-    const classified = classifyEvidenceSpan(subclaimText, span);
-    if (!best || classified.overlap > best.overlap) best = classified;
+  const candidates = [
+    ['headline', item.title],
+    ['snippet', item.snippet],
+  ].filter(([, text]) => text)
+    .flatMap(([source, text]) => cleanText(text).split(/(?<=[.!?])\s+/)
+      .map((span) => ({ source, span: cleanText(span) })))
+    .filter(({ span }) => span)
+    .map(({ source, span }) => ({ ...classifyEvidenceSpan(subclaimText, span), spanSource: source }));
+  if (!candidates.length) {
+    return { ...classifyEvidenceSpan(subclaimText, item.title || ''), spanSource: 'headline', mixedSignals: false };
   }
-  return best || classifyEvidenceSpan(subclaimText, item.title || '');
+  const decisive = candidates.filter((c) => c.overlap >= 0.45 && c.stance !== 'unclear');
+  const supporting = decisive.filter((c) => c.stance === 'supporting')
+    .sort((a, b) => b.overlap - a.overlap)[0];
+  const contradicting = decisive.filter((c) => c.stance === 'contradicting')
+    .sort((a, b) => b.overlap - a.overlap)[0];
+  if (supporting && contradicting) {
+    return {
+      ...contradicting,
+      stance: 'unclear',
+      reason: 'This item carries both supporting and contradicting lexical signals in different spans, so the desk does not cherry-pick one sentence.',
+      contextSpan: supporting.span,
+      contextSpanSource: supporting.spanSource,
+      mixedSignals: true,
+    };
+  }
+  const ranked = [...candidates].sort((a, b) => {
+    const score = (c) => c.overlap
+      + (c.stance === 'contradicting' ? 0.04 : c.stance === 'supporting' ? 0.02 : 0)
+      + (c.facetChecks.entitiesInClaim.length - c.facetChecks.entitiesMissingFromSpan.length) * 0.01;
+    return score(b) - score(a);
+  });
+  return { ...ranked[0], mixedSignals: false };
 }
 
 function independenceKey(item) {
@@ -289,6 +373,11 @@ export function buildEvidenceGraph(snapshot, claim, { perSubclaim = 12 } = {}) {
         searchScore: score === null ? null : Number(score.toFixed(3)),
         matchedTerms: matched,
         span: span.span,
+        spanSource: span.spanSource,
+        contextSpan: span.contextSpan || '',
+        contextSpanSource: span.contextSpanSource || '',
+        mixedSignals: Boolean(span.mixedSignals),
+        facetChecks: span.facetChecks,
         stance: span.stance,
         stanceReason: span.reason,
         overlap: span.overlap,
@@ -356,10 +445,17 @@ export function buildEvidenceGraph(snapshot, claim, { perSubclaim = 12 } = {}) {
     note: 'Evidence rows are counted per subclaim. The matching-coverage panel counts each snapshot item once for the whole claim, so a compound claim can show the same item under more than one part.',
   };
 
+  const briefParts = subclaims.map(evidenceBriefForSubclaim);
   return {
     claim: decomposition.claim,
     decomposition,
     subclaims,
+    brief: {
+      kind: 'no-key evidence brief, not a verdict',
+      parts: briefParts,
+      states: Object.fromEntries([...new Set(briefParts.map((p) => p.state))]
+        .map((state) => [state, briefParts.filter((p) => p.state === state).length])),
+    },
     graph: {
       nodes: [...nodeMap.values()],
       edges: edges.map(({ key, ...edge }) => edge),
@@ -388,6 +484,78 @@ export function buildEvidenceGraph(snapshot, claim, { perSubclaim = 12 } = {}) {
       'The snapshot holds recent headlines and snippets, not full articles or primary documents.',
     ],
   };
+}
+
+function evidenceBriefForSubclaim(subclaim) {
+  const counts = subclaim.stanceDomainCounts;
+  let state = 'unclear-signals-only';
+  let reading = 'Matching coverage exists, but its lexical signals do not settle this part.';
+  let nextCheck = 'Open the linked publisher pages and read the full reports before treating this part as settled.';
+  if (!subclaim.evidence.length) {
+    state = 'no-evidence';
+    reading = 'No matching headline or snippet in this snapshot covers this part.';
+    nextCheck = 'Treat this part as unverifiable from this snapshot, not as false. A primary document or older reporting would be needed.';
+  } else if (subclaim.independentDomains.length === 1) {
+    state = 'single-domain';
+    reading = 'Only one independent domain covers this part, so independence is the weak point.';
+    nextCheck = 'Look for a second independent outlet or a primary document before relying on this part.';
+  } else if (counts.supporting > 0 && counts.contradicting > 0) {
+    state = 'conflicting-signals';
+    reading = 'Independent domains carry both supporting and contradicting lexical signals.';
+    nextCheck = 'Compare the contradicting spans first: check negation, numbers, dates, and whether the outlets describe the same event.';
+  } else if (counts.supporting >= 2 && counts.contradicting === 0) {
+    state = 'supporting-signals';
+    reading = 'At least two independent domains carry supporting lexical signals and none carries a contradicting signal.';
+    nextCheck = 'Still open the sources: shared wire copy and headline wording can look more independent than the reporting is.';
+  } else if (counts.contradicting >= 2 && counts.supporting === 0) {
+    state = 'contradicting-signals';
+    reading = 'At least two independent domains carry contradicting lexical signals and none carries a supporting signal.';
+    nextCheck = 'Check whether the claim reverses a negation, number, date, or direction in the coverage.';
+  } else if (counts.supporting === 1 || counts.contradicting === 1) {
+    state = 'thin-signals';
+    reading = 'Only one domain carries a decisive lexical signal; the rest are unclear.';
+    nextCheck = 'Do not read the unclear rows as agreement. They may describe the same event in different words.';
+  }
+  const missingFacets = [
+    ...new Set(subclaim.evidence.flatMap((e) => e.facetChecks?.entitiesMissingFromSpan || [])),
+  ].filter((entity) => subclaim.evidence.every((e) =>
+    (e.facetChecks?.entitiesMissingFromSpan || []).includes(entity)));
+  return {
+    subclaimId: subclaim.id,
+    text: subclaim.text,
+    state,
+    reading,
+    nextCheck,
+    independentDomains: subclaim.independentDomains.length,
+    supportingDomains: counts.supporting,
+    contradictingDomains: counts.contradicting,
+    unclearDomains: counts.unclear,
+    missingNamedDetails: missingFacets,
+  };
+}
+
+export function evidenceBriefMarkdown(graph, snapshotGeneratedAt = '') {
+  const lines = [
+    '# Evidence Desk no-key evidence brief',
+    '',
+    `Claim: ${graph.claim}`,
+    snapshotGeneratedAt ? `Coverage snapshot: ${snapshotGeneratedAt}` : '',
+    '',
+    'This is structured evidence inspection, not a verdict. Stance labels are lexical signals over headlines and snippets.',
+    '',
+  ].filter((line, index) => line || index < 3);
+  for (const part of graph.brief.parts) {
+    lines.push(`## ${part.text}`, '');
+    lines.push(`- State: ${part.state}`);
+    lines.push(`- Reading: ${part.reading}`);
+    lines.push(`- Independent domains: ${part.independentDomains}; supporting-signal domains: ${part.supportingDomains}; contradicting-signal domains: ${part.contradictingDomains}; unclear-signal domains: ${part.unclearDomains}.`);
+    if (part.missingNamedDetails.length) {
+      lines.push(`- Named details not carried by any shown span: ${part.missingNamedDetails.join(', ')}.`);
+    }
+    lines.push(`- Next check: ${part.nextCheck}`, '');
+  }
+  lines.push('Limits: headlines and snippets only, not full articles or primary documents. Domain independence does not prove editorial independence or rule out shared wire copy.');
+  return lines.join('\n');
 }
 
 /**
@@ -492,11 +660,25 @@ export function runEvidenceBenchmark(snapshot, labels) {
   const items = snapshot?.items || [];
   const stanceCases = labels?.stance || [];
   const stanceFailures = [];
+  const stanceByCategory = {};
   let stanceCorrect = 0;
   for (const testCase of stanceCases) {
     const got = classifyEvidenceSpan(testCase.subclaim, testCase.evidence).stance;
-    if (got === testCase.expected) stanceCorrect += 1;
-    else stanceFailures.push({ id: testCase.id, expected: testCase.expected, got });
+    const category = testCase.category || 'core';
+    stanceByCategory[category] ||= { correct: 0, total: 0 };
+    stanceByCategory[category].total += 1;
+    if (got === testCase.expected) {
+      stanceCorrect += 1;
+      stanceByCategory[category].correct += 1;
+    } else {
+      stanceFailures.push({
+        id: testCase.id, category, expected: testCase.expected, got,
+        subclaim: testCase.subclaim, evidence: testCase.evidence,
+      });
+    }
+  }
+  for (const value of Object.values(stanceByCategory)) {
+    value.rate = value.total ? Number((value.correct / value.total).toFixed(4)) : null;
   }
 
   const decompositionCases = labels?.decomposition || [];
@@ -560,7 +742,7 @@ export function runEvidenceBenchmark(snapshot, labels) {
         || new Set(items.map((i) => i.source || hostOf(i.link)).filter(Boolean)).size,
       multiOutletStories: multi.length,
     },
-    stance: { ...metric(stanceCorrect, stanceCases.length), failures: stanceFailures },
+    stance: { ...metric(stanceCorrect, stanceCases.length), byCategory: stanceByCategory, failures: stanceFailures },
     decomposition: {
       ...metric(decompositionCorrect, decompositionCases.length),
       failures: decompositionFailures,
@@ -573,7 +755,7 @@ export function runEvidenceBenchmark(snapshot, labels) {
     },
     outsideCoverage: metric(outsideEmpty, outsideClaims.length),
     method: [
-      'Stance and decomposition use the labelled cases in data/evidence-benchmark.json.',
+      'Stance and decomposition use the labelled cases in data/evidence-benchmark.json, including hard cases for entity swaps, questions, prospective wording, approximate numbers, month changes, and paraphrases that should stay unclear.',
       'Citation firewall cases mix real snapshot citations, tracking parameters, a mistyped link, and fabricated citations.',
       'Cross-outlet retrieval removes the query item and checks whether another outlet on the same detected story appears in the top 8.',
       'Outside-coverage claims should return no snapshot evidence.',
@@ -581,7 +763,7 @@ export function runEvidenceBenchmark(snapshot, labels) {
     limits: [
       'This benchmark does not measure model verdict accuracy.',
       'Clustering and search share a tokeniser, so retrieval is an upper bound.',
-      'Stance labels test a lexical signal over short spans, not full-article reasoning.',
+      'Stance labels test a lexical signal over short spans, not full-article reasoning. Paraphrase cases pass by staying unclear, not by understanding the paraphrase.',
     ],
   };
 }

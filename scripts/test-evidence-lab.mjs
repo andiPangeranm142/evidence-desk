@@ -5,7 +5,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   buildEvidenceGraph, classifyEvidenceSpan, decomposeClaim,
-  runEvidenceBenchmark, validateCitations,
+  evidenceBriefMarkdown, runEvidenceBenchmark, validateCitations,
 } from '../js/evidence-lab.js';
 import { createSiteActions } from '../js/site-actions.js';
 import { exploreClaim } from '../js/coverage.js';
@@ -51,6 +51,26 @@ check('related span without claimed action stays unclear', classifyEvidenceSpan(
 ).stance === 'unclear');
 check('stance is labelled not a verdict',
   classifyEvidenceSpan('A claim.', 'A claim.').signal.includes('not a verdict'));
+check('entity swap is not support', classifyEvidenceSpan(
+  'NASA released the first images from the Roman Space Telescope.',
+  'ESA released the first images from the Roman Space Telescope.',
+).stance === 'unclear');
+check('question headline is not support', classifyEvidenceSpan(
+  'The UK banned under-16s from social media.',
+  'Will the UK ban under-16s from social media?',
+).stance === 'unclear');
+check('prospective span does not settle a past claim', classifyEvidenceSpan(
+  'NASA released the first images from the telescope.',
+  'NASA will release the first images from the telescope tomorrow.',
+).stance === 'unclear');
+check('approximate number tolerates rounding', classifyEvidenceSpan(
+  'The agency reinstated about 250 employees.',
+  'The agency reinstated 248 employees.',
+).stance === 'supporting');
+check('month change contradicts', classifyEvidenceSpan(
+  'The river bridge opened in March 2026.',
+  'The river bridge opened in April 2026.',
+).stance === 'contradicting');
 
 console.log('\n[3] evidence independence graph');
 const widest = [...(snapshot.clusters || [])].sort((a, b) => b.outlets.length - a.outlets.length)[0];
@@ -62,6 +82,29 @@ check('graph edges connect items, domains, and stories',
   graph.graph.edges.some((e) => e.kind === 'published by')
   && graph.graph.edges.some((e) => e.kind === 'same detected story'));
 check('graph states honest limits', graph.limits.some((l) => l.includes('not a verdict')));
+const mixedSnapshot = {
+  generated_at: '2026-12-25T00:00:00Z',
+  clusters: [],
+  items: [{
+    title: 'Agency reinstated 250 employees after the court ruling',
+    link: 'https://mixed.example/story',
+    source: 'mixed.example',
+    snippet: 'The agency reinstated 250 employees after the court ruling. Officials later said the agency did not reinstate 250 employees.',
+    published: '2026-12-25T00:00:00Z',
+    category: 'top',
+    cluster_id: null,
+  }],
+};
+const mixedGraph = buildEvidenceGraph(mixedSnapshot, 'The agency reinstated 250 employees after the court ruling.');
+check('mixed signals in one item stay unclear with both spans',
+  mixedGraph.subclaims[0].evidence[0].stance === 'unclear'
+  && mixedGraph.subclaims[0].evidence[0].mixedSignals
+  && mixedGraph.subclaims[0].evidence[0].contextSpan.length > 0,
+  JSON.stringify(mixedGraph.subclaims[0].evidence[0]));
+check('no-key brief states its limit and next check',
+  mixedGraph.brief.kind.includes('not a verdict')
+  && mixedGraph.brief.parts[0].nextCheck.length > 20
+  && evidenceBriefMarkdown(mixedGraph, mixedSnapshot.generated_at).includes('not a verdict'));
 const outside = buildEvidenceGraph(snapshot, labels.outsideCoverage[0]);
 check('outside claim can return no evidence rows or only unclear rows',
   outside.summary.evidenceRows === 0 || outside.summary.supportingDomains === 0);
@@ -183,8 +226,12 @@ check('validate action accepts a real citation', validated.accepted.length === 1
 console.log('\n[6] open benchmark');
 const benchmark = runEvidenceBenchmark(snapshot, labels);
 check('benchmark stance cases all pass on labelled set',
-  benchmark.stance.correct === benchmark.stance.total,
+  benchmark.stance.correct === benchmark.stance.total && benchmark.stance.total === 48,
   JSON.stringify(benchmark.stance.failures));
+check('benchmark stance breakdown names hard categories',
+  benchmark.stance.byCategory.entity.total === 2
+  && benchmark.stance.byCategory.paraphrase.total === 2
+  && benchmark.limits.some((l) => l.includes('staying unclear')));
 check('benchmark decomposition cases all pass',
   benchmark.decomposition.correct === benchmark.decomposition.total,
   JSON.stringify(benchmark.decomposition.failures));

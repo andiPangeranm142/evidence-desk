@@ -14,7 +14,7 @@ import { AgentEngine, EngineError } from './engine.js';
 import { OpenAICompatibleClient, WebLLMClient, WEBLLM_MODEL } from './llm.js';
 import { createSiteActions } from './site-actions.js';
 import { exampleClaims, exploreClaim, groundVerdict, evidenceStrength } from './coverage.js';
-import { buildEvidenceGraph, runEvidenceBenchmark, validateCitations } from './evidence-lab.js';
+import { buildEvidenceGraph, evidenceBriefMarkdown, runEvidenceBenchmark, validateCitations } from './evidence-lab.js';
 
 const PROFILE_KEY = 'evidence-desk:llm-profile';
 const MODE_KEY = 'evidence-desk:llm-mode';
@@ -796,6 +796,41 @@ function stanceLabel(stance) {
     : stance === 'contradicting' ? 'Contradicting lexical signal' : 'Unclear lexical signal';
 }
 
+function renderEvidenceBrief(graph) {
+  const wrap = el('section', 'evidence-brief');
+  wrap.setAttribute('aria-label', 'No-key evidence brief');
+  wrap.appendChild(el('h3', null, 'No-key evidence brief'));
+  wrap.appendChild(el('p', 'verdict-note',
+    'A structured reading of the evidence below, part by part. It is not a verdict and no model ran.'));
+  const list = el('ol', 'brief-list');
+  for (const part of graph.brief.parts) {
+    const item = el('li', 'brief-part');
+    item.appendChild(el('strong', null, part.text));
+    item.appendChild(el('span', 'brief-state', part.state.replace(/-/g, ' ')));
+    item.appendChild(el('p', null, part.reading));
+    item.appendChild(el('p', 'fineprint',
+      `${part.independentDomains} independent domain${part.independentDomains === 1 ? '' : 's'} · ${part.supportingDomains} supporting-signal · ${part.contradictingDomains} contradicting-signal · ${part.unclearDomains} unclear-signal`
+      + (part.missingNamedDetails.length ? ` · named details not carried by any shown span: ${part.missingNamedDetails.join(', ')}` : '')));
+    item.appendChild(el('p', 'brief-next', `Next check: ${part.nextCheck}`));
+    list.appendChild(item);
+  }
+  wrap.appendChild(list);
+  const copyBtn = el('button', 'btn btn-ghost', 'Copy evidence brief as Markdown');
+  copyBtn.type = 'button';
+  copyBtn.id = 'copy-evidence-brief-btn';
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(evidenceBriefMarkdown(graph, state.snapshot?.generated_at || ''));
+      copyBtn.textContent = 'Copied';
+      setTimeout(() => { copyBtn.textContent = 'Copy evidence brief as Markdown'; }, 2000);
+    } catch {
+      showNotice('Could not copy to the clipboard in this browser.', 'error');
+    }
+  });
+  wrap.appendChild(copyBtn);
+  return wrap;
+}
+
 function renderEvidenceGraph(graph) {
   const wrap = el('section', 'evidence-graph');
   wrap.setAttribute('aria-label', 'Claim decomposition and evidence independence graph');
@@ -824,7 +859,7 @@ function renderEvidenceGraph(graph) {
       : ' No direct match was omitted.';
     wrap.appendChild(el('p', 'fineprint graph-reconciliation',
       `Count check: ${rec.evidenceRows} evidence span${rec.evidenceRows === 1 ? '' : 's'} from ${rec.independentDomains} independent domain${rec.independentDomains === 1 ? '' : 's'}. `
-      + `${rec.directSearchShown} of ${rec.directSearchMatches} direct matches are shown; ${rec.storyMembersAdded} detected-story member${rec.storyMembersAdded === 1 ? ' was' : 's were'} added.`
+      + `${rec.directSearchShown} of ${rec.directSearchMatches} direct search matches are shown; ${rec.storyMembersAdded} detected-story member${rec.storyMembersAdded === 1 ? ' was' : 's were'} added.`
       + omitted
       + ' Signal-domain counts need not add up to the domain total.'));
   }
@@ -900,8 +935,13 @@ function renderEvidenceGraph(graph) {
         title.appendChild(el('span', `evidence-tag tag-${ev.stance === 'supporting' ? 'supports' : ev.stance === 'contradicting' ? 'refutes' : 'context'}`, stanceLabel(ev.stance)));
         row.appendChild(title);
         row.appendChild(el('blockquote', 'evidence-span', ev.span));
+        if (ev.contextSpan) {
+          row.appendChild(el('blockquote', 'evidence-span evidence-span-context', ev.contextSpan));
+          row.appendChild(el('div', 'evidence-note',
+            `Mixed signals in this item: the first span is from the ${ev.spanSource}, the second from the ${ev.contextSpanSource}. The row stays unclear rather than cherry-picking one sentence.`));
+        }
         row.appendChild(el('div', 'evidence-meta',
-          `${ev.domain} · ${ev.published ? fmtDate(ev.published) : 'date unknown'} · ${ev.storyId ? `detected story with ${ev.storyOutlets} outlets` : 'single detected story'} · ${ev.inclusion === 'detected-story' ? 'added as a detected-story member, not a direct search match' : 'direct search match'} · wording overlap ${Math.round(ev.overlap * 100)}%`));
+          `${ev.domain} · ${ev.published ? fmtDate(ev.published) : 'date unknown'} · span from ${ev.spanSource} · ${ev.storyId ? `detected story with ${ev.storyOutlets} outlets` : 'single detected story'} · ${ev.inclusion === 'detected-story' ? 'added as a detected-story member, not a direct search match' : 'direct search match'} · wording overlap ${Math.round(ev.overlap * 100)}%`));
         row.appendChild(el('div', 'evidence-note', ev.stanceReason));
         list.appendChild(row);
       }
@@ -1006,12 +1046,22 @@ async function runBenchmarkUi() {
     host.appendChild(tableWrap);
     host.appendChild(el('p', 'fineprint',
       `Run in this page at ${startedAt.toLocaleString()} in ${Math.max(1, Math.round(performance.now() - startedMs))} ms. Snapshot ${fmtDate(result.snapshotGeneratedAt)} · ${result.corpus.items} items · ${result.corpus.outlets} outlets · ${result.corpus.multiOutletStories} multi-outlet stories.`));
+    const categories = Object.entries(result.stance.byCategory || {})
+      .map(([name, value]) => `${name} ${value.correct}/${value.total}`).join(' · ');
+    if (categories) {
+      host.appendChild(el('p', 'fineprint benchmark-categories',
+        `Stance by category: ${categories}. Paraphrase cases pass by staying unclear, not by understanding the paraphrase.`));
+    }
     const method = el('ul', 'benchmark-method');
     for (const line of [...result.method, ...result.limits]) method.appendChild(el('li', null, line));
     host.appendChild(method);
     if (result.stance.failures.length || result.decomposition.failures.length) {
+      const failureLines = [
+        ...result.stance.failures.map((f) => `${f.id} (${f.category}): expected ${f.expected}, got ${f.got}. Claim: ${f.subclaim} Evidence: ${f.evidence}`),
+        ...result.decomposition.failures.map((f) => `${f.id}: decomposition missed ${f.expectedTerms.filter((t) => !f.termsFound.includes(t)).join(', ') || 'the required split'}.`),
+      ];
       host.appendChild(el('p', 'benchmark-failures',
-        `Failures are shown, not hidden: ${JSON.stringify({ stance: result.stance.failures, decomposition: result.decomposition.failures })}`));
+        `Failures are shown, not hidden. ${failureLines.join(' ')}`));
     }
     status.textContent = `Benchmark complete at ${new Date().toLocaleTimeString()}.`;
   } catch (err) {
@@ -1032,6 +1082,25 @@ async function loadFirewallExample() {
   $('firewall-status').textContent = real
     ? 'Loaded one real citation from the current snapshot and one fabricated citation.'
     : 'Loaded a fabricated citation because the snapshot could not be loaded.';
+}
+
+async function copyFirewallSnippet() {
+  const snippet = [
+    "import { validateCitations } from 'https://andipangeranm142.github.io/evidence-desk/js/evidence-lab.js';",
+    '',
+    "const snapshot = await fetch('https://andipangeranm142.github.io/evidence-desk/data/news-snapshot.json')",
+    '  .then((response) => response.json());',
+    'const result = validateCitations([',
+    "  { title: 'Headline your agent cited', link: 'https://publisher.example/story', supports: 'supports' },",
+    '], snapshot);',
+    'console.log(result.decision, result.decisionReason, result.accepted, result.rejected);',
+  ].join('\n');
+  try {
+    await navigator.clipboard.writeText(snippet);
+    $('firewall-status').textContent = 'Integration snippet copied. Replace the example citation with one your agent produced.';
+  } catch {
+    $('firewall-status').textContent = 'Could not copy to the clipboard in this browser. The guide below has the same snippet.';
+  }
 }
 
 async function runFirewallUi() {
@@ -1092,7 +1161,11 @@ function renderExplore(result) {
     ? `Coverage snapshot of ${fmtDate(result.snapshotGeneratedAt)} · ${result.totalInSnapshot} headlines.`
     : '';
   if (snapLine) body.appendChild(el('p', 'verdict-meta explore-meta', snapLine));
-  if (state.snapshot) body.appendChild(renderEvidenceGraph(buildEvidenceGraph(state.snapshot, result.claim)));
+  if (state.snapshot) {
+    const graph = buildEvidenceGraph(state.snapshot, result.claim);
+    body.appendChild(renderEvidenceBrief(graph));
+    body.appendChild(renderEvidenceGraph(graph));
+  }
 
   if (result.hits.length === 0) {
     body.appendChild(el('h3', null, 'Nothing in the current snapshot matches this claim'));
@@ -1179,8 +1252,13 @@ function renderExplore(result) {
     keyBtn.id = 'explore-key-btn';
     keyBtn.addEventListener('click', openSettings);
     actions.appendChild(keyBtn);
-    actions.appendChild(el('p', 'fineprint',
-      'A free OpenRouter key works; :free models cost nothing. Or use the on-device model above (about 1 GB download, experimental).'));
+    const onDeviceBtn = el('button', 'btn btn-ghost', 'Try on-device model instead');
+    onDeviceBtn.type = 'button';
+    onDeviceBtn.id = 'explore-ondevice-btn';
+    onDeviceBtn.addEventListener('click', () => $('webllm-try-btn').click());
+    actions.appendChild(onDeviceBtn);
+    actions.appendChild(el('p', 'fineprint verdict-path-guide',
+      'Full verdict paths, honestly: a free OpenRouter key with a :free model costs nothing, but free quota and rate limits can stop a run. Your key stays in this browser, is sent only to the router you choose, and can be deleted in Model settings. The on-device model needs no key, but first use downloads about 1 GB, needs WebGPU (Safari on iPhone), and its tool calling is less reliable. The evidence brief above needs neither.'));
   }
   box.appendChild(actions);
   host.appendChild(box);
@@ -1724,6 +1802,7 @@ async function boot() {
   $('benchmark-run').addEventListener('click', runBenchmarkUi);
   $('firewall-example').addEventListener('click', loadFirewallExample);
   $('firewall-run').addEventListener('click', runFirewallUi);
+  $('firewall-copy-snippet')?.addEventListener('click', copyFirewallSnippet);
   $('verify-btn').addEventListener('click', async () => {
     if (hasModel()) {
       runVerify();

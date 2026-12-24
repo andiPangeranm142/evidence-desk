@@ -126,7 +126,32 @@ site copy, README, guide, manifest, network, gallery, video, submission text,
 links, and the numbers each one states.
 
 
-## Citation firewall
+## Citation firewall adopter kit
+
+Five minutes, no account, no key, nothing to install. This is for a builder
+whose own agentic website produces citations and wants a second desk to check
+that those citations exist before a visitor sees them. Trying it does not make
+anyone an adopter in our submission text; we only name a project after its
+builder sends back a live URL and agrees to be named.
+
+1. Copy the snippet below into a page or module on your own site. The live
+   module and snapshot are served with `Access-Control-Allow-Origin: *`.
+2. Replace the example citation with one your agent actually produced, keeping
+   `title`, `link`, and `supports` (`supports`, `refutes`, or `context`).
+3. Read `decision` and `decisionReason`: `pass` means every citation matched a
+   real snapshot item across at least two independent domains, `review` means
+   something was rejected or independence is thin, and `block` means nothing
+   matched. A supported or refuted claim needs accepted citations from at
+   least two independent domains in that stance.
+4. Show or log the rejection reasons. They are written for a human reader.
+5. If you send feedback, send the public URL where you called it, the decision,
+   accepted and rejected counts, one rejected citation if any, what made
+   integration harder than it should be, and whether we may name your project.
+   Never send an API key or personal data.
+
+The firewall proves a citation exists in this snapshot. It does not prove the
+cited claim is true, and it does not read the full article behind the link.
+
 
 Other agentic websites can call the read-only `validate_citations` bridge
 action, or import the browser module directly:
@@ -157,9 +182,13 @@ headline on the cited domain`. A supported or refuted claim needs accepted
 citations from at least two independent domains in that stance. The firewall
 proves citation existence in this snapshot, not claim truth.
 
-The companion `analyze_claim_evidence` action returns subclaims, real evidence
-spans, lexical stance signals, item/domain/story graph edges, and count
-reconciliation for a claim. Direct matches are capped at 12 per claim part;
+The companion `analyze_claim_evidence` action returns subclaims, a structured
+no-key evidence brief (state, reading, domain counts, missing named details,
+next check), real evidence spans with headline or snippet source, lexical
+stance signals, item/domain/story graph edges, and count reconciliation for a
+claim. Entity swaps, questions, prospective wording, approximate numbers, and
+month changes are guarded; an item with opposite signals in different spans
+stays unclear with both spans shown. Direct matches are capped at 12 per claim part;
 other members of a detected story already touched are added and labelled as
 story members, and any remaining omitted direct match is counted and named.
 Run `npm run benchmark` to reproduce the labelled stance and decomposition

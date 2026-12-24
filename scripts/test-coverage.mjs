@@ -18,7 +18,7 @@ import {
   clusterItems, evidenceStrength, exampleClaims, exploreClaim,
   groundVerdict, matchCitation, normalizeUrl, searchItems, stem, tokenize,
 } from '../js/coverage.js';
-import { collectionRefusal } from './build-news-snapshot.mjs';
+import { cleanSnippet, collectionRefusal } from './build-news-snapshot.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 let passed = 0;
@@ -250,6 +250,14 @@ check('even a stale snapshot beats an empty run',
   guard({ total: 20, breadth: 2, recent: 10, previousAge: 30 * 24 * HOUR }) !== '');
 check('no previous snapshot: honest run writes',
   guard({ previousAge: Infinity, previousTotal: 0 }) === '');
+
+console.log('\n[8] feed snippet richness');
+const longSnippet = `${'First sentence carries the named actor and the action. '.repeat(8)}Second sentence carries the number 250 and the date. ${'Trailing detail '.repeat(40)}`;
+const cleanedSnippet = cleanSnippet(longSnippet);
+check('snippet keeps more than the old 300 character cut',
+  cleanedSnippet.length > 300 && cleanedSnippet.length <= 601, `${cleanedSnippet.length}`);
+check('snippet trims at a sentence or word boundary',
+  /[.!?…]$/.test(cleanedSnippet), cleanedSnippet.slice(-30));
 
 console.log(`\n${passed} passed, ${failed} failed.`);
 if (failed) process.exit(1);

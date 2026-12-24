@@ -754,3 +754,14 @@ textarea:focus, input:focus { border-color: var(--green-mid); box-shadow: 0 0 0 
 
 .graph-reconciliation, .count-reconciliation { max-width: none; }
 .benchmark-caveat { border-left: 4px solid var(--amber); background: #fdf3e3; padding: 10px 12px; margin: 14px 0 0; }
+
+.evidence-brief { margin-top: 20px; border: 1px solid #cfe0d4; border-radius: 12px; padding: 16px; background: #f4f8f3; }
+.evidence-brief h3 { margin: 0 0 6px; font-family: var(--font-serif); font-size: 20px; }
+.brief-list { margin: 12px 0; padding-left: 20px; }
+.brief-part { margin: 0 0 14px; overflow-wrap: anywhere; }
+.brief-part p { margin: 5px 0 0; }
+.brief-state { display: inline-block; margin-left: 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--green); background: #fff; border: 1px solid #cfe0d4; border-radius: 999px; padding: 2px 8px; }
+.brief-next { color: #33413a; }
+.evidence-span-context { border-left-color: var(--amber); }
+.verdict-path-guide { max-width: none; }
+@media (max-width: 640px) { .evidence-brief { padding: 14px; } .brief-state { margin: 6px 0 0; } }
