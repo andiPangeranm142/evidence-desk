@@ -260,6 +260,12 @@ async function runViewport(browser, site, { name, width, height }) {
     benchmarkStatus);
   await page.locator('#benchmark-results').screenshot({ path: path.join(OUT, `${name}-benchmark.png`) });
   await page.locator('#firewall-example').click();
+  const firewallExample = JSON.parse(await page.locator('#firewall-input').inputValue());
+  const firewallExampleDomains = firewallExample.slice(0, 2).map((citation) => new URL(citation.link).hostname.replace(/^www\./, ''));
+  check('firewall example uses two real citations from different domains plus one fabricated',
+    firewallExample.length === 3 && new Set(firewallExampleDomains).size === 2
+    && firewallExample[2].link.includes('apnews.example'),
+    JSON.stringify(firewallExampleDomains));
   await page.locator('#firewall-run').click();
   await page.waitForFunction(() => /Decision:/.test(document.querySelector('#firewall-status').textContent), null, { timeout: 10000 });
   const firewallText = await page.locator('#firewall-results').textContent();
@@ -268,8 +274,9 @@ async function runViewport(browser, site, { name, width, height }) {
     /Accepted:/.test(firewallText) && /Rejected:/.test(firewallText) && /does not prove/.test(firewallText));
   check('firewall offers a local adopter receipt', await page.locator('#firewall-copy-receipt').count() === 1);
   check('firewall explains review decision and two-domain rule',
-    /Decision: review/.test(firewallStatus) && /Review means/.test(firewallStatus)
-    && /at least two/.test(firewallStatus),
+    /Decision: review\. 2 accepted, 1 rejected, 2 independent domains\./.test(firewallStatus)
+    && /Review means/.test(firewallStatus)
+    && /at least two/.test(firewallText),
     firewallStatus);
   await page.locator('#citation-firewall').screenshot({ path: path.join(OUT, `${name}-firewall.png`) });
 

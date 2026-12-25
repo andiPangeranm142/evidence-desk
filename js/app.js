@@ -1096,17 +1096,29 @@ async function runBenchmarkUi() {
   }
 }
 
+function firewallExampleCitations(snapshot) {
+  const domainOf = (link) => {
+    try { return new URL(link).hostname.replace(/^www\./, ''); } catch { return ''; }
+  };
+  const usable = (snapshot?.items || []).filter((item) => item?.title && item?.link && domainOf(item.link));
+  const first = usable[0];
+  const second = usable.find((item) => domainOf(item.link) !== domainOf(first?.link));
+  return [first, second]
+    .filter(Boolean)
+    .map((item) => ({ title: item.title, link: item.link, supports: 'supports' }));
+}
+
 async function loadFirewallExample() {
   if (!state.snapshot) await loadSnapshotBadge();
-  const real = state.snapshot?.items?.[0];
+  const real = firewallExampleCitations(state.snapshot);
   const example = [
-    real ? { title: real.title, link: real.link, supports: 'supports' } : null,
+    ...real,
     { title: 'Officials confirm the announcement in a joint statement', link: 'https://apnews.example/article/joint-statement-123', supports: 'supports' },
-  ].filter(Boolean);
+  ];
   $('firewall-input').value = JSON.stringify(example, null, 2);
-  $('firewall-status').textContent = real
-    ? 'Loaded one real citation from the current snapshot and one fabricated citation.'
-    : 'Loaded a fabricated citation because the snapshot could not be loaded.';
+  $('firewall-status').textContent = real.length === 2
+    ? 'Loaded two real citations from different domains in the current snapshot and one fabricated citation. Expected decision: review.'
+    : 'Loaded a fabricated citation because two real citations from different domains could not be selected from the snapshot.';
 }
 
 async function copyFirewallSnippet() {
@@ -1115,14 +1127,25 @@ async function copyFirewallSnippet() {
     '',
     "const snapshot = await fetch('https://andipangeranm142.github.io/evidence-desk/data/news-snapshot.json')",
     '  .then((response) => response.json());',
+    '',
+    'const domainOf = (link) => {',
+    "  try { return new URL(link).hostname.replace(/^www\\./, ''); } catch { return ''; }",
+    '};',
+    'const usable = (snapshot.items || []).filter((item) => item?.title && item?.link && domainOf(item.link));',
+    'const first = usable[0];',
+    'const second = usable.find((item) => domainOf(item.link) !== domainOf(first?.link));',
+    "if (!first || !second) throw new Error('Snapshot does not contain citations from two domains.');",
+    '',
     'const result = validateCitations([',
-    "  { title: 'Headline your agent cited', link: 'https://publisher.example/story', supports: 'supports' },",
+    "  { title: first.title, link: first.link, supports: 'supports' },",
+    "  { title: second.title, link: second.link, supports: 'supports' },",
+    "  { title: 'Officials confirm the announcement in a joint statement', link: 'https://apnews.example/article/joint-statement-123', supports: 'supports' },",
     '], snapshot);',
-    'console.log(result.decision, result.decisionReason, result.accepted, result.rejected);',
+    'console.log(result.decision, result.accepted.length, result.rejected.length, result.independentDomains);',
   ].join('\n');
   try {
     await navigator.clipboard.writeText(snippet);
-    $('firewall-status').textContent = 'Integration snippet copied. Replace the example citation with one your agent produced.';
+    $('firewall-status').textContent = 'Integration snippet copied. Run it as written for review, 2 accepted, 1 rejected, then replace the example citations with ones your agent produced.';
   } catch {
     $('firewall-status').textContent = 'Could not copy to the clipboard in this browser. The guide below has the same snippet.';
   }

@@ -134,21 +134,26 @@ that those citations exist before a visitor sees them. Trying it does not make
 anyone an adopter in our submission text; we only name a project after its
 builder sends back a live URL and agrees to be named.
 
-One outside builder has run this kit on a page of their own:
+One outside operator has run this kit on a page of their own:
 [maskur ramadhan](https://evidence-desk-maskur-ramadhan.netlify.app/)
-integrated the live module and snapshot on 25 December 2026. The page
-selects two real citations from the current snapshot on different
-domains and adds one invented citation; the firewall returned
-`review`, accepted 2, rejected 1, across 2 independent domains, with no
-account or key. That is one outside integration, not a customer and
-not production traffic. The page re-runs against the current snapshot
+integrated the live module and snapshot on 25 December 2026 and rated
+integration ease 7/10. The page selects two real citations from the
+current snapshot on different domains and adds one invented citation;
+the firewall returned `review`, accepted 2, rejected 1, across 2
+independent domains, with no account or key. That is one outside
+integration, not an adopter, customer, independent user, repeat user,
+or production traffic. The page re-runs against the current snapshot
 on every load, so the domains it names can change as the snapshot
 refreshes.
 
 1. Copy the snippet below into a page or module on your own site. The live
    module and snapshot are served with `Access-Control-Allow-Origin: *`.
-2. Replace the example citation with one your agent actually produced, keeping
-   `title`, `link`, and `supports` (`supports`, `refutes`, or `context`).
+2. Run the snippet as written first. It selects two real citations on
+   different domains from the live snapshot, then adds one invented citation,
+   so the expected result stays reproducible as the snapshot refreshes. Then
+   replace those example citations with ones your agent actually produced,
+   keeping `title`, `link`, and `supports` (`supports`, `refutes`, or
+   `context`).
 3. Read `decision` and `decisionReason`: `pass` means every citation matched a
    real snapshot item across at least two independent domains, `review` means
    something was rejected or independence is thin, and `block` means nothing
@@ -174,26 +179,34 @@ import { validateCitations } from 'https://andipangeranm142.github.io/evidence-d
 
 const snapshot = await fetch('https://andipangeranm142.github.io/evidence-desk/data/news-snapshot.json')
   .then((response) => response.json());
+
+const domainOf = (link) => {
+  try { return new URL(link).hostname.replace(/^www\./, ''); } catch { return ''; }
+};
+const usable = (snapshot.items || []).filter((item) => item?.title && item?.link && domainOf(item.link));
+const first = usable[0];
+const second = usable.find((item) => domainOf(item.link) !== domainOf(first?.link));
+if (!first || !second) throw new Error('Snapshot does not contain citations from two domains.');
+
 const result = validateCitations([
-  {
-    title: 'Luigi Mangione sentenced to 35 years in UnitedHealthcare CEO killing',
-    link: 'https://www.cbsnews.com/news/luigi-mangione-sentencing-federal-trial-unitedhealthcare-brian-thompson-murder/',
-    supports: 'supports',
-  },
+  { title: first.title, link: first.link, supports: 'supports' },
+  { title: second.title, link: second.link, supports: 'supports' },
   {
     title: 'Officials confirm the announcement in a joint statement',
     link: 'https://apnews.example/article/joint-statement-123',
     supports: 'supports',
   },
 ], snapshot);
+
+console.log(result.decision, result.accepted.length, result.rejected.length, result.independentDomains);
 ```
 
-Measured against the snapshot of 18 Dec 2026, 21:27 UTC, that payload returns
-`decision: "review"`, one accepted citation canonicalised to `cbsnews.com`, and
-one rejected citation with the reason `no snapshot item matches this link or
-headline on the cited domain`. A supported or refuted claim needs accepted
-citations from at least two independent domains in that stance. The firewall
-proves citation existence in this snapshot, not claim truth.
+Because the two real citations are selected from the snapshot fetched in the
+same run, that payload returns `decision: "review"`, 2 accepted citations, 1
+rejected invented citation, and 2 independent domains without depending on a
+headline that will age out of the snapshot. A supported or refuted claim needs
+accepted citations from at least two independent domains in that stance. The
+firewall proves citation existence in this snapshot, not claim truth.
 
 The companion `analyze_claim_evidence` action returns subclaims, a structured
 no-key evidence brief (state, reading, domain counts, missing named details,
