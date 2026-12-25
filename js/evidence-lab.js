@@ -367,6 +367,7 @@ export function buildEvidenceGraph(snapshot, claim, { perSubclaim = 12 } = {}) {
         domain,
         published: item.published || '',
         category: item.category || '',
+        sourceKind: item.source_kind === 'primary' ? 'primary' : 'news',
         storyId,
         storyOutlets: storyId ? (clusterById.get(storyId)?.outlets?.length || 1) : 1,
         inclusion,
@@ -473,6 +474,7 @@ export function buildEvidenceGraph(snapshot, claim, { perSubclaim = 12 } = {}) {
       supportingDomains: new Set(allEvidence.filter((e) => e.stance === 'supporting').map((e) => e.domain)).size,
       contradictingDomains: new Set(allEvidence.filter((e) => e.stance === 'contradicting').map((e) => e.domain)).size,
       unclearDomains: new Set(allEvidence.filter((e) => e.stance === 'unclear').map((e) => e.domain)).size,
+      primaryDomains: new Set(allEvidence.filter((e) => e.sourceKind === 'primary').map((e) => e.domain)).size,
       supportingRows: allEvidence.filter((e) => e.stance === 'supporting').length,
       contradictingRows: allEvidence.filter((e) => e.stance === 'contradicting').length,
       unclearRows: allEvidence.filter((e) => e.stance === 'unclear').length,
@@ -481,7 +483,7 @@ export function buildEvidenceGraph(snapshot, claim, { perSubclaim = 12 } = {}) {
     limits: [
       'Stance is a lexical signal over headlines and snippets, not a verdict. Unclear can still describe the same event in different words.',
       'Domain independence does not prove editorial independence or rule out shared wire copy.',
-      'The snapshot holds recent headlines and snippets, not full articles or primary documents.',
+      'The snapshot holds recent headlines and snippets, not full articles. Rows labelled primary source are the issuing institution feed snippet, still not the full primary document.',
     ],
   };
 }
@@ -527,6 +529,7 @@ function evidenceBriefForSubclaim(subclaim) {
     reading,
     nextCheck,
     independentDomains: subclaim.independentDomains.length,
+    primaryDomains: new Set(subclaim.evidence.filter((e) => e.sourceKind === 'primary').map((e) => e.domain)).size,
     supportingDomains: counts.supporting,
     contradictingDomains: counts.contradicting,
     unclearDomains: counts.unclear,
@@ -548,13 +551,13 @@ export function evidenceBriefMarkdown(graph, snapshotGeneratedAt = '') {
     lines.push(`## ${part.text}`, '');
     lines.push(`- State: ${part.state}`);
     lines.push(`- Reading: ${part.reading}`);
-    lines.push(`- Independent domains: ${part.independentDomains}; supporting-signal domains: ${part.supportingDomains}; contradicting-signal domains: ${part.contradictingDomains}; unclear-signal domains: ${part.unclearDomains}.`);
+    lines.push(`- Independent domains: ${part.independentDomains}; supporting-signal domains: ${part.supportingDomains}; contradicting-signal domains: ${part.contradictingDomains}; unclear-signal domains: ${part.unclearDomains}; primary-source domains: ${part.primaryDomains || 0}.`);
     if (part.missingNamedDetails.length) {
       lines.push(`- Named details not carried by any shown span: ${part.missingNamedDetails.join(', ')}.`);
     }
     lines.push(`- Next check: ${part.nextCheck}`, '');
   }
-  lines.push('Limits: headlines and snippets only, not full articles or primary documents. Domain independence does not prove editorial independence or rule out shared wire copy.');
+  lines.push('Limits: headlines and snippets only, not full articles. A primary-source row is the issuing institution feed snippet, not the full primary document. Domain independence does not prove editorial independence or rule out shared wire copy.');
   return lines.join('\n');
 }
 
@@ -604,6 +607,7 @@ export function validateCitations(citations, snapshot, { maxCitations = 50 } = {
       domain: independenceKey(match.item),
       published: match.item.published || '',
       category: match.item.category || '',
+      sourceKind: match.item.source_kind === 'primary' ? 'primary' : 'news',
       storyId: match.item.cluster_id || null,
       supports: stance,
       matchedBy: match.how,
@@ -637,6 +641,7 @@ export function validateCitations(citations, snapshot, { maxCitations = 50 } = {
     accepted,
     rejected,
     independentDomains,
+    primaryDomains: [...new Set(accepted.filter((c) => c.sourceKind === 'primary').map((c) => c.domain))],
     stanceDomains: {
       supports: stanceDomains('supports'),
       refutes: stanceDomains('refutes'),
@@ -649,6 +654,67 @@ export function validateCitations(citations, snapshot, { maxCitations = 50 } = {
 
 function metric(correct, total) {
   return { correct, total, rate: total ? Number((correct / total).toFixed(4)) : null };
+}
+
+
+const PERTURB_MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const PERTURB_ACRONYMS = ['NASA','ESA','FDA','CDC','ECB','NATO','WHO'];
+
+/**
+ * Snapshot perturbation checks: cases built mechanically from real current
+ * headlines, so the expected label is known by construction rather than
+ * hand-labelled by the same author as the stance rules. An unchanged
+ * headline should support itself; changing its only number or its month
+ * should contradict; swapping a named institution acronym should stop
+ * being support. This is a regression check on real wording, not a
+ * human-labelled accuracy score.
+ */
+export function snapshotPerturbationChecks(items, { perType = 40 } = {}) {
+  const cases = [];
+  const usable = (items || []).filter((i) => i && i.title && i.title.length >= 40
+    && tokenize(i.title).length >= 6 && !QUESTION.test(i.title));
+  for (const item of usable) {
+    if (cases.filter((c) => c.type === 'identical').length >= perType) break;
+    cases.push({ type: 'identical', claim: item.title, evidence: item.title, expected: 'supporting' });
+  }
+  for (const item of usable) {
+    if (cases.filter((c) => c.type === 'number-changed').length >= perType) break;
+    const nums = numbersOf(item.title);
+    if (nums.length !== 1 || APPROXIMATE.test(item.title)) continue;
+    const value = Number(nums[0].replace('%', ''));
+    if (!Number.isFinite(value) || (value >= 1900 && value <= 2100)) continue;
+    const changed = String(value + 7);
+    const claim = item.title.replace(new RegExp(`\\b${nums[0].replace(/[.*+?^${'{}'}()|[\]\\]/g, '\\$&')}\\b`), changed);
+    if (claim !== item.title) cases.push({ type: 'number-changed', claim, evidence: item.title, expected: 'contradicting' });
+  }
+  for (const item of usable) {
+    if (cases.filter((c) => c.type === 'month-changed').length >= perType) break;
+    const month = PERTURB_MONTHS.find((m) => new RegExp(`\\b${m}\\b`).test(item.title));
+    if (!month) continue;
+    const next = PERTURB_MONTHS[(PERTURB_MONTHS.indexOf(month) + 1) % 12];
+    cases.push({ type: 'month-changed', claim: item.title.replace(month, next), evidence: item.title, expected: 'contradicting' });
+  }
+  for (const item of usable) {
+    if (cases.filter((c) => c.type === 'institution-swapped').length >= perType) break;
+    const found = PERTURB_ACRONYMS.find((a) => new RegExp(`\\b${a}\\b`).test(item.title));
+    if (!found) continue;
+    const other = PERTURB_ACRONYMS.find((a) => a !== found && !new RegExp(`\\b${a}\\b`).test(item.title));
+    cases.push({ type: 'institution-swapped', claim: item.title.replace(new RegExp(`\\b${found}\\b`), other), evidence: item.title, expected: 'unclear' });
+  }
+  const byType = {};
+  const failures = [];
+  let correct = 0;
+  for (const testCase of cases) {
+    const got = classifyEvidenceSpan(testCase.claim, testCase.evidence).stance;
+    byType[testCase.type] ||= { correct: 0, total: 0 };
+    byType[testCase.type].total += 1;
+    if (got === testCase.expected) { correct += 1; byType[testCase.type].correct += 1; }
+    else if (failures.length < 10) failures.push({ ...testCase, got });
+  }
+  for (const value of Object.values(byType)) {
+    value.rate = value.total ? Number((value.correct / value.total).toFixed(4)) : null;
+  }
+  return { ...metric(correct, cases.length), byType, failures };
 }
 
 /**
@@ -741,6 +807,8 @@ export function runEvidenceBenchmark(snapshot, labels) {
       outlets: snapshot?.quality?.outlets
         || new Set(items.map((i) => i.source || hostOf(i.link)).filter(Boolean)).size,
       multiOutletStories: multi.length,
+      primaryItems: items.filter((i) => i.source_kind === 'primary').length,
+      primaryOutlets: new Set(items.filter((i) => i.source_kind === 'primary').map((i) => i.source || hostOf(i.link))).size,
     },
     stance: { ...metric(stanceCorrect, stanceCases.length), byCategory: stanceByCategory, failures: stanceFailures },
     decomposition: {
@@ -754,16 +822,19 @@ export function runEvidenceBenchmark(snapshot, labels) {
       top3: metric(retrievalTop3, retrievalTrials),
     },
     outsideCoverage: metric(outsideEmpty, outsideClaims.length),
+    snapshotPerturbation: snapshotPerturbationChecks(items),
     method: [
       'Stance and decomposition use the labelled cases in data/evidence-benchmark.json, including hard cases for entity swaps, questions, prospective wording, approximate numbers, month changes, and paraphrases that should stay unclear.',
       'Citation firewall cases mix real snapshot citations, tracking parameters, a mistyped link, and fabricated citations.',
       'Cross-outlet retrieval removes the query item and checks whether another outlet on the same detected story appears in the top 8.',
       'Outside-coverage claims should return no snapshot evidence.',
+      'Snapshot perturbation checks are built mechanically from real current headlines: unchanged, number changed, month changed, and institution acronym swapped, with labels known by construction.',
     ],
     limits: [
       'This benchmark does not measure model verdict accuracy.',
       'Clustering and search share a tokeniser, so retrieval is an upper bound.',
       'Stance labels test a lexical signal over short spans, not full-article reasoning. Paraphrase cases pass by staying unclear, not by understanding the paraphrase.',
+      'Perturbation labels are known by construction, not human judgement, so that measure is a regression check on real wording rather than an accuracy score.',
     ],
   };
 }

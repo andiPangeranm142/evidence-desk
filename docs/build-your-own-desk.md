@@ -147,7 +147,9 @@ builder sends back a live URL and agrees to be named.
 5. If you send feedback, send the public URL where you called it, the decision,
    accepted and rejected counts, one rejected citation if any, what made
    integration harder than it should be, and whether we may name your project.
-   Never send an API key or personal data.
+   The firewall panel can copy a local adopter receipt as JSON (decision,
+   counts, independent and primary domains, snapshot time); nothing is sent
+   anywhere until you choose to send it. Never send an API key or personal data.
 
 The firewall proves a citation exists in this snapshot. It does not prove the
 cited claim is true, and it does not read the full article behind the link.
@@ -192,8 +194,13 @@ stays unclear with both spans shown. Direct matches are capped at 12 per claim p
 other members of a detected story already touched are added and labelled as
 story members, and any remaining omitted direct match is counted and named.
 Run `npm run benchmark` to reproduce the labelled stance and decomposition
-cases plus current-snapshot firewall, retrieval, and refusal measures. The
-benchmark does not measure model verdict accuracy.
+cases plus current-snapshot firewall, retrieval, refusal, and perturbation
+measures. Perturbation cases are built mechanically from real current
+headlines, with labels known by construction. The benchmark does not measure
+model verdict accuracy. Snapshot items from an issuing institution own feed
+carry `source_kind: "primary"` through search, graph, brief, and firewall
+output; the snippet is still not the full primary document. A `?claim=...`
+link re-runs the no-key inspection on the then-current snapshot.
 
 ## License
 

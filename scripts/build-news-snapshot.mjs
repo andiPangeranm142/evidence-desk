@@ -60,7 +60,11 @@ const DEFAULT_OUT = resolve(ROOT, 'data', 'news-snapshot.json');
 // (12 Dec 2026), except phys.org, which rate-limited the test machine
 // with HTTP 429 and is kept because the scheduled runner is a different
 // network; a failed feed is recorded in quality.feeds_failed, never
-// silently counted. Feeds that failed that check (France 24, Euronews,
+// silently counted. Feeds marked kind: 'primary' are the issuing
+// institution's own feed (UN, ECB, Bank of England, CDC, FDA, NASA, ESA);
+// their items carry source_kind 'primary' so the desk can label a primary
+// source instead of treating every row as news reporting. The snippet is
+// still only feed text, never the full document. Feeds that failed that check (France 24, Euronews,
 // AP, Reuters agency, Politico, USA Today, MarketWatch, The Economist,
 // Medical News Today, WHO's stale feed, The Hindu's dateless feed) are
 // not listed.
@@ -110,6 +114,7 @@ const CATEGORIES = [
       'https://rss.dw.com/rdf/rss-en-world',
       'https://feeds.npr.org/1004/rss.xml',
       'https://www.cbsnews.com/latest/rss/world',
+      { url: 'https://news.un.org/feed/subscribe/en/news/all/rss.xml', kind: 'primary' },
     ],
   },
   {
@@ -149,6 +154,8 @@ const CATEGORIES = [
       'https://feeds.npr.org/1006/rss.xml',
       'https://feeds.skynews.com/feeds/rss/business.xml',
       'https://www.investing.com/rss/news.rss',
+      { url: 'https://www.ecb.europa.eu/rss/press.html', kind: 'primary' },
+      { url: 'https://www.bankofengland.co.uk/rss/news', kind: 'primary' },
     ],
   },
   {
@@ -167,7 +174,8 @@ const CATEGORIES = [
       'https://kffhealthnews.org/feed/',
       'https://feeds.npr.org/1128/rss.xml',
       'https://www.sciencedaily.com/rss/top/health.xml',
-      'https://tools.cdc.gov/api/v2/resources/media/316422.rss',
+      { url: 'https://tools.cdc.gov/api/v2/resources/media/316422.rss', kind: 'primary' },
+      { url: 'https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml', kind: 'primary' },
     ],
   },
   {
@@ -185,7 +193,8 @@ const CATEGORIES = [
       'https://feeds.npr.org/1007/rss.xml',
       'https://www.sciencedaily.com/rss/top/science.xml',
       'https://phys.org/rss-feed/',
-      'https://www.nasa.gov/rss/dyn/breaking_news.rss',
+      { url: 'https://www.nasa.gov/rss/dyn/breaking_news.rss', kind: 'primary' },
+      { url: 'https://www.esa.int/rssfeed/Our_Activities/Space_Science', kind: 'primary' },
     ],
   },
 ];
@@ -382,6 +391,7 @@ function normalise(raw, categoryKey, now, { maxAgeMs = MAX_AGE_MS } = {}) {
     published: new Date(time).toISOString(),
     snippet: cleanSnippet(raw.snippet || ''),
     source: raw.source || hostOf(link),
+    source_kind: raw.source_kind === 'primary' ? 'primary' : 'news',
     category: categoryKey,
   };
 }
@@ -456,11 +466,13 @@ async function main() {
   // Tier 1: every direct feed, in parallel, newest items first per feed
   // so one prolific outlet cannot crowd out the others.
   for (const category of CATEGORIES) {
-    const perFeed = await mapPool(category.feeds, async (url) => {
+    const perFeed = await mapPool(category.feeds, async (feed) => {
+      const url = typeof feed === 'string' ? feed : feed.url;
+      const kind = typeof feed === 'string' ? 'news' : (feed.kind || 'news');
       try {
         const xml = await fetchText(url, BROWSER_UA);
         const items = parseItems(xml)
-          .map((raw) => normalise(raw, category.key, now))
+          .map((raw) => normalise({ ...raw, source_kind: kind }, category.key, now))
           .filter(Boolean)
           .sort((a, b) => Date.parse(b.published) - Date.parse(a.published))
           .slice(0, category.perFeed);
@@ -589,6 +601,8 @@ async function main() {
     quality: {
       outlets: outletCount(clustered.items),
       stories_multi_outlet: multiOutlet.length,
+      primary_items: clustered.items.filter((i) => i.source_kind === 'primary').length,
+      primary_outlets: new Set(clustered.items.filter((i) => i.source_kind === 'primary').map((i) => i.source)).size,
       stories_total: clustered.clusters.length,
       recent_72h: recent,
       feeds_ok: feedsOk,

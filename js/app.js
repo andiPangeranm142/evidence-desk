@@ -785,7 +785,7 @@ function sourceLine(item) {
   }
   li.appendChild(title);
   li.appendChild(el('div', 'evidence-meta',
-    `${item.source || 'Unknown source'} · ${item.published ? fmtDate(item.published) : 'date unknown'}${item.category ? ` · ${item.category}` : ''}`));
+    `${item.source || 'Unknown source'}${item.source_kind === 'primary' ? ' · primary source feed' : ''} · ${item.published ? fmtDate(item.published) : 'date unknown'}${item.category ? ` · ${item.category}` : ''}`));
   if (item.snippet) li.appendChild(el('div', 'evidence-note', item.snippet));
   return li;
 }
@@ -810,6 +810,7 @@ function renderEvidenceBrief(graph) {
     item.appendChild(el('p', null, part.reading));
     item.appendChild(el('p', 'fineprint',
       `${part.independentDomains} independent domain${part.independentDomains === 1 ? '' : 's'} · ${part.supportingDomains} supporting-signal · ${part.contradictingDomains} contradicting-signal · ${part.unclearDomains} unclear-signal`
+      + ` · ${part.primaryDomains || 0} primary-source domain${part.primaryDomains === 1 ? '' : 's'}`
       + (part.missingNamedDetails.length ? ` · named details not carried by any shown span: ${part.missingNamedDetails.join(', ')}` : '')));
     item.appendChild(el('p', 'brief-next', `Next check: ${part.nextCheck}`));
     list.appendChild(item);
@@ -827,7 +828,27 @@ function renderEvidenceBrief(graph) {
       showNotice('Could not copy to the clipboard in this browser.', 'error');
     }
   });
-  wrap.appendChild(copyBtn);
+  const actions = el('div', 'brief-actions');
+  actions.appendChild(copyBtn);
+  const shareBtn = el('button', 'btn btn-ghost', 'Copy shareable claim link');
+  shareBtn.type = 'button';
+  shareBtn.id = 'copy-claim-link-btn';
+  shareBtn.addEventListener('click', async () => {
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set('claim', graph.claim.slice(0, 1000));
+      url.hash = '';
+      await navigator.clipboard.writeText(url.toString());
+      shareBtn.textContent = 'Link copied';
+      setTimeout(() => { shareBtn.textContent = 'Copy shareable claim link'; }, 2000);
+    } catch {
+      showNotice('Could not copy to the clipboard in this browser.', 'error');
+    }
+  });
+  actions.appendChild(shareBtn);
+  wrap.appendChild(actions);
+  wrap.appendChild(el('p', 'fineprint',
+    'The shareable link carries only the claim text. Whoever opens it re-runs the no-key evidence inspection on the snapshot current at that time; no key, account, or tracking is involved.'));
   return wrap;
 }
 
@@ -845,6 +866,7 @@ function renderEvidenceGraph(graph) {
     [graph.summary.supportingDomains, 'supporting-signal domains'],
     [graph.summary.contradictingDomains, 'contradicting-signal domains'],
     [graph.summary.unclearDomains, 'unclear-signal domains'],
+    [graph.summary.primaryDomains || 0, 'primary-source domains'],
   ];
   for (const [value, label] of summaryItems) {
     const item = el('div', 'graph-stat');
@@ -933,6 +955,7 @@ function renderEvidenceGraph(graph) {
           title.appendChild(a);
         } else title.textContent = ev.title;
         title.appendChild(el('span', `evidence-tag tag-${ev.stance === 'supporting' ? 'supports' : ev.stance === 'contradicting' ? 'refutes' : 'context'}`, stanceLabel(ev.stance)));
+        if (ev.sourceKind === 'primary') title.appendChild(el('span', 'evidence-tag tag-primary', 'Primary source feed'));
         row.appendChild(title);
         row.appendChild(el('blockquote', 'evidence-span', ev.span));
         if (ev.contextSpan) {
@@ -1038,6 +1061,7 @@ async function runBenchmarkUi() {
       benchmarkRow('Cross-outlet retrieval, top 8', result.crossOutletRetrieval.top8, 'Another outlet on the same detected story after removing the query item.'),
       benchmarkRow('Cross-outlet retrieval, top 3', result.crossOutletRetrieval.top3, 'Same retrieval check with a stricter rank.'),
       benchmarkRow('Outside coverage refusal', result.outsideCoverage, 'Claims that should return no snapshot evidence.'),
+      benchmarkRow('Snapshot perturbation checks', result.snapshotPerturbation, 'Real current headlines unchanged, or with number, month, or institution changed; labels known by construction, not human judgement.'),
     );
     table.append(thead, tbody);
     tableWrap.appendChild(table);
@@ -1045,7 +1069,7 @@ async function runBenchmarkUi() {
       'Read 100% narrowly: it means every case in that labelled set passed in this run. It does not mean the desk is always right, and it does not measure model verdict accuracy.'));
     host.appendChild(tableWrap);
     host.appendChild(el('p', 'fineprint',
-      `Run in this page at ${startedAt.toLocaleString()} in ${Math.max(1, Math.round(performance.now() - startedMs))} ms. Snapshot ${fmtDate(result.snapshotGeneratedAt)} · ${result.corpus.items} items · ${result.corpus.outlets} outlets · ${result.corpus.multiOutletStories} multi-outlet stories.`));
+      `Run in this page at ${startedAt.toLocaleString()} in ${Math.max(1, Math.round(performance.now() - startedMs))} ms. Snapshot ${fmtDate(result.snapshotGeneratedAt)} · ${result.corpus.items} items · ${result.corpus.outlets} outlets · ${result.corpus.multiOutletStories} multi-outlet stories · ${result.corpus.primaryItems || 0} primary-source items from ${result.corpus.primaryOutlets || 0} primary-source outlets.`));
     const categories = Object.entries(result.stance.byCategory || {})
       .map(([name, value]) => `${name} ${value.correct}/${value.total}`).join(' · ');
     if (categories) {
@@ -1055,9 +1079,10 @@ async function runBenchmarkUi() {
     const method = el('ul', 'benchmark-method');
     for (const line of [...result.method, ...result.limits]) method.appendChild(el('li', null, line));
     host.appendChild(method);
-    if (result.stance.failures.length || result.decomposition.failures.length) {
+    if (result.stance.failures.length || result.decomposition.failures.length || result.snapshotPerturbation.failures.length) {
       const failureLines = [
         ...result.stance.failures.map((f) => `${f.id} (${f.category}): expected ${f.expected}, got ${f.got}. Claim: ${f.subclaim} Evidence: ${f.evidence}`),
+        ...result.snapshotPerturbation.failures.map((f) => `perturbation ${f.type}: expected ${f.expected}, got ${f.got}. Claim: ${f.claim}`),
         ...result.decomposition.failures.map((f) => `${f.id}: decomposition missed ${f.expectedTerms.filter((t) => !f.termsFound.includes(t)).join(', ') || 'the required split'}.`),
       ];
       host.appendChild(el('p', 'benchmark-failures',
@@ -1139,6 +1164,33 @@ async function runFirewallUi() {
   }
   host.appendChild(list);
   host.appendChild(el('p', 'fineprint', `${result.rule} ${result.limit}`));
+  const receiptBtn = el('button', 'btn btn-ghost', 'Copy adopter receipt as JSON');
+  receiptBtn.type = 'button';
+  receiptBtn.id = 'firewall-copy-receipt';
+  receiptBtn.addEventListener('click', async () => {
+    const receipt = {
+      tool: 'Evidence Desk citation firewall',
+      checked_at: new Date().toISOString(),
+      snapshot_generated_at: result.snapshotGeneratedAt,
+      decision: result.decision,
+      decision_reason: result.decisionReason,
+      submitted: result.submitted,
+      accepted: result.accepted.length,
+      rejected: result.rejected.length,
+      independent_domains: result.independentDomains,
+      primary_domains: result.primaryDomains || [],
+      limit: result.limit,
+      note: 'Local receipt only. Nothing was sent anywhere. Add your public integration URL and naming permission before sending this to the desk maintainer.',
+    };
+    try {
+      await navigator.clipboard.writeText(JSON.stringify(receipt, null, 2));
+      receiptBtn.textContent = 'Receipt copied';
+      setTimeout(() => { receiptBtn.textContent = 'Copy adopter receipt as JSON'; }, 2000);
+    } catch {
+      showNotice('Could not copy to the clipboard in this browser.', 'error');
+    }
+  });
+  host.appendChild(receiptBtn);
 }
 
 function renderExplore(result) {
@@ -1234,7 +1286,7 @@ function renderExplore(result) {
       ? `compares the ${c.outlets} independent outlets above for agreement, conflict, and repeated wire copy. Reading support in context is the model's job.`
       : 'has only one outlet to work with here, so independence is the weak point it must name.');
     check('verdict_writer', 'writes supported, refuted, mixed or unverifiable, with what would change the verdict.');
-    check('limits', 'headlines and snippets only, never the full article, and nothing older than ten days. A claim that needs primary documents or older reporting should come back unverifiable from this snapshot.');
+    check('limits', 'headlines and snippets only, never the full article, and nothing older than ten days. A primary-source row is the issuing institution feed snippet, not the full document. A claim that needs full primary documents or older reporting should come back unverifiable from this snapshot.');
     body.appendChild(checks);
   }
   box.appendChild(body);
@@ -1279,6 +1331,12 @@ async function runExplore() {
     return;
   }
   state.claim = claim;
+  try {
+    const url = new URL(window.location.href);
+    if (claim.length <= 1000) url.searchParams.set('claim', claim);
+    else url.searchParams.delete('claim');
+    window.history.replaceState(null, '', url.toString());
+  } catch { /* shareable URL is a convenience, never a blocker */ }
   renderExplore(exploreClaim(state.snapshot, claim));
 }
 
@@ -1696,7 +1754,7 @@ async function loadSnapshotBadge() {
     badge.append(
       'Coverage snapshot: ',
       el('strong', null, `${snap.items.length} headlines`),
-      ` · ${outlets} outlets · ${stories} stories covered by 2+ outlets · refreshed ${fmtDate(snap.generated_at)}`,
+      ` · ${outlets} outlets · ${stories} stories covered by 2+ outlets · ${quality.primary_items ?? state.snapshotItems.filter((i) => i.source_kind === 'primary').length} primary-source items · refreshed ${fmtDate(snap.generated_at)}`,
     );
     renderExamples();
     renderTicker(snap.items || []);
@@ -1822,6 +1880,11 @@ async function boot() {
     }
   });
 
+  const sharedClaim = new URLSearchParams(window.location.search).get('claim');
+  if (sharedClaim && sharedClaim.trim()) {
+    $('claim-input').value = sharedClaim.trim().slice(0, 4000);
+    runExplore();
+  }
   $('settings-btn').addEventListener('click', openSettings);
   // One-click on-device trial: load the on-device model if needed (the
   // settings drawer shows the download progress), then run a sample claim

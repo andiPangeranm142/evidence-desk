@@ -33,6 +33,7 @@ const STOPWORDS = new Set([
   'off', 'again', 'more', 'most', 'other', 'some', 'such', 'only', 'own',
   'same', 'too', 'very', 'just', 'also', 'now', 'new', 'says', 'said', 'say',
   'amid', 'ahead', 'back', 'get', 'gets', 'got', 'one', 'two', 'first',
+  'between', 'within', 'among', 'during', 'against', 'through',
   'day', 'days', 'week', 'year', 'years', 'time', 'live', 'latest', 'news',
   'update', 'updates', 'watch', 'video', 'photos', 'photo', 'breaking',
   'report', 'reports', 'reported', 'according', 'told', 'announces',
@@ -374,9 +375,19 @@ export function searchItems(items, query, { limit = 12 } = {}) {
     // shares at least two words with one in the headline, or three
     // anywhere. Short agent queries keep a narrow escape hatch for one
     // genuinely rare headline word.
+    // A long claim whose named actors appear nowhere in the item needs
+    // more than two generic words in common. On a larger corpus,
+    // "national team" alone matched an unrelated primary feed item for a
+    // chess claim naming Ulaanbaatar and Mongolia; neither name was in
+    // the item. Same-story headlines usually share a name, so retrieval
+    // keeps its two-word matches when a name is shared.
+    const queryEntities = entitiesOf(query);
+    const entityAbsent = queryEntities.size > 0
+      && ![...queryEntities].some((t) => matched.includes(t));
     const passes = tokens.length === 1
-      || (matched.length >= 2 && titleMatched >= 1)
       || matched.length >= 3
+      || (matched.length >= 2 && titleMatched >= 1
+        && !(tokens.length >= 6 && matched.length === 2 && entityAbsent))
       || (tokens.length === 2 && titleMatched === 1 && rareEnough(matched[0]));
     if (!passes) continue;
     scored.push({ item: p.item, score, matched });

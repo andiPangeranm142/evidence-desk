@@ -251,6 +251,8 @@ async function runViewport(browser, site, { name, width, height }) {
   const benchmarkStatus = await page.locator('#benchmark-status').textContent();
   check('benchmark shows labelled measures and limit',
     /Lexical stance signal/.test(benchmarkText) && /Citation firewall/.test(benchmarkText)
+    && /Snapshot perturbation checks/.test(benchmarkText)
+    && /primary-source items/.test(benchmarkText)
     && /does not measure model verdict accuracy/.test(benchmarkText));
   check('benchmark shows run time and narrow 100 percent caveat',
     /Run in this page at/.test(benchmarkText) && /Read 100% narrowly/.test(benchmarkText)
@@ -264,6 +266,7 @@ async function runViewport(browser, site, { name, width, height }) {
   const firewallStatus = await page.locator('#firewall-status').textContent();
   check('firewall accepts real and rejects fabricated citation',
     /Accepted:/.test(firewallText) && /Rejected:/.test(firewallText) && /does not prove/.test(firewallText));
+  check('firewall offers a local adopter receipt', await page.locator('#firewall-copy-receipt').count() === 1);
   check('firewall explains review decision and two-domain rule',
     /Decision: review/.test(firewallStatus) && /Review means/.test(firewallStatus)
     && /at least two/.test(firewallStatus),
@@ -314,6 +317,20 @@ async function runViewport(browser, site, { name, width, height }) {
   await page.keyboard.press('Escape');
   check('escape closes the drawer', await page.evaluate(() => document.querySelector('#settings-drawer').hidden));
 
+  const shared = await page.evaluate(async () => {
+    const claim = document.querySelector('.example-card[data-kind="covered"]')?.dataset.claim || '';
+    return { claim, nav: document.querySelectorAll('.quick-nav a').length,
+      shareBtn: !!document.querySelector('#copy-claim-link-btn'),
+      urlClaim: new URLSearchParams(window.location.search).get('claim') };
+  });
+  check('quick nav and shareable claim link are present',
+    shared.nav === 4 && shared.shareBtn && shared.urlClaim === shared.claim,
+    JSON.stringify(shared));
+  await page.goto(`${site}?claim=${encodeURIComponent(shared.claim)}`, { waitUntil: 'domcontentloaded', timeout: 30000 });
+  await page.waitForSelector('#explore .coverage-stats', { timeout: 20000 });
+  check('shared claim link re-runs no-key inspection',
+    await page.evaluate(() => document.querySelector('#claim-input').value.length > 10
+      && /Evidence, not a verdict/.test(document.querySelector('.explore-badge')?.textContent || '')));
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   check('no horizontal overflow', overflow <= 0, `${overflow}px`);
   check('no console or page errors', errors.length === 0, errors.join(' | '));

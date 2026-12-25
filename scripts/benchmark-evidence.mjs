@@ -33,13 +33,14 @@ if (process.argv.includes('--json')) {
   };
   console.log(`Evidence Desk open evidence benchmark`);
   console.log(`Snapshot: ${result.snapshotGeneratedAt}`);
-  console.log(`Corpus: ${result.corpus.items} items, ${result.corpus.outlets} outlets, ${result.corpus.multiOutletStories} multi-outlet stories`);
+  console.log(`Corpus: ${result.corpus.items} items, ${result.corpus.outlets} outlets, ${result.corpus.multiOutletStories} multi-outlet stories, ${result.corpus.primaryItems} primary-source items from ${result.corpus.primaryOutlets} primary-source outlets`);
   line('Lexical stance signal', result.stance);
   line('Claim decomposition', result.decomposition);
   line('Citation firewall', result.citationFirewall);
   line('Cross-outlet retrieval top 8', result.crossOutletRetrieval.top8);
   line('Cross-outlet retrieval top 3', result.crossOutletRetrieval.top3);
   line('Outside coverage refusal', result.outsideCoverage);
+  line('Snapshot perturbation checks', result.snapshotPerturbation);
   if (result.stance.failures.length) console.log(`Stance failures: ${JSON.stringify(result.stance.failures)}`);
   if (result.decomposition.failures.length) {
     console.log(`Decomposition failures: ${JSON.stringify(result.decomposition.failures)}`);

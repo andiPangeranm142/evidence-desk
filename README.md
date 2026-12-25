@@ -60,7 +60,14 @@ approximate numbers, and month changes are guarded explicitly, and an item
 whose headline and snippet carry opposite signals stays unclear with both
 spans shown instead of cherry-picking one sentence. Feed snippets keep up to
 600 characters of publisher feed text, trimmed at a sentence or word boundary;
-that is still a snippet, never the full article. The example claims on the page are
+that is still a snippet, never the full article. Items from an issuing
+institution's own feed (UN, ECB, Bank of England, CDC, FDA, NASA, ESA) carry
+`source_kind: "primary"` and are labelled primary source feed in the graph,
+the brief, search results, and firewall output. That label means the snippet
+came from the institution itself; it is still not the full primary document,
+and one primary item alone does not replace the two-independent-source rule.
+A claim link (`?claim=...`) re-runs the no-key inspection for whoever opens
+it, on the snapshot current at that time, with no account or tracking. The example claims on the page are
 rebuilt from the snapshot on every load: real stories covered by more than
 one outlet in the current snapshot, plus one claim that is deliberately outside the coverage.
 The static `sample_queries` in the manifest and network files are format
@@ -134,6 +141,11 @@ decomposition cases, and 8 outside-coverage claims. Firewall and retrieval
 cases are built from the snapshot being measured. The page and the script show
 stance results by category and print every failure with its claim and evidence.
 Paraphrase cases pass by staying unclear, not by understanding the paraphrase.
+The benchmark also runs snapshot perturbation checks built mechanically from
+real current headlines (unchanged, number changed, month changed, institution
+acronym swapped), so those labels are known by construction instead of being
+hand-labelled by the stance-rule author; failures are printed. That is a
+regression check on real wording, not a human-labelled accuracy score.
 Those numbers move with the snapshot. The benchmark does not measure model
 verdict accuracy; clustering and search share a tokeniser, so retrieval is an
 upper bound, and stance labels test a lexical signal over short spans rather
@@ -152,15 +164,18 @@ never contains the same event twice; this builder collects several hundred.
   Independent, Japan Times, Straits Times, CNA, Time, The Hill, Axios, LA
   Times, ABC Australia, CBC, RNZ, The Irish Times, Washington Post, The
   Verge, Engadget, Ars Technica, TechCrunch, Wired, MIT Technology Review,
-  ZDNet, CNET, CNBC, FT, Fortune, Investing.com, STAT, KFF Health News, CDC,
-  ScienceDaily, New Scientist, Scientific American, Phys.org, NASA). Bing
+  ZDNet, CNET, CNBC, FT, Fortune, Investing.com, STAT, KFF Health News,
+  ScienceDaily, New Scientist, Scientific American, Phys.org), plus labelled
+  primary source feeds from the issuing institutions themselves (UN News,
+  European Central Bank, Bank of England, CDC, FDA, NASA, ESA). Bing
   News RSS is merged in per category and never replaces the direct feeds. A
   category still below its floor keeps its still-recent items from the
   previous snapshot, with their real dates. Google News RSS is the last
   resort for a category below its floor after all of that, because its links
   are obfuscated redirects that do not reliably reach the publisher.
 - **Shape.** Six categories (top, world, technology, business, health,
-  science), dates normalised to ISO 8601, nothing older than ten days,
+  science), every item labelled `source_kind` primary or news, dates
+  normalised to ISO 8601, nothing older than ten days,
   duplicates removed by normalised link and by outlet plus headline, and a
   `quality` block recording outlets, feed failures, carry-over and warnings.
   A failed feed is named in the snapshot, never silently counted.

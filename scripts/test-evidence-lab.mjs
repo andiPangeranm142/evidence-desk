@@ -238,6 +238,33 @@ check('benchmark decomposition cases all pass',
 check('benchmark firewall cases pass', benchmark.citationFirewall.correct === benchmark.citationFirewall.total);
 check('benchmark retrieval has trials', benchmark.crossOutletRetrieval.trials > 0);
 check('benchmark refuses outside coverage', benchmark.outsideCoverage.correct >= 7);
+check('benchmark perturbation checks run on real headlines with failures shown',
+  benchmark.snapshotPerturbation.total >= 50
+  && benchmark.snapshotPerturbation.byType.identical.total > 0
+  && benchmark.snapshotPerturbation.byType['number-changed'].total > 0
+  && benchmark.method.some((l) => l.includes('known by construction')),
+  JSON.stringify(benchmark.snapshotPerturbation.byType));
+const primarySnapshot = {
+  generated_at: '2026-12-25T00:00:00Z',
+  clusters: [],
+  items: [
+    { title: 'Agency approves the new treatment for patients', link: 'https://agency.example/release', source: 'agency.example', source_kind: 'primary', snippet: 'The agency approves the new treatment for patients.', published: '2026-12-25T00:00:00Z', category: 'health', cluster_id: null },
+    { title: 'Agency approves the new treatment for patients, officials say', link: 'https://news.example/story', source: 'news.example', source_kind: 'news', snippet: 'Officials say the agency approves the new treatment for patients.', published: '2026-12-25T00:00:00Z', category: 'health', cluster_id: null },
+  ],
+};
+const primaryGraph = buildEvidenceGraph(primarySnapshot, 'The agency approves the new treatment for patients.');
+check('primary source feed rows are labelled and counted',
+  primaryGraph.summary.primaryDomains === 1
+  && primaryGraph.brief.parts[0].primaryDomains === 1
+  && primaryGraph.subclaims[0].evidence.some((e) => e.sourceKind === 'primary')
+  && evidenceBriefMarkdown(primaryGraph).includes('primary-source domains: 1')
+  && primaryGraph.limits.some((l) => l.includes('not the full primary document')));
+const primaryFirewall = validateCitations(primarySnapshot.items.map((i) => ({ title: i.title, link: i.link, supports: 'supports' })), primarySnapshot);
+check('firewall reports primary domains without upgrading truth',
+  primaryFirewall.decision === 'pass'
+  && primaryFirewall.primaryDomains.length === 1
+  && primaryFirewall.accepted.some((c) => c.sourceKind === 'primary')
+  && primaryFirewall.limit.includes('does not prove'));
 check('benchmark does not claim verdict accuracy',
   benchmark.limits.some((l) => l.includes('does not measure model verdict accuracy')));
 

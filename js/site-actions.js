@@ -78,6 +78,7 @@ export function createSiteActions({ snapshotUrl }) {
               source: item.source || hostOf(item.link),
               published: item.published,
               category: item.category,
+              source_kind: item.source_kind === 'primary' ? 'primary' : 'news',
               link: item.link,
               snippet: (item.snippet || '').slice(0, 240),
               story_id: item.cluster_id || null,
@@ -113,7 +114,11 @@ export function createSiteActions({ snapshotUrl }) {
           stories_covered_by_2plus_outlets: quality.stories_multi_outlet
             ?? (snapshot.clusters || []).filter((c) => (c.outlets || []).length >= 2).length,
           sources: snapshot.sources || [],
-          note: 'The snapshot holds recent headlines only (title, source, date, link, snippet), at most ten days old, rebuilt on a six-hour schedule from public news RSS feeds. Scheduled runs can start late; generated_at is the honest freshness.',
+          primary_items: quality.primary_items
+            ?? snapshot.items.filter((i) => i.source_kind === 'primary').length,
+          primary_outlets: quality.primary_outlets
+            ?? new Set(snapshot.items.filter((i) => i.source_kind === 'primary').map((i) => i.source)).size,
+          note: 'The snapshot holds recent headlines and snippets (title, source, date, link, snippet), at most ten days old, rebuilt on a six-hour schedule from public RSS feeds. Items with source_kind primary come from the issuing institution own feed; the snippet is still not the full document. Scheduled runs can start late; generated_at is the honest freshness.',
         };
       },
     },

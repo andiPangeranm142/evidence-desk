@@ -62,6 +62,13 @@
     <p id="notice" class="notice" role="alert" hidden></p>
   </section>
 
+  <nav class="quick-nav" aria-label="Evidence Desk sections">
+    <a href="#evidence-tools">Benchmark and citation firewall</a>
+    <a href="#case-studies">Case studies</a>
+    <a href="#self-check">Conformance self-check</a>
+    <a href="https://github.com/andiPangeranm142/evidence-desk/blob/main/docs/build-your-own-desk.md" target="_blank" rel="noopener">Build your own desk</a>
+  </nav>
+
   <section id="explore" class="explore-section" aria-label="Evidence explorer" hidden>
     <div id="explore-card"></div>
   </section>
@@ -117,7 +124,7 @@
 
   <section class="evidence-tools" id="evidence-tools" aria-label="Open evidence benchmark and citation firewall">
     <h2>Open evidence benchmark and citation firewall</h2>
-    <p class="cases-intro">No key or model needed. The benchmark publishes its labelled cases, method, failures, and limits. It measures decomposition, stance signals, citation grounding, retrieval, and outside-coverage refusal, not model verdict accuracy.</p>
+    <p class="cases-intro">No key or model needed. The benchmark publishes its labelled cases, method, failures, and limits. It measures decomposition, stance signals, citation grounding, retrieval, outside-coverage refusal, and perturbation checks built from real current headlines, not model verdict accuracy.</p>
     <div class="card tool-card">
       <h3>Run the benchmark on the current snapshot</h3>
       <p>Labels live in <a href="./data/evidence-benchmark.json">data/evidence-benchmark.json</a>. The same code runs from the repository with <code>npm run benchmark</code>.</p>
