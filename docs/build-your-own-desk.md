@@ -134,6 +134,17 @@ that those citations exist before a visitor sees them. Trying it does not make
 anyone an adopter in our submission text; we only name a project after its
 builder sends back a live URL and agrees to be named.
 
+One outside builder has run this kit on a page of their own:
+[maskur ramadhan](https://evidence-desk-maskur-ramadhan.netlify.app/)
+integrated the live module and snapshot on 25 December 2026. The page
+selects two real citations from the current snapshot on different
+domains and adds one invented citation; the firewall returned
+`review`, accepted 2, rejected 1, across 2 independent domains, with no
+account or key. That is one outside integration, not a customer and
+not production traffic. The page re-runs against the current snapshot
+on every load, so the domains it names can change as the snapshot
+refreshes.
+
 1. Copy the snippet below into a page or module on your own site. The live
    module and snapshot are served with `Access-Control-Allow-Origin: *`.
 2. Replace the example citation with one your agent actually produced, keeping

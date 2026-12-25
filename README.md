@@ -122,6 +122,17 @@ key and no model:
   every rejection, explains the pass, review, or block decision in plain
   language, and counts independent domains by stance. It proves a
   citation exists in this snapshot, not that the cited claim is true.
+
+One outside builder has run this kit on a page of their own:
+[maskur ramadhan](https://evidence-desk-maskur-ramadhan.netlify.app/)
+integrated the live module and snapshot on 25 December 2026. The page
+selects two real citations from the current snapshot on different
+domains and adds one invented citation; the firewall returned
+`review`, accepted 2, rejected 1, across 2 independent domains, with no
+account or key. That is one outside integration, not a customer and
+not production traffic. The page re-runs against the current snapshot
+on every load, so the domains it names can change as the snapshot
+refreshes.
 - Both actions are read-only site actions and bridge actions. The browser
   module is [`js/evidence-lab.js`](./js/evidence-lab.js), so another site can
   also import `buildEvidenceGraph`, `validateCitations`, and
