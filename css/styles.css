@@ -771,3 +771,235 @@ textarea:focus, input:focus { border-color: var(--green-mid); box-shadow: 0 0 0 
 .quick-nav a:hover { border-color: var(--green-mid); background: var(--green-soft); }
 .tag-primary { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
 .brief-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+
+/* ===== Monumental editorial courtroom redesign (27 Dec 2026) =====
+   One world leads: a newsroom courtroom. Bone paper, ink-green,
+   vermilion verdict stamp, ochre evidence line. Giant Fraunces
+   against micro mono labels; data as edge labels and big numerals. */
+:root{
+  --paper:#f4efe3; --card:#fffdf6; --ink:#101a15; --muted:#556158;
+  --line:#d8cfba; --green:#0c3527; --green-deep:#06231a; --green-soft:#e3ead9;
+  --green-mid:#1d5c43; --amber:#a85b08; --red:#b3261e;
+  --vermilion:#d43a24; --ochre:#d9a441; --bone:#f7f2e4;
+  --radius:4px; --shadow:10px 10px 0 rgba(12,53,39,.14);
+}
+html{scroll-behavior:smooth}
+body{
+  background:
+    linear-gradient(90deg, rgba(12,53,39,.055) 1px, transparent 1px) 0 0/72px 100%,
+    radial-gradient(900px 520px at 88% -120px, rgba(217,164,65,.28), transparent 62%),
+    radial-gradient(760px 480px at -180px 34%, rgba(29,92,67,.16), transparent 60%),
+    var(--paper);
+  overflow-x:hidden;
+}
+::selection{background:var(--vermilion);color:#fff}
+.wrap{max-width:1180px;padding:0 28px}
+.topbar{background:rgba(244,239,227,.9);border-bottom:2px solid var(--ink)}
+.topbar-inner{min-height:68px}
+.wordmark-mark{width:40px;height:40px;border-radius:2px;background:var(--vermilion);font-size:24px;box-shadow:4px 4px 0 var(--green)}
+.wordmark-text{font-size:25px;letter-spacing:-.03em}
+.badge{font-family:var(--font-mono);border-radius:2px;background:var(--ink);color:var(--bone);border-color:var(--ink)}
+.model-status{font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+
+/* Hero: the monument */
+.hero{position:relative;padding:64px 0 30px;border-bottom:3px solid var(--ink)}
+.hero::before{content:"EVIDENCE";position:absolute;right:-18px;top:6px;font-family:var(--font-serif);font-weight:700;font-size:clamp(90px,17vw,230px);line-height:.8;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px rgba(12,53,39,.16);pointer-events:none;z-index:0}
+.hero>*{position:relative;z-index:1}
+.hero-rail{display:flex;gap:0;flex-wrap:wrap;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:30px}
+.hero-rail span{border:1.5px solid var(--ink);padding:6px 12px;background:var(--bone)}
+.hero-rail span+span{border-left:none}
+.hero-rail span:first-child{background:var(--vermilion);color:#fff;border-color:var(--vermilion)}
+.eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.22em;color:var(--vermilion)}
+.hero h1{font-size:clamp(58px,10.5vw,132px);line-height:.92;letter-spacing:-.045em;font-weight:700;max-width:10ch;margin:0 0 26px}
+.h1-line{display:block}
+.h1-accent{font-style:italic;font-weight:500;color:var(--green-mid)}
+.h1-line:last-child{color:var(--vermilion)}
+.lede{font-size:clamp(18px,2.2vw,23px);line-height:1.5;max-width:54ch;color:#26362d}
+.snapshot-badge{font-family:var(--font-mono);font-size:13px;background:var(--ink);color:var(--bone);border:2px solid var(--ink);border-radius:2px;padding:10px 16px;box-shadow:6px 6px 0 rgba(212,58,36,.85)}
+.snapshot-badge strong{color:var(--ochre)}
+.hero-stamp{position:absolute;right:26px;bottom:44px;transform:rotate(-9deg);border:3px double var(--vermilion);color:var(--vermilion);font-family:var(--font-mono);font-weight:700;letter-spacing:.18em;text-transform:uppercase;text-align:center;padding:12px 18px;font-size:14px;line-height:1.5;background:rgba(247,242,228,.72);mix-blend-mode:multiply}
+
+/* Buttons: stamped actions */
+.btn{border-radius:2px;border:2px solid var(--ink);font-weight:700;letter-spacing:.01em;box-shadow:4px 4px 0 rgba(16,26,21,.9);transition:transform .16s ease,box-shadow .16s ease,background .16s ease}
+.btn:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:7px 7px 0 rgba(16,26,21,.9)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(16,26,21,.9)}
+.btn-primary{background:var(--green);color:var(--bone)}
+.btn-primary:hover:not(:disabled){background:var(--green-deep)}
+.btn-secondary{background:var(--ochre);color:var(--ink)}
+.btn-secondary:hover:not(:disabled){background:#e5b557}
+.btn-ghost{background:var(--bone);color:var(--ink)}
+.btn-ghost:hover:not(:disabled){background:#fff}
+
+/* Claim docket sheet */
+.card{background:var(--card);border:2px solid var(--ink);border-radius:3px;box-shadow:var(--shadow);padding:30px}
+.claim-card{position:relative;margin-top:34px;padding-top:38px}
+.claim-card::before{content:"DOCKET · ENTER THE CLAIM";position:absolute;top:-15px;left:22px;background:var(--vermilion);color:#fff;font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.18em;padding:6px 12px}
+.claim-card::after{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:repeating-linear-gradient(180deg,var(--green) 0 26px,var(--ochre) 26px 52px,var(--vermilion) 52px 78px)}
+.field-label{font-family:var(--font-mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--green)}
+textarea,input[type="text"],input[type="url"],input[type="password"]{border:2px solid var(--ink);border-radius:2px;background:#fffefa;font-size:17px}
+textarea:focus,input:focus{border-color:var(--vermilion);box-shadow:5px 5px 0 rgba(212,58,36,.28)}
+#claim-input{font-family:var(--font-serif);font-size:clamp(20px,2.6vw,27px);line-height:1.35;min-height:118px}
+.example-block{border-top:2px solid var(--ink)}
+.chip-label{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--vermilion)}
+.example-card{background:var(--bone);border:1.5px solid var(--ink);border-radius:2px;box-shadow:4px 4px 0 rgba(12,53,39,.18);transition:transform .16s ease,box-shadow .16s ease}
+.example-card:hover{background:#fff;transform:translate(-2px,-2px);box-shadow:7px 7px 0 rgba(12,53,39,.22)}
+.example-outside{background:transparent;border-style:dashed}
+.example-headline{font-family:var(--font-serif);font-size:17px}
+.example-meta{font-family:var(--font-mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase}
+.quick-nav{gap:0;margin-top:26px}
+.quick-nav a{border:1.5px solid var(--ink);border-radius:0;background:transparent;font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:10px 16px}
+.quick-nav a+a{border-left:none}
+.quick-nav a:hover{background:var(--ink);color:var(--bone)}
+
+/* Section monuments */
+.how,.evidence-tools,.cases,.for-agents,.self-check{padding:64px 0 10px;border-top:3px solid var(--ink);margin-top:56px;position:relative}
+.how h2,.evidence-tools h2,.cases h2,.for-agents h2,.self-check h2,.section-head h2{font-size:clamp(38px,6vw,68px);line-height:.98;letter-spacing:-.04em;font-weight:700;max-width:14ch}
+.cases-intro,.for-agents p,.how-note{font-size:18px;max-width:62ch}
+.steps li{grid-template-columns:72px 1fr;border-top:1.5px solid var(--ink);padding:22px 0}
+.steps li::before{content:"0" counter(st);width:auto;height:auto;border:none;font-family:var(--font-serif);font-size:52px;font-weight:700;color:transparent;-webkit-text-stroke:1.5px var(--green-mid);line-height:1}
+.step-agent{font-size:16px;color:var(--vermilion);font-weight:700}
+.steps p{font-size:17px;max-width:64ch}
+
+/* Ticker: living headline archive */
+.ticker{margin:44px 0 6px}
+.ticker-label{font-family:var(--font-mono);letter-spacing:.2em;color:var(--vermilion)}
+.ticker-item{background:var(--ink);border:2px solid var(--ink);border-radius:2px;max-width:360px;padding:16px;box-shadow:5px 5px 0 rgba(217,164,65,.75)}
+.ticker-item:hover{border-color:var(--vermilion)}
+.ticker-title{font-family:var(--font-serif);font-size:18px;color:var(--bone)}
+.ticker-source{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ochre)}
+
+/* Explore / verdict / tools */
+.explore-section,.verdict-section{scroll-margin-top:88px}
+.explore-badge,.verdict-badge{border-radius:2px;font-size:clamp(28px,4.5vw,46px);text-transform:uppercase;letter-spacing:.01em;padding:8px 20px;transform:rotate(-1.2deg);box-shadow:6px 6px 0 rgba(16,26,21,.85)}
+.explore-badge{background:var(--ochre);color:var(--ink);border:2px solid var(--ink)}
+.coverage-stats,.graph-summary{gap:0;border:2px solid var(--ink)}
+.coverage-stat,.graph-stat{border:none;border-right:1.5px solid var(--ink);border-radius:0;background:var(--bone);padding:18px}
+.coverage-stat:last-child,.graph-stat:last-child{border-right:none}
+.coverage-stat strong,.graph-stat strong{font-size:clamp(38px,5vw,58px);color:var(--green);font-variant-numeric:tabular-nums}
+.coverage-stat span,.graph-stat span{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.subclaim-card{border:2px solid var(--ink);border-radius:2px;background:#fffefa;box-shadow:6px 6px 0 rgba(12,53,39,.16)}
+.subclaim-kind{border-radius:2px;background:var(--green);color:var(--bone);font-family:var(--font-mono)}
+.subclaim-head h4{font-size:clamp(21px,3vw,29px)}
+.evidence-span{border-left:6px solid var(--ochre);background:var(--bone);font-size:16px}
+.evidence-brief{border:2px solid var(--green);border-radius:2px;background:var(--green-soft);box-shadow:7px 7px 0 rgba(12,53,39,.2)}
+.evidence-brief h3{font-size:30px}
+.brief-state{border-radius:2px;font-family:var(--font-mono)}
+.stance-filter{border-radius:2px}
+.stance-filter.active,.stance-filter.active:hover{background:var(--vermilion);border-color:var(--ink);box-shadow:4px 4px 0 rgba(16,26,21,.9)}
+.table-wrap{border:2px solid var(--ink);border-radius:2px}
+.graph-table thead th,.benchmark-table thead th{background:var(--ink);color:var(--bone);font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.tool-card h3{font-size:clamp(26px,3.6vw,38px);letter-spacing:-.03em}
+.case-card{box-shadow:8px 8px 0 rgba(12,53,39,.16)}
+.case-claim{font-size:clamp(25px,3.8vw,38px);line-height:1.18}
+.case-head .verdict-badge{font-size:22px}
+.evidence-list li::before{border-radius:2px;background:var(--ink);color:var(--ochre);font-family:var(--font-mono)}
+.spec-links div{border-top:1.5px solid var(--ink);padding:13px 0}
+.spec-links dt{font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--vermilion)}
+.check-verdict{font-size:clamp(34px,5vw,54px);text-transform:uppercase}
+.check-pill{border-radius:2px;font-family:var(--font-mono)}
+.footer{border-top:3px solid var(--ink);font-size:15px;padding-bottom:56px}
+.activity-list li{border-top:1.5px solid var(--line)}
+.activity-agent{color:var(--vermilion);font-weight:700}
+.drawer{border:2px solid var(--ink);border-radius:3px;box-shadow:12px 12px 0 rgba(212,58,36,.75)}
+.drawer-head h2{font-size:34px}
+.preset{border:2px solid var(--ink);border-radius:2px}
+.preset.active{background:var(--ochre);border-color:var(--ink)}
+code{background:var(--green-soft);border-radius:2px}
+:focus-visible{outline:3px solid var(--vermilion);outline-offset:3px}
+
+/* Entrance motion, quiet and physical */
+@keyframes rise-in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes stamp-in{from{opacity:0;transform:rotate(-16deg) scale(1.5)}to{opacity:1;transform:rotate(-9deg) scale(1)}}
+.hero h1,.lede,.snapshot-badge{animation:rise-in .7s cubic-bezier(.22,1,.36,1) both}
+.lede{animation-delay:.12s}.snapshot-badge{animation-delay:.22s}
+.hero-stamp{animation:stamp-in .45s cubic-bezier(.22,1,.36,1) .55s both}
+
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  .topbar-right{padding-bottom:12px}
+  .hero{padding:38px 0 24px}
+  .hero::before{font-size:104px;right:-8px;top:44px}
+  .hero-rail{margin-bottom:22px}
+  .hero-rail span{padding:5px 8px;font-size:10px}
+  .hero h1{font-size:56px}
+  .lede{font-size:17px}
+  .hero-stamp{position:static;display:inline-block;margin-top:20px;font-size:12px;padding:9px 13px}
+  .card{padding:22px 18px;box-shadow:6px 6px 0 rgba(12,53,39,.16)}
+  .claim-card{padding-top:34px}
+  .claim-actions .btn{width:100%}
+  .quick-nav a{flex:1 1 46%;justify-content:center;text-align:center}
+  .quick-nav a+a{border-left:1.5px solid var(--ink)}
+  .coverage-stats,.graph-summary{grid-template-columns:1fr 1fr}
+  .coverage-stat,.graph-stat{border-bottom:1.5px solid var(--ink)}
+  .steps li{grid-template-columns:52px 1fr}
+  .steps li::before{font-size:38px}
+  .how,.evidence-tools,.cases,.for-agents,.self-check{padding-top:44px;margin-top:42px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero h1,.lede,.snapshot-badge,.hero-stamp{animation:none}
+  .btn,.example-card{transition:none}
+}
+
+/* First-screen discipline: monument must not bury the no-key action */
+.hero{padding:34px 0 22px}
+.hero-rail{margin-bottom:18px}
+.hero h1{font-size:clamp(46px,7.2vw,92px);margin-bottom:16px}
+.lede{font-size:clamp(16px,1.8vw,19px);margin-bottom:12px}
+.snapshot-badge{margin-bottom:4px;padding:8px 14px}
+.hero-stamp{bottom:22px;padding:9px 14px;font-size:12px}
+.claim-card{margin-top:26px;padding-top:32px}
+#claim-input{min-height:84px}
+.stance-filter.active,.stance-filter.active:hover{background:var(--green-deep);color:#fff;border-color:var(--ink);box-shadow:4px 4px 0 var(--vermilion)}
+@media (min-width:900px){
+  .hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);column-gap:48px;align-items:end}
+  .hero-rail,.eyebrow{grid-column:1/-1}
+  .hero h1{grid-column:1;margin-bottom:0}
+  .lede{grid-column:2;margin-bottom:14px}
+  .snapshot-badge{grid-column:2;justify-self:start}
+  .hero-stamp{right:8px;bottom:auto;top:118px}
+}
+@media (max-width:640px){
+  .hero{padding:24px 0 18px}
+  .hero h1{font-size:47px;margin-bottom:12px}
+  .hero-rail{margin-bottom:14px}
+  .lede{font-size:16px;line-height:1.45}
+  .hero-stamp{display:none}
+  .claim-card{margin-top:22px;padding:28px 16px 20px}
+  #claim-input{min-height:72px;font-size:19px}
+}
+.stance-filter.active,.stance-filter.active:hover{background:#0a2c21}
+@media (max-width:640px){
+  .topbar-inner{min-height:56px;flex-wrap:nowrap}
+  .topbar-right{width:auto;padding-bottom:0}
+  .badge{display:none}
+  #settings-btn{padding:8px 12px;min-height:42px;font-size:14px;white-space:nowrap}
+  .wordmark-text{font-size:20px}
+  .wordmark-mark{width:34px;height:34px}
+  .hero{padding-top:18px}
+  .hero-rail span:nth-child(3){display:none}
+  .eyebrow{font-size:11px;margin-bottom:8px}
+  .hero h1{font-size:42px}
+  .lede{font-size:15px}
+  .snapshot-badge{font-size:12px;padding:7px 10px}
+  .claim-card{margin-top:20px;padding-top:26px}
+  .claim-actions{margin-top:12px;gap:10px}
+  .claim-actions .btn{min-height:46px;padding:10px 14px}
+}
+@media (min-width:900px){
+  .hero{padding-top:26px}
+  .hero h1{font-size:clamp(54px,6.4vw,84px)}
+  .claim-card{margin-top:22px}
+}
+.hero{padding-bottom:14px}
+.claim-card{margin-top:18px}
+#claim-input{min-height:68px}
+@media (max-width:640px){.hero{padding-top:14px}.hero-rail{margin-bottom:10px}.claim-card{padding-top:24px}}
+@media (min-width:900px){.hero{padding-top:20px}.hero-rail{margin-bottom:12px}}
+.lede{margin-bottom:8px}.snapshot-badge{margin-bottom:0}.claim-actions{margin-top:12px}
+@media (max-width:640px){.hero h1{font-size:40px}.claim-card{margin-top:16px}}
+@media (min-width:900px){.hero h1{font-size:clamp(50px,5.8vw,76px)}.claim-card{margin-top:16px}}
+.hero h1{max-width:15ch}
+.explore-badge{white-space:normal;text-align:center;line-height:1.05}
+@media (min-width:900px){.hero-stamp{right:auto;left:47%;top:132px;bottom:auto}}
+@media (max-width:640px){.explore-badge,.verdict-badge{font-size:25px;padding:8px 14px}}
