@@ -47,6 +47,26 @@ const AGENT_BLURBS = {
 
 const $ = (id) => document.getElementById(id);
 
+async function copyText(text) {
+  try {
+    await copyText(text);
+    return;
+  } catch {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    area.setSelectionRange(0, area.value.length);
+    const ok = document.execCommand('copy');
+    area.remove();
+    if (!ok) throw new Error('clipboard unavailable');
+  }
+}
+
+
 const state = {
   manifest: null,
   network: null,
@@ -711,7 +731,7 @@ function renderVerdict() {
   copyBtn.type = 'button';
   copyBtn.addEventListener('click', async () => {
     try {
-      await navigator.clipboard.writeText(verdictToMarkdown());
+      await copyText(verdictToMarkdown());
       copyBtn.textContent = 'Copied ✓';
       setTimeout(() => { copyBtn.textContent = 'Copy brief as Markdown'; }, 2000);
     } catch {
@@ -821,7 +841,7 @@ function renderEvidenceBrief(graph) {
   copyBtn.id = 'copy-evidence-brief-btn';
   copyBtn.addEventListener('click', async () => {
     try {
-      await navigator.clipboard.writeText(evidenceBriefMarkdown(graph, state.snapshot?.generated_at || ''));
+      await copyText(evidenceBriefMarkdown(graph, state.snapshot?.generated_at || ''));
       copyBtn.textContent = 'Copied';
       setTimeout(() => { copyBtn.textContent = 'Copy evidence brief as Markdown'; }, 2000);
     } catch {
@@ -838,7 +858,7 @@ function renderEvidenceBrief(graph) {
       const url = new URL(window.location.href);
       url.searchParams.set('claim', graph.claim.slice(0, 1000));
       url.hash = '';
-      await navigator.clipboard.writeText(url.toString());
+      await copyText(url.toString());
       shareBtn.textContent = 'Link copied';
       setTimeout(() => { shareBtn.textContent = 'Copy shareable claim link'; }, 2000);
     } catch {
@@ -1144,7 +1164,7 @@ async function copyFirewallSnippet() {
     'console.log(result.decision, result.accepted.length, result.rejected.length, result.independentDomains);',
   ].join('\n');
   try {
-    await navigator.clipboard.writeText(snippet);
+    await copyText(snippet);
     $('firewall-status').textContent = 'Integration snippet copied. Run it as written for review, 2 accepted, 1 rejected, then replace the example citations with ones your agent produced.';
   } catch {
     $('firewall-status').textContent = 'Could not copy to the clipboard in this browser. The guide below has the same snippet.';
@@ -1206,7 +1226,7 @@ async function runFirewallUi() {
       note: 'Local receipt only. Nothing was sent anywhere. Add your public integration URL and naming permission before sending this to the desk maintainer.',
     };
     try {
-      await navigator.clipboard.writeText(JSON.stringify(receipt, null, 2));
+      await copyText(JSON.stringify(receipt, null, 2));
       receiptBtn.textContent = 'Receipt copied';
       setTimeout(() => { receiptBtn.textContent = 'Copy adopter receipt as JSON'; }, 2000);
     } catch {
@@ -1585,13 +1605,12 @@ async function runWebllmTrial() {
   tryBtn.disabled = true;
   try {
     if (!state.webllmReady) {
-      // The drawer shows the download progress while the model loads.
-      tryBtn.textContent = 'Loading on-device model…';
+      // Guidance first: a tap here must never start a ~1 GB download on
+      // mobile data. The explicit Load button in the drawer does that.
       openSettings();
       scrollToWebllmSection();
-      const loaded = await initWebllm();
-      if (!loaded) return; // initWebllm already showed the honest error in the drawer
-      closeSettings();
+      showNotice('On-device model not loaded yet. Read the size and reliability notes, then tap Load on-device model if you want the download.');
+      return;
     }
     // The model may be loaded while BYOK mode is active; the trial runs
     // on-device, so switch the mode explicitly.

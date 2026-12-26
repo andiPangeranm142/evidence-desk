@@ -1003,3 +1003,10 @@ code{background:var(--green-soft);border-radius:2px}
 .explore-badge{white-space:normal;text-align:center;line-height:1.05}
 @media (min-width:900px){.hero-stamp{right:auto;left:47%;top:132px;bottom:auto}}
 @media (max-width:640px){.explore-badge,.verdict-badge{font-size:25px;padding:8px 14px}}
+
+/* Mobile QA tap targets */
+.wordmark{min-height:44px}
+#settings-btn{min-height:44px}
+@media (max-width:640px){
+  footer a,.fineprint a,.link-list a{display:inline-flex;align-items:center;min-height:44px;padding-block:6px}
+}
