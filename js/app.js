@@ -150,7 +150,7 @@ function isDirectLink(href) {
 function fmtDate(value) {
   const d = new Date(value);
   if (Number.isNaN(d.getTime())) return String(value || 'date unknown');
-  return d.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+  return d.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZoneName: 'short' });
 }
 
 function fmtDay(value) {
@@ -1059,7 +1059,7 @@ async function runBenchmarkUi() {
   btn.disabled = true;
   const startedAt = new Date();
   const startedMs = performance.now();
-  status.textContent = `Running the open benchmark, started ${startedAt.toLocaleTimeString()}.`;
+  status.textContent = `Running the open benchmark, started ${startedAt.toLocaleTimeString(undefined, { timeZoneName: 'short' })}.`;
   host.replaceChildren();
   await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
   try {
@@ -1089,7 +1089,7 @@ async function runBenchmarkUi() {
       'Read 100% narrowly: it means every case in that labelled set passed in this run. It does not mean the desk is always right, and it does not measure model verdict accuracy.'));
     host.appendChild(tableWrap);
     host.appendChild(el('p', 'fineprint',
-      `Run in this page at ${startedAt.toLocaleString()} in ${Math.max(1, Math.round(performance.now() - startedMs))} ms. Snapshot ${fmtDate(result.snapshotGeneratedAt)} · ${result.corpus.items} items · ${result.corpus.outlets} outlets · ${result.corpus.multiOutletStories} multi-outlet stories · ${result.corpus.primaryItems || 0} primary-source items from ${result.corpus.primaryOutlets || 0} primary-source outlets.`));
+      `Run in this page at ${startedAt.toLocaleString(undefined, { timeZoneName: 'short' })} in ${Math.max(1, Math.round(performance.now() - startedMs))} ms. Snapshot ${fmtDate(result.snapshotGeneratedAt)} · ${result.corpus.items} items · ${result.corpus.outlets} outlets · ${result.corpus.multiOutletStories} multi-outlet stories · ${result.corpus.primaryItems || 0} primary-source items from ${result.corpus.primaryOutlets || 0} primary-source outlets.`));
     const categories = Object.entries(result.stance.byCategory || {})
       .map(([name, value]) => `${name} ${value.correct}/${value.total}`).join(' · ');
     if (categories) {
@@ -1108,7 +1108,7 @@ async function runBenchmarkUi() {
       host.appendChild(el('p', 'benchmark-failures',
         `Failures are shown, not hidden. ${failureLines.join(' ')}`));
     }
-    status.textContent = `Benchmark complete at ${new Date().toLocaleTimeString()}.`;
+    status.textContent = `Benchmark complete at ${new Date().toLocaleTimeString(undefined, { timeZoneName: 'short' })}.`;
   } catch (err) {
     status.textContent = `Benchmark could not run: ${err.message || err}`;
   } finally {
@@ -1190,7 +1190,16 @@ async function runFirewallUi() {
     return;
   }
   const result = validateCitations(citations, state.snapshot);
-  status.textContent = `Decision: ${result.decision}. ${result.accepted.length} accepted, ${result.rejected.length} rejected, ${result.independentDomains.length} independent domain${result.independentDomains.length === 1 ? '' : 's'}. ${result.decisionReason}`;
+  status.textContent = result.decisionReason;
+  const decision = el('div', 'firewall-decision');
+  decision.dataset.decision = result.decision;
+  decision.setAttribute('role', 'status');
+  decision.append(
+    el('div', 'firewall-decision-label', 'Citation firewall decision'),
+    el('div', 'firewall-decision-word', result.decision),
+    el('div', 'firewall-decision-counts', `${result.accepted.length} accepted · ${result.rejected.length} rejected · ${result.independentDomains.length} independent domain${result.independentDomains.length === 1 ? '' : 's'}`),
+  );
+  host.appendChild(decision);
   const list = el('ul', 'firewall-list');
   for (const citation of result.accepted) {
     const item = el('li');
@@ -1798,6 +1807,10 @@ async function loadSnapshotBadge() {
       el('strong', null, `${snap.items.length} headlines`),
       ` · ${outlets} outlets · ${stories} stories covered by 2+ outlets · ${quality.primary_items ?? state.snapshotItems.filter((i) => i.source_kind === 'primary').length} primary-source items · refreshed ${fmtDate(snap.generated_at)}`,
     );
+    const setStory = (id, value) => { const node = $(id); if (node) node.textContent = String(value); };
+    setStory('snapshot-headlines', snap.items.length);
+    setStory('snapshot-outlets', outlets);
+    setStory('snapshot-stories', stories);
     renderExamples();
     renderTicker(snap.items || []);
   } catch {
@@ -1871,7 +1884,139 @@ function renderTicker(items) {
   section.hidden = false;
 }
 
+
+// One navigation, four short views. Hash routes keep deep links honest:
+// legacy section hashes land on the view that now holds that section.
+const VIEW_ROUTES = {
+  desk: 'desk', tools: 'tools', proof: 'proof', builders: 'builders',
+  'evidence-tools': 'tools', 'citation-firewall': 'tools',
+  'case-studies': 'proof', 'self-check': 'builders', 'how-it-works': 'builders',
+};
+function showView(name, { focus = false, push = true } = {}) {
+  const view = VIEW_ROUTES[name] || 'desk';
+  document.body.dataset.view = view;
+  document.querySelectorAll('[data-view-panel]').forEach((panel) => {
+    const active = panel.dataset.viewPanel === view;
+    panel.hidden = !active;
+    panel.classList.toggle('is-active', active);
+  });
+  document.querySelectorAll('[data-view-target]').forEach((btn) => {
+    if (btn.dataset.viewTarget === view) btn.setAttribute('aria-current', 'page');
+    else btn.removeAttribute('aria-current');
+  });
+  if (push) {
+    const url = new URL(window.location.href);
+    url.hash = view === 'desk' ? '' : view;
+    window.history.replaceState(null, '', url.toString());
+  }
+  window.scrollTo({ top: 0, behavior: 'auto' });
+  if (focus) document.querySelector(`[data-view-panel="${view}"] h1, [data-view-panel="${view}"] h2`)?.focus?.();
+  window.dispatchEvent(new CustomEvent('evidence-view', { detail: view }));
+}
+function initViews() {
+  document.querySelectorAll('[data-view-target]').forEach((btn) => {
+    btn.addEventListener('click', () => showView(btn.dataset.viewTarget));
+  });
+  document.querySelectorAll('[data-footer-view]').forEach((btn) => {
+    btn.addEventListener('click', () => showView(btn.dataset.footerView));
+  });
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    const target = link.getAttribute('href').slice(1);
+    if (!VIEW_ROUTES[target]) return;
+    link.addEventListener('click', (ev) => { ev.preventDefault(); showView(target); });
+  });
+  const openSheet = (id) => {
+    const sheet = $(id);
+    if (!sheet) return;
+    sheet.hidden = false;
+    sheet.querySelector('.sheet-close')?.focus();
+  };
+  document.querySelectorAll('[data-sheet]').forEach((btn) => {
+    btn.addEventListener('click', () => openSheet(btn.dataset.sheet));
+  });
+  document.querySelectorAll('.info-sheet').forEach((sheet) => {
+    sheet.addEventListener('click', (ev) => { if (ev.target === sheet) sheet.hidden = true; });
+    sheet.querySelector('.sheet-close')?.addEventListener('click', () => { sheet.hidden = true; });
+  });
+  document.addEventListener('keydown', (ev) => {
+    if (ev.key !== 'Escape') return;
+    document.querySelectorAll('.info-sheet:not([hidden])').forEach((sheet) => { sheet.hidden = true; });
+  });
+  const initial = window.location.hash.replace('#', '');
+  showView(VIEW_ROUTES[initial] || 'desk', { push: false });
+}
+
+// The evidence field: outlet nodes joined by lines, one formation per view.
+// Desk gathers around the claim, Tools forms a firewall ring, Proof aligns
+// into ledger rows, Builders opens into a grid. Canvas only, no library.
+function initEvidenceField() {
+  const canvas = $('evidence-canvas');
+  if (!canvas || !canvas.getContext) return;
+  const ctx = canvas.getContext('2d');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const COUNT = window.innerWidth < 640 ? 42 : 68;
+  const nodes = Array.from({ length: COUNT }, (_, i) => ({
+    x: Math.random(), y: Math.random(), tx: Math.random(), ty: Math.random(),
+    r: 1 + Math.random() * 2.2, phase: (i / COUNT) * Math.PI * 2,
+  }));
+  let view = document.body.dataset.view || 'desk';
+  let raf = 0; let last = 0;
+  const layout = () => {
+    nodes.forEach((n, i) => {
+      const t = i / COUNT;
+      if (view === 'tools') { const a = t * Math.PI * 2; const rx = window.innerWidth < 640 ? .3 : .2; const ry = window.innerWidth < 640 ? .17 : .26; n.tx = .68 + Math.cos(a) * rx; n.ty = .3 + Math.sin(a) * ry; }
+      else if (view === 'proof') { n.tx = .08 + (i % 12) / 11 * .84; n.ty = .14 + Math.floor(i / 12) / 6 * .62; }
+      else if (view === 'builders') { n.tx = .1 + (i % 9) / 8 * .8; n.ty = .12 + Math.floor(i / 9) / 8 * .7; }
+      else { const a = n.phase; const rad = .1 + (i % 5) * .055; n.tx = .74 + Math.cos(a) * rad * 1.5; n.ty = .3 + Math.sin(a) * rad; }
+    });
+  };
+  const resize = () => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(window.innerWidth * dpr);
+    canvas.height = Math.floor(window.innerHeight * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  const draw = (now) => {
+    const w = window.innerWidth; const h = window.innerHeight;
+    ctx.clearRect(0, 0, w, h);
+    const drift = reduced ? 0 : Math.sin(now / 2600) * .006;
+    for (const n of nodes) {
+      n.x += (n.tx + drift * Math.cos(n.phase) - n.x) * (reduced ? 1 : .045);
+      n.y += (n.ty + drift * Math.sin(n.phase) - n.y) * (reduced ? 1 : .045);
+    }
+    ctx.lineWidth = 1;
+    for (let i = 0; i < nodes.length; i += 1) {
+      for (let j = i + 1; j < nodes.length; j += 1) {
+        const a = nodes[i]; const b = nodes[j];
+        const dx = (a.x - b.x) * w; const dy = (a.y - b.y) * h;
+        const d2 = dx * dx + dy * dy;
+        if (d2 > 19000) continue;
+        ctx.strokeStyle = `rgba(76,227,163,${(1 - d2 / 19000) * .28})`;
+        ctx.beginPath(); ctx.moveTo(a.x * w, a.y * h); ctx.lineTo(b.x * w, b.y * h); ctx.stroke();
+      }
+    }
+    for (const n of nodes) {
+      ctx.fillStyle = 'rgba(230,255,240,.9)';
+      ctx.beginPath(); ctx.arc(n.x * w, n.y * h, n.r, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(76,227,163,.22)';
+      ctx.beginPath(); ctx.arc(n.x * w, n.y * h, n.r * 3.4, 0, Math.PI * 2); ctx.fill();
+    }
+    if (!reduced && now - last > 16) last = now;
+    if (!reduced) raf = requestAnimationFrame(draw);
+  };
+  layout(); resize(); draw(performance.now());
+  window.addEventListener('resize', () => { resize(); if (reduced) draw(performance.now()); });
+  window.addEventListener('evidence-view', (ev) => { view = ev.detail; layout(); if (reduced) draw(performance.now()); });
+  document.addEventListener('visibilitychange', () => {
+    if (reduced) return;
+    if (document.hidden) cancelAnimationFrame(raf);
+    else raf = requestAnimationFrame(draw);
+  });
+}
+
 async function boot() {
+  initViews();
+  initEvidenceField();
   // Load the public spec artifacts (same files other sites fetch).
   try {
     const [manifestRes, networkRes, linksRes] = await Promise.all([

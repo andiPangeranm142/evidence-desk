@@ -72,6 +72,23 @@ check('month change contradicts', classifyEvidenceSpan(
   'The river bridge opened in April 2026.',
 ).stance === 'contradicting');
 
+check('same event in different words can support', classifyEvidenceSpan(
+  'Russia Hammers Kyiv After Christmas Cease-Fire Ends',
+  'Russia attacks Kyiv with missiles after ceasefire ends, mayor says',
+).stance === 'supporting');
+check('holiday words are not missing actors', classifyEvidenceSpan(
+  'Brazil retirement home fire kills at least 14 on Christmas Day',
+  'At least 14 people killed in retirement home fire in southern Brazil',
+).stance === 'supporting');
+check('question claim does not contradict', classifyEvidenceSpan(
+  "What's happening along the Sudan-Ethiopia border?",
+  'Ethiopia calls Sudan border conflict alarming, denies attacks came from its territory',
+).stance === 'unclear');
+check('must-not advice does not contradict a warning', classifyEvidenceSpan(
+  'King Charles Warns of A.I. Dangers in Christmas Address',
+  'King Charles warns technology must not overtake humanity',
+).stance !== 'contradicting');
+
 console.log('\n[3] evidence independence graph');
 const widest = [...(snapshot.clusters || [])].sort((a, b) => b.outlets.length - a.outlets.length)[0];
 const graph = buildEvidenceGraph(snapshot, widest.title);

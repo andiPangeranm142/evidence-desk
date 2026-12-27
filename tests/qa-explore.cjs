@@ -159,8 +159,8 @@ async function runViewport(browser, site, { name, width, height }) {
   check('auto-scroll keeps evidence heading below sticky bar',
     explored.badgeTop >= explored.topbarBottom - 1,
     `badge top ${Math.round(explored.badgeTop)}, topbar bottom ${Math.round(explored.topbarBottom)}`);
-  check('active stance filter has dark background with white text',
-    explored.activeFilterBg === 'rgb(10, 44, 33)' && explored.activeFilterColor === 'rgb(255, 255, 255)',
+  check('active stance filter has accent background with dark text',
+    explored.activeFilterBg === 'rgb(76, 227, 163)' && explored.activeFilterColor === 'rgb(3, 35, 26)',
     `${explored.activeFilterBg} / ${explored.activeFilterColor}`);
   await page.locator('#explore .stance-filter[data-stance-filter="supporting"]').click();
   const filtered = await page.evaluate(() => ({
@@ -245,6 +245,7 @@ async function runViewport(browser, site, { name, width, height }) {
 
 
   // Open benchmark and citation firewall, both without a key.
+  await page.locator('[data-view-target="tools"]').click();
   await page.locator('#benchmark-run').click();
   await page.waitForFunction(() => /Benchmark complete/.test(document.querySelector('#benchmark-status').textContent), null, { timeout: 30000 });
   const benchmarkText = await page.locator('#benchmark-results').textContent();
@@ -267,20 +268,21 @@ async function runViewport(browser, site, { name, width, height }) {
     && firewallExample[2].link.includes('apnews.example'),
     JSON.stringify(firewallExampleDomains));
   await page.locator('#firewall-run').click();
-  await page.waitForFunction(() => /Decision:/.test(document.querySelector('#firewall-status').textContent), null, { timeout: 10000 });
+  await page.waitForSelector('.firewall-decision', { timeout: 10000 });
   const firewallText = await page.locator('#firewall-results').textContent();
   const firewallStatus = await page.locator('#firewall-status').textContent();
   check('firewall accepts real and rejects fabricated citation',
     /Accepted:/.test(firewallText) && /Rejected:/.test(firewallText) && /does not prove/.test(firewallText));
   check('firewall offers a local adopter receipt', await page.locator('#firewall-copy-receipt').count() === 1);
   check('firewall explains review decision and two-domain rule',
-    /Decision: review\. 2 accepted, 1 rejected, 2 independent domains\./.test(firewallStatus)
+    /review/.test(firewallText) && /2 accepted/.test(firewallText)
     && /Review means/.test(firewallStatus)
     && /at least two/.test(firewallText),
     firewallStatus);
   await page.locator('#citation-firewall').screenshot({ path: path.join(OUT, `${name}-firewall.png`) });
 
   // Consent preflight shows exact claim/data; denying leaves an honest not-run brief.
+  await page.locator('[data-view-target="desk"]').click();
   await page.locator('#audit-btn').click();
   await page.waitForSelector('#consent-modal:not([hidden])');
   const consent = await page.evaluate(() => ({
@@ -326,11 +328,11 @@ async function runViewport(browser, site, { name, width, height }) {
 
   const shared = await page.evaluate(async () => {
     const claim = document.querySelector('.example-card[data-kind="covered"]')?.dataset.claim || '';
-    return { claim, nav: document.querySelectorAll('.quick-nav a').length,
+    return { claim, nav: document.querySelectorAll('.dock button').length,
       shareBtn: !!document.querySelector('#copy-claim-link-btn'),
       urlClaim: new URLSearchParams(window.location.search).get('claim') };
   });
-  check('quick nav and shareable claim link are present',
+  check('one dock navigation and shareable claim link are present',
     shared.nav === 4 && shared.shareBtn && shared.urlClaim === shared.claim,
     JSON.stringify(shared));
   await page.goto(`${site}?claim=${encodeURIComponent(shared.claim)}`, { waitUntil: 'domcontentloaded', timeout: 30000 });

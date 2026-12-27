@@ -30,6 +30,12 @@ const ACTION_FAMILIES = [
   ['expand', 'expanded'], ['shrink', 'shrank'], ['launch', 'launched'],
   ['cancel', 'cancelled', 'canceled'], ['delay', 'delayed'], ['sign', 'signed'],
   ['pass', 'passed'], ['fail', 'failed'],
+  ['attack', 'attacks', 'attacked', 'strike', 'strikes', 'struck', 'hammer', 'hammers', 'bombard', 'bombards'],
+  ['kill', 'kills', 'killed', 'dead', 'death', 'die', 'dies', 'died', 'fatal'],
+  ['return', 'returns', 'returned', 'comeback'],
+  ['surpass', 'surpasses', 'surpassed', 'top', 'tops', 'topped', 'exceed', 'exceeds', 'exceeded'],
+  ['protest', 'protests', 'protested', 'demonstration', 'demonstrations'],
+  ['resign', 'resigns', 'resigned', 'quit', 'quits'],
 ];
 function actionFamiliesIn(text) {
   const tokens = new Set(tokenize(text));
@@ -144,10 +150,23 @@ export function decomposeClaim(claim) {
   };
 }
 
+const SYNONYMS = new Map(Object.entries({
+  ceasefire: 'ceasefire', truce: 'ceasefire', hammer: 'attack', strike: 'attack', struck: 'attack',
+  bombard: 'attack', russian: 'russia', ukrainian: 'ukraine', drc: 'congo', elderly: 'people',
+  blaze: 'fire', comeback: 'return', tops: 'surpass', top: 'surpass', exceed: 'surpass',
+  surpass: 'surpass', fatal: 'death', dead: 'death', died: 'death', die: 'death',
+}));
+function canonicalTokens(text) {
+  const raw = cleanText(text).toLowerCase();
+  const tokens = tokenize(text).map((t) => SYNONYMS.get(t) || t);
+  if (/cease[- ]?fire/.test(raw)) tokens.push('ceasefire');
+  if (/\bdr congo\b|\bdrc\b|democratic republic of (?:the )?congo/.test(raw)) tokens.push('congo');
+  return [...new Set(tokens)];
+}
 function overlapRatio(claim, evidence) {
-  const claimTokens = [...new Set(tokenize(claim))];
+  const claimTokens = canonicalTokens(claim);
   if (!claimTokens.length) return { ratio: 0, matched: [], claimTokens };
-  const evidenceTokens = new Set(tokenize(evidence));
+  const evidenceTokens = new Set(canonicalTokens(evidence));
   const matched = claimTokens.filter((t) => evidenceTokens.has(t));
   return { ratio: matched.length / claimTokens.length, matched, claimTokens };
 }
@@ -179,12 +198,14 @@ export function classifyEvidenceSpan(subclaim, span) {
   const evidenceMonths = monthsOf(evidenceText);
   const monthConflict = claimMonths.length > 0 && evidenceMonths.length > 0
     && !claimMonths.some((m) => evidenceMonths.includes(m));
+  const NON_ACTOR_ENTITIES = new Set(['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday','Christmas','Boxing','Day','PM','AM','New','Year']);
   const claimEntities = displayEntities(claimText)
-    .filter((entity) => !monthsOf(entity).length);
+    .filter((entity) => !monthsOf(entity).length && !NON_ACTOR_ENTITIES.has(entity));
   const evidenceTokens = new Set(tokenize(evidenceText));
   const evidenceWords = new Set(cleanText(evidenceText).toLowerCase().split(/[^a-z0-9]+/).filter(Boolean));
+  const canonicalEvidence = new Set(canonicalTokens(evidenceText));
   const missingEntities = claimEntities.filter((entity) =>
-    !tokenize(entity).some((token) => evidenceTokens.has(token))
+    !canonicalTokens(entity).some((token) => canonicalEvidence.has(token) || evidenceTokens.has(token))
     && !evidenceWords.has(entity.toLowerCase()));
   const evidenceEntities = displayEntities(evidenceText);
   const missingAcronym = missingEntities.some((entity) => /^[A-Z]{2,}$/.test(entity));
@@ -203,9 +224,10 @@ export function classifyEvidenceSpan(subclaim, span) {
 
   let stance = 'unclear';
   let reason = 'The span shares too little specific wording with the subclaim.';
-  if (ratio >= 0.3 && evidenceQuestion) {
-    reason = 'The span asks whether this will happen; a question is not evidence that it did.';
-  } else if (ratio >= 0.3 && claimNegated !== evidenceNegated) {
+  if (ratio >= 0.3 && (evidenceQuestion || QUESTION.test(claimText))) {
+    reason = 'A question is not evidence that the claimed event did or did not happen.';
+  } else if (ratio >= 0.4 && claimNegated !== evidenceNegated
+    && !(/\b(?:must|should|ought)\b/i.test(evidenceText) && !/\b(?:must|should|ought)\b/i.test(claimText))) {
     stance = 'contradicting';
     reason = 'The span covers the same subject but reverses its negation.';
   } else if (ratio >= 0.3 && antonymConflict(claimText, evidenceText)) {
@@ -226,6 +248,11 @@ export function classifyEvidenceSpan(subclaim, span) {
   } else if (ratio >= 0.45) {
     stance = 'supporting';
     reason = 'The span carries the same specific actors, action, or details.';
+  } else if (ratio >= 0.38
+    && claimEntities.length > 0 && missingEntities.length < claimEntities.length
+    && actionFamiliesIn(claimText).some((family) => actionFamiliesIn(evidenceText).includes(family))) {
+    stance = 'supporting';
+    reason = 'The span carries the same named actor and the same action in different words.';
   } else if (ratio >= 0.3) {
     reason = 'The span is related, but the overlap is not specific enough to call support.';
   }

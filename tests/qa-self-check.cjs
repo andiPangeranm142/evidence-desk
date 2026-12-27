@@ -123,7 +123,7 @@ function startLocalServer() {
         notes.push(`[${width}] reqfail (third-party, ignored): ${url}`);
       }
     });
-    await page.goto(site, { waitUntil: 'domcontentloaded', timeout: 60000 });
+    await page.goto(`${site}#self-check`, { waitUntil: 'domcontentloaded', timeout: 60000 });
     await page.waitForSelector('#self-check', { timeout: 30000 });
     await page.locator('#self-check').scrollIntoViewIfNeeded();
 

@@ -137,7 +137,7 @@ builder sends back a live URL and agrees to be named.
 One outside operator has run this kit on a page of their own:
 [maskur ramadhan](https://evidence-desk-maskur-ramadhan.netlify.app/)
 integrated the live module and snapshot on 25 December 2026 and rated
-integration ease 7/10. The page selects two real citations from the
+integration ease 7/10, and later rated the outside-operator test ease 8/10 and usefulness 7/10. The page selects two real citations from the
 current snapshot on different domains and adds one invented citation;
 the firewall returned `review`, accepted 2, rejected 1, across 2
 independent domains, with no account or key. That is one outside

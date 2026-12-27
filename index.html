@@ -15,9 +15,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./css/styles.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f3d2e'/%3E%3Cpath d='M9 23V9h3.4l6 8.6V9H22v14h-3.4l-6-8.6V23z' fill='%23faf7f1'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#040d0d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23040d0d'/%3E%3Cpath d='M9 23V9h3.4l6 8.6V9H22v14h-3.4l-6-8.6V23z' fill='%234ce3a3'/%3E%3C/svg%3E">
 </head>
-<body>
+<body data-view="desk">
+<canvas id="evidence-canvas" aria-hidden="true"></canvas>
+<div class="atmosphere" aria-hidden="true"></div>
+<a class="skip-link" href="#claim-input">Skip to claim</a>
 <header class="topbar">
   <div class="wrap topbar-inner">
     <a class="wordmark" href="./" aria-label="Evidence Desk home">
@@ -25,7 +29,6 @@
       <span class="wordmark-text">Evidence&nbsp;Desk</span>
     </a>
     <div class="topbar-right">
-      <span class="badge" title="Built to the Open Agentic Web MVP Profile 0.3">Open Agentic Web</span>
       <span id="model-status" class="model-status" role="status">No model configured</span>
       <button id="settings-btn" class="btn btn-ghost" type="button">Model settings</button>
     </div>
@@ -33,15 +36,18 @@
 </header>
 
 <main class="wrap">
+  <section class="view view-desk is-active" id="view-desk" data-view-panel="desk" aria-label="Evidence desk">
   <section class="hero">
-    <div class="hero-rail" aria-hidden="true"><span>Exhibit A</span><span>Coverage snapshot</span><span>No invented sources</span></div>
-    <p class="eyebrow">Open agentic website &middot; multi-agent verification</p>
-    <h1><span class="h1-line">Verify a claim</span> <span class="h1-line h1-accent">against recent</span> <span class="h1-line">news.</span></h1>
-    <div class="hero-stamp" aria-hidden="true">Evidence<br>not vibes</div>
-    <p class="lede">Paste a claim to see its checkable parts, evidence spans, and outlet independence
-      in the current coverage snapshot. No key or sign-up needed. Add your own model key for a
-      sourced verdict from a small agent network in your browser.</p>
+    <div class="ghost-word" aria-hidden="true">Evidence</div>
+    <p class="eyebrow">Open agentic website</p>
+    <h1><span>Evidence</span> <em>first.</em><span>Verdict second.</span></h1>
+    <p class="lede">Check a claim against recent coverage. See the parts, the spans, and which outlets are truly independent. No key to start.</p>
     <p id="snapshot-badge" class="snapshot-badge" role="status">Loading coverage snapshot&hellip;</p>
+    <div class="snapshot-story" aria-label="Current snapshot at a glance">
+      <div><strong id="snapshot-headlines">--</strong><span>headlines</span></div>
+      <div><strong id="snapshot-outlets">--</strong><span>outlets</span></div>
+      <div><strong id="snapshot-stories">--</strong><span>stories, 2+ outlets</span></div>
+    </div>
   </section>
 
   <section class="card claim-card" aria-label="Verify a claim">
@@ -53,10 +59,9 @@
       <button id="verify-btn" data-agent-check="send" class="btn btn-secondary" type="button">Verify with your model</button>
       <button id="webllm-try-btn" class="btn btn-ghost" type="button">On-device model instead</button>
     </div>
-    <p class="fineprint claim-fineprint">Verdict citations are checked in code against the snapshot:
-      unmatched citations are removed and reported, and a verdict left without evidence is downgraded.</p>
+    <p class="fineprint claim-fineprint">Citations are checked in code. Invented ones are removed. Weak verdicts are downgraded.</p>
     <div class="example-block">
-      <p class="chip-label" id="example-label">Stories in the current snapshot, covered by more than one outlet:</p>
+      <p class="chip-label" id="example-label">Start with a covered story</p>
       <div class="example-list" id="example-chips" role="group" aria-labelledby="example-label">
         <p class="fineprint" id="example-loading">Reading the current snapshot&hellip;</p>
       </div>
@@ -64,12 +69,6 @@
     <p id="notice" class="notice" role="alert" hidden></p>
   </section>
 
-  <nav class="quick-nav" aria-label="Evidence Desk sections">
-    <a href="#evidence-tools">Benchmark and citation firewall</a>
-    <a href="#case-studies">Case studies</a>
-    <a href="#self-check">Conformance self-check</a>
-    <a href="https://github.com/andiPangeranm142/evidence-desk/blob/main/docs/build-your-own-desk.md" target="_blank" rel="noopener">Build your own desk</a>
-  </nav>
 
   <section id="explore" class="explore-section" aria-label="Evidence explorer" hidden>
     <div id="explore-card"></div>
@@ -96,36 +95,12 @@
     <div id="ticker-strip" class="ticker-strip" role="list"></div>
   </section>
 
-  <section class="how">
-    <h2>How it works</h2>
-    <ol class="steps">
-      <li>
-        <span class="step-agent">front_desk_coordinator</span>
-        <p>Takes your claim and runs the verification: source finding, cross-checking, then the verdict.</p>
-      </li>
-      <li>
-        <span class="step-agent">source_finder</span>
-        <p>Searches the recent-coverage snapshot (several hundred headlines from dozens of outlets, rebuilt every six hours from public news RSS; the page shows the snapshot date) and returns matching sources with links and dates.</p>
-      </li>
-      <li>
-        <span class="step-agent">cross_checker</span>
-        <p>Compares the sources: where they agree, where they conflict, whether they are independent outlets, and what is missing.</p>
-      </li>
-      <li>
-        <span class="step-agent">verdict_writer</span>
-        <p>Writes the verdict as structured data: supported, refuted, mixed, or unverifiable, with evidence and what would change it. Code computes the evidence-strength meter from the surviving outlets; model confidence is shown separately, labelled uncalibrated.</p>
-      </li>
-    </ol>
-    <p class="how-note">After a verdict, you may approve a <strong>citation audit</strong> by the
-      <a href="https://citation-mirror.vercel.app/" target="_blank" rel="noopener">Citation Mirror</a>
-      peer network, with the exact claim and data shown first. The final brief appends the result, or
-      states that the audit did not run. A completed run on 13 December 2026 returned 6 valid answers
-      out of 6. A spot check is indicative only, not a calibrated peer score.</p>
   </section>
 
-
+  <section class="view view-tools" id="view-tools" data-view-panel="tools" aria-label="Benchmark and citation firewall" hidden>
+    <div class="view-head"><p class="eyebrow">Tools</p><h2>Proof you can <em>run.</em></h2><p>Open labels. Open failures. A firewall other sites can call before a citation is shown.</p></div>
   <section class="evidence-tools" id="evidence-tools" aria-label="Open evidence benchmark and citation firewall">
-    <h2>Open evidence benchmark and citation firewall</h2>
+    <h2 class="sr-only">Open evidence benchmark and citation firewall</h2>
     <p class="cases-intro">No key or model needed. The benchmark publishes its labelled cases, method, failures, and limits. It measures decomposition, stance signals, citation grounding, retrieval, outside-coverage refusal, and perturbation checks built from real current headlines, not model verdict accuracy.</p>
     <div class="card tool-card">
       <h3>Run the benchmark on the current snapshot</h3>
@@ -139,7 +114,7 @@
     <div class="card tool-card" id="citation-firewall">
       <h3>Citation firewall for other agentic websites</h3>
       <p>Send proposed citations to the read-only <code>validate_citations</code> action. It returns accepted citations, explains every rejection, and counts independent domains by stance. It proves a citation exists in this snapshot, not that the claim is true. No account or key is needed to call it.</p>
-      <p class="fineprint">Building an agentic website? Copy the five-minute integration snippet, call it from your own page, and check the decision before your agent shows a citation. Full adopter kit: <a href="https://github.com/andiPangeranm142/evidence-desk/blob/main/docs/build-your-own-desk.md#citation-firewall-adopter-kit">build-your-own guide</a>. One outside operator already runs it live: <a href="https://evidence-desk-maskur-ramadhan.netlify.app/">maskur ramadhan</a> integrated the module and snapshot on Dec 25, 2026, rated integration ease 7/10, and got review, accepted 2, rejected 1 invented citation, across 2 independent domains. One outside integration, not an adopter, customer, independent user, or repeat user.</p>
+      <p class="fineprint">Building an agentic website? Copy the five-minute integration snippet, call it from your own page, and check the decision before your agent shows a citation. Full adopter kit: <a href="https://github.com/andiPangeranm142/evidence-desk/blob/main/docs/build-your-own-desk.md#citation-firewall-adopter-kit">build-your-own guide</a>. One outside operator already runs it live: <a href="https://evidence-desk-maskur-ramadhan.netlify.app/">maskur ramadhan</a> integrated the module and snapshot on Dec 25, 2026, rated integration ease 7/10, later rated the outside-operator test ease 8/10 and usefulness 7/10, and got review, accepted 2, rejected 1 invented citation, across 2 independent domains. One outside integration, not an adopter, customer, independent user, or repeat user.</p>
       <label class="field-label" for="firewall-input">Citations as a JSON array</label>
       <textarea id="firewall-input" rows="7" spellcheck="false" placeholder="[{&quot;title&quot;:&quot;Headline&quot;,&quot;link&quot;:&quot;https://publisher.example/story&quot;,&quot;supports&quot;:&quot;supports&quot;}]"></textarea>
       <div class="claim-actions">
@@ -152,8 +127,19 @@
     </div>
   </section>
 
+  </section>
+
+  <section class="view view-proof" id="view-proof" data-view-panel="proof" aria-label="Case studies and outside proof" hidden>
+    <div class="view-head"><p class="eyebrow">Proof</p><h2>Real claims. <em>Real limits.</em></h2><p>Recorded verdicts, plus one outside operator who integrated the firewall live.</p></div>
+    <section class="outside-proof" aria-label="Outside operator proof">
+      <p class="eyebrow">Outside operator</p>
+      <h3>maskur ramadhan ran it live.</h3>
+      <p>Decision <strong>review</strong>. Accepted 2, rejected 1 invented citation, across 2 independent domains. Integration ease 7/10. Outside-operator test ease 8/10, usefulness 7/10.</p>
+      <p><a href="https://evidence-desk-maskur-ramadhan.netlify.app/" target="_blank" rel="noopener">Open the live integration</a></p>
+      <p class="fineprint">One outside integration. Not an adopter, customer, independent user, or repeat user.</p>
+    </section>
   <section class="cases" id="case-studies" aria-label="Case studies">
-    <h2>Case studies</h2>
+    <h2 class="sr-only">Case studies</h2>
     <p class="cases-intro">Real claims checked against the snapshot, with the evidence cited. Dates are the days the verdicts ran.</p>
 
     <article class="card case-card">
@@ -221,6 +207,38 @@
     <p class="fineprint">Kept as they ran on December 6 and 8, 2026. All three claims came from that day&rsquo;s coverage and came back supported. To see the desk report no coverage, pick the outside-snapshot example above.</p>
   </section>
 
+  </section>
+
+  <section class="view view-builders" id="view-builders" data-view-panel="builders" aria-label="How it works and builders" hidden>
+    <div class="view-head"><p class="eyebrow">Builders</p><h2>Call it. <em>Check it.</em></h2><p>Four agents, public files, and a conformance check you can run on your own site.</p></div>
+  <section class="how" id="how-it-works">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li>
+        <span class="step-agent">front_desk_coordinator</span>
+        <p>Takes your claim and runs the verification: source finding, cross-checking, then the verdict.</p>
+      </li>
+      <li>
+        <span class="step-agent">source_finder</span>
+        <p>Searches the recent-coverage snapshot (several hundred headlines from dozens of outlets, rebuilt every six hours from public news RSS; the page shows the snapshot date) and returns matching sources with links and dates.</p>
+      </li>
+      <li>
+        <span class="step-agent">cross_checker</span>
+        <p>Compares the sources: where they agree, where they conflict, whether they are independent outlets, and what is missing.</p>
+      </li>
+      <li>
+        <span class="step-agent">verdict_writer</span>
+        <p>Writes the verdict as structured data: supported, refuted, mixed, or unverifiable, with evidence and what would change it. Code computes the evidence-strength meter from the surviving outlets; model confidence is shown separately, labelled uncalibrated.</p>
+      </li>
+    </ol>
+    <p class="how-note">After a verdict, you may approve a <strong>citation audit</strong> by the
+      <a href="https://citation-mirror.vercel.app/" target="_blank" rel="noopener">Citation Mirror</a>
+      peer network, with the exact claim and data shown first. The final brief appends the result, or
+      states that the audit did not run. A completed run on 13 December 2026 returned 6 valid answers
+      out of 6. A spot check is indicative only, not a calibrated peer score.</p>
+  </section>
+
+
   <section class="for-agents">
     <h2>For agents and other agentic websites</h2>
     <p>Anyone can call this site&rsquo;s agent network; it runs in the caller&rsquo;s browser on the
@@ -263,15 +281,26 @@
     <p class="fineprint">Rules: <a href="https://github.com/pratikpoddar/agentcheck" target="_blank" rel="noopener">AgentCheck</a> and the <a href="https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md" target="_blank" rel="noopener">MVP specification</a>, sections 2.1, 2.2, 3.1, 3.2, 3.3, 3.4. Checker: <a href="./js/self-check.js">js/self-check.js</a>.</p>
   </section>
 
+  </section>
+
   <footer class="footer">
-    <p>Evidence Desk &middot; an entry for the
-      <a href="https://cognizant-agenticweb.devpost.com/" target="_blank" rel="noopener">Open Agentic Web Challenge</a>
-      (Cognizant &middot; MIT Media Lab NANDA &middot; Mozilla &middot; AWS). Open source (MIT):
-      <a href="https://github.com/andiPangeranm142/evidence-desk" target="_blank" rel="noopener">github.com/andiPangeranm142/evidence-desk</a>.
-      Built to the <a href="https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md" target="_blank" rel="noopener">Open Agentic Web MVP Profile 0.3</a>.</p>
-    <p class="fineprint">Verdicts are only as good as the recent coverage they cite. Always read the linked sources before acting on a verdict.</p>
+    <button type="button" data-footer-view="builders">How it works</button>
+    <button type="button" data-sheet="privacy-sheet">Privacy</button>
+    <button type="button" data-sheet="terms-sheet">Terms</button>
+    <button type="button" data-sheet="contact-sheet">Contact / feedback</button>
   </footer>
 </main>
+
+<nav class="dock" aria-label="Evidence Desk views">
+  <button type="button" data-view-target="desk" aria-current="page"><span>Desk</span></button>
+  <button type="button" data-view-target="tools"><span>Tools</span></button>
+  <button type="button" data-view-target="proof"><span>Proof</span></button>
+  <button type="button" data-view-target="builders"><span>Builders</span></button>
+</nav>
+
+<div id="privacy-sheet" class="drawer-overlay info-sheet" hidden><div class="drawer" role="dialog" aria-modal="true" aria-labelledby="privacy-title"><div class="drawer-head"><h2 id="privacy-title">Privacy</h2><button class="btn btn-ghost sheet-close" type="button" aria-label="Close privacy">×</button></div><p>No account. No tracking added by this page. A model key you save stays in this browser for this site, goes only to the router you choose, and can be deleted in Model settings.</p><p>Peer contact needs your approval first, with the exact claim and data shown. Your key is never sent to the peer origin.</p></div></div>
+<div id="terms-sheet" class="drawer-overlay info-sheet" hidden><div class="drawer" role="dialog" aria-modal="true" aria-labelledby="terms-title"><div class="drawer-head"><h2 id="terms-title">Terms</h2><button class="btn btn-ghost sheet-close" type="button" aria-label="Close terms">×</button></div><p>Evidence Desk reads recent headlines and snippets, not full articles or full primary documents. A signal is not a verdict. Read the linked sources before acting on any result.</p><p>Source code is MIT licensed. Publisher headlines and links belong to their publishers.</p></div></div>
+<div id="contact-sheet" class="drawer-overlay info-sheet" hidden><div class="drawer" role="dialog" aria-modal="true" aria-labelledby="contact-title"><div class="drawer-head"><h2 id="contact-title">Contact / feedback</h2><button class="btn btn-ghost sheet-close" type="button" aria-label="Close contact">×</button></div><p>Found a wrong count, a dead link, or a citation that should not pass? Send the claim and what you saw.</p><p><a class="btn btn-primary sheet-link" href="https://github.com/andiPangeranm142/evidence-desk/issues" target="_blank" rel="noopener">Open GitHub issues</a></p><p><a href="https://github.com/andiPangeranm142/evidence-desk" target="_blank" rel="noopener">Source code</a> · <a href="https://devpost.com/software/evidence-desk-dr36qz" target="_blank" rel="noopener">Devpost entry</a></p></div></div>
 
 <!-- Model settings drawer -->
 <div id="settings-drawer" class="drawer-overlay" hidden>
