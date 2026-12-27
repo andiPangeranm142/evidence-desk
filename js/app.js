@@ -1991,16 +1991,16 @@ function initEvidenceField() {
         const dx = (a.x - b.x) * w; const dy = (a.y - b.y) * h;
         const d2 = dx * dx + dy * dy;
         if (d2 > 19000) continue;
-        ctx.strokeStyle = `rgba(76,227,163,${(1 - d2 / 19000) * .28})`;
+        ctx.strokeStyle = `rgba(214,210,200,${(1 - d2 / 19000) * .2})`;
         ctx.beginPath(); ctx.moveTo(a.x * w, a.y * h); ctx.lineTo(b.x * w, b.y * h); ctx.stroke();
       }
     }
-    for (const n of nodes) {
-      ctx.fillStyle = 'rgba(230,255,240,.9)';
+    nodes.forEach((n, i) => {
+      ctx.fillStyle = i % 7 === 0 ? 'rgba(67,217,154,.95)' : 'rgba(232,228,218,.88)';
       ctx.beginPath(); ctx.arc(n.x * w, n.y * h, n.r, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = 'rgba(76,227,163,.22)';
+      ctx.fillStyle = i % 7 === 0 ? 'rgba(67,217,154,.2)' : 'rgba(214,210,200,.13)';
       ctx.beginPath(); ctx.arc(n.x * w, n.y * h, n.r * 3.4, 0, Math.PI * 2); ctx.fill();
-    }
+    });
     if (!reduced && now - last > 16) last = now;
     if (!reduced) raf = requestAnimationFrame(draw);
   };

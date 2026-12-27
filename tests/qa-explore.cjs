@@ -160,7 +160,7 @@ async function runViewport(browser, site, { name, width, height }) {
     explored.badgeTop >= explored.topbarBottom - 1,
     `badge top ${Math.round(explored.badgeTop)}, topbar bottom ${Math.round(explored.topbarBottom)}`);
   check('active stance filter has accent background with dark text',
-    explored.activeFilterBg === 'rgb(76, 227, 163)' && explored.activeFilterColor === 'rgb(3, 35, 26)',
+    explored.activeFilterBg === 'rgb(67, 217, 154)' && explored.activeFilterColor === 'rgb(6, 35, 26)',
     `${explored.activeFilterBg} / ${explored.activeFilterColor}`);
   await page.locator('#explore .stance-filter[data-stance-filter="supporting"]').click();
   const filtered = await page.evaluate(() => ({
