@@ -630,17 +630,17 @@ export function groundVerdict(verdict, { items, snapshotGeneratedAt = '' } = {})
   const supports = outletCount(kept.filter((e) => e.supports === 'supports'));
   const refutes = outletCount(kept.filter((e) => e.supports === 'refutes'));
   if (kept.length === 0 && finalVerdict !== 'unverifiable') {
-    notes.push(`The model said "${finalVerdict}", but none of its citations exist in the coverage snapshot, so the desk downgraded this to unverifiable.`);
+    notes.push(`Model said "${finalVerdict}", but no citation matched the snapshot. so it was downgraded to unverifiable.`);
     finalVerdict = 'unverifiable';
   } else if (finalVerdict === 'supported' && supports < 2) {
     notes.push(supports === 0
-      ? 'The model said "supported", but no surviving source actually supports the claim, so the desk downgraded this to unverifiable.'
-      : 'The model said "supported", but only one independent outlet in the surviving evidence supports the claim. This desk requires two, so it downgraded the verdict to unverifiable. The source is shown below; one report is not a cross-check.');
+      ? 'No surviving source supports the claim. so it was downgraded to unverifiable.'
+      : 'Only one outlet domain supports the claim; two are required. so it was downgraded to unverifiable.');
     finalVerdict = 'unverifiable';
   } else if (finalVerdict === 'refuted' && refutes < 2) {
     notes.push(refutes === 0
-      ? 'The model said "refuted", but no surviving source actually refutes the claim, so the desk downgraded this to unverifiable.'
-      : 'The model said "refuted", but only one independent outlet in the surviving evidence refutes the claim. This desk requires two, so it downgraded the verdict to unverifiable.');
+      ? 'No surviving source refutes the claim. so it was downgraded to unverifiable.'
+      : 'Only one outlet domain refutes the claim; two are required. so it was downgraded to unverifiable.');
     finalVerdict = 'unverifiable';
   }
   if (dropped.length) {

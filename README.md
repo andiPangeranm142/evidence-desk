@@ -1,20 +1,11 @@
 # Evidence Desk
 
-An **open agentic website** that verifies a claim against recent news coverage.
-Paste a claim and see it split into checkable parts, with real evidence spans
-and outlet independence mapped from the current coverage snapshot, with no key and no
-sign-up. Add your own model key and a small network
-of agents cross-checks those sources and writes a sourced verdict whose
-citations are checked in code against the coverage snapshot before the card is
-drawn. Everything runs in the visitor's browser, on the visitor's own model
-key.
+Check a claim against recent headlines and snippets. See its parts,
+evidence spans, and outlet domains without a key or sign-up. Add your own
+model key for a sourced verdict; citations must match the snapshot before
+the card is drawn. Everything runs in your browser.
 
 Live site: **https://andipangeranm142.github.io/evidence-desk/**
-
-The page has four short views behind one dock: Desk for the claim and
-evidence, Tools for the open benchmark and citation firewall, Proof for
-recorded cases and the outside-operator integration, and Builders for the
-agent files and conformance self-check.
 
 Entry for the [Open Agentic Web Challenge](https://cognizant-agenticweb.devpost.com/)
 (Cognizant · MIT Media Lab NANDA · Mozilla · AWS), built to the
@@ -32,7 +23,7 @@ The agent network (`evidence_desk.network.json`, front agent
 | `cross_checker` | Compares sources: agreement, conflict, independence, gaps |
 | `verdict_writer` | Writes the verdict as structured JSON: `supported` / `refuted` / `mixed` / `unverifiable`, with evidence, confidence, what would change the verdict, and limitations |
 
-Grounding is enforced in code, not just in the prompts
+Grounding is enforced in code
 ([`js/coverage.js`](./js/coverage.js), `groundVerdict`). Every citation in a
 model verdict must match a real snapshot item, by normalised link or by a
 near-identical headline on the same outlet. Citations that match nothing are
@@ -41,58 +32,50 @@ not survive is downgraded to unverifiable, and so is a "supported" or
 "refuted" backed by fewer than two independent outlets, which is the
 network's own rule applied by code. The evidence-strength meter is computed
 from the surviving outlets, their freshness and their agreement; the model's
-own confidence is shown separately and labelled uncalibrated. The card always
-states the snapshot date. A model can still misread a real source, and the
-card links every source so a reader can check. What it cannot do is show a
-citation that does not exist.
+own confidence is shown separately and labelled uncalibrated. The card states the snapshot date and links every source. A model can
+still misread a real source; it cannot show a citation that does not exist.
 
-**No key needed for the first experience.** "Explore the evidence" runs the
+**No key needed.** "Explore the evidence" runs the
 same deterministic evidence code the agents can call. It decomposes the claim
 into clauses, named actors, numbers, and dates; shows the real headline or
 snippet span for each part; labels supporting, contradicting, or unclear
 lexical stance signals; gives a structured no-key evidence brief part by part
 (state, reading, domain counts, missing named details, and the next check,
 copyable as Markdown); and maps item, domain, and detected-story independence
-so repeated rows from one domain do not masquerade as independent confirmation.
+so repeated rows from one domain count once.
 Direct search matches are capped at 12 per claim part, then every other member
 of a detected story those matches touched is added and labelled as a story
 member, so the graph and the matching-coverage panel count the same evidence
 universe. Any direct match beyond the cap that is not recovered through a
 detected story is counted and named in the graph reconciliation.
-The stance signal is inspection, not a verdict: it reads short spans, not full
-articles, and the panel says so. Entity swaps, questions, prospective wording,
+Stance is a lexical signal over short spans, not a verdict. Entity swaps, questions, prospective wording,
 approximate numbers, and month changes are guarded explicitly, and an item
 whose headline and snippet carry opposite signals stays unclear with both
 spans shown instead of cherry-picking one sentence. Feed snippets keep up to
 600 characters of publisher feed text, trimmed at a sentence or word boundary;
-that is still a snippet, never the full article. Items from an issuing
+still a snippet, not the full article. Items from an issuing
 institution's own feed (UN, ECB, Bank of England, CDC, FDA, NASA, ESA) carry
 `source_kind: "primary"` and are labelled primary source feed in the graph,
 the brief, search results, and firewall output. That label means the snippet
 came from the institution itself; it is still not the full primary document,
 and one primary item alone does not replace the two-independent-source rule.
-A claim link (`?claim=...`) re-runs the no-key inspection for whoever opens
-it, on the snapshot current at that time, with no account or tracking. The example claims on the page are
+A claim link (`?claim=...`) reruns the no-key check on the current
+snapshot. Example claims are
 rebuilt from the snapshot on every load: real stories covered by more than
 one outlet in the current snapshot, plus one claim that is deliberately outside the coverage.
-The static `sample_queries` in the manifest and network files are format
-examples for other runtimes; a static claim goes stale within a day, which is
-exactly why the page does not use them.
+Static `sample_queries` are format examples for other runtimes; the page
+does not use them because they go stale.
 
-The evidence chain is explicit. Evidence Desk writes the verdict first. The
+Evidence Desk writes the verdict first. The
 visitor may then request a **citation audit**: before anything moves, a consent
 card shows the exact claim, the coordinator input, the instructed peer request,
 and the destinations. After approval, the coordinator calls the
 [Citation Mirror](https://citation-mirror.vercel.app/) peer network, which
 spot-checks the citation behaviour of the model that wrote the brief in the
-visitor's browser on the visitor's key. The final brief keeps the verdict
-unchanged and appends the audit result, or states plainly that the audit did
-not run, was declined, or failed. A spot check is indicative
-only, and the audit box says so; the calibrated test runs on the Citation
-Mirror page. The runtime connects the peer's action bridge after consent and
+visitor's browser on the visitor's key. The brief keeps the verdict and appends the audit result or its status.
+The spot check is indicative; the calibrated test runs on Citation Mirror. The runtime connects the peer's action bridge after consent and
 offers its agents only the read actions the peer shares with this caller, so
-trial and scoring reads run on the peer origin. We still do not claim a
-calibrated peer score.
+trial and scoring reads run on the peer origin. No calibrated peer score is claimed.
 
 ## Spec conformance (MVP Profile 0.3)
 
@@ -128,16 +111,14 @@ key and no model:
   language, and counts independent domains by stance. It proves a
   citation exists in this snapshot, not that the cited claim is true.
 
-One outside operator has run this kit on a page of their own:
+Outside use:
 [maskur ramadhan](https://evidence-desk-maskur-ramadhan.netlify.app/)
 integrated the live module and snapshot on 25 December 2026 and rated
 integration ease 7/10, and later rated the outside-operator test ease 8/10 and usefulness 7/10. The page selects two real citations from the
 current snapshot on different domains and adds one invented citation;
 the firewall returned `review`, accepted 2, rejected 1, across 2
-independent domains, with no account or key. That is one outside
-integration, not an adopter, customer, independent user, repeat user,
-or production traffic. The page re-runs against the current snapshot
-on every load, so the domains it names can change as the snapshot
+independent domains, with no account or key. One outside integration, not an adopter, customer, independent user,
+repeat user, or production traffic. Domains can change as the snapshot
 refreshes.
 - Both actions are read-only site actions and bridge actions. The browser
   module is [`js/evidence-lab.js`](./js/evidence-lab.js), so another site can
@@ -170,10 +151,8 @@ than full-article reasoning.
 
 ## News snapshot
 
-`data/news-snapshot.json` is a corpus designed for overlap, because
-cross-checking independent outlets is only possible when the same story is in
-the snapshot more than once. A dozen "latest" headlines per category almost
-never contains the same event twice; this builder collects several hundred.
+`data/news-snapshot.json` is built for overlap: the same story should
+appear from more than one outlet.
 
 - **Sources.** Direct publisher feeds first, many outlets per category,
   including a top-stories category where every outlet covers the same news
@@ -238,10 +217,7 @@ needs network access to the feeds: `npm run snapshot`.
 
 ## Conformance self-check (community tool)
 
-Any builder can check their own site against the conformance rules this desk
-learned while reaching AgentCheck CONFORMING with 0 failed and 0 tips: paste a
-network JSON, or enter a site URL, in the **Conformance self-check for
-builders** section of
+Check your site in the **Check your site** section of
 the [live site](https://andipangeranm142.github.io/evidence-desk/#self-check).
 The checker ([`js/self-check.js`](./js/self-check.js)) runs entirely in the
 browser: manifest and CORS, network parsing, tool-reference rules (agents,
@@ -254,9 +230,8 @@ AgentCheck 0.1.0 (MVP Profile 0.2, 6 Nov 2026).
 
 ## Build your own desk
 
-The runtime, network format, and snapshot workflow are reusable: fork this
-repo, swap in your own network and feeds, and deploy your own desk. Step by
-step: [docs/build-your-own-desk.md](./docs/build-your-own-desk.md).
+Fork the runtime, network format, and snapshot workflow:
+[docs/build-your-own-desk.md](./docs/build-your-own-desk.md).
 
 ## Tests
 
@@ -291,12 +266,10 @@ The live end-to-end tests ([`tests/e2e-live.cjs`](./tests/e2e-live.cjs),
 [`tests/e2e-verdict-only.cjs`](./tests/e2e-verdict-only.cjs)) drive the
 deployed site with a real model and need `OPENROUTER_API_KEY` in the
 environment, or `E2E_ENV_FILE` pointing at a file that contains it. They spend
-real model quota, so they are not part of `npm test`. Honest status: verdict
-runs against the live site are recorded in the case studies on the page; the
-peer citation audit returned 6 of 6 valid spot-check answers on the default
-free model on 13 December 2026, with first-slot share 50 percent, own
-developer page cited 33.3 percent, and Wikipedia lead cited 66.7 percent.
-Those six trials are indicative only, not a calibrated peer score.
+real model quota, so they are not part of `npm test`. Recorded verdicts are in the page case studies. The peer audit returned
+6 of 6 valid answers on 13 December 2026: first-slot share 50 percent,
+own developer page cited 33.3 percent, Wikipedia lead cited 66.7 percent.
+Indicative only, not a calibrated score.
 
 ## License
 

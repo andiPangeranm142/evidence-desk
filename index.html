@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Evidence Desk: Verify a claim against recent news</title>
-<meta name="description" content="Evidence Desk is an open agentic website: a multi-agent network that verifies a claim against recent news coverage, entirely in your browser.">
+<meta name="description" content="Check a claim against recent headlines and snippets, entirely in your browser.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Evidence Desk: Verify a claim against recent news">
-<meta property="og:description" content="Evidence spans and outlet independence mapped from recent coverage, entirely in your browser.">
+<meta property="og:description" content="Claim parts, evidence spans, and outlet domains from recent coverage.">
 <meta property="og:url" content="https://andipangeranm142.github.io/evidence-desk/">
 <meta property="og:image" content="https://andipangeranm142.github.io/evidence-desk/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -38,10 +38,9 @@
 <main class="wrap">
   <section class="view view-desk is-active" id="view-desk" data-view-panel="desk" aria-label="Evidence desk">
   <section class="hero">
-    <div class="ghost-word" aria-hidden="true">Evidence</div>
     <p class="eyebrow">Open agentic website</p>
     <h1><span>Evidence</span> <em>first.</em><span>Verdict second.</span></h1>
-    <p class="lede">Check a claim against recent coverage. See the parts, the spans, and which outlets are truly independent. No key to start.</p>
+    <p class="lede">Check a claim against recent coverage. See its parts, evidence spans, and separate outlet domains. Start without a key.</p>
     <p id="snapshot-badge" class="snapshot-badge" role="status">Loading coverage snapshot&hellip;</p>
     <div class="snapshot-story" aria-label="Current snapshot at a glance">
       <div><strong id="snapshot-headlines">--</strong><span>headlines</span></div>
@@ -59,7 +58,7 @@
       <button id="verify-btn" data-agent-check="send" class="btn btn-secondary" type="button">Verify with your model</button>
       <button id="webllm-try-btn" class="btn btn-ghost" type="button">On-device model instead</button>
     </div>
-    <p class="fineprint claim-fineprint">Citations are checked in code. Invented ones are removed. Weak verdicts are downgraded.</p>
+    <p class="fineprint claim-fineprint">Citations must match the snapshot. Unmatched citations are removed; weak verdicts become unverifiable.</p>
     <div class="example-block">
       <p class="chip-label" id="example-label">Start with a covered story</p>
       <div class="example-list" id="example-chips" role="group" aria-labelledby="example-label">
@@ -91,30 +90,30 @@
   </section>
 
   <section class="ticker" id="coverage-ticker" aria-label="Latest headlines in the coverage snapshot" hidden>
-    <p class="ticker-label">Latest in the coverage snapshot</p>
+    <p class="ticker-label">Latest headlines</p>
     <div id="ticker-strip" class="ticker-strip" role="list"></div>
   </section>
 
   </section>
 
   <section class="view view-tools" id="view-tools" data-view-panel="tools" aria-label="Benchmark and citation firewall" hidden>
-    <div class="view-head"><p class="eyebrow">Tools</p><h2>Proof you can <em>run.</em></h2><p>Open labels. Open failures. A firewall other sites can call before a citation is shown.</p></div>
+    <div class="view-head"><h2>Run the <em>checks.</em></h2><p>Benchmark labels and failures are public. Other sites can call the citation firewall.</p></div>
   <section class="evidence-tools" id="evidence-tools" aria-label="Open evidence benchmark and citation firewall">
     <h2 class="sr-only">Open evidence benchmark and citation firewall</h2>
-    <p class="cases-intro">No key or model needed. The benchmark publishes its labelled cases, method, failures, and limits. It measures decomposition, stance signals, citation grounding, retrieval, outside-coverage refusal, and perturbation checks built from real current headlines, not model verdict accuracy.</p>
+    <p class="cases-intro">No key needed. This does not measure model verdict accuracy.</p>
     <div class="card tool-card">
-      <h3>Run the benchmark on the current snapshot</h3>
-      <p>Labels live in <a href="./data/evidence-benchmark.json">data/evidence-benchmark.json</a>. The same code runs from the repository with <code>npm run benchmark</code>.</p>
+      <h3>Benchmark</h3>
+      <p>Labels: <a href="./data/evidence-benchmark.json">evidence-benchmark.json</a>. Repository: <code>npm run benchmark</code>.</p>
       <div class="claim-actions">
         <button id="benchmark-run" class="btn btn-primary" type="button">Run open benchmark</button>
       </div>
-      <p id="benchmark-status" class="profile-status" role="status">Not run yet in this page session.</p>
+      <p id="benchmark-status" class="profile-status" role="status">Not run in this session.</p>
       <div id="benchmark-results" aria-live="polite"></div>
     </div>
     <div class="card tool-card" id="citation-firewall">
-      <h3>Citation firewall for other agentic websites</h3>
-      <p>Send proposed citations to the read-only <code>validate_citations</code> action. It returns accepted citations, explains every rejection, and counts independent domains by stance. It proves a citation exists in this snapshot, not that the claim is true. No account or key is needed to call it.</p>
-      <p class="fineprint">Building an agentic website? Copy the five-minute integration snippet, call it from your own page, and check the decision before your agent shows a citation. Full adopter kit: <a href="https://github.com/andiPangeranm142/evidence-desk/blob/main/docs/build-your-own-desk.md#citation-firewall-adopter-kit">build-your-own guide</a>. One outside operator already runs it live: <a href="https://evidence-desk-maskur-ramadhan.netlify.app/">maskur ramadhan</a> integrated the module and snapshot on Dec 25, 2026, rated integration ease 7/10, later rated the outside-operator test ease 8/10 and usefulness 7/10, and got review, accepted 2, rejected 1 invented citation, across 2 independent domains. One outside integration, not an adopter, customer, independent user, or repeat user.</p>
+      <h3>Citation firewall</h3>
+      <p>Check proposed citations against this snapshot. Accepted citations, rejection reasons, and domain counts come back. Existence here does not prove a claim true. No account or key needed.</p>
+      <p class="fineprint">Copy the snippet to call it from your page. <a href="https://github.com/andiPangeranm142/evidence-desk/blob/main/docs/build-your-own-desk.md#citation-firewall-adopter-kit">Integration guide</a>.</p>
       <label class="field-label" for="firewall-input">Citations as a JSON array</label>
       <textarea id="firewall-input" rows="7" spellcheck="false" placeholder="[{&quot;title&quot;:&quot;Headline&quot;,&quot;link&quot;:&quot;https://publisher.example/story&quot;,&quot;supports&quot;:&quot;supports&quot;}]"></textarea>
       <div class="claim-actions">
@@ -122,7 +121,7 @@
         <button id="firewall-run" class="btn btn-primary" type="button">Check citations</button>
         <button id="firewall-copy-snippet" class="btn btn-ghost" type="button">Copy integration snippet</button>
       </div>
-      <p id="firewall-status" class="profile-status" role="status">No citations checked yet in this page session.</p>
+      <p id="firewall-status" class="profile-status" role="status">No citations checked in this session.</p>
       <div id="firewall-results" aria-live="polite"></div>
     </div>
   </section>
@@ -130,7 +129,7 @@
   </section>
 
   <section class="view view-proof" id="view-proof" data-view-panel="proof" aria-label="Case studies and outside proof" hidden>
-    <div class="view-head"><p class="eyebrow">Proof</p><h2>Real claims. <em>Real limits.</em></h2><p>Recorded verdicts, plus one outside operator who integrated the firewall live.</p></div>
+    <div class="view-head"><h2>Cases and <em>outside use.</em></h2></div>
     <section class="outside-proof" aria-label="Outside operator proof">
       <p class="eyebrow">Outside operator</p>
       <h3>maskur ramadhan ran it live.</h3>
@@ -140,7 +139,7 @@
     </section>
   <section class="cases" id="case-studies" aria-label="Case studies">
     <h2 class="sr-only">Case studies</h2>
-    <p class="cases-intro">Real claims checked against the snapshot, with the evidence cited. Dates are the days the verdicts ran.</p>
+    <p class="cases-intro">Verdicts recorded on Dec 6 and 8, 2026.</p>
 
     <article class="card case-card">
       <div class="case-head">
@@ -148,7 +147,7 @@
         <span class="case-date">Dec 6, 2026</span>
       </div>
       <h3 class="case-claim">&ldquo;The US military executed the Fort Hood attacker by firing squad.&rdquo;</h3>
-      <p class="case-summary">Two major international news outlets, BBC and Al Jazeera, independently report that the U.S. military executed Fort Hood attacker Nidal Hasan by firing squad on December 5, 2026. This marks the first U.S. military execution since 1961. The corroborating reports provide strong evidence for the claim.</p>
+      <p class="case-summary">BBC and Al Jazeera reported that the U.S. military executed Nidal Hasan by firing squad on December 5, 2026, its first military execution since 1961.</p>
       <h4 class="case-evidence-heading">Evidence</h4>
       <ol class="evidence-list">
         <li>
@@ -168,7 +167,7 @@
         <span class="case-date">Dec 8, 2026</span>
       </div>
       <h3 class="case-claim">&ldquo;The UK will ban under-16s from social media starting in May 2027.&rdquo;</h3>
-      <p class="case-summary">Both Al Jazeera and the BBC report that the UK government has announced a ban on social media use for children under 16 starting in May 2027, with significant fines for non-compliant platforms. The two independent outlets agree on the timeline and scope of the planned measure. However, the legislation has not yet been fully enacted, so the ban remains a government intention rather than a guaranteed future fact.</p>
+      <p class="case-summary">BBC and Al Jazeera reported a planned UK ban on social media for children under 16 from May 2027. The law had not been enacted, so this was a government plan, not a guaranteed outcome.</p>
       <p class="case-confidence">Model&rsquo;s own uncalibrated confidence: <strong>85%</strong></p>
       <h4 class="case-evidence-heading">Evidence</h4>
       <ol class="evidence-list">
@@ -189,7 +188,7 @@
         <span class="case-date">Dec 8, 2026</span>
       </div>
       <h3 class="case-claim">&ldquo;NASA released the first images from its new Roman Space Telescope.&rdquo;</h3>
-      <p class="case-summary">Two independent technology news outlets, Engadget and The Verge, both report that NASA has released the first images from the Nancy Grace Roman Space Telescope in December 2026. The articles corroborate each other, confirming the release of multiple images including a 10-gigapixel view of the Milky Way center.</p>
+      <p class="case-summary">Engadget and The Verge reported that NASA released the first images from the Nancy Grace Roman Space Telescope, including a 10-gigapixel view of the Milky Way center.</p>
       <p class="case-confidence">Model&rsquo;s own uncalibrated confidence: <strong>85%</strong></p>
       <h4 class="case-evidence-heading">Evidence</h4>
       <ol class="evidence-list">
@@ -203,63 +202,54 @@
         </li>
       </ol>
     </article>
-
-    <p class="fineprint">Kept as they ran on December 6 and 8, 2026. All three claims came from that day&rsquo;s coverage and came back supported. To see the desk report no coverage, pick the outside-snapshot example above.</p>
   </section>
 
   </section>
 
   <section class="view view-builders" id="view-builders" data-view-panel="builders" aria-label="How it works and builders" hidden>
-    <div class="view-head"><p class="eyebrow">Builders</p><h2>Call it. <em>Check it.</em></h2><p>Four agents, public files, and a conformance check you can run on your own site.</p></div>
+    <div class="view-head"><h2>Agents and <em>files.</em></h2><p>Public network files and a conformance check for your site.</p></div>
   <section class="how" id="how-it-works">
-    <h2>How it works</h2>
+    <h2>Four agents</h2>
     <ol class="steps">
       <li>
         <span class="step-agent">front_desk_coordinator</span>
-        <p>Takes your claim and runs the verification: source finding, cross-checking, then the verdict.</p>
+        <p>Runs source finding, cross-checking, then the verdict.</p>
       </li>
       <li>
         <span class="step-agent">source_finder</span>
-        <p>Searches the recent-coverage snapshot (several hundred headlines from dozens of outlets, rebuilt every six hours from public news RSS; the page shows the snapshot date) and returns matching sources with links and dates.</p>
+        <p>Searches the headline and snippet snapshot. Refresh runs on a six-hour schedule and can start late; the page shows the snapshot time.</p>
       </li>
       <li>
         <span class="step-agent">cross_checker</span>
-        <p>Compares the sources: where they agree, where they conflict, whether they are independent outlets, and what is missing.</p>
+        <p>Compares agreement, conflict, outlet domains, and gaps.</p>
       </li>
       <li>
         <span class="step-agent">verdict_writer</span>
-        <p>Writes the verdict as structured data: supported, refuted, mixed, or unverifiable, with evidence and what would change it. Code computes the evidence-strength meter from the surviving outlets; model confidence is shown separately, labelled uncalibrated.</p>
+        <p>Writes supported, refuted, mixed, or unverifiable. Evidence strength is computed in code; model confidence stays separate and uncalibrated.</p>
       </li>
     </ol>
-    <p class="how-note">After a verdict, you may approve a <strong>citation audit</strong> by the
-      <a href="https://citation-mirror.vercel.app/" target="_blank" rel="noopener">Citation Mirror</a>
-      peer network, with the exact claim and data shown first. The final brief appends the result, or
-      states that the audit did not run. A completed run on 13 December 2026 returned 6 valid answers
-      out of 6. A spot check is indicative only, not a calibrated peer score.</p>
+    <p class="how-note">After a verdict, you may approve a <a href="https://citation-mirror.vercel.app/" target="_blank" rel="noopener">Citation Mirror</a> audit. The exact claim and data appear first. A completed run on Dec 13, 2026 returned 6 valid answers out of 6; that spot check is indicative, not a calibrated score.</p>
   </section>
 
 
   <section class="for-agents">
-    <h2>For agents and other agentic websites</h2>
-    <p>Anyone can call this site&rsquo;s agent network; it runs in the caller&rsquo;s browser on the
-      caller&rsquo;s model. To build your own desk, follow the
-      <a href="https://github.com/andiPangeranm142/evidence-desk/blob/main/docs/build-your-own-desk.md" target="_blank" rel="noopener">step-by-step guide</a>,
-      then run the <a href="#self-check">conformance self-check</a> below.</p>
+    <h2>Call the network</h2>
+    <p>Other sites can call this network in the caller browser, on the caller model. <a href="https://github.com/andiPangeranm142/evidence-desk/blob/main/docs/build-your-own-desk.md" target="_blank" rel="noopener">Build your own desk</a>, then check it below.</p>
     <dl class="spec-links">
       <div><dt>Agent network</dt><dd><code>https://andipangeranm142.github.io/evidence-desk/evidence_desk</code></dd></div>
       <div><dt>Manifest</dt><dd><a href="./agent-manifest.json">agent-manifest.json</a></dd></div>
       <div><dt>Network definition</dt><dd><a href="./evidence_desk.network.json">evidence_desk.network.json</a></dd></div>
       <div><dt>Peer links</dt><dd><a href="./links.json">links.json</a></dd></div>
-      <div><dt>Runtime</dt><dd><a href="./js/engine.js">js/engine.js</a>: an original browser runtime for MVP Profile 0.3</dd></div>
-      <div><dt>Evidence tools</dt><dd><a href="./js/evidence-lab.js">js/evidence-lab.js</a>: decomposition, independence graph, benchmark, citation firewall</dd></div>
+      <div><dt>Runtime</dt><dd><a href="./js/engine.js">js/engine.js</a>: browser runtime</dd></div>
+      <div><dt>Evidence tools</dt><dd><a href="./js/evidence-lab.js">js/evidence-lab.js</a>: claim parts, domains, benchmark, firewall</dd></div>
       <div><dt>Benchmark labels</dt><dd><a href="./data/evidence-benchmark.json">data/evidence-benchmark.json</a></dd></div>
       <div><dt>Coverage snapshot</dt><dd><a href="./data/news-snapshot.json">data/news-snapshot.json</a></dd></div>
     </dl>
   </section>
 
   <section class="self-check" id="self-check" aria-label="Conformance self-check for builders">
-    <h2>Conformance self-check for builders</h2>
-    <p class="cases-intro">Paste a network JSON or enter a site URL to check it against the conformance rules this desk passed (AgentCheck CONFORMING, 0 failed, 0 tips): manifest, network definition, tool references, peer rule, and declared site actions. Nothing you paste leaves this page.</p>
+    <h2>Check your site</h2>
+    <p class="cases-intro">Enter a URL or paste network JSON. Nothing pasted leaves this page.</p>
     <div class="card check-card">
       <label class="field-label" for="sc-url">Site, network, manifest, or network-definition URL</label>
       <input id="sc-url" type="url" inputmode="url" autocomplete="off" spellcheck="false"
@@ -277,8 +267,8 @@
       <p id="sc-status" class="profile-status" role="status"></p>
       <div id="sc-results" class="check-results" aria-live="polite"></div>
     </div>
-    <p class="fineprint">Community self-check, not the official validator. It mirrors AgentCheck (MVP Profile 0.2, 6 Nov 2026). Checks it cannot do in a browser say so instead of guessing: HOCON parsing, bridge framing headers, and same-origin CORS. A failed cross-origin fetch is reported as ambiguous between a CORS block and an unreachable host.</p>
-    <p class="fineprint">Rules: <a href="https://github.com/pratikpoddar/agentcheck" target="_blank" rel="noopener">AgentCheck</a> and the <a href="https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md" target="_blank" rel="noopener">MVP specification</a>, sections 2.1, 2.2, 3.1, 3.2, 3.3, 3.4. Checker: <a href="./js/self-check.js">js/self-check.js</a>.</p>
+    <p class="fineprint">Community self-check, not the official validator. Browser limits are named in the result: HOCON parsing, bridge framing headers, same-origin CORS, and ambiguous cross-origin fetch failures.</p>
+    <p class="fineprint">Rules: <a href="https://github.com/pratikpoddar/agentcheck" target="_blank" rel="noopener">AgentCheck</a> and the <a href="https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md" target="_blank" rel="noopener">MVP specification</a>. Checker: <a href="./js/self-check.js">js/self-check.js</a>.</p>
   </section>
 
   </section>
@@ -298,9 +288,9 @@
   <button type="button" data-view-target="builders"><span>Builders</span></button>
 </nav>
 
-<div id="privacy-sheet" class="drawer-overlay info-sheet" hidden><div class="drawer" role="dialog" aria-modal="true" aria-labelledby="privacy-title"><div class="drawer-head"><h2 id="privacy-title">Privacy</h2><button class="btn btn-ghost sheet-close" type="button" aria-label="Close privacy">×</button></div><p>No account. No tracking added by this page. A model key you save stays in this browser for this site, goes only to the router you choose, and can be deleted in Model settings.</p><p>Peer contact needs your approval first, with the exact claim and data shown. Your key is never sent to the peer origin.</p></div></div>
+<div id="privacy-sheet" class="drawer-overlay info-sheet" hidden><div class="drawer" role="dialog" aria-modal="true" aria-labelledby="privacy-title"><div class="drawer-head"><h2 id="privacy-title">Privacy</h2><button class="btn btn-ghost sheet-close" type="button" aria-label="Close privacy">×</button></div><p>No account. A saved model key stays in this browser, goes only to your chosen router, and can be deleted in Model settings.</p><p>Peer contact needs approval first. The exact claim and data are shown; your key is never sent to the peer.</p></div></div>
 <div id="terms-sheet" class="drawer-overlay info-sheet" hidden><div class="drawer" role="dialog" aria-modal="true" aria-labelledby="terms-title"><div class="drawer-head"><h2 id="terms-title">Terms</h2><button class="btn btn-ghost sheet-close" type="button" aria-label="Close terms">×</button></div><p>Evidence Desk reads recent headlines and snippets, not full articles or full primary documents. A signal is not a verdict. Read the linked sources before acting on any result.</p><p>Source code is MIT licensed. Publisher headlines and links belong to their publishers.</p></div></div>
-<div id="contact-sheet" class="drawer-overlay info-sheet" hidden><div class="drawer" role="dialog" aria-modal="true" aria-labelledby="contact-title"><div class="drawer-head"><h2 id="contact-title">Contact / feedback</h2><button class="btn btn-ghost sheet-close" type="button" aria-label="Close contact">×</button></div><p>Found a wrong count, a dead link, or a citation that should not pass? Send the claim and what you saw.</p><p><a class="btn btn-primary sheet-link" href="https://github.com/andiPangeranm142/evidence-desk/issues" target="_blank" rel="noopener">Open GitHub issues</a></p><p><a href="https://github.com/andiPangeranm142/evidence-desk" target="_blank" rel="noopener">Source code</a> · <a href="https://devpost.com/software/evidence-desk-dr36qz" target="_blank" rel="noopener">Devpost entry</a></p></div></div>
+<div id="contact-sheet" class="drawer-overlay info-sheet" hidden><div class="drawer" role="dialog" aria-modal="true" aria-labelledby="contact-title"><div class="drawer-head"><h2 id="contact-title">Contact / feedback</h2><button class="btn btn-ghost sheet-close" type="button" aria-label="Close contact">×</button></div><p>Wrong count, dead link, or bad citation? Send the claim and what you saw.</p><p><a class="btn btn-primary sheet-link" href="https://github.com/andiPangeranm142/evidence-desk/issues" target="_blank" rel="noopener">Open GitHub issues</a></p><p><a href="https://github.com/andiPangeranm142/evidence-desk" target="_blank" rel="noopener">Source code</a> · <a href="https://devpost.com/software/evidence-desk-dr36qz" target="_blank" rel="noopener">Devpost entry</a></p></div></div>
 
 <!-- Model settings drawer -->
 <div id="settings-drawer" class="drawer-overlay" hidden>
@@ -309,8 +299,7 @@
       <h2 id="settings-title">Model settings</h2>
       <button id="settings-close" class="btn btn-ghost" type="button" aria-label="Close settings">&times;</button>
     </div>
-    <p class="drawer-intro">Your key stays in this browser (localStorage, this site only), is sent
-      only to the router you select, and can be deleted any time.</p>
+    <p class="drawer-intro">Your key stays in this browser, goes only to your chosen router, and can be deleted any time.</p>
 
     <fieldset class="preset-group">
       <legend>Provider preset</legend>
@@ -329,9 +318,7 @@
       placeholder="nvidia/nemotron-3-ultra-550b-a55b:free">
     <label class="field-label" for="api-key">API key</label>
     <input id="api-key" data-agent-check="key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-or-…">
-    <p class="field-help">No key yet? <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">OpenRouter keys</a>
-      are free to create, and models ending in <code>:free</code> cost nothing.
-      Otari: <a href="https://otari.ai" target="_blank" rel="noopener">otari.ai</a>.</p>
+    <p class="field-help">No key yet? <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">OpenRouter keys</a> are free to create. Models ending in <code>:free</code> cost nothing, but quota and rate limits can stop a run. Otari: <a href="https://otari.ai" target="_blank" rel="noopener">otari.ai</a>.</p>
     <div class="drawer-actions">
       <button id="save-profile" data-agent-check="key-save" class="btn btn-primary" type="button">Save and use this model</button>
       <button id="clear-profile" class="btn btn-ghost" type="button">Delete saved key</button>
@@ -340,9 +327,7 @@
 
     <hr class="drawer-divider">
     <h3 id="webllm-heading">On-device model (experimental)</h3>
-    <p class="drawer-intro">Run a small model locally with WebLLM, no key needed. Requires WebGPU;
-      first use downloads about 1&nbsp;GB of weights and loads the engine from a CDN. Tool calling on a
-      1.5B model is less reliable than a hosted model.</p>
+    <p class="drawer-intro">No key needed. First use downloads about 1&nbsp;GB and loads the engine from a CDN. Needs WebGPU; on iPhone, use Safari. Tool calling is less reliable than a hosted model.</p>
     <p id="webllm-status" class="profile-status" role="status"></p>
     <div class="drawer-actions">
       <button id="webllm-init" class="btn btn-secondary" type="button">Load on-device model</button>
@@ -355,7 +340,7 @@
 <!-- Consent modal -->
 <div id="consent-modal" class="drawer-overlay" hidden>
   <div class="drawer consent-card" role="alertdialog" aria-modal="true" aria-labelledby="consent-title" aria-describedby="consent-purpose consent-claim consent-sequence">
-    <h2 id="consent-title" tabindex="-1">Approve a third-party contact?</h2>
+    <h2 id="consent-title" tabindex="-1">Allow peer contact?</h2>
     <p><strong>Destination:</strong> <code id="consent-origin"></code></p>
     <p id="consent-purpose"></p>
     <div id="consent-claim-wrap" hidden>
@@ -370,7 +355,7 @@
       <summary>Exact data that will be sent</summary>
       <pre id="consent-data" class="consent-data" tabindex="0"></pre>
     </details>
-    <p class="fineprint">Your API key is never sent to the peer origin. Peer agents run in this browser on your model; the peer origin serves its network and any shared read-only bridge actions.</p>
+    <p class="fineprint">Your key is never sent to the peer. Peer agents run here on your model; the peer serves its network and shared read-only actions.</p>
     <div class="drawer-actions">
       <button id="consent-once" class="btn btn-primary" type="button">Allow once</button>
       <button id="consent-session" class="btn btn-secondary" type="button">Allow for this session</button>

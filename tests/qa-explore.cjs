@@ -84,7 +84,7 @@ async function runViewport(browser, site, { name, width, height }) {
 
   const badge = await page.locator('#snapshot-badge').textContent();
   console.log(`  badge: ${badge.trim()}`);
-  check('badge states headlines, outlets and stories', /headlines/.test(badge) && /outlets/.test(badge) && /2\+ outlets/.test(badge));
+  check('badge states refresh time and primary items', /Snapshot refreshed/.test(badge) && /primary-source items/.test(badge));
 
   const examples = await page.evaluate(() => [...document.querySelectorAll('.example-card')].map((b) => ({
     kind: b.dataset.kind, claim: b.dataset.claim, meta: b.querySelector('.example-meta').textContent,
@@ -141,12 +141,12 @@ async function runViewport(browser, site, { name, width, height }) {
   check('explorer shows detected stories with real links',
     explored.stories >= 1 && explored.links.length >= 2 && explored.links.every((l) => /^https?:\/\//.test(l)));
   check('no settings wall on the first click', !explored.drawerOpen && explored.keyCta);
-  check('what the agents would check is spelled out', explored.checks === 4);
+  check('duplicate agent-check list is removed', explored.checks === 0);
   check('no-key brief is structured and copyable',
     /No-key evidence brief/.test(explored.briefText) && /not a verdict/.test(explored.briefText)
     && /Next check:/.test(explored.briefText) && explored.copyBrief);
   check('verdict paths state cost, key handling, and on-device limits',
-    /costs nothing/.test(explored.pathGuide) && /stays in this browser/.test(explored.pathGuide)
+    /costs nothing/.test(explored.pathGuide) && /key stays here/.test(explored.pathGuide)
     && /about 1 GB/.test(explored.pathGuide) && explored.onDeviceCta);
   check('no-key graph decomposes claim with real spans', explored.subclaims >= 1 && explored.graphRows >= 2 && /independent domains/.test(explored.graphText));
   check('graph status reconciles spans and domains',
@@ -199,7 +199,7 @@ async function runViewport(browser, site, { name, width, height }) {
   await page.waitForFunction(() => /Nothing in the current snapshot/.test(document.querySelector('#explore').textContent), null, { timeout: 10000 });
   const outsideText = await page.locator('#explore').textContent();
   check('outside coverage says unverifiable, not false',
-    /unverifiable/.test(outsideText) && /not proof the claim is false/.test(outsideText));
+    /Unverifiable/.test(outsideText) && /not proof the claim is false/.test(outsideText));
   await page.locator('#explore-card').screenshot({ path: path.join(OUT, `${name}-explore-outside.png`) });
 
   // Typed claim, then the verify button without a key.
@@ -211,7 +211,7 @@ async function runViewport(browser, site, { name, width, height }) {
     notice: document.querySelector('#notice').textContent,
   }));
   check('verify without a key shows evidence first, not settings',
-    !verifyNoKey.drawerOpen && /No model is configured/.test(verifyNoKey.notice));
+    !verifyNoKey.drawerOpen && /No model configured/.test(verifyNoKey.notice));
 
   // Grounding card: one real citation from the live snapshot, one invented.
   const grounding = await page.evaluate(() => {
@@ -256,7 +256,7 @@ async function runViewport(browser, site, { name, width, height }) {
     && /primary-source items/.test(benchmarkText)
     && /does not measure model verdict accuracy/.test(benchmarkText));
   check('benchmark shows run time and narrow 100 percent caveat',
-    /Run in this page at/.test(benchmarkText) && /Read 100% narrowly/.test(benchmarkText)
+    /Run in this page at/.test(benchmarkText) && /100% means every labelled case passed/.test(benchmarkText)
     && /Benchmark complete at/.test(benchmarkStatus),
     benchmarkStatus);
   await page.locator('#benchmark-results').screenshot({ path: path.join(OUT, `${name}-benchmark.png`) });
@@ -273,7 +273,7 @@ async function runViewport(browser, site, { name, width, height }) {
   const firewallStatus = await page.locator('#firewall-status').textContent();
   check('firewall accepts real and rejects fabricated citation',
     /Accepted:/.test(firewallText) && /Rejected:/.test(firewallText) && /does not prove/.test(firewallText));
-  check('firewall offers a local adopter receipt', await page.locator('#firewall-copy-receipt').count() === 1);
+  check('firewall offers a local receipt', await page.locator('#firewall-copy-receipt').count() === 1);
   check('firewall explains review decision and two-domain rule',
     /review/.test(firewallText) && /2 accepted/.test(firewallText)
     && /Review means/.test(firewallStatus)
@@ -294,8 +294,8 @@ async function runViewport(browser, site, { name, width, height }) {
   }));
   check('consent shows exact claim, data, and evidence chain',
     consent.claim === 'Grounding fixture claim.' && consent.data.includes('coordinator_input')
-    && /Evidence Desk verdict/.test(consent.sequence) && /Citation Mirror/.test(consent.sequence)
-    && /Final brief/.test(consent.sequence) && consent.sessionHidden);
+    && /Verdict stays unchanged/.test(consent.sequence) && /Spot check/.test(consent.sequence)
+    && /Brief adds/.test(consent.sequence) && consent.sessionHidden);
   check('consent focus starts on heading, not approval', consent.focused === 'consent-title');
   await page.screenshot({ path: path.join(OUT, `${name}-consent.png`) });
   await page.keyboard.press('Escape');
@@ -307,7 +307,7 @@ async function runViewport(browser, site, { name, width, height }) {
     focused: document.activeElement.id,
   }));
   check('declined audit is explicit in card and copied brief',
-    denied.status === 'declined' && /did not run/.test(denied.card) && /did not run/.test(denied.markdown));
+    denied.status === 'declined' && /audit declined/.test(denied.card) && /audit declined/.test(denied.markdown));
   check('focus returns to audit button after denial', denied.focused === 'audit-btn');
 
   // Focus trap: Tab from the last control in the drawer wraps inside it.

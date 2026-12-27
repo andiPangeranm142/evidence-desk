@@ -508,9 +508,9 @@ export function buildEvidenceGraph(snapshot, claim, { perSubclaim = 12 } = {}) {
     },
     reconciliation,
     limits: [
-      'Stance is a lexical signal over headlines and snippets, not a verdict. Unclear can still describe the same event in different words.',
+      'Lexical stance signal, not a verdict. Unclear can describe the same event in different words.',
       'Domain independence does not prove editorial independence or rule out shared wire copy.',
-      'The snapshot holds recent headlines and snippets, not full articles. Rows labelled primary source are the issuing institution feed snippet, still not the full primary document.',
+      'Recent headlines and snippets only. Primary-source rows are institution feed snippets, not the full primary document.',
     ],
   };
 }
@@ -518,32 +518,32 @@ export function buildEvidenceGraph(snapshot, claim, { perSubclaim = 12 } = {}) {
 function evidenceBriefForSubclaim(subclaim) {
   const counts = subclaim.stanceDomainCounts;
   let state = 'unclear-signals-only';
-  let reading = 'Matching coverage exists, but its lexical signals do not settle this part.';
-  let nextCheck = 'Open the linked publisher pages and read the full reports before treating this part as settled.';
+  let reading = 'Coverage exists, but signals do not settle this part.';
+  let nextCheck = 'Read the linked full reports.';
   if (!subclaim.evidence.length) {
     state = 'no-evidence';
     reading = 'No matching headline or snippet in this snapshot covers this part.';
-    nextCheck = 'Treat this part as unverifiable from this snapshot, not as false. A primary document or older reporting would be needed.';
+    nextCheck = 'Unverifiable here, not false. Check a primary document or older reporting.';
   } else if (subclaim.independentDomains.length === 1) {
     state = 'single-domain';
-    reading = 'Only one independent domain covers this part, so independence is the weak point.';
-    nextCheck = 'Look for a second independent outlet or a primary document before relying on this part.';
+    reading = 'Only one domain covers this part.';
+    nextCheck = 'Find a second outlet domain or primary document.';
   } else if (counts.supporting > 0 && counts.contradicting > 0) {
     state = 'conflicting-signals';
-    reading = 'Independent domains carry both supporting and contradicting lexical signals.';
-    nextCheck = 'Compare the contradicting spans first: check negation, numbers, dates, and whether the outlets describe the same event.';
+    reading = 'Supporting and contradicting signals both appear.';
+    nextCheck = 'Compare contradicting spans: negation, numbers, dates, event.';
   } else if (counts.supporting >= 2 && counts.contradicting === 0) {
     state = 'supporting-signals';
-    reading = 'At least two independent domains carry supporting lexical signals and none carries a contradicting signal.';
-    nextCheck = 'Still open the sources: shared wire copy and headline wording can look more independent than the reporting is.';
+    reading = 'At least two domains support; none contradict.';
+    nextCheck = 'Open sources. Shared wire copy can look independent.';
   } else if (counts.contradicting >= 2 && counts.supporting === 0) {
     state = 'contradicting-signals';
-    reading = 'At least two independent domains carry contradicting lexical signals and none carries a supporting signal.';
-    nextCheck = 'Check whether the claim reverses a negation, number, date, or direction in the coverage.';
+    reading = 'At least two domains contradict; none support.';
+    nextCheck = 'Check for reversed negation, number, date, or direction.';
   } else if (counts.supporting === 1 || counts.contradicting === 1) {
     state = 'thin-signals';
-    reading = 'Only one domain carries a decisive lexical signal; the rest are unclear.';
-    nextCheck = 'Do not read the unclear rows as agreement. They may describe the same event in different words.';
+    reading = 'One decisive signal; the rest are unclear.';
+    nextCheck = 'Unclear is not agreement.';
   }
   const missingFacets = [
     ...new Set(subclaim.evidence.flatMap((e) => e.facetChecks?.entitiesMissingFromSpan || [])),
@@ -649,10 +649,10 @@ export function validateCitations(citations, snapshot, { maxCitations = 50 } = {
     ? 'block'
     : rejected.length > 0 || independentDomains.length < 2 ? 'review' : 'pass';
   const decisionReason = decision === 'block'
-    ? 'Review is not enough here: no submitted citation matched a real snapshot item, so none of them can be used.'
+    ? 'No citation matched this snapshot. None can be used.'
     : decision === 'pass'
-      ? 'Pass means every submitted citation matched a real snapshot item and the accepted citations span at least two independent domains. It still does not prove the claim is true.'
-      : `Review means at least one citation matched, but the set is not clean enough to pass: ${[
+      ? 'Every citation matched, across at least two domains. Claim truth is not proven.'
+      : `Review means ${[
           rejected.length ? `${rejected.length} citation${rejected.length === 1 ? ' was' : 's were'} rejected` : '',
           independentDomains.length < 2
             ? `only ${independentDomains.length} independent domain${independentDomains.length === 1 ? '' : 's'} accepted, while a supported or refuted claim needs at least two`
@@ -675,7 +675,7 @@ export function validateCitations(citations, snapshot, { maxCitations = 50 } = {
       context: stanceDomains('context'),
     },
     rule: 'A supported or refuted claim needs accepted citations from at least two independent domains in that stance.',
-    limit: 'The firewall proves a citation exists in this snapshot. It does not prove the cited claim is true.',
+    limit: 'Citation exists here; this does not prove claim truth.',
   };
 }
 
@@ -851,17 +851,17 @@ export function runEvidenceBenchmark(snapshot, labels) {
     outsideCoverage: metric(outsideEmpty, outsideClaims.length),
     snapshotPerturbation: snapshotPerturbationChecks(items),
     method: [
-      'Stance and decomposition use the labelled cases in data/evidence-benchmark.json, including hard cases for entity swaps, questions, prospective wording, approximate numbers, month changes, and paraphrases that should stay unclear.',
-      'Citation firewall cases mix real snapshot citations, tracking parameters, a mistyped link, and fabricated citations.',
-      'Cross-outlet retrieval removes the query item and checks whether another outlet on the same detected story appears in the top 8.',
+      'Stance and decomposition use labelled cases, including entity swaps, questions, prospective wording, numbers, dates, and paraphrases.',
+      'Firewall cases mix real, mistyped, tracking-parameter, and fabricated citations.',
+      'Retrieval removes the query item, then checks for another outlet on the same story.',
       'Outside-coverage claims should return no snapshot evidence.',
-      'Snapshot perturbation checks are built mechanically from real current headlines: unchanged, number changed, month changed, and institution acronym swapped, with labels known by construction.',
+      'Perturbation checks alter real headlines; labels known by construction.',
     ],
     limits: [
       'This benchmark does not measure model verdict accuracy.',
       'Clustering and search share a tokeniser, so retrieval is an upper bound.',
-      'Stance labels test a lexical signal over short spans, not full-article reasoning. Paraphrase cases pass by staying unclear, not by understanding the paraphrase.',
-      'Perturbation labels are known by construction, not human judgement, so that measure is a regression check on real wording rather than an accuracy score.',
+      'Stance tests short spans, not full articles. Paraphrases pass by staying unclear.',
+      'Perturbation labels are constructed, not human judged. Regression check, not accuracy.',
     ],
   };
 }

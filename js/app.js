@@ -189,7 +189,7 @@ export function validateRouterUrl(value) {
 // can delete the key first, or load the model anyway with eyes open.
 export function webllmKeyWarning(profile, acknowledged) {
   if (!profile || !profile.apiKey || acknowledged) return null;
-  return 'Before the on-device engine loads: it is library code from a CDN running in this page, and code in this page can read the API key saved in this browser. Delete the saved key first if that matters to you, or tap Load on-device model again to continue.';
+  return 'The on-device engine loads library code from a CDN into this page, where code can read your saved API key. Delete the key first, or tap Load on-device model again to continue.';
 }
 
 function loadProfile() {
@@ -301,11 +301,11 @@ function askConsent({ kind, origin, purpose, detail, claim = '', data = '', sequ
     if (!detail?.request || detail.request === pending.request) return Promise.resolve(true);
     claim = state.claim;
     data = detail.request;
-    purpose = 'The coordinator composed a peer request that differs from the approved wording. Review the exact request before it runs.';
+    purpose = 'The peer request changed. Review the exact request.';
     sequence = [
-      'Evidence Desk verdict is already written and will not change.',
-      'Citation Mirror spot check runs in your browser on your model only if you allow this exact request.',
-      'Final brief appends the audit result to the unchanged verdict.',
+      'Verdict stays unchanged.',
+      'Spot check runs here only if you allow this request.',
+      'Brief adds the audit result.',
     ];
     allowSession = false;
   } else if (allowSession && state.sessionConsents.has(origin)) {
@@ -523,15 +523,15 @@ function extractVerdictJson(text) {
 function auditStatusText() {
   if (state.auditStatus === 'done' && state.auditText) return state.auditText;
   if (state.auditStatus === 'declined') {
-    return 'Citation audit did not run: contact with Citation Mirror was declined. This final brief is the Evidence Desk verdict only.';
+    return 'Citation audit declined. This brief is the Evidence Desk verdict only.';
   }
   if (state.auditStatus === 'failed') {
-    return state.auditText || 'Citation audit failed before a peer result was returned. This final brief is the Evidence Desk verdict only.';
+    return state.auditText || 'Citation audit failed. This brief is the Evidence Desk verdict only.';
   }
   if (state.auditStatus === 'running') {
-    return 'Citation audit is running. The Evidence Desk verdict above will not change; the peer result will be appended to the final brief.';
+    return 'Citation audit running. The verdict will not change.';
   }
-  return 'Citation audit not run yet. This final brief is the Evidence Desk verdict only.';
+  return 'Citation audit not run. This brief is the Evidence Desk verdict only.';
 }
 
 function verdictToMarkdown() {
@@ -619,7 +619,7 @@ function renderVerdict() {
     head.appendChild(el('span', 'verdict-badge verdict-unverifiable', 'No structured verdict'));
     box.appendChild(head);
     const note = el('p', 'verdict-summary',
-      'The agents finished, but the verdict did not come back as structured data. The raw answer is below. It may still be useful, but it was not rendered as a verdict card.');
+      'The agents finished without structured verdict data. Raw answer below.');
     box.appendChild(note);
     const raw = el('pre', 'raw-verdict', state.verdictRaw || '(no output)');
     box.appendChild(raw);
@@ -655,7 +655,7 @@ function renderVerdict() {
     fill.style.width = `${strength.score}%`;
     bar.appendChild(fill);
     conf.append(confLabel, bar);
-    conf.appendChild(el('p', 'strength-reasons', `${strength.reasons.join(' · ')}. A transparent heuristic about the evidence base, not a probability that the verdict is right.`));
+    conf.appendChild(el('p', 'strength-reasons', `${strength.reasons.join(' · ')}. Heuristic only, not a probability.`));
     box.appendChild(conf);
   }
   const metaBits = [];
@@ -676,7 +676,7 @@ function renderVerdict() {
     }
     details.appendChild(list);
     details.appendChild(el('p', 'fineprint',
-      'These match no snapshot item, so they are shown as plain text, not links.'));
+      'No snapshot match. Shown as text, not links.'));
     box.appendChild(details);
   }
 
@@ -686,7 +686,7 @@ function renderVerdict() {
   body.appendChild(el('h3', null, `Evidence (${v.evidence.length})`));
   body.appendChild(renderAgreement(v.evidence));
   if (v.evidence.length === 0) {
-    body.appendChild(el('p', 'verdict-note', 'No sources in recent coverage matched this claim. The verdict is unverifiable from the snapshot. That is not proof the claim is false.'));
+    body.appendChild(el('p', 'verdict-note', 'No matching coverage. Unverifiable from this snapshot, not proof the claim is false.'));
   } else {
     const list = el('ol', 'evidence-list');
     for (const e of v.evidence) {
@@ -754,16 +754,16 @@ function renderVerdict() {
 function renderAuditBox() {
   const box = el('div', 'audit-box');
   box.id = 'audit-status-box';
-  const heading = el('h3', null, 'Evidence chain and citation audit');
+  const heading = el('h3', null, 'Citation audit');
   heading.tabIndex = -1;
   box.appendChild(heading);
   const steps = el('ol', 'evidence-chain');
   steps.append(
-    el('li', null, 'Evidence Desk verdict written from the coverage snapshot.'),
+    el('li', null, 'Verdict written.'),
     el('li', null, state.auditStatus === 'done'
-      ? 'Citation Mirror peer audit completed in this browser.'
-      : 'Citation Mirror peer audit has not completed.'),
-    el('li', null, 'Final brief keeps the verdict unchanged and appends the audit status or result.'),
+      ? 'Citation Mirror audit completed here.'
+      : 'Citation Mirror audit not completed.'),
+    el('li', null, 'Brief keeps the verdict and adds the audit status.'),
   );
   box.appendChild(steps);
   if (state.auditStatus === 'done' && state.auditText) {
@@ -776,7 +776,7 @@ function renderAuditBox() {
     box.appendChild(el('p', 'audit-status', auditStatusText()));
   }
   box.appendChild(el('p', 'fineprint',
-    'The spot check measures whether the model prefers its own developer’s pages, or the page listed first. Indicative only; the calibrated test runs on the Citation Mirror page.'));
+    'Indicative only. The calibrated test runs on the Citation Mirror page.'));
   return box;
 }
 
@@ -821,7 +821,7 @@ function renderEvidenceBrief(graph) {
   wrap.setAttribute('aria-label', 'No-key evidence brief');
   wrap.appendChild(el('h3', null, 'No-key evidence brief'));
   wrap.appendChild(el('p', 'verdict-note',
-    'A structured reading of the evidence below, part by part. It is not a verdict and no model ran.'));
+    'Part by part. No model ran; this is not a verdict.'));
   const list = el('ol', 'brief-list');
   for (const part of graph.brief.parts) {
     const item = el('li', 'brief-part');
@@ -868,16 +868,16 @@ function renderEvidenceBrief(graph) {
   actions.appendChild(shareBtn);
   wrap.appendChild(actions);
   wrap.appendChild(el('p', 'fineprint',
-    'The shareable link carries only the claim text. Whoever opens it re-runs the no-key evidence inspection on the snapshot current at that time; no key, account, or tracking is involved.'));
+    'The link carries only the claim. Opening it reruns this check on the current snapshot.'));
   return wrap;
 }
 
 function renderEvidenceGraph(graph) {
   const wrap = el('section', 'evidence-graph');
   wrap.setAttribute('aria-label', 'Claim decomposition and evidence independence graph');
-  wrap.appendChild(el('h3', null, 'Claim decomposition and independence graph'));
+  wrap.appendChild(el('h3', null, 'Claim parts and domains'));
   wrap.appendChild(el('p', 'verdict-note',
-    'Each part was searched in the snapshot; detected-story members were added and spans labelled with a lexical stance signal. Unclear can still describe the same event in different words.'));
+    'Spans carry a lexical stance signal. Unclear can still describe the same event in different words.'));
   const summary = el('div', 'graph-summary');
   const summaryItems = [
     [graph.summary.subclaims, 'subclaims'],
@@ -981,7 +981,7 @@ function renderEvidenceGraph(graph) {
         if (ev.contextSpan) {
           row.appendChild(el('blockquote', 'evidence-span evidence-span-context', ev.contextSpan));
           row.appendChild(el('div', 'evidence-note',
-            `Mixed signals in this item: the first span is from the ${ev.spanSource}, the second from the ${ev.contextSpanSource}. The row stays unclear rather than cherry-picking one sentence.`));
+            `Mixed signals: ${ev.spanSource} and ${ev.contextSpanSource} disagree, so this row stays unclear.`));
         }
         row.appendChild(el('div', 'evidence-meta',
           `${ev.domain} · ${ev.published ? fmtDate(ev.published) : 'date unknown'} · span from ${ev.spanSource} · ${ev.storyId ? `detected story with ${ev.storyOutlets} outlets` : 'single detected story'} · ${ev.inclusion === 'detected-story' ? 'added as a detected-story member, not a direct search match' : 'direct search match'} · wording overlap ${Math.round(ev.overlap * 100)}%`));
@@ -1086,7 +1086,7 @@ async function runBenchmarkUi() {
     table.append(thead, tbody);
     tableWrap.appendChild(table);
     host.appendChild(el('p', 'benchmark-caveat',
-      'Read 100% narrowly: it means every case in that labelled set passed in this run. It does not mean the desk is always right, and it does not measure model verdict accuracy.'));
+      '100% means every labelled case passed in this run. It does not measure model verdict accuracy.'));
     host.appendChild(tableWrap);
     host.appendChild(el('p', 'fineprint',
       `Run in this page at ${startedAt.toLocaleString(undefined, { timeZoneName: 'short' })} in ${Math.max(1, Math.round(performance.now() - startedMs))} ms. Snapshot ${fmtDate(result.snapshotGeneratedAt)} · ${result.corpus.items} items · ${result.corpus.outlets} outlets · ${result.corpus.multiOutletStories} multi-outlet stories · ${result.corpus.primaryItems || 0} primary-source items from ${result.corpus.primaryOutlets || 0} primary-source outlets.`));
@@ -1094,7 +1094,7 @@ async function runBenchmarkUi() {
       .map(([name, value]) => `${name} ${value.correct}/${value.total}`).join(' · ');
     if (categories) {
       host.appendChild(el('p', 'fineprint benchmark-categories',
-        `Stance by category: ${categories}. Paraphrase cases pass by staying unclear, not by understanding the paraphrase.`));
+        `Stance by category: ${categories}. Paraphrases pass by staying unclear.`));
     }
     const method = el('ul', 'benchmark-method');
     for (const line of [...result.method, ...result.limits]) method.appendChild(el('li', null, line));
@@ -1106,7 +1106,7 @@ async function runBenchmarkUi() {
         ...result.decomposition.failures.map((f) => `${f.id}: decomposition missed ${f.expectedTerms.filter((t) => !f.termsFound.includes(t)).join(', ') || 'the required split'}.`),
       ];
       host.appendChild(el('p', 'benchmark-failures',
-        `Failures are shown, not hidden. ${failureLines.join(' ')}`));
+        `Failures: ${failureLines.join(' ')}`));
     }
     status.textContent = `Benchmark complete at ${new Date().toLocaleTimeString(undefined, { timeZoneName: 'short' })}.`;
   } catch (err) {
@@ -1137,8 +1137,8 @@ async function loadFirewallExample() {
   ];
   $('firewall-input').value = JSON.stringify(example, null, 2);
   $('firewall-status').textContent = real.length === 2
-    ? 'Loaded two real citations from different domains in the current snapshot and one fabricated citation. Expected decision: review.'
-    : 'Loaded a fabricated citation because two real citations from different domains could not be selected from the snapshot.';
+    ? 'Loaded 2 real citations from different domains and 1 fabricated citation. Expected: review.'
+    : 'Could not select 2 real citations from different domains. Loaded 1 fabricated citation.';
 }
 
 async function copyFirewallSnippet() {
@@ -1165,9 +1165,9 @@ async function copyFirewallSnippet() {
   ].join('\n');
   try {
     await copyText(snippet);
-    $('firewall-status').textContent = 'Integration snippet copied. Run it as written for review, 2 accepted, 1 rejected, then replace the example citations with ones your agent produced.';
+    $('firewall-status').textContent = 'Snippet copied. Expected: review, 2 accepted, 1 rejected.';
   } catch {
-    $('firewall-status').textContent = 'Could not copy to the clipboard in this browser. The guide below has the same snippet.';
+    $('firewall-status').textContent = 'Clipboard copy failed. Use the integration guide snippet.';
   }
 }
 
@@ -1195,7 +1195,7 @@ async function runFirewallUi() {
   decision.dataset.decision = result.decision;
   decision.setAttribute('role', 'status');
   decision.append(
-    el('div', 'firewall-decision-label', 'Citation firewall decision'),
+    el('div', 'firewall-decision-label', 'Decision'),
     el('div', 'firewall-decision-word', result.decision),
     el('div', 'firewall-decision-counts', `${result.accepted.length} accepted · ${result.rejected.length} rejected · ${result.independentDomains.length} independent domain${result.independentDomains.length === 1 ? '' : 's'}`),
   );
@@ -1216,7 +1216,7 @@ async function runFirewallUi() {
   }
   host.appendChild(list);
   host.appendChild(el('p', 'fineprint', `${result.rule} ${result.limit}`));
-  const receiptBtn = el('button', 'btn btn-ghost', 'Copy adopter receipt as JSON');
+  const receiptBtn = el('button', 'btn btn-ghost', 'Copy receipt JSON');
   receiptBtn.type = 'button';
   receiptBtn.id = 'firewall-copy-receipt';
   receiptBtn.addEventListener('click', async () => {
@@ -1232,12 +1232,12 @@ async function runFirewallUi() {
       independent_domains: result.independentDomains,
       primary_domains: result.primaryDomains || [],
       limit: result.limit,
-      note: 'Local receipt only. Nothing was sent anywhere. Add your public integration URL and naming permission before sending this to the desk maintainer.',
+      note: 'Local receipt only. Nothing was sent. Add your public URL and naming permission before sharing it.',
     };
     try {
       await copyText(JSON.stringify(receipt, null, 2));
       receiptBtn.textContent = 'Receipt copied';
-      setTimeout(() => { receiptBtn.textContent = 'Copy adopter receipt as JSON'; }, 2000);
+      setTimeout(() => { receiptBtn.textContent = 'Copy receipt JSON'; }, 2000);
     } catch {
       showNotice('Could not copy to the clipboard in this browser.', 'error');
     }
@@ -1274,7 +1274,7 @@ function renderExplore(result) {
   if (result.hits.length === 0) {
     body.appendChild(el('h3', null, 'Nothing in the current snapshot matches this claim'));
     body.appendChild(el('p', 'verdict-note',
-      `No matching headline among ${result.totalInSnapshot} in the snapshot, so a verdict from it would be unverifiable. That is not proof the claim is false: the snapshot holds only recent headlines and snippets, at most ten days old.`));
+      `No match among ${result.totalInSnapshot} headlines. Unverifiable from this snapshot, not proof the claim is false. Coverage is recent headlines and snippets, at most ten days old.`));
   } else {
     const c = result.coverage;
     const stats = el('div', 'coverage-stats');
@@ -1292,9 +1292,9 @@ function renderExplore(result) {
     );
     body.appendChild(stats);
     body.appendChild(el('p', 'fineprint count-reconciliation',
-      `Count check: ${c.items} unique item${c.items === 1 ? '' : 's'} from ${c.outlets} independent outlet${c.outlets === 1 ? '' : 's'} for the whole claim. The graph counts one span per claim part, so an item can repeat across parts.`));
+      `Count check: ${c.items} unique item${c.items === 1 ? '' : 's'}, ${c.outlets} outlet domain${c.outlets === 1 ? '' : 's'}. Graph spans can repeat an item across claim parts.`));
     if (c.newest) {
-      body.appendChild(el('p', 'verdict-note', `Newest matching coverage: ${fmtDate(c.newest)}. Detected stories come from headline matching, so one group can occasionally mix two angles.`));
+      body.appendChild(el('p', 'verdict-note', `Newest match: ${fmtDate(c.newest)}. Headline matching can occasionally group two angles.`));
     }
 
     for (const story of result.stories) {
@@ -1325,21 +1325,6 @@ function renderExplore(result) {
       body.appendChild(list);
     }
 
-    body.appendChild(el('h3', null, 'What the agents would check'));
-    const checks = el('ul', 'agent-checks');
-    const check = (agent, text) => {
-      const li = el('li');
-      li.appendChild(el('span', 'step-agent', agent));
-      li.append(` ${text}`);
-      checks.appendChild(li);
-    };
-    check('source_finder', 'searches this snapshot again with shorter queries and keeps only items the tool returned.');
-    check('cross_checker', c.outlets >= 2
-      ? `compares the ${c.outlets} independent outlets above for agreement, conflict, and repeated wire copy. Reading support in context is the model's job.`
-      : 'has only one outlet to work with here, so independence is the weak point it must name.');
-    check('verdict_writer', 'writes supported, refuted, mixed or unverifiable, with what would change the verdict.');
-    check('limits', 'headlines and snippets only, never the full article, and nothing older than ten days. A primary-source row is the issuing institution feed snippet, not the full document. A claim that needs full primary documents or older reporting should come back unverifiable from this snapshot.');
-    body.appendChild(checks);
   }
   box.appendChild(body);
 
@@ -1362,7 +1347,7 @@ function renderExplore(result) {
     onDeviceBtn.addEventListener('click', () => $('webllm-try-btn').click());
     actions.appendChild(onDeviceBtn);
     actions.appendChild(el('p', 'fineprint verdict-path-guide',
-      'Full verdict paths, honestly: a free OpenRouter key with a :free model costs nothing, but free quota and rate limits can stop a run. Your key stays in this browser, is sent only to the router you choose, and can be deleted in Model settings. The on-device model needs no key, but first use downloads about 1 GB, needs WebGPU (Safari on iPhone), and its tool calling is less reliable. The evidence brief above needs neither.'));
+      'For a verdict: a free OpenRouter :free model costs nothing, but quota and rate limits can stop a run. Your key stays here and can be deleted. On-device needs about 1 GB, WebGPU, and Safari on iPhone; tool calling is less reliable.'));
   }
   box.appendChild(actions);
   host.appendChild(box);
@@ -1372,14 +1357,14 @@ function renderExplore(result) {
 async function runExplore() {
   const claim = $('claim-input').value.trim();
   if (!claim) {
-    showNotice('Enter a claim first, or pick one of the recent stories below the box.');
+    showNotice('Enter a claim or pick a story below.');
     $('claim-input').focus();
     return;
   }
   hideNotice();
   if (!state.snapshot) await loadSnapshotBadge();
   if (!state.snapshot) {
-    showNotice('The coverage snapshot could not be loaded, so there is no evidence to explore right now.');
+    showNotice('Coverage snapshot unavailable.');
     return;
   }
   state.claim = claim;
@@ -1494,16 +1479,16 @@ async function runAudit() {
   const approved = await askConsent({
     kind: 'audit-preflight',
     origin: CITATION_MIRROR_ORIGIN,
-    purpose: `Before anything moves, review the exact claim and data. The claim and prior verdict go to ${modelDestination} so the coordinator can request the peer audit. Citation Mirror agents then run in this browser on your model; its origin serves the peer network and any shared read-only bridge actions. Your API key is never sent to Citation Mirror.`,
+    purpose: `Claim and prior verdict go to ${modelDestination} to request the audit. Citation Mirror agents run here on your model. Your key is never sent to Citation Mirror.`,
     claim: state.claim,
     data: JSON.stringify({
       coordinator_input: auditInput,
       instructed_peer_request: CITATION_MIRROR_REQUEST,
     }, null, 2),
     sequence: [
-      'Evidence Desk verdict is already written and will not change.',
-      'Citation Mirror spot check runs in your browser on your model only after this approval.',
-      'Final brief appends the audit result to the unchanged verdict.',
+      'Verdict stays unchanged.',
+      'Spot check runs here after approval.',
+      'Brief adds the audit result.',
     ],
     allowSession: false,
   });
@@ -1585,7 +1570,7 @@ export function isChromeOnIOS(ua) {
   return /CriOS|FxiOS|EdgiOS|OPiOS/.test(value);
 }
 
-const CHROME_IOS_NOTICE = 'This browser on iPhone can run out of memory loading the 1 GB on-device model, so the tab closes. Open this page in Safari on your iPhone and tap "On-device model instead" there.';
+const CHROME_IOS_NOTICE = 'This iPhone browser may run out of memory loading the 1 GB model. Open this page in Safari and tap "On-device model instead".';
 
 // The settings drawer opens at the top (BYOK section) while the on-device
 // status and progress live at the bottom; the trial scrolls the drawer to
@@ -1605,7 +1590,7 @@ async function runWebllmTrial() {
     return;
   }
   if (!WebLLMClient.isSupported()) {
-    showNotice('This browser does not expose WebGPU, so the on-device model is unavailable here. Add a router and key in Model settings instead.');
+    showNotice('WebGPU is unavailable here. Use a model key instead.');
     openSettings();
     return;
   }
@@ -1618,7 +1603,7 @@ async function runWebllmTrial() {
       // mobile data. The explicit Load button in the drawer does that.
       openSettings();
       scrollToWebllmSection();
-      showNotice('On-device model not loaded yet. Read the size and reliability notes, then tap Load on-device model if you want the download.');
+      showNotice('Read the size and reliability notes, then tap Load on-device model.');
       return;
     }
     // The model may be loaded while BYOK mode is active; the trial runs
@@ -1629,7 +1614,7 @@ async function runWebllmTrial() {
     const covered = state.examples.find((e) => e.kind === 'covered');
     const claim = $('claim-input').value.trim() || (covered && covered.claim);
     if (!claim) {
-      showNotice('No covered story is available from the current snapshot. Enter a claim above instead.');
+      showNotice('No covered story available. Enter a claim.');
       return;
     }
     $('claim-input').value = claim;
@@ -1716,17 +1701,17 @@ function updateWebllmStatus() {
     return;
   }
   if (!WebLLMClient.isSupported()) {
-    status.textContent = 'This browser does not expose WebGPU, so the on-device model is unavailable here. Use a BYOK router instead.';
+    status.textContent = 'WebGPU unavailable here. Use a model key.';
     status.className = 'profile-status';
     initBtn.disabled = true;
     return;
   }
   initBtn.disabled = false;
   if (state.webllmReady) {
-    status.textContent = `On-device model loaded: ${WEBLLM_MODEL}. It is active when “Use BYOK instead” has not been chosen.`;
+    status.textContent = `Loaded: ${WEBLLM_MODEL}.`;
     status.className = 'profile-status ok';
   } else if (getMode() === 'webllm') {
-    status.textContent = 'On-device mode is selected, but the model has not finished loading yet.';
+    status.textContent = 'On-device mode selected. Model not loaded yet.';
     status.className = 'profile-status';
   } else {
     status.textContent = `Model: ${WEBLLM_MODEL} (about 1 GB download on first use).`;
@@ -1803,9 +1788,7 @@ async function loadSnapshotBadge() {
       ?? (snap.clusters || []).filter((c) => (c.outlets || []).length >= 2).length;
     badge.innerHTML = '';
     badge.append(
-      'Coverage snapshot: ',
-      el('strong', null, `${snap.items.length} headlines`),
-      ` · ${outlets} outlets · ${stories} stories covered by 2+ outlets · ${quality.primary_items ?? state.snapshotItems.filter((i) => i.source_kind === 'primary').length} primary-source items · refreshed ${fmtDate(snap.generated_at)}`,
+      `Snapshot refreshed ${fmtDate(snap.generated_at)} · ${quality.primary_items ?? state.snapshotItems.filter((i) => i.source_kind === 'primary').length} primary-source items`,
     );
     const setStory = (id, value) => { const node = $(id); if (node) node.textContent = String(value); };
     setStory('snapshot-headlines', snap.items.length);
@@ -1814,7 +1797,7 @@ async function loadSnapshotBadge() {
     renderExamples();
     renderTicker(snap.items || []);
   } catch {
-    badge.textContent = 'Coverage snapshot unavailable. The desk will say so rather than invent sources.';
+    badge.textContent = 'Coverage snapshot unavailable.';
     const host = $('example-chips');
     if (host) host.replaceChildren(el('p', 'fineprint', 'Recent stories could not be loaded. You can still type a claim above.'));
   }
@@ -1832,7 +1815,7 @@ function renderExamples() {
   host.replaceChildren();
   if (state.examples.length === 0) {
     host.appendChild(el('p', 'fineprint',
-      'No story in the current snapshot is covered by more than one outlet, so there is no honest example to offer. Type a claim above instead.'));
+      'No multi-outlet story in this snapshot. Type a claim.'));
     return;
   }
   for (const example of state.examples) {
@@ -1842,7 +1825,7 @@ function renderExamples() {
     btn.dataset.kind = example.kind;
     btn.appendChild(el('span', 'example-headline', example.kind === 'outside' ? example.claim : example.label));
     btn.appendChild(el('span', 'example-meta', example.kind === 'outside'
-      ? 'Outside the current snapshot, on purpose · watch the desk refuse to invent a source'
+      ? 'Outside this snapshot on purpose'
       : `${example.outlets} outlets covering this story${example.category ? ` · ${example.category}` : ''}`));
     btn.addEventListener('click', () => {
       $('claim-input').value = example.claim;
@@ -2057,7 +2040,7 @@ async function boot() {
     // on the panel, instead of opening settings over an empty page.
     await runExplore();
     if (!$('explore').hidden) {
-      showNotice('No model is configured yet, so here is the evidence itself. Add a free key from the panel below to run the agents on it.', 'info');
+      showNotice('No model configured. Evidence shown; add a key below to run the agents.', 'info');
     }
   });
   $('claim-input').addEventListener('keydown', (ev) => {
@@ -2102,7 +2085,7 @@ async function boot() {
       return;
     }
     if (!apiKey) {
-      status.textContent = 'Enter your API key. It is stored only in this browser.';
+      status.textContent = 'Enter your API key.';
       status.className = 'profile-status error';
       return;
     }
@@ -2115,7 +2098,7 @@ async function boot() {
     });
     setMode('byok');
     updateModelStatus();
-    status.textContent = 'Saved. This model is now active.';
+    status.textContent = 'Saved and active.';
     status.className = 'profile-status ok';
     setTimeout(closeSettings, 500);
   });
@@ -2132,7 +2115,7 @@ async function boot() {
     setMode('byok');
     updateModelStatus();
     updateWebllmStatus();
-    $('profile-status').textContent = 'BYOK mode selected. Save a router and key above to verify claims.';
+    $('profile-status').textContent = 'Model-key mode selected.';
   });
 
   $('consent-once').addEventListener('click', () => closeConsent(true));

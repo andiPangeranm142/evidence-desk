@@ -45,7 +45,6 @@ code{font-family:var(--font-mono);font-size:.86em;background:rgba(246,243,236,.0
 .view{display:none}.view.is-active{display:block;animation:viewIn .55s var(--ease) both}
 @keyframes viewIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .hero{position:relative;padding:34px 0 10px;min-height:300px;overflow:hidden}
-.ghost-word{position:absolute;right:-.08em;top:-.18em;font-family:var(--font-serif);font-style:italic;font-weight:600;font-size:clamp(92px,17vw,230px);line-height:.8;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px rgba(246,243,236,.16);pointer-events:none;user-select:none}
 .eyebrow{margin:0 0 12px;font-size:11px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
 .hero h1,.view-head h2{position:relative;font-family:var(--font-serif);font-weight:600;font-size:clamp(52px,9vw,104px);line-height:.92;letter-spacing:-.045em;margin:0;max-width:9.5ch;text-wrap:balance}
 .hero h1 span,.hero h1 em{display:block}.hero h1 em,.view-head h2 em{font-style:italic;color:var(--accent)}
@@ -60,7 +59,6 @@ code{font-family:var(--font-mono);font-size:.86em;background:rgba(246,243,236,.0
 .view-head h2{max-width:11ch}.view-head p:not(.eyebrow){font-size:18px;color:#ddd9d0;max-width:58ch;margin:20px 0 0}
 .card,.outside-proof{background:linear-gradient(150deg,rgba(30,31,35,.78),rgba(17,18,21,.88));border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 24px 70px rgba(0,0,0,.34);padding:26px;margin:20px 0;backdrop-filter:blur(14px)}
 .claim-card{position:relative;margin-top:22px;border-color:var(--line-strong)}
-.claim-card::before{content:"CLAIM";position:absolute;right:24px;top:18px;font-size:10px;font-weight:800;letter-spacing:.28em;color:var(--faint)}
 .field-label{display:block;font-weight:700;font-size:14px;margin:18px 0 7px;color:var(--highlight)}
 .field-label:first-child{margin-top:0}.field-hint{font-weight:400;color:var(--muted)}
 textarea,input[type="text"],input[type="url"],input[type="password"]{width:100%;font:inherit;color:var(--ink);background:rgba(10,11,13,.78);border:1px solid var(--line);border-radius:14px;padding:13px 15px;outline:none;caret-color:var(--accent)}
@@ -205,8 +203,7 @@ th{color:var(--highlight)}thead th{font-size:11px;letter-spacing:.16em;text-tran
 }
 @media (max-width:640px){
  .wrap{padding:0 16px}.topbar-inner{min-height:58px}.model-status{display:none}.wordmark-text{font-size:20px}
- #settings-btn{padding:8px 13px;font-size:14px;min-height:44px}.hero{padding-top:12px;min-height:0}.ghost-word{font-size:88px;top:2px}
- .hero h1{font-size:clamp(42px,13vw,52px)}.lede{font-size:15.5px;line-height:1.5;margin-top:12px}.snapshot-badge{font-size:12.5px;line-height:1.45}
+ #settings-btn{padding:8px 13px;font-size:14px;min-height:44px}.hero{padding-top:12px;min-height:0} .hero h1{font-size:clamp(42px,13vw,52px)}.lede{font-size:15.5px;line-height:1.5;margin-top:12px}.snapshot-badge{font-size:12.5px;line-height:1.45}
  .snapshot-story{gap:22px;margin-top:14px}.snapshot-story strong{font-size:30px}.snapshot-story span{font-size:9.5px;margin-top:4px}
  .card,.outside-proof{padding:20px}.claim-card{margin-top:14px;padding:18px}
  #claim-input{padding-right:15px;font-size:19px;min-height:64px}.claim-card::before{display:none}
@@ -248,9 +245,6 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .ticker-item:hover{transform:translateY(-4px) rotate(0)}
 .view-head{overflow:hidden}
 .view-head::after{position:absolute;right:-.04em;top:-.22em;font-family:var(--font-serif);font-style:italic;font-weight:600;font-size:clamp(110px,18vw,240px);line-height:.8;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px rgba(246,243,236,.13);pointer-events:none}
-.view-tools .view-head::after{content:"Run"}
-.view-proof .view-head::after{content:"Real"}
-.view-builders .view-head::after{content:"Call"}
 .view.is-active>*{animation:sceneIn .65s var(--ease) both}
 .view.is-active>*:nth-child(2){animation-delay:.05s}.view.is-active>*:nth-child(3){animation-delay:.1s}.view.is-active>*:nth-child(4){animation-delay:.15s}
 @keyframes sceneIn{from{opacity:0;transform:translateY(22px) scale(.992)}to{opacity:1;transform:none}}

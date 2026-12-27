@@ -1,9 +1,7 @@
 # Build your own desk
 
-Evidence Desk is a reusable starting point, not a one-off demo. The browser
-runtime, the agent-network format, and the news-snapshot workflow are all in
-this repo under the MIT license: fork it, swap in your own network and feeds,
-and deploy your own desk.
+Fork the browser runtime, agent-network format, and snapshot workflow.
+MIT licensed.
 
 ## What you get
 
@@ -58,24 +56,19 @@ cd my-desk
   only as a last resort, because its links are obfuscated redirects that do
   not reliably reach the publisher. The parser handles RSS 2.0 `<item>` and
   Atom `<entry>` items.
-- **Design for overlap**: a dozen "latest" headlines per category almost
-  never contains the same story twice, so cross-checking has nothing to work
-  with. Collect several hundred headlines from many outlets, add a
-  top-stories category where every outlet covers the same news day, and
-  cluster same-story coverage at build time (`js/coverage.js`). Derive the
-  page's example claims from those clusters on every load; a static example
-  list goes stale within a day.
+- **Design for overlap**: collect several hundred headlines from many
+  outlets, add a top-stories category, and cluster same-story coverage at
+  build time (`js/coverage.js`). Derive examples from those clusters on
+  every load.
 - **Quality guard**: the builder refuses a degraded or collapsed collection
   and keeps the previous snapshot, but one thin category is a recorded
   warning with carry-over, not a veto, and a week-old snapshot never blocks
   a smaller honest run. Keep that shape: a guard that can freeze the
   snapshot forever is its own outage. The exact bar is in the header of
   `scripts/build-news-snapshot.mjs`.
-- **Grounding in code**: do not stop at telling the model not to invent
-  sources. Check every citation against your snapshot before drawing the
-  card, remove and report what matches nothing, downgrade a verdict whose
-  evidence does not survive, and compute any strength meter from the
-  surviving outlets instead of printing the model's confidence.
+- **Grounding in code**: check every citation against the snapshot,
+  remove unmatched citations, downgrade unsupported verdicts, and compute
+  strength from surviving outlets.
 - **Schedule**: `.github/workflows/news-snapshot.yml` runs on
   `0 */6 * * *`, a six-hour schedule that can start late, and commits only
   when the snapshot changed. Show the snapshot's own date on the page.
@@ -118,54 +111,44 @@ node tests/qa-self-check.cjs    # community self-check in a real browser
 node tests/qa-bridge-client.cjs # bridge client against a real bridge
 ```
 
-Then open the live site and verify the no-key explorer first, then one claim
-end to end with a model, on desktop and on a phone-width viewport, with a
-fresh browser profile (no saved key). That is the first run a judge will see.
-Check every public surface against the same facts before calling it done:
-site copy, README, guide, manifest, network, gallery, video, submission text,
-links, and the numbers each one states.
+Then verify the live no-key path and one model claim on desktop and
+phone width, with a fresh browser profile. Check site, README, guide,
+manifest, network, gallery, video, submission text, links, and numbers
+against the same facts.
 
 
 ## Citation firewall adopter kit
 
-Five minutes, no account, no key, nothing to install. This is for a builder
-whose own agentic website produces citations and wants a second desk to check
-that those citations exist before a visitor sees them. Trying it does not make
-anyone an adopter in our submission text; we only name a project after its
-builder sends back a live URL and agrees to be named.
+No account, key, or install. Check citations before a visitor sees them.
+Trying it does not make anyone an adopter; naming needs a live URL and
+permission.
 
-One outside operator has run this kit on a page of their own:
+Outside use:
 [maskur ramadhan](https://evidence-desk-maskur-ramadhan.netlify.app/)
 integrated the live module and snapshot on 25 December 2026 and rated
 integration ease 7/10, and later rated the outside-operator test ease 8/10 and usefulness 7/10. The page selects two real citations from the
 current snapshot on different domains and adds one invented citation;
 the firewall returned `review`, accepted 2, rejected 1, across 2
-independent domains, with no account or key. That is one outside
-integration, not an adopter, customer, independent user, repeat user,
-or production traffic. The page re-runs against the current snapshot
-on every load, so the domains it names can change as the snapshot
+independent domains, with no account or key. One outside integration, not an adopter, customer, independent user,
+repeat user, or production traffic. Domains can change as the snapshot
 refreshes.
 
 1. Copy the snippet below into a page or module on your own site. The live
    module and snapshot are served with `Access-Control-Allow-Origin: *`.
-2. Run the snippet as written first. It selects two real citations on
-   different domains from the live snapshot, then adds one invented citation,
-   so the expected result stays reproducible as the snapshot refreshes. Then
-   replace those example citations with ones your agent actually produced,
-   keeping `title`, `link`, and `supports` (`supports`, `refutes`, or
-   `context`).
+2. Run the snippet as written: 2 real citations from different domains,
+   plus 1 invented citation. Then use your agent citations, keeping
+   `title`, `link`, and `supports`.
 3. Read `decision` and `decisionReason`: `pass` means every citation matched a
    real snapshot item across at least two independent domains, `review` means
    something was rejected or independence is thin, and `block` means nothing
    matched. A supported or refuted claim needs accepted citations from at
    least two independent domains in that stance.
-4. Show or log the rejection reasons. They are written for a human reader.
+4. Show or log rejection reasons.
 5. If you send feedback, send the public URL where you called it, the decision,
    accepted and rejected counts, one rejected citation if any, what made
    integration harder than it should be, and whether we may name your project.
-   The firewall panel can copy a local adopter receipt as JSON (decision,
-   counts, independent and primary domains, snapshot time); nothing is sent
-   anywhere until you choose to send it. Never send an API key or personal data.
+   The panel can copy a local receipt JSON. Nothing is sent. Never send
+   an API key or personal data.
 
 The firewall proves a citation exists in this snapshot. It does not prove the
 cited claim is true, and it does not read the full article behind the link.
@@ -201,12 +184,9 @@ const result = validateCitations([
 console.log(result.decision, result.accepted.length, result.rejected.length, result.independentDomains);
 ```
 
-Because the two real citations are selected from the snapshot fetched in the
-same run, that payload returns `decision: "review"`, 2 accepted citations, 1
-rejected invented citation, and 2 independent domains without depending on a
-headline that will age out of the snapshot. A supported or refuted claim needs
-accepted citations from at least two independent domains in that stance. The
-firewall proves citation existence in this snapshot, not claim truth.
+Expected: `review`, 2 accepted, 1 rejected, 2 independent domains.
+Supported or refuted claims need at least two domains in that stance.
+Existence here does not prove claim truth.
 
 The companion `analyze_claim_evidence` action returns subclaims, a structured
 no-key evidence brief (state, reading, domain counts, missing named details,
