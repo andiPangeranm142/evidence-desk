@@ -15,6 +15,7 @@ import { OpenAICompatibleClient, WebLLMClient, WEBLLM_MODEL } from './llm.js';
 import { createSiteActions } from './site-actions.js';
 import { exampleClaims, exploreClaim, groundVerdict, evidenceStrength } from './coverage.js';
 import { buildEvidenceGraph, evidenceBriefMarkdown, runEvidenceBenchmark, validateCitations } from './evidence-lab.js';
+import { copyText } from './clipboard.js';
 
 const PROFILE_KEY = 'evidence-desk:llm-profile';
 const MODE_KEY = 'evidence-desk:llm-mode';
@@ -46,26 +47,6 @@ const AGENT_BLURBS = {
 };
 
 const $ = (id) => document.getElementById(id);
-
-async function copyText(text) {
-  try {
-    await copyText(text);
-    return;
-  } catch {
-    const area = document.createElement('textarea');
-    area.value = text;
-    area.setAttribute('readonly', '');
-    area.style.position = 'fixed';
-    area.style.opacity = '0';
-    document.body.appendChild(area);
-    area.select();
-    area.setSelectionRange(0, area.value.length);
-    const ok = document.execCommand('copy');
-    area.remove();
-    if (!ok) throw new Error('clipboard unavailable');
-  }
-}
-
 
 const state = {
   manifest: null,

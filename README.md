@@ -237,7 +237,8 @@ Fork the runtime, network format, and snapshot workflow:
 
 ```sh
 npm test          # offline, no key, no internet: runtime, coverage and
-                  # grounding, self-check rules, on-device tool parsing, bridge
+                  # grounding, self-check rules, on-device tool parsing, bridge,
+                  # clipboard
 npm run eval      # measured corpus, retrieval and grounding numbers for the
                   # current snapshot, with the method and its limits printed
 npm run benchmark # labelled decomposition, stance, firewall, retrieval, refusal

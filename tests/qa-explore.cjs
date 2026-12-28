@@ -68,7 +68,11 @@ const check = (name, cond, detail = '') => {
 
 async function runViewport(browser, site, { name, width, height }) {
   console.log(`\n[${name} ${width}x${height}]`);
-  const page = await browser.newPage({ viewport: { width, height } });
+  const context = await browser.newContext({
+    viewport: { width, height },
+    permissions: ['clipboard-read', 'clipboard-write'],
+  });
+  const page = await context.newPage();
   const errors = [];
   let fontNoise = 0;
   page.on('console', (m) => {
@@ -194,6 +198,19 @@ async function runViewport(browser, site, { name, width, height }) {
     JSON.stringify(numbering));
   await page.locator('#explore-card').screenshot({ path: path.join(OUT, `${name}-explore-covered.png`) });
 
+  await page.locator('#copy-evidence-brief-btn').click();
+  await page.waitForFunction(() => document.querySelector('#copy-evidence-brief-btn').textContent === 'Copied');
+  const copiedBrief = await page.evaluate(() => navigator.clipboard.readText());
+  check('copy evidence brief writes Markdown to the clipboard',
+    /no-key evidence brief/.test(copiedBrief) && copiedBrief.length > 100,
+    `${copiedBrief.length} chars`);
+  await page.locator('#copy-claim-link-btn').click();
+  await page.waitForFunction(() => document.querySelector('#copy-claim-link-btn').textContent === 'Link copied');
+  const copiedClaimLink = await page.evaluate(() => navigator.clipboard.readText());
+  check('copy shareable claim link writes the claim URL to the clipboard',
+    copiedClaimLink.includes('?claim=') && copiedClaimLink.length > 30,
+    copiedClaimLink.slice(0, 80));
+
   // The honest empty case.
   await page.locator('.example-card[data-kind="outside"]').click();
   await page.waitForFunction(() => /Nothing in the current snapshot/.test(document.querySelector('#explore').textContent), null, { timeout: 10000 });
@@ -242,7 +259,14 @@ async function runViewport(browser, site, { name, width, height }) {
     /Evidence strength, computed by code/.test(grounding.card) && /uncalibrated confidence 97%/.test(grounding.card));
   check('invented citation is never a link', !grounding.inventedLinked);
   await page.locator('#verdict-card').screenshot({ path: path.join(OUT, `${name}-grounding-card.png`) });
-
+  const verdictCopyBtn = page.locator('#verdict-card button', { hasText: 'Copy brief as Markdown' });
+  await verdictCopyBtn.click();
+  await page.waitForFunction(() => [...document.querySelectorAll('#verdict-card button')]
+    .some((button) => button.textContent.includes('Copied')));
+  const copiedVerdict = await page.evaluate(() => navigator.clipboard.readText());
+  check('copy verdict brief writes Markdown to the clipboard',
+    /Grounding fixture claim/.test(copiedVerdict) && copiedVerdict.length > 100,
+    `${copiedVerdict.length} chars`);
 
   // Open benchmark and citation firewall, both without a key.
   await page.locator('[data-view-target="tools"]').click();
@@ -274,6 +298,18 @@ async function runViewport(browser, site, { name, width, height }) {
   check('firewall accepts real and rejects fabricated citation',
     /Accepted:/.test(firewallText) && /Rejected:/.test(firewallText) && /does not prove/.test(firewallText));
   check('firewall offers a local receipt', await page.locator('#firewall-copy-receipt').count() === 1);
+  await page.locator('#firewall-copy-snippet').click();
+  await page.waitForFunction(() => /Snippet copied/.test(document.querySelector('#firewall-status').textContent));
+  const copiedSnippet = await page.evaluate(() => navigator.clipboard.readText());
+  check('copy integration snippet writes runnable code to the clipboard',
+    copiedSnippet.includes('validateCitations') && copiedSnippet.includes('news-snapshot.json'),
+    `${copiedSnippet.length} chars`);
+  await page.locator('#firewall-copy-receipt').click();
+  await page.waitForFunction(() => document.querySelector('#firewall-copy-receipt').textContent === 'Receipt copied');
+  const copiedReceipt = JSON.parse(await page.evaluate(() => navigator.clipboard.readText()));
+  check('copy receipt writes the firewall decision JSON to the clipboard',
+    copiedReceipt.decision === 'review' && copiedReceipt.accepted === 2 && copiedReceipt.rejected === 1,
+    JSON.stringify(copiedReceipt));
   check('firewall explains review decision and two-domain rule',
     /review/.test(firewallText) && /2 accepted/.test(firewallText)
     && /Review means/.test(firewallStatus)
@@ -344,7 +380,7 @@ async function runViewport(browser, site, { name, width, height }) {
   check('no horizontal overflow', overflow <= 0, `${overflow}px`);
   check('no console or page errors', errors.length === 0, errors.join(' | '));
   if (fontNoise) console.log(`  (filtered ${fontNoise} Google Fonts load failure(s))`);
-  await page.close();
+  await context.close();
 }
 
 (async () => {

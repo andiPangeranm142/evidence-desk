@@ -14,7 +14,7 @@ MIT licensed.
 | Manifest | `agent-manifest.json`: networks, front agent, peer allow-list, LLM router metadata |
 | Peer link map | `links.json` |
 | News snapshot | `data/news-snapshot.json`, rebuilt by `scripts/build-news-snapshot.mjs` + `.github/workflows/news-snapshot.yml` |
-| Tests | `npm test`: offline runtime, coverage and grounding, evidence tools, self-check, on-device tool parsing, and bridge tests |
+| Tests | `npm test`: offline runtime, coverage and grounding, evidence tools, self-check, on-device tool parsing, bridge, and clipboard tests |
 | Cross-site actions | `bridge/` shares read-only site actions with callers; `js/bridge-client.js` connects a peer bridge and offers only shared read actions |
 | Community self-check | `js/self-check.js` + `js/self-check-ui.js`: checks a pasted network or a site URL in the browser, labelled as a community tool rather than the official validator |
 
@@ -103,7 +103,7 @@ that code loads and let them delete the key first.
 ### 6. Verify before you publish
 
 ```sh
-npm test          # offline: runtime, coverage, self-check, on-device, bridge
+npm test          # offline: runtime, coverage, self-check, on-device, bridge, clipboard
 npm run eval      # measured corpus, retrieval and grounding for this snapshot
 npm run benchmark # labelled evidence tools benchmark for this snapshot
 node tests/qa-explore.cjs       # no-key explorer, mobile and desktop
