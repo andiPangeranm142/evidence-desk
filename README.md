@@ -114,7 +114,7 @@ key and no model:
 Outside use:
 [maskur ramadhan](https://evidence-desk-maskur-ramadhan.netlify.app/)
 integrated the live module and snapshot on 25 December 2026 and rated
-integration ease 7/10, and later rated the outside-operator test ease 8/10 and usefulness 7/10. The page selects two real citations from the
+integration ease 7/10, and in a 29 December 2026 desktop retest rated ease 8/10 and usefulness 6/10. The page selects two real citations from the
 current snapshot on different domains and adds one invented citation;
 the firewall returned `review`, accepted 2, rejected 1, across 2
 independent domains, with no account or key. One outside integration, not an adopter, customer, independent user,
@@ -132,7 +132,7 @@ npm run benchmark
 ```
 
 Labels are public in
-[`data/evidence-benchmark.json`](./data/evidence-benchmark.json): 48 stance
+[`data/evidence-benchmark.json`](./data/evidence-benchmark.json): 55 stance
 cases (30 core plus 18 hard cases for entity swaps, questions, prospective
 wording, approximate numbers, month changes, denial, and paraphrases), 8
 decomposition cases, and 8 outside-coverage claims. Firewall and retrieval

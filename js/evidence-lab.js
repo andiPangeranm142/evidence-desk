@@ -60,7 +60,13 @@ function cleanText(text) {
 }
 
 function numbersOf(text) {
-  return [...new Set((String(text || '').match(/\b\d+(?:[.,]\d+)?%?\b/g) || [])
+  // Day-of-month and duration numbers are dates and spans of time, not
+  // counts: "Dec 31" and "48-hour" must not read as a rival figure.
+  const cleaned = String(text || '')
+    .replace(/\b(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?\s+\d{1,2}(?:st|nd|rd|th)?\b/gi, ' ')
+    .replace(/\b\d{1,2}(?:st|nd|rd|th)?\s+(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\b/gi, ' ')
+    .replace(/\b\d+(?:[.,]\d+)?\s*-\s*(?:hour|day|week|month|year)s?\b/gi, ' ');
+  return [...new Set((cleaned.match(/\b\d+(?:[.,]\d+)?%?\b/g) || [])
     .map((n) => n.replace(/,/g, '')))];
 }
 
@@ -80,13 +86,47 @@ function numericValues(text) {
   return numbersOf(text).map((n) => Number(n.replace('%', ''))).filter(Number.isFinite);
 }
 
+const EACH_SIDE = /\b(?:each|apiece|per side|on each side|both sides)\b/i;
+const TOTAL_COUNT = /\b(?:total|in all|combined|altogether)\b/i;
+const CUMULATIVE = /\b(?:this week|so far|to date|in total|total number)\b/i;
+const TWO_PARTY = /\b(?:exchange|exchanged|swap|swapped|trade|traded|each other|both sides|two sides)\b/i;
+
 function numbersCompatible(claimText, evidenceText) {
   const claim = numericValues(claimText);
   const evidence = numericValues(evidenceText);
   if (!claim.length || !evidence.length) return true;
+  const claimEach = EACH_SIDE.test(claimText);
+  const evidenceEach = EACH_SIDE.test(evidenceText);
+  const claimTotal = TOTAL_COUNT.test(claimText);
+  const evidenceTotal = TOTAL_COUNT.test(evidenceText);
+  const twoParty = TWO_PARTY.test(claimText) || TWO_PARTY.test(evidenceText);
+  // Per-side and total counts describe the same two-party exchange:
+  // 350 POWs each is 700 exchanged, and a cumulative weekly total that is
+  // a whole multiple of the two-sided figure does not contradict it.
+  if (twoParty && claimEach && !evidenceEach
+    && claim.some((n) => evidence.some((m) => m === 2 * n
+      || (evidenceTotal && CUMULATIVE.test(evidenceText) && m > 2 * n && m % (2 * n) === 0)))) return true;
+  if (twoParty && evidenceEach && !claimEach
+    && evidence.some((n) => claim.some((m) => m === 2 * n
+      || (claimTotal && CUMULATIVE.test(claimText) && m > 2 * n && m % (2 * n) === 0)))) return true;
+  // An explicit total equal to the per-side figure is a different count.
+  if (twoParty && ((claimEach && evidenceTotal && !evidenceEach)
+    || (evidenceEach && claimTotal && !claimEach))) return false;
   if (claim.some((n) => evidence.includes(n))) return true;
   if (!(APPROXIMATE.test(claimText) || APPROXIMATE.test(evidenceText))) return false;
   return claim.some((n) => evidence.some((m) => n > 0 && Math.abs(m - n) / n <= 0.1));
+}
+
+// Negation inside an adjunct does not reverse the claimed action:
+// "approved without conditions" and "no longer delayed" agree with an
+// approval claim, while "did not approve" and "denied" still contradict.
+function actionNegated(text) {
+  const stripped = String(text || '')
+    .replace(/\bwithout\b[^,;.()]*/gi, ' ')
+    .replace(/\bno longer\b/gi, ' ')
+    .replace(/\bnot only\b/gi, ' ')
+    .replace(/\bno doubt\b/gi, ' ');
+  return NEGATION.test(stripped);
 }
 
 function displayEntities(text) {
@@ -188,8 +228,8 @@ export function classifyEvidenceSpan(subclaim, span) {
   const claimText = typeof subclaim === 'string' ? subclaim : subclaim?.text || '';
   const evidenceText = cleanText(span);
   const { ratio, matched } = overlapRatio(claimText, evidenceText);
-  const claimNegated = NEGATION.test(claimText);
-  const evidenceNegated = NEGATION.test(evidenceText);
+  const claimNegated = actionNegated(claimText);
+  const evidenceNegated = actionNegated(evidenceText);
   const claimNumbers = numbersOf(claimText);
   const evidenceNumbers = numbersOf(evidenceText);
   const numberConflict = claimNumbers.length > 0 && evidenceNumbers.length > 0

@@ -243,7 +243,7 @@ check('validate action accepts a real citation', validated.accepted.length === 1
 console.log('\n[6] open benchmark');
 const benchmark = runEvidenceBenchmark(snapshot, labels);
 check('benchmark stance cases all pass on labelled set',
-  benchmark.stance.correct === benchmark.stance.total && benchmark.stance.total === 48,
+  benchmark.stance.correct === benchmark.stance.total && benchmark.stance.total === 55,
   JSON.stringify(benchmark.stance.failures));
 check('benchmark stance breakdown names hard categories',
   benchmark.stance.byCategory.entity.total === 2

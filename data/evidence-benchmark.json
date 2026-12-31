@@ -421,6 +421,55 @@
       "subclaim": "Regulators approved the vaccine for children.",
       "evidence": "Regulators discussed the vaccine for children during a hearing.",
       "expected": "unclear"
+    },
+    {
+      "id": "numbers-each-total",
+      "category": "numbers",
+      "subclaim": "Russia, Ukraine exchange 350 POWs each in latest swap",
+      "evidence": "Russia and Ukraine swapped 700 more prisoners of war in the largest exchange.",
+      "expected": "supporting"
+    },
+    {
+      "id": "numbers-total-each",
+      "category": "numbers",
+      "subclaim": "Russia and Ukraine exchanged 700 POWs in total.",
+      "evidence": "Russia, Ukraine exchange 350 POWs each in latest swap",
+      "expected": "supporting"
+    },
+    {
+      "id": "numbers-cumulative-total",
+      "category": "numbers",
+      "subclaim": "Russia, Ukraine exchange 350 POWs each in latest swap",
+      "evidence": "Russia and Ukraine completed the latest stage of a prisoner-of-war exchange, bringing the total number of personnel swapped this week to 1,400.",
+      "expected": "supporting"
+    },
+    {
+      "id": "numbers-each-wrong-total",
+      "category": "numbers",
+      "subclaim": "Russia, Ukraine exchange 350 POWs each in latest swap",
+      "evidence": "Russia and Ukraine exchanged 600 POWs in total in the latest swap.",
+      "expected": "contradicting"
+    },
+    {
+      "id": "numbers-date-not-count",
+      "category": "numbers",
+      "subclaim": "Russia, Ukraine exchange 350 POWs each in latest swap",
+      "evidence": "Dec 31 - Russia and Ukraine accused each other of violating a ceasefire as the warring sides completed the fourth stage of a large prisoner-of-war exchange.",
+      "expected": "supporting"
+    },
+    {
+      "id": "negation-adjunct",
+      "category": "negation",
+      "subclaim": "Regulators approved the vaccine for children.",
+      "evidence": "Regulators approved the vaccine for children without conditions.",
+      "expected": "supporting"
+    },
+    {
+      "id": "identical-headline",
+      "category": "core",
+      "subclaim": "Russia, Ukraine exchange 350 POWs each in latest swap",
+      "evidence": "Russia, Ukraine exchange 350 POWs each in latest swap",
+      "expected": "supporting"
     }
   ]
 }

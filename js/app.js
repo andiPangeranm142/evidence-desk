@@ -26,14 +26,16 @@ const PRESETS = {
     baseUrl: 'https://openrouter.ai/api/v1',
     model: 'nvidia/nemotron-3-ultra-550b-a55b:free',
     keyUrl: 'https://openrouter.ai/keys',
+    keyPlaceholder: 'sk-or-\u2026',
   },
   otari: {
     label: 'Mozilla Otari',
     baseUrl: 'https://api.otari.ai/api/v1',
     model: 'alibaba/qwen3.8-flash',
     keyUrl: 'https://otari.ai',
+    keyPlaceholder: 'Your Otari API key',
   },
-  custom: { label: 'Custom router', baseUrl: '', model: '', keyUrl: '' },
+  custom: { label: 'Custom router', baseUrl: '', model: '', keyUrl: '', keyPlaceholder: 'Your router API key' },
 };
 
 const AGENT_BLURBS = {
@@ -1611,6 +1613,13 @@ async function runWebllmTrial() {
 // Settings drawer.
 // ---------------------------------------------------------------------------
 
+function syncPresetPlaceholders(name) {
+  const preset = PRESETS[name] || PRESETS.custom;
+  $('router-url').placeholder = preset.baseUrl || 'https://your-router.example/api/v1';
+  $('model-name').placeholder = preset.model || 'provider/model-name';
+  $('api-key').placeholder = preset.keyPlaceholder;
+}
+
 function fillSettingsFromProfile() {
   const profile = loadProfile();
   const preset = profile && profile.provider && PRESETS[profile.provider] ? profile.provider : null;
@@ -1620,6 +1629,7 @@ function fillSettingsFromProfile() {
   $('router-url').value = profile ? profile.baseUrl : PRESETS.openrouter.baseUrl;
   $('model-name').value = profile ? profile.model : PRESETS.openrouter.model;
   $('api-key').value = profile && profile.apiKey ? profile.apiKey : '';
+  syncPresetPlaceholders(preset || 'openrouter');
   $('profile-status').textContent = profile && profile.apiKey
     ? `Saved model: ${profile.model}`
     : 'No key saved yet.';
@@ -1634,6 +1644,7 @@ function applyPreset(name) {
     $('router-url').value = preset.baseUrl;
     $('model-name').value = preset.model;
   }
+  syncPresetPlaceholders(name);
   $('api-key').focus();
 }
 
